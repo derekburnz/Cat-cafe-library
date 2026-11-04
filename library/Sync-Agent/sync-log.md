@@ -1,0 +1,32 @@
+# Sync log
+
+Command: bash /mnt/project-files/Research-Agent/collab-package/tools/library_sync.sh derekburnz/Cat-cafe-library main friend:Friend
+Check trigger: trig_01F49FbVQELiM7nttGWtVQk8 (every 3 hours, prompt "Sync check")
+
+| Time (UTC) | What | Result |
+|---|---|---|
+| 2026-11-02 15:38 | Daily sync (first by Sync-Agent) | Pushed main, 699 files, 352M, 2 min 24 s. Branch friend not in repo yet. |
+| 2026-11-02 19:05 | Re-sync after adding the 95% usage rule to README, guides | Pushed main, 721 files, 357M, 2 min 14 s. |
+| 2026-11-02 19:08 | Adopted warned-week rule: sync every 3 h check while get_session shows seven_day allowed_warning, until 11-08 22:00 UTC | Flag read allowed_warning at 19:05. |
+| 2026-11-02 19:12 | Sync after artifact rule added to repo README (script), guides updated by Research-Agent | Pushed main, 724 files, 358M, 28 s. |
+| 2026-11-02 19:20 | Added usage.json thresholds (80 sync every check, 95 usage sync) to memory; folder access needs Derek's reply | list_devices refused without a person's message. |
+| 2026-11-02 19:20 | Device folder access granted; usage.json read: 75% at 19:19 UTC, fresh | No extra sync needed (below 80, last sync 19:12). |
+| 2026-11-02 21:42 | Scheduled check: usage 83% (21:19 UTC), no upload requests, synced per 80% rule | Pushed main, 749 files, 364M, 2 min 7 s. |
+| 2026-11-02 23:08 | Sync with renamed command (friend:Friend), rebuilt collaborator package and README | Pushed main, 759 files, 366M, 2 min 14 s. Branch friend not in repo yet. |
+| 2026-11-03 00:42 | Scheduled check: usage 88% (00:19 UTC), no upload requests, synced per 80% rule | Pushed main, 813 files, 384M, 2 min 18 s. |
+| 2026-11-03 01:17 | Usage sync now (coordinator relay, Derek 01:14). First try failed: I/O error reading Tools-Agent/going-public-plan.md while it was being rewritten; retry succeeded | Pushed main, 855 files, 399M, 27 s. Memory included. |
+| 2026-11-03 02:31 | Usage sync now (Derek 02:27, usage 97%) | Pushed main, 938 files, 414M, 2 min 21 s. Next: 03:38 check picks up what threads finish. |
+| 2026-11-03 02:31 | Second usage sync to catch handover notes (Tools, Gameplay, Sound, Model, VFX, UI) | Pushed main, 948 files, 414M, 28 s. Animation-Engineer still finishing; 03:38 check catches it. |
+| 2026-11-03 03:10 | Usage sync now (Derek 03:07, 99%) | Pushed main, 964 files, 415M, 2 min 30 s. Final sync scheduled about 03:19 after threads finish filing issues. |
+| 2026-11-03 03:22 | Final usage sync (99%) | Pushed main, 964 files, 415M, 2 min 19 s. Same file count as 03:10, so nothing new landed. No more extra syncs; 03:38 check continues. |
+| 2026-11-03 03:41 | Scheduled check: PC unreachable (usage.json not readable), used get_session flag allowed_warning; no upload requests; synced | Pushed main, 964 files, 415M, 2 min 14 s. Same count as 03:22. |
+| 2026-11-03 06:41 | Scheduled check: PC unreachable twice, flag still allowed_warning (resets 11-08 22:00 UTC); no upload requests; synced | Pushed main, 964 files, 415M, 2 min 48 s. Same count as 03:41, so no new files while Derek is out of usage. |
+| 2026-11-03 09:42 | Scheduled check: PC unreachable, flag allowed_warning; no upload requests; synced | Pushed main, 964 files, 415M, 3 min 1 s. Unchanged since 03:41 (Derek out of usage). |
+| 2026-11-03 12:42 | Scheduled check: PC unreachable, flag allowed_warning; no upload requests; synced. FIRST IMPORT of the friend's branch: 20 files into Friend/ | Pushed main, 964 files, 415M, 2 min 54 s. |
+| 2026-11-03 15:42 | Scheduled check: PC unreachable, flag allowed_warning; no upload requests; synced; friend branch re-imported (24 files, was 20) | Pushed main, 964 files, 415M, 3 min 32 s. |
+| 2026-11-03 18:46 | Scheduled check: PC unreachable, flag allowed_warning; no upload requests; synced; friend branch re-imported (26 files) | Pushed main, 964 files, 415M, 7 min 28 s (slower than usual, no error). |
+| 2026-11-03 21:48 | Scheduled check: PC unreachable, flag allowed_warning; no upload requests; synced; friend branch unchanged (26 files) | Pushed main, 964 files, 415M, 9 min 2 s. Runs are getting slower (3 min, 7.5 min, 9 min) with no content change since 03:41; no error. |
+| 2026-11-04 00:41 | Scheduled check: PC unreachable, weekly warning assumed still on (reset 11-08 22:00 UTC); no upload requests; synced; friend branch unchanged (26 files) | Pushed main, 964 files, 415M, 2 min 44 s. |
+| 2026-11-04 03:42 | Scheduled check: PC unreachable, weekly warning assumed on; no upload requests; synced; friend branch unchanged (26 files) | Pushed main, 964 files, 415M, 2 min 46 s. |
+| 2026-11-04 06:42 | Scheduled check: PC unreachable, weekly warning assumed on; no upload requests; synced; friend branch unchanged (26 files) | Pushed main, 964 files, 415M, 3 min 3 s. |
+| 2026-11-04 09:42 | Scheduled check: PC tools not connected, weekly warning assumed on; no upload requests; synced; friend branch unchanged (26 files) | Pushed main, 964 files, 415M, 3 min 32 s. |

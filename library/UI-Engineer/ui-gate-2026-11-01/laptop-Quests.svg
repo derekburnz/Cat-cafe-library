@@ -1,0 +1,428 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768" width="1366" height="768" font-family="sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5Nzk4MjIwMC1mZDgzLTRmZjMtODJmOC02ZTk1MTdlYzM0OTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFANzjY4ew/mn4NhQOdE/FIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNWI5ZDA2MS0yZmZhLTRlMzgtODkzMy1iNmM3MmM0NzdjZjhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXoU/+EDpFWM317ehdjUcLgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggyjkYGDKGqb3DWktO+RV9j8+v94Hamf/YWMWQdi1LU5WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDn2FhC7j4Y40cIqEfD2EEoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCCUoMja1Oe9Y7HR/v+kxCPfRM8yhyAYbG58jTLtxeV3kGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBixZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk3OTgyMjAwLWZkODMtNGZmMy04MmY4LTZlOTUxN2VjMzQ5Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjYTFmNjk2LTI3OGUtNDBmYy04NjZiLTY0ZmMxMTlkYmMwOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDKORgYMoapvcNaS075FX2Pz6/3gdqZ/9hYxZB2LUtTlaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggq+e6lV6d6RwsXfa6abnKdyYgzXJa1+XgH10c28IrzqOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO3i1pVB5deS+MGbTO4OIHXkSWkB5vxtkEweJ580Dtth0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEzut+tgKLz64pP0oIVNKfpDEpzPinNdE7m5Iz1i0Pud0TKm/+E7sjMI1r+9Toi41Do3b3oOPoSvmRqWNNdhMAc=</c2pa:manifest></metadata>
+<rect width="1366" height="768" fill="#6d8a6a"/>
+<rect width="184" height="58" fill="#000" fill-opacity="0.35"/>
+<rect x="17.1" y="79.3" width="38.4" height="38.4" rx="19.2" fill="#E6B545" fill-opacity="1.00"/>
+<rect x="17.1" y="79.3" width="38.4" height="38.4" rx="19.2" fill="none" stroke="#2A1C15" stroke-width="2.7" stroke-opacity="1"/>
+<text x="36.3" y="98.5" dominant-baseline="central" text-anchor="middle" font-size="23.5" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="5.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">$</text>
+<clipPath id="c1"><rect x="64" y="79.3" width="94.6" height="38.4"/></clipPath>
+<text x="64" y="98.5" dominant-baseline="central" text-anchor="start" font-size="32" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="5.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c1)">$1.23B</text>
+<clipPath id="c2"><rect x="167.2" y="86.8" width="86" height="23.5"/></clipPath>
+<text x="167.2" y="98.6" dominant-baseline="central" text-anchor="start" font-size="17.1" fill="#8DE0A5" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c2)">+$98765/s</text>
+<rect x="14.4" y="123.6" width="43.6" height="43.6" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<text x="64" y="147.5" dominant-baseline="central" text-anchor="start" font-size="32" fill="#FFD966" fill-opacity="1" stroke="#2A1C15" stroke-width="5.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">1,234</text>
+<rect x="935.1" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="935.1" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="935.1" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="935.1" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="939.3" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="937.2" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="966" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Tutorial</text>
+<text x="966" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">?</text>
+<rect x="979.9" y="12.8" width="21.3" height="21.3" rx="10.6" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="979.9" y="12.8" width="21.3" height="21.3" rx="10.6" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="990.6" y="23.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">×</text>
+<rect x="1005.5" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#B8336F" fill-opacity="1.00"/>
+<rect x="1005.5" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="1005.5" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#F867B7" fill-opacity="1.00"/>
+<rect x="1005.5" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="1009.7" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="1007.6" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1036.4" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Claim!</text>
+<text x="1036.4" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🎁</text>
+<rect x="1050.3" y="8.5" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="1050.3" y="8.5" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="1063.1" y="21.3" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">4</text>
+<rect x="1075.9" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#2A8A2E" fill-opacity="1.00"/>
+<rect x="1075.9" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="1075.9" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#5CD34D" fill-opacity="1.00"/>
+<rect x="1075.9" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="1080.1" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="1078" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1106.8" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Claim!</text>
+<text x="1106.8" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">📅</text>
+<rect x="1123.9" y="11.7" width="19.2" height="19.2" rx="9.6" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="1123.9" y="11.7" width="19.2" height="19.2" rx="9.6" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="1146.3" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="1146.3" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="1146.3" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="1146.3" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="1150.5" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="1148.4" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1177.2" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Feedback</text>
+<text x="1177.2" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">💬</text>
+<rect x="1216.7" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="1216.7" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="1216.7" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="1216.7" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="1220.9" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="1218.8" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1247.6" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Settings</text>
+<text x="1247.6" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">⚙️</text>
+<rect x="1287.1" y="17.1" width="61.9" height="61.9" rx="12.8" fill="#1F66B8" fill-opacity="1.00"/>
+<rect x="1287.1" y="17.1" width="61.9" height="61.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="1287.1" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#45ACF4" fill-opacity="1.00"/>
+<rect x="1287.1" y="17.1" width="61.9" height="56.5" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="1291.3" y="20.3" width="53.3" height="23.7" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="1289.2" y="19.2" width="57.6" height="52.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1318" y="59.7" dominant-baseline="central" text-anchor="middle" font-size="12.8" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Invite</text>
+<text x="1318" y="37.8" dominant-baseline="central" text-anchor="middle" font-size="37" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">💌</text>
+<text x="1348.9" y="97.1" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#E6D8C6" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Tier 3 · Busy Cafe</text>
+<text x="1348.9" y="120.6" dominant-baseline="central" text-anchor="end" font-size="21.3" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="5.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Famous Cafe</text>
+<rect x="1092.9" y="107.7" width="81.8" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="1092.9" y="107.7" width="81.8" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="1133.8" y="120.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Rank up!</text>
+<rect x="1092.9" y="160" width="256" height="8.5" rx="4.3" fill="#2B2420" fill-opacity="1.00"/>
+<rect x="1092.9" y="160" width="256" height="8.5" rx="4.3" fill="none" stroke="#2A1C15" stroke-width="1.6" stroke-opacity="1"/>
+<rect x="1092.9" y="160" width="256" height="8.5" rx="4.3" fill="#DFB043" fill-opacity="1.00"/>
+<text x="1092.9" y="148.3" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Coins</text>
+<text x="1348.9" y="148.3" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">✓</text>
+<rect x="1092.9" y="196.3" width="256" height="8.5" rx="4.3" fill="#2B2420" fill-opacity="1.00"/>
+<rect x="1092.9" y="196.3" width="256" height="8.5" rx="4.3" fill="none" stroke="#2A1C15" stroke-width="1.6" stroke-opacity="1"/>
+<rect x="1092.9" y="196.3" width="256" height="8.5" rx="4.3" fill="#DFB043" fill-opacity="1.00"/>
+<text x="1092.9" y="184.5" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Different cats</text>
+<text x="1348.9" y="184.5" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">✓</text>
+<rect x="1092.9" y="232.5" width="256" height="8.5" rx="4.3" fill="#2B2420" fill-opacity="1.00"/>
+<rect x="1092.9" y="232.5" width="256" height="8.5" rx="4.3" fill="none" stroke="#2A1C15" stroke-width="1.6" stroke-opacity="1"/>
+<rect x="1092.9" y="232.5" width="256" height="8.5" rx="4.3" fill="#DFB043" fill-opacity="1.00"/>
+<text x="1092.9" y="220.8" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Legendary or better</text>
+<text x="1348.9" y="220.8" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">✓</text>
+<text x="1348.9" y="262.4" dominant-baseline="central" text-anchor="end" font-size="17.1" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">📜 4 ready to claim</text>
+<text x="1348.9" y="290.1" dominant-baseline="central" text-anchor="end" font-size="17.1" fill="#FFC94D" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🎡 Free spin at the Town Square</text>
+<rect x="17.1" y="218.9" width="204.8" height="57.6" rx="12.8" fill="#1F66B8" fill-opacity="1.00"/>
+<rect x="17.1" y="218.9" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="218.9" width="204.8" height="52.3" rx="12.8" fill="#45ACF4" fill-opacity="1.00"/>
+<rect x="17.1" y="218.9" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="222.1" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="221" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="245.1" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Cats</text>
+<text x="42.7" y="245" dominant-baseline="central" text-anchor="middle" font-size="33" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🐱</text>
+<rect x="189.9" y="233.3" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="189.9" y="233.3" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="201.7" y="245.1" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">C</text>
+<rect x="17.1" y="285" width="204.8" height="57.6" rx="12.8" fill="#2A8A2E" fill-opacity="1.00"/>
+<rect x="17.1" y="285" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="285" width="204.8" height="52.3" rx="12.8" fill="#5CD34D" fill-opacity="1.00"/>
+<rect x="17.1" y="285" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="288.2" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="287.1" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="311.2" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Index</text>
+<text x="42.7" y="311.1" dominant-baseline="central" text-anchor="middle" font-size="33" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">📖</text>
+<text x="211.2" y="311.2" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">25/50</text>
+<rect x="8.5" y="276.5" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="8.5" y="276.5" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="21.3" y="289.3" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">!</text>
+<rect x="17.1" y="351.1" width="204.8" height="57.6" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="17.1" y="351.1" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="351.1" width="204.8" height="52.3" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="17.1" y="351.1" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="354.3" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="353.3" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="377.3" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Quests</text>
+<text x="42.7" y="377.3" dominant-baseline="central" text-anchor="middle" font-size="33" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">📜</text>
+<rect x="189.9" y="365.5" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="189.9" y="365.5" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="201.7" y="377.3" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">J</text>
+<rect x="8.5" y="342.6" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="8.5" y="342.6" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="21.3" y="355.4" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">4</text>
+<rect x="17.1" y="417.3" width="204.8" height="57.6" rx="12.8" fill="#C9561A" fill-opacity="1.00"/>
+<rect x="17.1" y="417.3" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="417.3" width="204.8" height="52.3" rx="12.8" fill="#FF943D" fill-opacity="1.00"/>
+<rect x="17.1" y="417.3" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="420.5" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="419.4" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="443.5" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Upgrades</text>
+<text x="42.7" y="443.4" dominant-baseline="central" text-anchor="middle" font-size="38" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">⬆️</text>
+<rect x="189.9" y="431.7" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="189.9" y="431.7" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="201.7" y="443.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">U</text>
+<rect x="17.1" y="483.4" width="204.8" height="57.6" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="17.1" y="483.4" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="483.4" width="204.8" height="52.3" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="17.1" y="483.4" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="486.6" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="485.5" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="509.6" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Decor</text>
+<text x="42.7" y="509.5" dominant-baseline="central" text-anchor="middle" font-size="33" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🪴</text>
+<rect x="189.9" y="497.8" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="189.9" y="497.8" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="201.7" y="509.6" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">B</text>
+<rect x="17.1" y="549.5" width="204.8" height="57.6" rx="12.8" fill="#B8336F" fill-opacity="1.00"/>
+<rect x="17.1" y="549.5" width="204.8" height="57.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="549.5" width="204.8" height="52.3" rx="12.8" fill="#F867B7" fill-opacity="1.00"/>
+<rect x="17.1" y="549.5" width="204.8" height="52.3" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="552.7" width="196.3" height="22" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="551.7" width="200.5" height="48" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="66.1" y="575.7" dominant-baseline="central" text-anchor="start" font-size="23" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Potions</text>
+<text x="42.7" y="575.7" dominant-baseline="central" text-anchor="middle" font-size="33" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🧪</text>
+<rect x="189.9" y="563.9" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="189.9" y="563.9" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="201.7" y="575.7" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">P</text>
+<text x="183.5" y="575.7" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">6</text>
+<rect x="17.1" y="619.9" width="46.9" height="36.3" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="17.1" y="619.9" width="46.9" height="36.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="17.1" y="619.9" width="46.9" height="30.9" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="17.1" y="619.9" width="46.9" height="30.9" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="21.3" y="623.1" width="38.4" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="19.2" y="622.1" width="42.7" height="26.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="40.6" y="635.4" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">◀</text>
+<rect x="1188.9" y="682.7" width="160" height="68.3" rx="12.8" fill="#3A2E2A" fill-opacity="1.00"/>
+<rect x="1188.9" y="682.7" width="160" height="68.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<text x="1201.7" y="703" dominant-baseline="central" text-anchor="start" font-size="17.1" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Bait bowl</text>
+<text x="1201.7" y="727.4" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#E6D8C6" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Empty · add food</text>
+<rect x="1319.1" y="689.1" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="1319.1" y="689.1" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="1330.9" y="700.9" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">F</text>
+<rect x="380.1" y="697.6" width="145.1" height="53.3" rx="12.8" fill="#B8336F" fill-opacity="1.00"/>
+<rect x="380.1" y="697.6" width="145.1" height="53.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="380.1" y="697.6" width="145.1" height="48" rx="12.8" fill="#F867B7" fill-opacity="1.00"/>
+<rect x="380.1" y="697.6" width="145.1" height="48" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="384.3" y="700.8" width="136.5" height="20.2" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="382.2" y="699.7" width="140.8" height="43.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="420.6" y="721.6" dominant-baseline="central" text-anchor="start" font-size="17" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Equip Best</text>
+<text x="401.5" y="721.7" dominant-baseline="central" text-anchor="middle" font-size="30" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">✨</text>
+<rect x="533.7" y="697.6" width="145.1" height="53.3" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="533.7" y="697.6" width="145.1" height="53.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="533.7" y="697.6" width="145.1" height="48" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="533.7" y="697.6" width="145.1" height="48" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="537.9" y="700.8" width="136.5" height="20.2" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="535.8" y="699.7" width="140.8" height="43.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="574.2" y="721.6" dominant-baseline="central" text-anchor="start" font-size="18" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">My Cafe</text>
+<text x="555.1" y="721.7" dominant-baseline="central" text-anchor="middle" font-size="26" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🏠</text>
+<rect x="648.9" y="704" width="23.5" height="23.5" rx="6.4" fill="#FFF9F2" fill-opacity="1.00"/>
+<rect x="648.9" y="704" width="23.5" height="23.5" rx="6.4" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<text x="660.7" y="715.8" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">H</text>
+<rect x="687.3" y="697.6" width="145.1" height="53.3" rx="12.8" fill="#1F66B8" fill-opacity="1.00"/>
+<rect x="687.3" y="697.6" width="145.1" height="53.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="687.3" y="697.6" width="145.1" height="48" rx="12.8" fill="#45ACF4" fill-opacity="1.00"/>
+<rect x="687.3" y="697.6" width="145.1" height="48" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="691.5" y="700.8" width="136.5" height="20.2" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="689.4" y="699.7" width="140.8" height="43.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="727.8" y="721.6" dominant-baseline="central" text-anchor="start" font-size="18" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Alley</text>
+<text x="708.7" y="721.7" dominant-baseline="central" text-anchor="middle" font-size="26" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🐾</text>
+<rect x="840.9" y="697.6" width="145.1" height="53.3" rx="12.8" fill="#2A8A2E" fill-opacity="1.00"/>
+<rect x="840.9" y="697.6" width="145.1" height="53.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="840.9" y="697.6" width="145.1" height="48" rx="12.8" fill="#5CD34D" fill-opacity="1.00"/>
+<rect x="840.9" y="697.6" width="145.1" height="48" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="845.1" y="700.8" width="136.5" height="20.2" rx="9.6" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="843" y="699.7" width="140.8" height="43.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="881.4" y="721.6" dominant-baseline="central" text-anchor="start" font-size="18" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">Areas</text>
+<text x="862.3" y="721.7" dominant-baseline="central" text-anchor="middle" font-size="26" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">🧭</text>
+<rect x="994.5" y="714.7" width="46.9" height="36.3" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="994.5" y="714.7" width="46.9" height="36.3" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="994.5" y="714.7" width="46.9" height="30.9" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="994.5" y="714.7" width="46.9" height="30.9" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="998.7" y="717.9" width="38.4" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="996.6" y="716.8" width="42.7" height="26.7" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<text x="1018" y="730.2" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif">▼</text>
+<rect x="0" y="58" width="1366" height="710" fill="#2B2420" fill-opacity="0.55"/>
+<rect x="426.1" y="96.2" width="49.1" height="49.1" rx="7.5" fill="#D19E22" fill-opacity="1.00"/>
+<rect x="426.1" y="96.2" width="49.1" height="49.1" rx="7.5" fill="none" stroke="#2A1C15" stroke-width="4.3" stroke-opacity="1"/>
+<rect x="432.5" y="102.6" width="24.5" height="24.5" rx="4.3" fill="#E8A0A0" fill-opacity="1.00"/>
+<rect x="890.8" y="96.2" width="49.1" height="49.1" rx="7.5" fill="#D19E22" fill-opacity="1.00"/>
+<rect x="890.8" y="96.2" width="49.1" height="49.1" rx="7.5" fill="none" stroke="#2A1C15" stroke-width="4.3" stroke-opacity="1"/>
+<rect x="897.2" y="102.6" width="24.5" height="24.5" rx="4.3" fill="#E8A0A0" fill-opacity="1.00"/>
+<rect x="331" y="114.3" width="704" height="597.3" rx="17.1" fill="#E9DAC6" fill-opacity="1.00"/>
+<rect x="331" y="114.3" width="704" height="597.3" rx="17.1" fill="none" stroke="#2A1C15" stroke-width="4.3" stroke-opacity="1"/>
+<clipPath id="c3"><rect x="351.9" y="272.2" width="42.7" height="42.7"/></clipPath>
+<text x="373.3" y="293.6" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c3)">🐾</text>
+<clipPath id="c4"><rect x="450.5" y="463.3" width="42.7" height="42.7"/></clipPath>
+<text x="471.9" y="484.7" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c4)">🐾</text>
+<clipPath id="c5"><rect x="563.1" y="630.6" width="42.7" height="42.7"/></clipPath>
+<text x="584.5" y="652" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c5)">🐾</text>
+<clipPath id="c6"><rect x="696.9" y="331.9" width="42.7" height="42.7"/></clipPath>
+<text x="718.3" y="353.3" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c6)">🐾</text>
+<clipPath id="c7"><rect x="802.5" y="541" width="42.7" height="42.7"/></clipPath>
+<text x="823.9" y="562.4" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c7)">🐾</text>
+<clipPath id="c8"><rect x="943.3" y="224.4" width="42.7" height="42.7"/></clipPath>
+<text x="964.7" y="245.8" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c8)">🐾</text>
+<clipPath id="c9"><rect x="971.4" y="642.5" width="42.7" height="42.7"/></clipPath>
+<text x="992.8" y="663.9" dominant-baseline="central" text-anchor="middle" font-size="32" fill="#000000" fill-opacity="0.05" style="font-family:sans-serif" clip-path="url(#c9)">🐾</text>
+<rect x="331" y="114.3" width="704" height="59.7" rx="17.1" fill="#C29320" fill-opacity="1.00"/>
+<rect x="331" y="157" width="704" height="17.1" fill="#B4881D" fill-opacity="1.00"/>
+<rect x="331" y="171.9" width="704" height="3.2" fill="#2A1C15" fill-opacity="1.00"/>
+<clipPath id="c10"><rect x="390.7" y="114.3" width="571.7" height="36.3"/></clipPath>
+<text x="390.7" y="132.5" dominant-baseline="central" text-anchor="start" font-size="27.7" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="5.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c10)">Quests</text>
+<clipPath id="c11"><rect x="390.7" y="148.5" width="571.7" height="21.3"/></clipPath>
+<text x="390.7" y="159.2" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#FFF9F2" fill-opacity="1" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Nunito', 'Segoe UI', sans-serif" clip-path="url(#c11)">Fresh quests every day and week</text>
+<rect x="979.5" y="118.6" width="46.9" height="46.9" rx="12.8" fill="#A82525" fill-opacity="1.00"/>
+<rect x="979.5" y="118.6" width="46.9" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="979.5" y="118.6" width="46.9" height="41.6" rx="12.8" fill="#F3554E" fill-opacity="1.00"/>
+<rect x="979.5" y="118.6" width="46.9" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="983.8" y="121.8" width="38.4" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="981.7" y="120.7" width="42.7" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c12"><rect x="988.1" y="118.6" width="29.9" height="41.6"/></clipPath>
+<text x="1003.1" y="139.4" dominant-baseline="central" text-anchor="middle" font-size="25.6" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="6.4" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c12)">X</text>
+<rect x="343.8" y="186.9" width="160" height="46.9" rx="12.8" fill="#D9820F" fill-opacity="1.00"/>
+<rect x="343.8" y="186.9" width="160" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="343.8" y="186.9" width="160" height="41.6" rx="12.8" fill="#FFC835" fill-opacity="1.00"/>
+<rect x="343.8" y="186.9" width="160" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="348.1" y="190.1" width="151.5" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="345.9" y="189" width="155.7" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c13"><rect x="352.3" y="186.9" width="142.9" height="41.6"/></clipPath>
+<text x="423.8" y="207.7" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c13)">Daily</text>
+<rect x="484.6" y="180.5" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="484.6" y="180.5" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c14"><rect x="484.6" y="180.5" width="25.6" height="25.6"/></clipPath>
+<text x="497.4" y="193.3" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c14)">1</text>
+<rect x="512.3" y="186.9" width="160" height="46.9" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="512.3" y="186.9" width="160" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="512.3" y="186.9" width="160" height="41.6" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="512.3" y="186.9" width="160" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="516.6" y="190.1" width="151.5" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="514.5" y="189" width="155.7" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c15"><rect x="520.9" y="186.9" width="142.9" height="41.6"/></clipPath>
+<text x="592.4" y="207.7" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c15)">Weekly</text>
+<rect x="653.1" y="180.5" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="653.1" y="180.5" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c16"><rect x="653.1" y="180.5" width="25.6" height="25.6"/></clipPath>
+<text x="665.9" y="193.3" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c16)">1</text>
+<rect x="680.9" y="186.9" width="160" height="46.9" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="680.9" y="186.9" width="160" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="680.9" y="186.9" width="160" height="41.6" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="680.9" y="186.9" width="160" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="685.1" y="190.1" width="151.5" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="683" y="189" width="155.7" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c17"><rect x="689.4" y="186.9" width="142.9" height="41.6"/></clipPath>
+<text x="760.9" y="207.7" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c17)">Achievements</text>
+<rect x="821.7" y="180.5" width="25.6" height="25.6" rx="12.8" fill="#F0524F" fill-opacity="1.00"/>
+<rect x="821.7" y="180.5" width="25.6" height="25.6" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c18"><rect x="821.7" y="180.5" width="25.6" height="25.6"/></clipPath>
+<text x="834.5" y="193.3" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#FFFFFF" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c18)">2</text>
+<clipPath id="c19"><rect x="343.8" y="244.5" width="330.7" height="27.7"/></clipPath>
+<text x="343.8" y="258.4" dominant-baseline="central" text-anchor="start" font-size="19.2" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c19)">2 of 4 done</text>
+<clipPath id="c20"><rect x="674.5" y="244.5" width="330.7" height="27.7"/></clipPath>
+<text x="1005.2" y="258.4" dominant-baseline="central" text-anchor="end" font-size="14.9" fill="#6A5B4F" fill-opacity="1" style="font-family:'Nunito', 'Segoe UI', sans-serif" clip-path="url(#c20)">New quests in 4 h</text>
+<rect x="343.8" y="280.7" width="661.3" height="57.6" rx="12.8" fill="#FFEBC0" fill-opacity="1.00"/>
+<rect x="343.8" y="280.7" width="661.3" height="57.6" rx="12.8" fill="none" stroke="#C4A57F" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c21"><rect x="358.7" y="296.7" width="128" height="25.6"/></clipPath>
+<text x="358.7" y="309.5" dominant-baseline="central" text-anchor="start" font-size="17.1" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c21)">All 5 done:</text>
+<rect x="488.9" y="293.5" width="32" height="32" rx="12.8" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="488.9" y="293.5" width="32" height="32" rx="12.8" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="494" y="300.1" width="21.8" height="21.8" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<clipPath id="c22"><rect x="524.1" y="293.5" width="21.3" height="32"/></clipPath>
+<text x="534.8" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c22)">x10</text>
+<rect x="551.8" y="293.5" width="32" height="32" rx="12.8" fill="#DEB9EC" fill-opacity="1.00"/>
+<rect x="551.8" y="293.5" width="32" height="32" rx="12.8" fill="none" stroke="#8C5AAD" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c23"><rect x="551.8" y="293.5" width="32" height="32"/></clipPath>
+<text x="567.8" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c23)">🎡</text>
+<clipPath id="c24"><rect x="587" y="293.5" width="13" height="32"/></clipPath>
+<text x="593.5" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c24)">x1</text>
+<rect x="606.4" y="293.5" width="32" height="32" rx="12.8" fill="#DEB9EC" fill-opacity="1.00"/>
+<rect x="606.4" y="293.5" width="32" height="32" rx="12.8" fill="none" stroke="#8C5AAD" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c25"><rect x="606.4" y="293.5" width="32" height="32"/></clipPath>
+<text x="622.4" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c25)">🧪</text>
+<clipPath id="c26"><rect x="641.6" y="293.5" width="13" height="32"/></clipPath>
+<text x="648.1" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c26)">x1</text>
+<rect x="660.9" y="293.5" width="32" height="32" rx="12.8" fill="#DEB9EC" fill-opacity="1.00"/>
+<rect x="660.9" y="293.5" width="32" height="32" rx="12.8" fill="none" stroke="#8C5AAD" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c27"><rect x="660.9" y="293.5" width="32" height="32"/></clipPath>
+<text x="676.9" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c27)">🧪</text>
+<clipPath id="c28"><rect x="696.1" y="293.5" width="13" height="32"/></clipPath>
+<text x="702.6" y="309.5" dominant-baseline="central" text-anchor="middle" font-size="14.9" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c28)">x1</text>
+<rect x="343.8" y="346.9" width="661.3" height="85.3" rx="12.8" fill="#E9DAC6" fill-opacity="1.00"/>
+<rect x="343.8" y="346.9" width="661.3" height="85.3" rx="12.8" fill="none" stroke="#C4A57F" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c29"><rect x="358.7" y="357.5" width="509.9" height="25.6"/></clipPath>
+<text x="358.7" y="370.3" dominant-baseline="central" text-anchor="start" font-size="19.2" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c29)">Catch 3 Rare or better cats</text>
+<rect x="358.7" y="398.1" width="262.8" height="14.9" rx="7.4" fill="#E3D2BC" fill-opacity="1.00"/>
+<rect x="358.7" y="398.1" width="262.8" height="14.9" rx="7.4" fill="#FFC94D" fill-opacity="1.00"/>
+<clipPath id="c30"><rect x="628" y="393.8" width="102.4" height="23.5"/></clipPath>
+<text x="628" y="405.6" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#6A5B4F" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c30)">3/3</text>
+<rect x="732.5" y="389.9" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="732.5" y="389.9" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c31"><rect x="732.5" y="389.9" width="31.2" height="31.2"/></clipPath>
+<text x="748.1" y="405.5" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c31)">💰</text>
+<clipPath id="c32"><rect x="766.8" y="389.9" width="43" height="31.2"/></clipPath>
+<text x="788.3" y="405.5" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c32)">$17.7M</text>
+<rect x="816" y="389.9" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="816" y="389.9" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="821" y="396.3" width="21.3" height="21.3" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<clipPath id="c33"><rect x="850.3" y="389.9" width="16.3" height="31.2"/></clipPath>
+<text x="858.5" y="405.5" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c33)">x2</text>
+<clipPath id="c34"><rect x="875" y="372.5" width="119.5" height="34.1"/></clipPath>
+<text x="934.8" y="389.6" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#2B7F4C" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c34)">✓ Claimed</text>
+<rect x="343.8" y="440.7" width="661.3" height="85.3" rx="12.8" fill="#FAF3E8" fill-opacity="1.00"/>
+<rect x="343.8" y="440.7" width="661.3" height="85.3" rx="12.8" fill="none" stroke="#C4A57F" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c35"><rect x="358.7" y="451.4" width="509.9" height="25.6"/></clipPath>
+<text x="358.7" y="464.2" dominant-baseline="central" text-anchor="start" font-size="19.2" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c35)">Catch 12 cats</text>
+<rect x="358.7" y="491.9" width="262.8" height="14.9" rx="7.4" fill="#E3D2BC" fill-opacity="1.00"/>
+<rect x="358.7" y="491.9" width="262.8" height="14.9" rx="7.4" fill="#FFC94D" fill-opacity="1.00"/>
+<clipPath id="c36"><rect x="628" y="487.7" width="102.4" height="23.5"/></clipPath>
+<text x="628" y="499.5" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#6A5B4F" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c36)">12/12</text>
+<rect x="732.5" y="483.8" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="732.5" y="483.8" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c37"><rect x="732.5" y="483.8" width="31.2" height="31.2"/></clipPath>
+<text x="748.1" y="499.4" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c37)">💰</text>
+<clipPath id="c38"><rect x="766.8" y="483.8" width="43" height="31.2"/></clipPath>
+<text x="788.3" y="499.4" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c38)">$17.7M</text>
+<rect x="816" y="483.8" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="816" y="483.8" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="821" y="490.2" width="21.3" height="21.3" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<clipPath id="c39"><rect x="850.3" y="483.8" width="16.3" height="31.2"/></clipPath>
+<text x="858.5" y="499.4" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c39)">x2</text>
+<rect x="875" y="459.9" width="119.5" height="46.9" rx="12.8" fill="#2A8A2E" fill-opacity="1.00"/>
+<rect x="875" y="459.9" width="119.5" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="875" y="459.9" width="119.5" height="41.6" rx="12.8" fill="#5CD34D" fill-opacity="1.00"/>
+<rect x="875" y="459.9" width="119.5" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="879.3" y="463.1" width="110.9" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="877.1" y="462.1" width="115.2" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c40"><rect x="883.5" y="459.9" width="102.4" height="41.6"/></clipPath>
+<text x="934.7" y="480.7" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#FFFFFF" fill-opacity="1" stroke="#2A1C15" stroke-width="4.2" stroke-opacity="1" paint-order="stroke" stroke-linejoin="round" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c40)">Claim</text>
+<rect x="343.8" y="534.6" width="661.3" height="85.3" rx="12.8" fill="#FAF3E8" fill-opacity="1.00"/>
+<rect x="343.8" y="534.6" width="661.3" height="85.3" rx="12.8" fill="none" stroke="#C4A57F" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c41"><rect x="358.7" y="545.3" width="509.9" height="25.6"/></clipPath>
+<text x="358.7" y="558.1" dominant-baseline="central" text-anchor="start" font-size="19.2" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c41)">Rescue 5 stuck cats</text>
+<rect x="358.7" y="585.8" width="262.8" height="14.9" rx="7.4" fill="#E3D2BC" fill-opacity="1.00"/>
+<rect x="358.7" y="585.8" width="105.1" height="14.9" rx="7.4" fill="#3FA868" fill-opacity="1.00"/>
+<clipPath id="c42"><rect x="628" y="581.5" width="102.4" height="23.5"/></clipPath>
+<text x="628" y="593.3" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#6A5B4F" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c42)">2/5</text>
+<rect x="732.5" y="577.7" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="732.5" y="577.7" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c43"><rect x="732.5" y="577.7" width="31.2" height="31.2"/></clipPath>
+<text x="748.1" y="593.3" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c43)">💰</text>
+<clipPath id="c44"><rect x="766.8" y="577.7" width="43" height="31.2"/></clipPath>
+<text x="788.3" y="593.3" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c44)">$17.7M</text>
+<rect x="816" y="577.7" width="31.2" height="31.2" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="816" y="577.7" width="31.2" height="31.2" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="821" y="584.1" width="21.3" height="21.3" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<clipPath id="c45"><rect x="850.3" y="577.7" width="16.3" height="31.2"/></clipPath>
+<text x="858.5" y="593.3" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c45)">x2</text>
+<rect x="875" y="553.8" width="119.5" height="46.9" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="875" y="553.8" width="119.5" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="875" y="553.8" width="119.5" height="41.6" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="875" y="553.8" width="119.5" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="879.3" y="557" width="110.9" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="877.1" y="555.9" width="115.2" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c46"><rect x="883.5" y="553.8" width="102.4" height="41.6"/></clipPath>
+<text x="934.7" y="574.6" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c46)">🔄 Swap</text>
+<rect x="343.8" y="628.5" width="661.3" height="70.4" rx="12.8" fill="#FAF3E8" fill-opacity="1.00"/>
+<rect x="343.8" y="628.5" width="661.3" height="70.4" rx="12.8" fill="none" stroke="#C4A57F" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c47"><rect x="358.7" y="639.1" width="509.9" height="25.6"/></clipPath>
+<text x="358.7" y="651.9" dominant-baseline="central" text-anchor="start" font-size="19.2" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c47)">Land 30 perfect circles</text>
+<rect x="358.7" y="679.7" width="262.8" height="14.9" rx="7.4" fill="#E3D2BC" fill-opacity="1.00"/>
+<rect x="358.7" y="679.7" width="131.4" height="14.9" rx="7.4" fill="#3FA868" fill-opacity="1.00"/>
+<clipPath id="c48"><rect x="628" y="675.4" width="102.4" height="23.5"/></clipPath>
+<text x="628" y="687.2" dominant-baseline="central" text-anchor="start" font-size="14.9" fill="#6A5B4F" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c48)">15/30</text>
+<rect x="732.5" y="671.5" width="31.2" height="27.4" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="732.5" y="671.5" width="31.2" height="27.4" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<clipPath id="c49"><rect x="732.5" y="671.5" width="31.2" height="27.4"/></clipPath>
+<text x="748.1" y="687.1" dominant-baseline="central" text-anchor="middle" font-size="20" fill="#000000" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c49)">💰</text>
+<clipPath id="c50"><rect x="766.8" y="671.5" width="43" height="27.4"/></clipPath>
+<text x="788.3" y="687.1" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c50)">$17.7M</text>
+<rect x="816" y="671.5" width="31.2" height="27.4" rx="12.5" fill="#FADC9C" fill-opacity="1.00"/>
+<rect x="816" y="671.5" width="31.2" height="27.4" rx="12.5" fill="none" stroke="#B48C39" stroke-width="2.1" stroke-opacity="1"/>
+<rect x="821" y="677.9" width="21.3" height="21" fill="#FFFFFF" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<clipPath id="c51"><rect x="850.3" y="671.5" width="16.3" height="27.4"/></clipPath>
+<text x="858.5" y="687.1" dominant-baseline="central" text-anchor="middle" font-size="14.5" fill="#2B2420" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c51)">x2</text>
+<rect x="875" y="647.7" width="119.5" height="46.9" rx="12.8" fill="#D2B895" fill-opacity="1.00"/>
+<rect x="875" y="647.7" width="119.5" height="46.9" rx="12.8" fill="none" stroke="#2A1C15" stroke-width="3.2" stroke-opacity="1"/>
+<rect x="875" y="647.7" width="119.5" height="41.6" rx="12.8" fill="#F7ECDD" fill-opacity="1.00"/>
+<rect x="875" y="647.7" width="119.5" height="41.6" rx="12.8" fill="#000000" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+<rect x="879.3" y="650.9" width="110.9" height="17.5" rx="8.7" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="877.1" y="649.8" width="115.2" height="37.3" rx="10.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+<clipPath id="c52"><rect x="883.5" y="647.7" width="102.4" height="41.6"/></clipPath>
+<text x="934.7" y="668.5" dominant-baseline="central" text-anchor="middle" font-size="17.1" fill="#5E4634" fill-opacity="1" style="font-family:'Fredoka One', 'Fredoka', 'Arial Rounded MT Bold', sans-serif" clip-path="url(#c52)">🔄 Swap</text>
+<rect x="318.2" y="101.5" width="64" height="64" rx="32" fill="#CBAD64" fill-opacity="1.00"/>
+<rect x="318.2" y="101.5" width="64" height="64" rx="32" fill="none" stroke="#2A1C15" stroke-width="4.3" stroke-opacity="1"/>
+<text x="350.2" y="133.5" dominant-baseline="central" text-anchor="middle" font-size="34.1" fill="#000000" fill-opacity="1" style="font-family:sans-serif">📜</text>
+</svg>

@@ -104,6 +104,16 @@ How sync works from now on:
 - **Sync script removed (2026-11-05).** `library_sync.sh` (it force-pushed a one-commit snapshot to `main`) is deleted from `Setup/tools/` and `Research-Agent/collab-package/tools/`; the friend is reworking Derek's library and the sync. Until a new add-only script exists, syncs are plain `git pull`, add files, commit, `git push`. Derek's project must not run an old copy of the script, since it would wipe `main`. `Setup/0-without-projects.md`, `3-threads-and-roles.md`, both `5-sync-agent-guide.md` copies and `memory/library-sync.md` still describe the old script and get rewritten in the rework.
 - **Old branches:** `friend` and `cloud-files/...` are kept for now as a backup; delete them once the person OKs it.
 
+### 2b. Models, effort and fresh context (friend, 2026-11-05; also sent to Derek's project)
+Both projects ran out of weekly usage in under 2 days (partly the issue backlog, partly heavy threads). Rules for both projects:
+- **Default: Opus 5.5 at medium effort.** High was too much for most work.
+- **Heavy threads get Opus 5.5 high:** Gameplay-Engineer, UI-Engineer, Model-Agent, Motion-FX-Agent (VFX + Animation), and Review for first security reviews.
+- **Coordinator: Opus 5.5 medium.** Design-Agent: medium (Fable only for a hard design call).
+- **Chores and easy tasks go to Sonnet:** Ops (uploads, grants, library sync), QA test plans, Research, Sound when it is simple wiring. A medium-sized chore can stay Opus medium.
+- **Fresh context instead of long threads.** Each thread finishes its current task, then writes `library/<Thread>/context.md` with everything it would need after a /compact: open PRs and issues, decisions, **tools and processes it uses** (commands, workflows, skills, gotchas), and who it hands off to. It syncs that file to the library, then its context is cleared and it restarts by reading `context.md` plus what the task needs. Update `context.md` before every reset; it replaces the dated handover files going forward.
+- **Research ask (both projects):** Research-Agent looks for further ways to cut usage (smaller briefs, fewer check-ins, batching issues, Sonnet for routine reviews, shorter memory files) and writes the results to `library/Research-Agent/usage-2026-11-05.md`.
+- Derek's project was asked to report back whether its threads can clear their context in place or have to be deleted and remade. Record the answer here.
+
 ### 3. Seed the new Project
 Start from this branch (`friend`): `library/Coordinator/handover-2026-11-05.md` first, then the handover of each thread being started, then `memory/MEMORY.md`.
 

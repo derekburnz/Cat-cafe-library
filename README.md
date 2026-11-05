@@ -24,3 +24,14 @@ This branch is one Claude project's library (library/, one folder per thread) an
 - No secrets here: no keys, tokens or passwords in any library or memory file.
 
 Last sync: 2026-11-04 12:42 UTC
+
+
+---
+
+## Merged from branch `friend` (the friend's project), 2026-11-05
+
+# Cat Cafe library mirror: branch friend
+
+This branch is the friend's project library (library/, one folder per thread) and memory (memory/, start at memory/MEMORY.md). Only the friend's project writes it. Derek's project owns branch main.
+
+Since 2026-11-03 the friend's account runs without Claude Code Projects, so sessions push here directly with normal commits instead of a sync snapshot. See library/Setup/0-without-projects.md. Never push to main from the friend's side, and never force-push this branch. No secrets in any file.

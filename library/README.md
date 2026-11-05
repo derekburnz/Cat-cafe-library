@@ -57,3 +57,97 @@ Gameplay-Engineer and Review-Agent work only in the repo, so they have no folder
 - Everything here except `_to-delete/` and `Friend/`, plus project memory, is copied once a day to the private repo `derekburnz/Cat-cafe-library` for the friend's project. No secrets in any file.
 
 Updated 2026-10-27 by Planning-Manager. Research-Agent rows added 2026-11-01, Sync-Agent and Friend/ rows 2026-11-02; Tools-Agent and Monetization-Agent rows refreshed 2026-11-01 by Tools-Agent.
+
+
+---
+
+## Merged from branch `friend` (the friend's project), 2026-11-05
+
+# Cat Cafe project library (the friend's project)
+
+> **Moving to Projects (2026-11-05, see "Next" below). Until then (since 2026-11-03):** this library is `library/` on branch `friend` of `derekburnz/Cat-cafe-library`, and `Derek/` below means branch `main` of the same repo. See `Setup/0-without-projects.md`.
+
+The GitHub repo `derekburnz/Cat-Cafe` is the source of truth for code, design docs, assets, reviews and playtests. This library holds only what doesn't belong in the repo: previews, sheets to pick from, references and handoffs. This file is also the routing guide for which thread gets which ask.
+
+## Next: the move to Projects (proposal, 2026-11-05, waiting on the friend's decision)
+
+All 14 sessions in the table below were archived on 11-05; their handovers are listed at the bottom of this file. The friend now has Claude Projects (beta), so the setup is being reworked before any thread starts again. Nothing below is decided yet.
+
+### 1. Merge roles (14 threads down to 9)
+What 11-03 to 11-05 showed: several threads were mostly idle, pairs of threads kept conflicting on the same files, and the Coordinator had to relay between them.
+
+| New thread | Merges | Why | Model |
+|---|---|---|---|
+| Coordinator | (unchanged) | Routes asks, keeps the issue board and the library in order | Opus |
+| Design-Agent | Design-Agent + Monetization-Agent + Research-Agent | Economy, shop and passes were one conversation (pass stacking, Golden Pond, golden fish never for Robux, Tier 2 cost). Research was occasional. Owns `docs/design/cat-cafe/` and `docs/growth/` | Fable for design calls, Sonnet for research |
+| Gameplay-Engineer | (unchanged) | Server, shared and saves | Opus |
+| UI-Engineer | (unchanged) | Screens and HUD. Kept apart from Gameplay because both are busy, but a feature split between them (like #1364 + #1370) gets one claim issue naming both PRs | Opus |
+| Model-Agent | (unchanged) | Blender pipeline is its own skill set | Opus |
+| Motion-FX-Agent | VFX-Agent + Animation-Engineer | Same repo role (vfx-animator), same folder (`src/client/Effects/`), and their PRs conflicted on the effects-list version line | Opus |
+| Sound-Agent | (unchanged, start only when there is sound work) | Low volume | Sonnet |
+| Review-QA-Agent | Review-Agent + QA-Planner | Neither builds, so "no thread signs off its own work" still holds. Review, merge order, Pace specs and test plans sat in one loop anyway (#1357) | Opus for security reviews, Sonnet for test plans |
+| Ops-Agent | Tools-Agent + Sync-Agent | Uploads, grants, CI, publishing and the library sync are all pipeline jobs. Sync-Agent spent most checks saying nothing | Sonnet (Opus for CI breakage) |
+
+Still a choice for the friend: Sound-Agent could fold into Motion-FX-Agent; Gameplay and UI could become one Feature-Engineer if the load stays low. Device-Tester stays on demand (Studio on the friend's PC).
+
+### 2. Rework the sync (decided by the friend, 2026-11-05)
+**One branch: `main`. No per-project branches.** On 11-05 the branches `friend` and `cloud-files/session_01QtKGKzNN8BYAJ2wejC5nN6` were merged into `main` with nothing deleted: files only on one side were added; the 7 files both sides had (`README.md`, `library/README.md`, `memory/MEMORY.md`, `memory/blender-skills-usage.md`, `memory/library-sync.md`, `memory/project-file-folders.md`, `memory/thread-routing.md`) keep main's text first and the friend's text after a "Merged from branch `friend`" heading.
+
+How sync works from now on:
+- **Add, don't replace.** A sync pulls `main`, adds new files and updates changed ones, commits on top and pushes. Normal commits only: no snapshots, no force-push, no orphan branches. If the push is rejected because someone else pushed first, pull and push again.
+- **Never delete during a sync.** Old files stay until they are no longer needed. Deleting is the cleanup agent's job (below).
+- **Shared folders.** Each thread keeps its own folder under `library/<Thread>/`. When both projects run a thread with the same name, both write there; name files so they don't collide (for example add `-derek` or `-friend` when both write the same kind of file), and when a file both sides edit gets two versions, keep both texts in it.
+- **One writer per project.** In each project, one thread (Ops-Agent in the friend's) commits to the library, so threads that can't add the library repo just save files for it.
+- **Event-driven.** Sync when a thread finishes a handover or a big deliverable, on "usage sync now" (usage near 95%), when an `upload-request` issue opens, and once a day as a backstop. No hourly trigger.
+- **Secret scan before every push** (same patterns as before); stop and tell the person on a hit.
+- **Cleanup agent, now and then (the friend starts it by hand).** It reads the library, finds files that are stale, duplicated or superseded (for example older handovers once a newer one covers them, or merged copies of the same note), lists them for the person, and deletes or merges only what the person OKs, in one commit that says what went and why. It also folds the "Merged from branch `friend`" duplicates in the 7 files above into one text.
+- **Needs Derek (needs-derek):** `Setup/tools/library_sync.sh` and Derek's own sync still force-push a one-commit snapshot to `main`. That would wipe this merge and everything the friend adds. Before Derek's next sync, his project must switch to the add-only flow above. `Setup/0-without-projects.md`, `3-threads-and-roles.md` and `5-sync-agent-guide.md` also still describe branches and get rewritten to match.
+- **Old branches:** `friend` and `cloud-files/...` are kept for now as a backup; delete them once the person OKs it.
+
+### 3. Seed the new Project
+Start from this branch (`friend`): `library/Coordinator/handover-2026-11-05.md` first, then the handover of each thread being started, then `memory/MEMORY.md`.
+
+## Where to send what (sessions archived 2026-11-05; kept for reference)
+
+The Coordinator (session_01DW2up2ZRv25mT87d9T3UqT) routes every ask to one session. All sessions run Opus 5.5, start with derekburnz/Cat-Cafe attached and add derekburnz/Cat-cafe-library themselves (2026-11-03 16:44).
+
+| Ask | Session | Id |
+|---|---|---|
+| Game design, numbers, economy, rewards | Design-Agent | session_01DW2uoxuW3gyhTC1WYbSZAg |
+| Server and gameplay code: Config, remotes, saves, world placement | Gameplay-Engineer | session_01DW2uoyYgvkHfeEjwpqSa5h |
+| HUD, screens, menus, buttons | UI-Engineer | session_01DW2uoy8yAmnkvei9XXSDMk |
+| 3D models: cats, outfits, props, areas (EL4CTEO/blender-skills on every asset) | Model-Agent | session_01DW2up1EW6NmZYyqcn98uWj |
+| Particles, glows and world effects | VFX-Agent | session_01DW2uozxfc7p4WemhyXLGzx |
+| Cat and player motion | Animation-Engineer | session_01DW2up2xkrpkq2XmDjYJqTf |
+| Sounds and music | Sound-Agent | session_01DW2uoyW8tgtSzJaYGtJiQo |
+| Code review of a PR, merges | Review-Agent | session_01DW2uozjtQBi1SHpMx96HRB |
+| Test plans, bug tickets, playtest notes (Sonnet) | QA-Planner | session_01DW2uoyXQY4VLpVaTuoSH2M |
+| Shop, passes, key stats, analytics | Monetization-Agent | session_01DW2uozn9LQUpcDRTsX9qKT |
+| Research (Sonnet) | Research-Agent | session_01DW2uoyp8My9dQ8v2zmKf1y |
+| Studio tests on the laptop (LAPTOP-CPTIHNGV) | Device-Tester | archived 11-04 (start on Sonnet when needed) |
+| Publishing (on Derek's or the Coordinator's ask), CI, Open Cloud, store pictures | Tools-Agent | session_01DW2uozic1LgLztGAciVT6B |
+| Library checks, upload requests, secret scan (Sonnet) | Sync-Agent | session_01DW2uoyJXtkokNwskcPp6Q5 |
+
+When an ask spans sessions, send it to the first step of the pipeline: design, then build, then review, then QA.
+
+## Folders
+
+| Folder | Holds |
+|---|---|
+| `Setup/` | The collaborator package: how this project is set up. Every thread reads `Setup/4-working-rules.md`. |
+| `Derek/` | Derek's project, imported by each sync: `Derek/library/<Thread>/` and `Derek/memory/` (start at `MEMORY.md`). Read only; each sync replaces it. |
+| `Sync-Agent/` | Sync-Agent files, once it has any. The sync script stays in `Setup/tools/` and is not used while there are no Projects. |
+| `<Thread-Name>/` | Each thread's own files, named exactly like the thread. A thread gets a folder once it has files. |
+| `uploads/` | Files the friend uploads, by id. Leave them in place, since threads read them by path. |
+
+## Rules
+
+- **Files first.** Pages, plans and previews are files (`.md`, `.html`, `.png`, `.mp4`) in your own thread folder. Update the file rather than making a new one.
+- **Artifacts are allowed, never on their own.** An artifact or Claude Doc can present the work, but its content also lives as a file in your folder, since only this library syncs to Derek's project.
+- **Nothing loose at the root** except this README.
+- **No copies of repo files.** Link to the repo instead.
+- **Clean up after yourself.** The owning thread deletes or replaces its files when they go stale. Move files to delete into `_to-delete/` and ask the friend once. The sync skips that folder.
+- **Everything here except `_to-delete/` and `Derek/` goes to Derek's project** with each daily sync. No secrets, ever.
+
+## Handovers 2026-11-05
+Each agent's final notes are in `library/<Agent>/handover-2026-11-05.md`: Coordinator, Animation-Engineer, Design-Agent, Gameplay-Engineer, Model-Agent, Monetization-Agent, QA-Planner, Review-Agent, Sound-Agent, Sync-Agent, Tools-Agent, UI-Engineer, VFX-Agent.

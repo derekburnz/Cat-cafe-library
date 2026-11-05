@@ -27,3 +27,33 @@ Routing table (Derek 2026-10-27 19:49 asked for it so the coordinator knows what
 | Library layout, its README, cleanup of old files and artifacts | Planning-Manager (cmsg_013qN89qm42ki2LesckytTSMX5taDtCLoCWXWn4zDKq9Fv) |
 
 **How to apply:** an ask that spans threads goes to the first pipeline step (design > build > review > QA). A new cat, for example, starts at Design-Agent, which hands the model to Model-Agent and the data to Gameplay-Engineer. Thread ids are in MEMORY.md "Thread names". When a new thread role appears, add it here and to the library README. Folder rules: [[project-file-folders]]. Animation vs VFX split: [[cat-cafe-animation-engineer]].
+
+
+---
+
+## Merged from branch `friend` (the friend's project), 2026-11-05
+
+---
+name: thread-routing
+description: Which thread in this project gets which kind of ask (routing table for the coordinator); keep in step with /mnt/project-files/README.md
+metadata:
+  type: reference
+---
+
+The same table is in /mnt/project-files/README.md; keep the two in step. Only threads that exist are routed to; the full role list is /mnt/project-files/Setup/3-threads-and-roles.md.
+
+| Ask | Thread |
+|---|---|
+| Game design, numbers, economy, rewards | Design-Agent |
+| Server and gameplay code: Config, remotes, saves | Gameplay-Engineer |
+| HUD, screens, menus, buttons (src/client/UI) | UI-Engineer |
+| 3D models | Model-Agent |
+| Particles, glows, world effects | VFX-Agent |
+| Cat motion | Animation-Engineer |
+| Sounds and music | Sound-Agent |
+| Code review of a PR (docs/reviews) | Review-Agent |
+| Test plans, bug tickets | QA-Planner |
+| Library sync, upload requests | Sync-Agent |
+| Publishing, keys, uploads, store, passes, group | Derek's project (ask Derek) |
+
+**How to apply:** an ask that spans threads goes to the first pipeline step (design > build > review > QA). When a new thread starts, add it here, to the library README and to the Threads line in MEMORY.md with its id. See [[project-file-folders]], [[cat-cafe-collab]].

@@ -14,3 +14,27 @@ Cleanup by Planning-Manager, 2026-10-27 ~15:05: the old repo mirror /mnt/project
 **How to apply:** nothing loose at the root; don't copy repo files into the library, link the repo. Put handoffs in /mnt/project-files/<Thread-Name>/ and delete or retire them when stale. Leave uploads/hearth/ in place since threads read it by path. Permanent folder deletes on the mount get blocked by the auto-mode safety check unless Derek OKs them directly, so move stale files into one holding folder (_to-delete/) and ask him with a decision card. See [[cat-cafe-qa-status]].
 
 UPDATE 2026-11-02 19:05 (Derek): artifacts and Claude Docs are allowed again, but every important deliverable must ALSO be a file in /mnt/project-files/<Thread-Name>/ so it syncs to the private library repo (derekburnz/Cat-cafe-library) for Gavin's project; an artifact alone is not enough. Earlier rule, kept for history: Derek 2026-10-27 21:53: no more artifacts or Claude Docs. Every thread keeps pages, plans and previews as files in its own folder and updates the file instead of publishing. By 21:57 all project artifacts were deleted; their content lives on as files: VFX-Agent/effect-drafts.html, Tutorial-Agent/intro-cutscene-storyboard.html, Planning-Manager/three-game-sketches-2026-10-25.html. The UI plan (a Claude Doc) was lost in the cleanup; UI-Engineer rebuilt it word for word at 22:11 as UI-Engineer/ui-plan.md plus ui-plan-hud-layout.svg. Dead artifact .link files were removed.
+
+
+---
+
+## Merged from branch `friend` (the friend's project), 2026-11-05
+
+---
+name: project-file-folders
+description: Rules for the /mnt/project-files library: one folder per thread named after the thread, root README, Derek/ is read only, artifacts only alongside a file
+metadata:
+  type: feedback
+---
+
+Copied from Derek's project rules (2026-10-27) when this project was set up. Without Projects, /mnt/project-files/ means library/ on branch friend and Derek/ means branch main (library/Setup/0-without-projects.md).
+- Each thread keeps its files in /mnt/project-files/<Thread-Name>/, named exactly like the thread. A thread gets a folder once it has files. Nothing loose at the root except README.md.
+- Previews, sheets, plans and write-ups are files in the thread folder, updated in place, linked by path. Artifacts and Claude Docs are allowed (Derek 2026-11-02) but never alone: the same content is saved as a file in the folder, because only the library syncs to the other project.
+- A thread keeps only the attachments it is using and moves the rest into its folder.
+- Don't copy repo files into the library; link the repo.
+- Stale files: the owner moves them into _to-delete/ and asks the person once before deleting.
+- Derek/ is Derek's project, replaced by each sync: read only. Setup/ is the collaborator package.
+- Everything else is copied to Derek's project daily, so no secrets and nothing private.
+
+**Why:** thread libraries filled up with stale copies; the library is also the other project's view of our work.
+**How to apply:** put every handoff in the thread's own folder; see [[thread-routing]], [[cat-cafe-collab]].

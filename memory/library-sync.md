@@ -26,3 +26,18 @@ Notes live in /mnt/project-files/Sync-Agent/sync-log.md.
 
 **Why:** keeps the friend's project and Derek's library in step with zero Actions minutes. Derek (15:34) allows sharing everything, so nothing is stripped.
 **How to apply:** if the session was replaced, re-run add_repo, check `list_triggers` for the id above before creating another, then follow the guide in Research-Agent/collab-package/5-sync-agent-guide.md. See [[cat-cafe-friend-collab]].
+
+
+---
+
+## Merged from branch `friend` (the friend's project), 2026-11-05
+
+---
+name: library-sync
+description: How the friend's Sync-Agent checks the library, and its scheduled task id
+---
+# Library sync (friend's project)
+
+- Sync-Agent: session_01DW2up1mFnUWBpEw74W4oyK. Scheduled task trig_018P5Ci5JUykgQki7HJPeQzd fires it every 3 hours (minute 53, UTC) with the prompt "Sync check". Created 2026-11-03 16:53 UTC.
+- No library_sync.sh here: sessions push to branch `friend` themselves. Each check pulls `friend` and `main`, answers `upload-request` issues on derekburnz/Cat-cafe-library, runs the secret scan (patterns from Setup/tools/library_sync.sh) over library/ and memory/, and checks this index and the README folder list.
+- First check 2026-11-03 16:53: no open upload requests, scan clean, all memory files linked.

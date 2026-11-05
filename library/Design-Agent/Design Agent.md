@@ -14,7 +14,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Open work
 - #1367 (needs Derek): a "2x fish" Golden Pond would need paid-random handling for all crates; Tier 2 at 13,500 vs capping top-ups for pal groups.
 - QA follow-ups in playing-together.md §7 (checks 7, 8) and data-model.md §9 (typo "stand,, capped").
-- Pass stacking check (VIP + Accessories + Uniforms + Cafe Style + Grand Cafe on top of 4x vs the ~24x the ladder modelled), from Monetization.
+- #1377 (draft, docs): pass stacking check done (economy-ladder.md §6a: ~31x at Tier 1, 19x, 14x, 11x, 10x at Tier 5; VIP/Cafe Style/Grand add into cafeMultiplier, Accessories/Uniforms x1.15 rating, Money last, slots add). Also fixes the data-model §9 typo. Waiting on Review-Agent.
+- 2026-11-05 lane check (#1378): #1133, #1154, #1232 (camp-stations.md), #1200, #1283 (lawn-nursery.md), #1281 (corner-shop-v2.md) and #1191 (names and looks in its comments) are all specced; what's left is builds by other threads.
 
 ## Rules held
 - Same rarity odds everywhere. Odds always shown. No dark patterns, nothing truly limited.

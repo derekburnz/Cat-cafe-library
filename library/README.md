@@ -78,7 +78,6 @@ Research ask (both projects): ways to cut usage (smaller briefs, fewer check-ins
 | `Laptop-Tester/` | `studio_mcp.py` and `qa.py` for Studio runs on a PC |
 | `Planning-Manager/` | Offline copy of the Three Game Sketches page (game 2 ideas) |
 | `Setup/` | How a Project is set up and run: `0-project-instructions.txt`, `1-coordinator-guide.md`, `2-threads-and-models.md`, `3-working-rules.md`, `4-library-and-sync.md`, `memory-seed/`; the old package in `old-package-2026-11-03/` |
-| `uploads/` | Files people uploaded, by id (`uploads/hearth/` is Derek's). Leave them in place; threads read them by path |
 
 ## Rules
 - **Files first.** Pages, plans and previews are files (`.md`, `.html`, `.png`, `.mp4`) in your own thread folder. Artifacts and Claude Docs are allowed but never on their own: the content also lives as a file here.

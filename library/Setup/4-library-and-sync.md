@@ -5,7 +5,7 @@ Both projects share one repo, `derekburnz/Cat-cafe-library`, on one branch, `mai
 ## Layout
 - `library/<Thread>/`: each thread's files (previews, sheets, write-ups, hand-offs) and its context file `<Thread Name>.md`. When both projects run a thread with the same name, both write in the same folder; add `-derek` or `-friend` to a file name when both write the same kind of file.
 - `memory/`: shared memory, one file per subject with frontmatter, indexed in `memory/MEMORY.md`. Each Project also keeps its own memory; copy lasting facts both projects need into `memory/` and link them in the index.
-- `library/Setup/`: this setup. `library/uploads/`: files people uploaded, by id; leave them in place.
+- `library/Setup/`: this setup. Files a person uploads go in the folder of the thread that uses them.
 
 ## Writing
 1. `git pull --rebase origin main`.

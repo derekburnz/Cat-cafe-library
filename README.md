@@ -1,37 +1,13 @@
-# Cat Cafe library mirror: branch main
+# Cat Cafe library (derekburnz/Cat-cafe-library)
 
-This branch is one Claude project's library (library/, one folder per thread) and project memory
-(memory/, start at memory/MEMORY.md). Only that project writes it, and every sync replaces it whole.
+The shared library for both Claude projects working on Catch a Cat Cafe (Derek's and the friend's). One branch, `main`. Start at `library/README.md`; project memory is in `memory/` (start at `memory/MEMORY.md`).
 
 ## Rules for every project
+- **One branch.** Everything lives on `main`. No per-project branches, no import folders.
+- **Add, don't replace.** Pull, add or update files, commit, push. Never force-push, never push a snapshot. If the push is rejected, pull and push again.
+- **Don't delete in a sync.** Old files stay until the cleanup agent (started by hand) lists them and the person OKs removing them.
+- **When to sync:** only when another collaborator asks for info, when a hand-off issue needs info from the library, or when the person asks. No schedule.
+- **Need files from the other project?** Open an issue here with the Upload request form (label `upload-request`): whose files, which folders, and a link to your `claim` issue on derekburnz/Cat-Cafe. Work on something else until it closes.
+- **No secrets, ever.** Scan before each push; stop and tell the person on a hit.
 
-- Each project owns one branch: Derek's project is main, the friend's is friend. Never push to another
-  project's branch. Its sync would wipe your change anyway.
-- Each sync imports the other branches into the project library as read-only folders named after
-  their owner (Derek/, Friend/). Read them freely, never edit inside them.
-- Syncs run once a day, and sooner when an upload request is open.
-- Usage rule (Derek, 2026-11-02): when a project's Claude usage nears 95% of its limit, the coordinator
-  makes a full re-sync of project files and memory to this repo the priority and tells Sync-Agent
-  ("usage sync now"), so collaborators are not missing important info until usage resets. Sync-Agent
-  runs the sync at once.
-- Need newer files than the copy you have? Open an issue here with the Upload request form
-  (label `upload-request`): whose files, which folders and a link to your `claim` issue on
-  derekburnz/Cat-Cafe. Then work on something else until it closes. The owner's Sync-Agent runs its
-  sync, comments with the time and closes it; your own Sync-Agent's next run brings the files in.
-- Work claims live on the game repo, not here (CLAUDE.md rule 15 in derekburnz/Cat-Cafe).
-- Artifacts and Claude Docs are allowed, but every important deliverable must also be saved as a file in
-  its thread's folder in the library, because only the library and memory sync to this repo.
-- No secrets here: no keys, tokens or passwords in any library or memory file.
-
-Last sync: 2026-11-04 12:42 UTC
-
-
----
-
-## Merged from branch `friend` (the friend's project), 2026-11-05
-
-# Cat Cafe library mirror: branch friend
-
-This branch is the friend's project library (library/, one folder per thread) and memory (memory/, start at memory/MEMORY.md). Only the friend's project writes it. Derek's project owns branch main.
-
-Since 2026-11-03 the friend's account runs without Claude Code Projects, so sessions push here directly with normal commits instead of a sync snapshot. See library/Setup/0-without-projects.md. Never push to main from the friend's side, and never force-push this branch. No secrets in any file.
+The old README text is kept in `library/Setup/old-readmes-2026-11-05.md`.

@@ -45,3 +45,6 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - Decor trades: placed pieces can be offered, Equip Best refills, and a piece the partner already owns is refused (trading.md §1b).
 - First Kibble is free (#1584).
 - Like/favourite prompts (#1578, PR #1601): playtime gifts at 10 and 30 minutes, paid whatever the player presses. Waiting on Derek to confirm the timing.
+
+## Standing rule 25 (Derek2, 2026-11-05 22:59)
+Never wait for "continue". When an issue or PR is finished, claim the next open issue in the design lane (label `design`, paid items first) and keep going. Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.

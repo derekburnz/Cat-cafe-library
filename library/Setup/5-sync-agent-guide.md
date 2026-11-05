@@ -1,5 +1,7 @@
 # Sync-Agent guide
 
+> **Outdated (2026-11-05):** the sync script this guide uses was deleted, and the sync is being reworked. See "Rework the sync" in `library/README.md`.
+
 Each project runs one small thread named Sync-Agent. It keeps the project's library and memory mirrored with the other project's through the private repo `derekburnz/Cat-cafe-library`. The same guide works in Derek's project and in the friend's; only the command line differs.
 
 ## Brief (the coordinator sends this to start the thread)

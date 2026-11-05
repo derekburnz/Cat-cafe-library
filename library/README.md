@@ -26,7 +26,7 @@ The GitHub repo `derekburnz/Cat-Cafe` is the source of truth for code, design do
 | QA-Planner | Test plans, bug tickets, notes for friends testing, Pace specs | Sonnet 5.5 |
 | Research-Agent | Research outside a working thread; reports back to the thread that asked | Sonnet 5.5 |
 | Sync-Agent | Library syncs on request and `upload-request` issues | Sonnet 5.5 |
-| Device-Tester / Laptop-Tester | Studio tests on a person's own PC through Remote Control | Sonnet 5.5 |
+| Laptop-Tester (was Device-Tester) | Studio tests on a person's own PC through Remote Control | Sonnet 5.5 |
 | Tutorial-Agent (Derek's) | Intro cutscene and tutorial flow | Opus 5.5 medium |
 | Planning-Manager (Derek's) | Library upkeep and cleanup of old files | Sonnet 5.5 |
 

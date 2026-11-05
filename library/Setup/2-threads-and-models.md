@@ -18,7 +18,7 @@ Thread names are `Category-Agent` or `Category-Engineer`; each thread's library 
 | QA-Planner | qa-playtester | `docs/playtests/`, bug tickets, `tests/specs/Pace.spec.luau` | playtest-report, roblox-testing | Sonnet 5.5 |
 | Research-Agent | none | write-ups in its library folder | web search | Sonnet 5.5 |
 | Sync-Agent | none | library syncs on request, upload requests | none | Sonnet 5.5 (often not needed: threads push their own folders) |
-| Device-Tester | none | Studio tests on the person's own PC through Remote Control (`library/Laptop-Tester/`) | roblox-testing, roblox-mobile-playtest | Sonnet 5.5 |
+| Laptop-Tester | none | Studio tests on the person's own PC through Remote Control (`library/Laptop-Tester/`) | roblox-testing, roblox-mobile-playtest | Sonnet 5.5 |
 | Tutorial-Agent | none | intro cutscene and tutorial flow (proposes via Design-Agent) | gdd-onepager | Opus 5.5 medium |
 | Planning-Manager | none | library cleanup (the cleanup agent) | none | Sonnet 5.5 |
 
@@ -28,7 +28,7 @@ A Sonnet thread that hits breakage it can't explain (a CI or publish failure) as
 - **Small plan (Pro):** Coordinator + one builder for the person's lane (for example UI-Engineer) + Review-Agent. Add QA-Planner for a playtest.
 - **Medium plan (Max):** Coordinator + Design-Agent + Gameplay-Engineer + UI-Engineer + Review-Agent, plus one specialist as needed (Model, VFX, Animation, Sound).
 - **Full (Ultra):** any of the table, but keep idle threads stopped; open-ended threads cost usage even when quiet.
-- **Always on demand:** Tools-Agent (uploads, grants, CI), Research-Agent, Device-Tester, Planning-Manager.
+- **Always on demand:** Tools-Agent (uploads, grants, CI), Research-Agent, Laptop-Tester, Planning-Manager.
 
 ## Proposed merges (the person decides)
 VFX + Animation into Motion-FX-Agent; Design + Monetization + Research into Design-Agent; Review + QA into Review-QA-Agent; Tools + Sync into Ops-Agent. If merged, rename the folder and keep both old files in it.

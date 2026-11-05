@@ -11,14 +11,18 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - `handover-2026-11-05.md`, `handoff-2026-11-03.md`, `effect-drafts.html`.
 
 ## Open work
-- #1356 door sign flip merged with #1346 and #1359; #1140 closes after QA passes it in Studio. Optional: fade the moon bulb with the flip (needs a WorldController hook from Gameplay).
-- #1366 follow-up. #1260 white arbour glow: if it persists after #1342, propose a per-model dimmer in WorldController.
+- None open as of 2026-11-05 17:00 UTC. Merged today: #1374 (Royal Crest shine, #1366), #1375 (effects-list camp stations), #1392 (CafeShow removed, #1381), #1505 (net outline only on swing, #1493; was #1441), #1508 (Spin Wheel SliceSpans plus jackpot tier 0.02, #1411; was #1429).
+- #1260 arbour glow: labelled needs-derek for a live night check; if it still glows, propose a per-model dimmer in WorldController.
+- #1562 money pop distance cap: filed for UI-Engineer (UI.floatText MaxDistance).
+- Optional: fade the moon bulb with the door sign flip (needs a WorldController hook from Gameplay).
 
 ## Budgets
 - Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance.
 - Door flip: 0.6 s smoothstep + 8° swing over 0.4 s; snaps with Reduce Motion, past 200 studs and on join.
 
 ## Gotchas
+- GitHub account switch (2026-11-05): PRs from the old agent account are hidden, but they still hold their branch, so a new PR needs a copy of the branch (`<branch>-v2`).
+- `Logic.wheelRest`/`pointerTilt` take `spans` (degrees, from the Wheel's `SliceSpans`), not a slice count.
 - The effects-list Draft line conflicts on almost every Effects PR: put yours as the next version ahead of main's.
 - StyLua `sort_requires` is on: a renamed module's require moves to its alphabetical place in `Effects/init.luau`.
 - The test runner mocks `typeof(Color3)`: assert `~= nil`.

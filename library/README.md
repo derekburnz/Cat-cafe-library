@@ -3,7 +3,7 @@
 The GitHub repo `derekburnz/Cat-Cafe` is the source of truth for code, design docs, assets, reviews and playtests. This library holds what doesn't belong in the repo: previews, sheets to pick from, references, hand-offs and each thread's context file. It is shared by Derek's project and the friend's project, on one branch (`main`). This file is also the routing guide.
 
 ## Start here (any new or reset thread)
-1. Your folder's own file: `library/<Thread>/<Thread Name>.md` (for example `library/Model-Agent/Model Agent.md`). It holds your role, model, folders, tools and processes, open work and gotchas.
+1. Your folder's own file: `library/<Thread>/<Thread Name>.md` (for example `library/Model-Agent/Model Agent.md`). It holds your role, model, folders, tools and processes, open work and gotchas. A new Project starts from the repo's root `README.md`; the process is in `Setup/`.
 2. The latest handover in your folder (`handover-2026-11-05.md` where there is one).
 3. `library/Coordinator/handover-2026-11-05.md` for the overall state.
 4. In the game repo: `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD, `docs/decisions.md`, then the skill for your task.
@@ -50,10 +50,10 @@ Research ask (both projects): ways to cut usage (smaller briefs, fewer check-ins
 - One branch, `main`. On 11-05 the branches `friend` and `cloud-files/session_01QtKGKzNN8BYAJ2wejC5nN6` were merged in with nothing deleted. Seven files both sides had (both READMEs, `memory/MEMORY.md`, `memory/blender-skills-usage.md`, `memory/library-sync.md`, `memory/project-file-folders.md`, `memory/thread-routing.md`) keep main's text first and the friend's after a "Merged from branch `friend`" heading. The two old branches still exist on GitHub (this session couldn't delete them); delete them from the repo's Branches page.
 - **On request only:** sync when another collaborator asks for info, when a hand-off issue needs info from the library, or when the person asks. No schedule.
 - **Add only:** `git pull`, add files, commit, `git push`. No snapshot, no force-push. Never delete in a sync.
-- **One writer per project** commits to the library; threads that can't add the library repo save their files for it.
+- **Each thread pushes its own folder** (both repos are attached to the Project, so no relay is needed): `git pull --rebase`, commit, `git push`. Full steps in `Setup/4-library-and-sync.md`.
 - **Secret scan before every push** (ghp_/gho_/github_pat_, sk-ant-, AKIA, PRIVATE KEY blocks).
-- **The old sync script `library_sync.sh` was deleted** (it force-pushed a snapshot that would wipe `main`). Nobody runs an old copy of it. The friend is reworking Derek's library and the sync; `Setup/0-without-projects.md`, `Setup/3-threads-and-roles.md`, both `5-sync-agent-guide.md` copies and `memory/library-sync.md` still describe the old flow.
-- **Cleanup agent, now and then (started by hand):** lists stale, duplicated or superseded files, and deletes or merges only what the person OKs, in one commit that says what went and why. First jobs: fold the seven "Merged from branch `friend`" files into one text each; retire `Setup/old-readmes-2026-11-05.md` and old dated handovers once the thread files cover them.
+- **The old sync script `library_sync.sh` was deleted** (it force-pushed a snapshot that would wipe `main`). The old package that used it is kept in `Setup/old-package-2026-11-03/` and `Research-Agent/collab-package/` for reference only.
+- **Cleanup agent, now and then (started by hand):** lists stale, duplicated or superseded files, and deletes or merges only what the person OKs, in one commit that says what went and why. First jobs: fold the seven "Merged from branch `friend`" files into one text each; retire `Setup/old-package-2026-11-03/old-readmes-2026-11-05.md` and old dated handovers once the thread files cover them.
 
 ## Folders
 
@@ -77,7 +77,7 @@ Research ask (both projects): ways to cut usage (smaller briefs, fewer check-ins
 | `Tutorial-Agent/` | Intro cutscene spec, storyboard, doc texts |
 | `Laptop-Tester/` | `studio_mcp.py` and `qa.py` for Studio runs on a PC |
 | `Planning-Manager/` | Offline copy of the Three Game Sketches page (game 2 ideas) |
-| `Setup/` | The collaborator package (partly outdated, see Sync), `memory-seed/`, the old READMEs |
+| `Setup/` | How a Project is set up and run: `0-project-instructions.txt`, `1-coordinator-guide.md`, `2-threads-and-models.md`, `3-working-rules.md`, `4-library-and-sync.md`, `memory-seed/`; the old package in `old-package-2026-11-03/` |
 | `uploads/` | Files people uploaded, by id (`uploads/hearth/` is Derek's). Leave them in place; threads read them by path |
 
 ## Rules

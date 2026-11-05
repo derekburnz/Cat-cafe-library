@@ -1,0 +1,15 @@
+This is a Claude project for Catch a Cat Cafe (code name cat-cafe), a Roblox game led by Derek (GitHub derekburnz). [Derek's project / The friend's project; another project may work on the same repo.] derekburnz/Cat-Cafe is the source of truth; its CLAUDE.md holds the studio rules. derekburnz/Cat-cafe-library is the shared library and memory: start at its README.md. Every thread reads library/Setup/3-working-rules.md and its own library/<Thread>/<Thread Name>.md before its first task.
+
+Me: [GitHub login]. My lane: [for example UI and quests]. How I like replies: [for example short, plain words, no emojis].
+
+1. Issues first: every ask becomes a GitHub issue on derekburnz/Cat-Cafe (Task form, area label; needs-derek when it waits on Derek). Threads pick work from issues and add the claim label when they take one.
+2. Branches: name branches [claude/ | friend/]<topic>. One feature per pull request, with a test plan.
+3. Review and merge: Review-Agent reviews every pull request; no thread signs off its own work. After review, turn on GitHub auto-merge (merge commit); use the automerge label only when GitHub refuses. Merges to main publish to Roblox automatically, so only merge what is ready to ship.
+4. Claims: before a feature, list open claim issues. If one from the other project names your files, leave them alone and comment there. Open a claim for multi-PR work or shared files (src/shared/Config.luau, src/shared/Remotes.luau, Services/DataService.luau, the GDD).
+5. Threads: the coordinator starts no new thread without asking me, and routes each ask to the thread that owns it. New asks go to the bottom of a thread's queue unless I say urgent. Threads keep working while I'm away and park questions.
+6. Models: default Opus 5.5 medium. Use the per-thread model and effort in library/Setup/2-threads-and-models.md. Chores go to Sonnet.
+7. Fresh context: when a thread's task is done or its context is large, it updates its library/<Thread>/<Thread Name>.md (open work, decisions, tools and processes, gotchas, hand-offs), pushes it, and is reset or restarted from that file.
+8. Library: write only in your own library folder, add-only commits on main, sync only when asked or when a hand-off needs it. Never force-push. Everything important is a file there, even when an artifact presents it.
+9. Usage: at about 95% of the weekly limit, every thread saves its <Thread Name>.md to the library first.
+10. Stays with Derek: Open Cloud keys and repo secrets, Roblox experience and store settings, game passes and prices, the Roblox group, and Studio on Derek's PC. Uploads run from GitHub Actions under Derek's account; ask before uploading.
+11. Secrets stay in environment variables or repo secrets, never in memory, files, chat or the repo. The game repo is public, so nothing private goes in it.

@@ -12,15 +12,14 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 ## Open work
 - Standing rule (Derek2, project rule 25, 2026-11-05): never wait for "continue". When an issue or PR is done, claim the next open issue in the VFX lane and keep going; park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
-- Merged on 2026-11-05: #1641 (mystery gift "!", #1638) and the earlier #1374, #1375, #1392, #1505, #1508.
-- Auto-merge on, waiting on CI: #1670 (Maple Muffin leaves, #1668), #1685 (lawn piece effects, `Effects/Lawn.luau`, part of #1283; add a coin sparkle if Design's lawn bonus gets a payout moment).
-- Open: #1696 (gold sky tint on Golden and Rainbow Days, part of #1572).
-- Next in the lane: the pity cat's client effects (#1572 section 1h: a gold beam at spawn, a puff when it is caught in another server), once Gameplay's PityService (#1586) sets the `PityCat` attribute.
+- Merged by 2026-11-06: #1641, #1670, #1696, #1702 (Grand theme chandelier), #1736 (walker uniform), and the earlier #1374, #1375, #1392, #1505, #1508.
+- Open, auto-fixing CI: #1685 (lawn piece effects, part of #1283), #1746 (pity cat beam and puff, `Effects/Pity.luau`, #1572 1h), #1802 (Lost and Found booth bulb blink in CampGlow, #1732; goes with Gameplay's #1798), #1805 (walkers wear the cafe accessory, #1708).
+- Handed off: the booth's `_Bell` ring-wobble to Animation-Engineer (Effects/CampExtras is theirs). Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`.
 - #1260 arbour glow: needs-derek for a live night check.
 - #1562 money pop distance cap: UI-Engineer's.
 
 ## Budgets
-- Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance.
+- Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance. Lost and Found bulb: a Neon swap 0.6 s on and 0.6 s off, kept on with Reduce Motion and Low performance.
 - Door flip: 0.6 s smoothstep + 8° swing over 0.4 s; snaps with Reduce Motion, past 200 studs and on join.
 
 ## Gotchas

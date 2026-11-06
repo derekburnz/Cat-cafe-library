@@ -10,11 +10,9 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `bigger-cafes/gameplay-handoff-44x34.md`.
 
-## Open work
-- #1368: delete the old PicnicBasket, YardSale and FishPond models (#1361 merged); wire FishingHut_Gold with a client swap (Gameplay/UI).
-- #1140: delete `CatCafe_Plot_ClosedSign` now that #1359 merged; door sign trim toward about 400 tris (plan in the handover).
-- #1260: if the white glow persists after #1342, check `CatCafe_Lawn_FairyLightArch`.
-- #1369 potion redo (distinct bottles, Big Tip as a mug): the potion pictures may already be in the game, so check what is live first; still make a draft for the friend to review.
+## Open work (2026-11-06)
+- PR #1921 (draft, branch `claude/project-thread-f717r8`): Cafe Pass levels 31 to 34 art for #1883. `CatCafe_Accessory_LeafCrown` (new `Outfit_LeafCrown` slot on every cat via accessories.HEAD_LOOKS), `CatCafe_Decor_MapleLeafLamp`, `CatCafe_Decor_HarvestCiderCart` (seasondecor.py), `CatCafe_Plot_SignMapleBoard` (signstyles.py; name text should be amber #F2B134, a UI change). Waiting on review and CI. Gameplay wires Catalog, Looks and SignStyles after it merges. Sheet: `maple-pass-31-34/`.
+- The old follow-ups (#1140, #1260, #1368, #1369) are closed or gone, and the ClosedSign and old camp extras are already removed on main. No open `model` issues as of 22:45 UTC.
 
 ## Processes
 - Build: `cd assets/cat-cafe && /home/user/.venv-bpy/bin/python blender/build_all.py --only <substr> [--render --samples 16]`.
@@ -23,6 +21,10 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - Never upload: list needed uploads in the PR for Tools-Agent.
 
 ## Gotchas
+- Cloud bpy: no venv is preinstalled; `uv venv -p 3.13 /home/user/.venv-bpy && uv pip install -p /home/user/.venv-bpy/bin/python bpy numpy` (about 10 minutes).
+- Scale renders: write a scratch script that builds cats with `cats.build_cat`, moves them with `matrix_world`, dresses them with `poses.accessory_copies`, then calls `common.render_preview`. Prefix context objects with `_v_` so they stay visible but stay out of the framing.
+- Overlapping same-depth boxes or a stem as deep as its leaf can share vertices. `remove_doubles` then merges them, normals flip and Cycles renders black slivers. Give each piece its own depth (the Roblox parts are fine either way).
+- An accessory slot added to HEAD_LOOKS rebuilds every cat: `build_all --only CatCafe_Cat_` takes about 2 minutes. Then restore the cat fbx/glb files, which only change timestamps.
 - Big *F85 sets: build one per run (OOM otherwise). Revert unrelated `docs/concepts/cat-cafe/sheet_*.png` after builds.
 - `fan_z` chains must be closed. Ico ball = 80 tris, box = 12. Palette is full (128 swatches): reuse names.
 

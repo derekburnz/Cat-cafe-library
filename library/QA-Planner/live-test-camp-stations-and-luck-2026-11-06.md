@@ -22,15 +22,19 @@ For Derek2, on the live build. The cloud checks already pass (CampExtras 49, Pit
 13. **Pity timer:** the Town Square sign counts down a global clock, about 30 minutes to a legendary and 2 hours to a mythic. When it ends one pity cat appears for the whole game in one random area (higher areas preferred), with one banner and sound naming the area.
 14. **Two servers or two players:** the countdown shows the same time for both; the first to catch the cat gets it and the other sees "caught"; the cat leaves at night.
 
-## D. Carry and catching (#1139, #1480)
+## D. Carry and catching (#1139, #1480; #1480 is closed into #1139 and #1139 into the live checklist)
 15. **Catch a cat and carry it home:** the cat shows on your folded arms (not empty arms), the right way up, and only one cat shows. Put it down: the cat appears again, no leftover copy.
 16. **Carry a few different cats** (one per rarity, one with an outfit): each shows its body, head, ears and tail. Walk, jump, and get tackled while carrying.
 17. **A second player** watches you carry: they see the same cat in your arms.
 18. **On a phone:** a carried cat doesn't cover the screen.
-If the arms are empty, press F9 and send the `[Carry #1480]` lines.
+If the arms are empty, press F9 and send the `[Carry #1480]` lines. After this passes, Animation-Engineer removes the temporary `[Carry #1480]` F9 debug lines from `Effects/Carry.luau`.
 
 ## E. Fresh account (#945)
 19. **Fresh-account run:** do the intro, make the intro choice, leave before Tier 2, then go idle once. (Two accounts already ran fine; a third is the extra.) Nothing needs reporting unless something looks off.
+
+## F. Store v2 and the free Jukebox (#1823, #1875)
+20. **Store > Featured:** the hero card shows the Starter Bundle (or the King Cat bundle if it is already bought), with a "Worth R$X" line, exactly one Best Value badge, greyed "✓ Yours" cards for what you own, and pink New dots on the tabs and the HUD Store tile.
+21. **Free Jukebox:** the four cafe songs show in Decor > Style for everyone (no pass needed), and there is no Jukebox card in the store.
 
 ## Where results go
 Reply on the checklist issue (the one this file is linked from). QA-Planner logs each pass or fail, files a ticket per failure, and closes items.

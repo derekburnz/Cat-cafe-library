@@ -12,8 +12,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 ## Open work
 - Standing rule (Derek2, project rule 25, 2026-11-05): never wait for "continue". When an issue or PR is done, claim the next open issue in the VFX lane and keep going; park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
-- Merged by 2026-11-06: #1641, #1670, #1696, #1702 (Grand theme chandelier), #1736 (walker uniform), and the earlier #1374, #1375, #1392, #1505, #1508.
-- Open, auto-fixing CI: #1685 (lawn piece effects, part of #1283), #1746 (pity cat beam and puff, `Effects/Pity.luau`, #1572 1h), #1802 (Lost and Found booth bulb blink in CampGlow, #1732; goes with Gameplay's #1798), #1805 (walkers wear the cafe accessory, #1708).
+- Merged by 2026-11-06 morning: #1641, #1670, #1685 (lawn), #1696, #1702, #1736, #1746 (pity cat), #1802 (Lost and Found bulb), #1805 (walker accessory), #1828 (Reduce Motion testing note), #1829 (`Effects/StoreBurst.play(card, kind)`, wired by UI-Engineer's #1835 on `PassShop.changed`; the pack and bundle kinds come with the store v2 cards).
+- Lane empty as of 2026-11-06 07:15 UTC (no open vfx issues; #1483 and #1133 are done on VFX's side).
 - Handed off: the booth's `_Bell` ring-wobble to Animation-Engineer (Effects/CampExtras is theirs). Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`.
 - #1260 arbour glow: needs-derek for a live night check.
 - #1562 money pop distance cap: UI-Engineer's.

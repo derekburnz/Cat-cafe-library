@@ -10,9 +10,12 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `bigger-cafes/gameplay-handoff-44x34.md`.
 
-## Open work (2026-11-06)
-- PR #1921 (draft, branch `claude/project-thread-f717r8`): Cafe Pass levels 31 to 34 art for #1883. `CatCafe_Accessory_LeafCrown` (new `Outfit_LeafCrown` slot on every cat via accessories.HEAD_LOOKS), `CatCafe_Decor_MapleLeafLamp`, `CatCafe_Decor_HarvestCiderCart` (seasondecor.py), `CatCafe_Plot_SignMapleBoard` (signstyles.py; name text should be amber #F2B134, a UI change). Waiting on review and CI. Gameplay wires Catalog, Looks and SignStyles after it merges. Sheet: `maple-pass-31-34/`.
-- The old follow-ups (#1140, #1260, #1368, #1369) are closed or gone, and the ClosedSign and old camp extras are already removed on main. No open `model` issues as of 22:45 UTC.
+## Open work (2026-11-07)
+- Lane empty as of 02:25 UTC. Merged 11-06/07: #1921 Cafe Pass 31 to 34 (Maple set), #1928 Grand Opening ribbon and bunting (#1922), #1941 all 20 badge icons (#1934). Branch `claude/project-thread-f717r8` sits at main after #1941; restart it from origin/main for new work.
+- Winter Cafe kit (#1949) PARKED: Derek's Set 11 answers dropped the event for launch (PR #1958). Everything is in `winter-cafe-kit/` (patch against ce542575, `winter.py`, renders, sheet, README with restore steps and what is left). Never opened as a PR. Pick it up only if the event comes back.
+
+## Standing rules
+- Rule 25 (Derek2, 2026-11-05): never wait for "continue". When an issue or PR is finished, claim the next open issue in my lane (`model`, `store-art`): paid items first, then oldest. Park needs-derek questions with the coordinator, and tell the coordinator when my lane is empty.
 
 ## Processes
 - Build: `cd assets/cat-cafe && /home/user/.venv-bpy/bin/python blender/build_all.py --only <substr> [--render --samples 16]`.
@@ -21,6 +24,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - Never upload: list needed uploads in the PR for Tools-Agent.
 
 ## Gotchas
+- A prop baked into a cat's Head frame (like the stall's scarf) must transform `common.PRIMS[mesh]` with the mesh, or rbx_export places the parts wrong and toolkit_qa shows false overlaps. Use `common.bake_transform`/`scale_mesh` or update PRIMS by hand.
+- Plot overlays (snow, bunting) are QA'd alone, so icicles or frost that only touch the cafe count as floating: hang them off the overlay's own snow instead.
 - Cloud bpy: no venv is preinstalled; `uv venv -p 3.13 /home/user/.venv-bpy && uv pip install -p /home/user/.venv-bpy/bin/python bpy numpy` (about 10 minutes).
 - Scale renders: write a scratch script that builds cats with `cats.build_cat`, moves them with `matrix_world`, dresses them with `poses.accessory_copies`, then calls `common.render_preview`. Prefix context objects with `_v_` so they stay visible but stay out of the framing.
 - Overlapping same-depth boxes or a stem as deep as its leaf can share vertices. `remove_doubles` then merges them, normals flip and Cycles renders black slivers. Give each piece its own depth (the Roblox parts are fine either way).

@@ -33,7 +33,7 @@ If the arms are empty, press F9 and send the `[Carry #1480]` lines. After this p
 19. **Fresh-account run:** do the intro, make the intro choice, leave before Tier 2, then go idle once. (Two accounts already ran fine; a third is the extra.) Nothing needs reporting unless something looks off.
 
 ## F. Store v2 and the free Jukebox (#1823, #1875)
-20. **Store > Featured:** the hero card shows the Starter Bundle (or the King Cat bundle if already bought), greyed "✓ Yours" cards for what you own, and pink New dots on the tabs and the HUD Store tile (seen fine in Studio, 2026-11-07). The "Worth R$X" line and the Best Value badge belong to the King Cat Pack only, so check them with a non-owner account on live: Passes tab > King Cat Pack shows "Worth R$X" and exactly one Best Value badge. (Owner test mode marks King Pack owned, so it shows "✓ Yours" there. The Starter Bundle never gets a Worth line in code; whether it should is a question for Monetization-Agent.)
+20. **Store > Featured:** the hero card shows the Starter Bundle (or the King Cat bundle if already bought), greyed "✓ Yours" cards for what you own, and pink New dots on the tabs and the HUD Store tile (seen fine in Studio, 2026-11-07). The "Worth R$X" line and the Best Value badge belong to the King Cat Pack only, so check them with a non-owner account on live: Passes tab > King Cat Pack shows "Worth R$X" and exactly one Best Value badge. (Owner test mode marks King Pack owned, so it shows "✓ Yours" there. The Starter Bundle gets no Worth line or badge on purpose: Monetization-Agent, 2026-11-07, its parts are never priced alone.)
 21. **Free Jukebox:** the four cafe songs show in Decor > Style for everyone (no pass needed), and there is no Jukebox card in the store.
 
 ## Where results go

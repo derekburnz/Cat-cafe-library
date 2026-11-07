@@ -11,6 +11,7 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - `handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `bigger-cafes/gameplay-handoff-44x34.md`.
 
 ## Open work (2026-11-07)
+- #2155 Tail Bow MERGED 11-07 15:58 (#2109): `CatCafe_Accessory_TailBow` (sit/work) and `_TailBow_Walk`, `Outfit_TailBow` in the Tail part of all 375 cats (accessories.tail_bow_slot, TAIL_LOOKS). Gameplay's #2144 adds the Looks entry and Follows = "Tail". Sheet: `tail-bow-sheet.jpg`.
 - Lane empty as of 02:25 UTC. Merged 11-06/07: #1921 Cafe Pass 31 to 34 (Maple set), #1928 Grand Opening ribbon and bunting (#1922), #1941 all 20 badge icons (#1934). Branch `claude/project-thread-f717r8` sits at main after #1941; restart it from origin/main for new work.
 - Winter Cafe kit (#1949) PARKED: Derek's Set 11 answers dropped the event for launch (PR #1958). Everything is in `winter-cafe-kit/` (patch against ce542575, `winter.py`, renders, sheet, README with restore steps and what is left). Never opened as a PR. Pick it up only if the event comes back.
 

@@ -48,3 +48,6 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 ## Standing rule 25 (Derek2, 2026-11-05 22:59)
 Never wait for "continue". When an issue or PR is finished, claim the next open issue in the design lane (label `design`, paid items first) and keep going. Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
+
+## Derek's questions doc
+- The Google Doc id is `17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y` (tab "Cat Cafe"). Read it with the Google Docs read tool, save its answers to `docs/design/cat-cafe/feedback/answers-<date>-set-N.md` and decisions.md, then replace the answered set with the next one in the doc. Set 11 was written on 2026-11-07.

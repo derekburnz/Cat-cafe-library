@@ -38,3 +38,6 @@ If the arms are empty, press F9 and send the `[Carry #1480]` lines. After this p
 
 ## Where results go
 Reply on the checklist issue (the one this file is linked from). QA-Planner logs each pass or fail, files a ticket per failure, and closes items.
+
+## Update 2026-11-07 (Derek2)
+Two-player and group items are dropped and no longer block closing #1880: pity cat first catcher (item 10 second-player part), same countdown on two servers (item 14), a second player seeing a carry (item 17). Carry is fine (Derek2). What is left: the solo items, plus the Picnic "!" and the gold sky tint once UI-Engineer's fix is live.

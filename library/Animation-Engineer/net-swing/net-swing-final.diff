@@ -1,0 +1,158 @@
+diff --git a/games/cat-cafe/src/client/Effects/Avatar.luau b/games/cat-cafe/src/client/Effects/Avatar.luau
+index 78272db7..a88c9ac8 100644
+--- a/games/cat-cafe/src/client/Effects/Avatar.luau
++++ b/games/cat-cafe/src/client/Effects/Avatar.luau
+@@ -560,6 +560,13 @@ function Avatar.smack(seconds: number, missedAt: number?): NetArm?
+ 			waist = a.waist + (b.waist - a.waist) * t,
+ 		}
+ 	end
++	local impact = k.impact or 0
++	-- back to the hold, overshooting it a little by `settle` and settling (an ease out with a back swing)
++	local function settle(t: number): number
++		local c = k.settle or 0
++		local u = math.clamp(t, 0, 1) - 1
++		return 1 + (c + 1) * u * u * u + c * u * u
++	end
+ 	-- the swing as a hit plays it, nil from `ends` on
+ 	local function swing(at: number): NetArm?
+ 		if at < k.rise then
+@@ -567,8 +574,10 @@ function Avatar.smack(seconds: number, missedAt: number?): NetArm?
+ 		elseif at < k.land then
+ 			local t = (at - k.rise) / (k.land - k.rise)
+ 			return mix(raised, landed, t * t) -- faster and faster into the ground
++		elseif at < k.land + impact then
++			return mix(landed, landed, 0) -- held on the ground a beat, the smack
+ 		elseif at < k.ends then
+-			return mix(landed, hold, smooth((at - k.land) / (k.ends - k.land)))
++			return mix(landed, hold, settle((at - k.land - impact) / (k.ends - k.land - impact)))
+ 		end
+ 		return nil
+ 	end
+@@ -584,11 +593,13 @@ function Avatar.smack(seconds: number, missedAt: number?): NetArm?
+ 		return nil
+ 	end
+ 	local up = from + k.bounce
+-	local back = k.ends - k.land - k.bounce
++	-- over at `ends` for a miss known by the landing, that much later for one heard late (exactly, not a sum that
++	-- rounds a hair past it)
++	local done = if from <= k.land then k.ends else from + (k.ends - k.land)
+ 	if seconds < up then
+ 		return mix(start, bounced, smooth((seconds - from) / k.bounce))
+-	elseif seconds < up + back then
+-		return mix(bounced, hold, smooth((seconds - up) / back))
++	elseif seconds < done then
++		return mix(bounced, hold, settle((seconds - up) / (done - up)))
+ 	end
+ 	return nil
+ end
+diff --git a/games/cat-cafe/src/client/Effects/Presets.luau b/games/cat-cafe/src/client/Effects/Presets.luau
+index 6a0f4b7b..07ee0d70 100644
+--- a/games/cat-cafe/src/client/Effects/Presets.luau
++++ b/games/cat-cafe/src/client/Effects/Presets.luau
+@@ -1527,9 +1527,11 @@ Presets.netHold = {
+ 	showAt = 0.5,
+ }
+ 
+--- The net smack (F93, catch-rework.md section 1): one swing every NetSwingCooldown (0.8 s), 0.35 s long. From the
+--- shoulder the arm whips the net up over the head by `rise`, slams it down onto the ground ahead by `land`
+--- (NetSmackDelay, when the server judges the hit) and is back on the shoulder by `ends`. A swing that hit nothing
++-- The net smack (F93, catch-rework.md section 1): one swing every NetSwingCooldown (0.8 s), 0.62 s long (Derek
++-- 2026-11-03 "much better swing", over the old 0.35 s snap). From the shoulder the arm winds the net up over the
++-- head by `rise`, slams it down onto the ground ahead by `land` (NetSmackDelay, when the server judges the hit),
++-- holds it there `impact` seconds and eases back to the shoulder by `ends`, swinging a little past it and settling
++-- (`settle`, an ease out with a back swing; 0 is a plain ease out). A swing that hit nothing
+ -- bounces the net back up off the ground for `bounce` seconds first (the recoil). Each pose is a NetArm
+ -- (Avatar.holdNet): `raised` has the pole about 150 degrees up from straight ahead (up and back over the head),
+ -- `landed` about 23 degrees below it with the body bent into the hit (the hoop at the ground on a stand-in R15),
+@@ -1537,15 +1539,18 @@ Presets.netHold = {
+ -- NetSwung; the swinger's own screen takes a NetSwung for its player within `answerWithin` seconds of the press
+ -- (NetSwingCooldown) as that swing's answer, not a new swing.
+ Presets.netSmack = {
+-	rise = 0.1,
+-	land = 0.15,
+-	ends = 0.35,
+-	bounce = 0.07,
++	rise = 0.14,
++	land = 0.22,
++	impact = 0.05,
++	ends = 0.62,
++	bounce = 0.09,
++	settle = 1.1,
+ 	answerWithin = 0.8,
+ 	poses = {
+-		raised = { sh = 155, tw = 0, sp = 10, el = 30, sh6 = 150, waist = -8 },
++		raised = { sh = 150, tw = 0, sp = 10, el = 35, sh6 = 165, waist = -8 },
+ 		landed = { sh = 32, tw = 0, sp = 4, el = 5, sh6 = 0, waist = 15 },
+-		bounced = { sh = 60, tw = 0, sp = 6, el = 20, sh6 = 45, waist = 10 },
++		-- higher than a hit's eased return at the same moment, so the recoil reads as a miss's alone
++		bounced = { sh = 72, tw = 0, sp = 6, el = 26, sh6 = 60, waist = 10 },
+ 	},
+ }
+ 
+diff --git a/games/cat-cafe/tests/specs/EffectsNetHold.spec.luau b/games/cat-cafe/tests/specs/EffectsNetHold.spec.luau
+index cedb946d..03558301 100644
+--- a/games/cat-cafe/tests/specs/EffectsNetHold.spec.luau
++++ b/games/cat-cafe/tests/specs/EffectsNetHold.spec.luau
+@@ -2,7 +2,7 @@
+ -- The net hold (Derek 2026-10-28: "have your character holding a net while walking around until catching a cat",
+ -- back over the shoulder; F93, catch-rework.md section 1: at all times, put away while a cat is in the arms) and the
+ -- net smack: when a
+--- character holds its net, which net it shows, how the arm eases in and out and how the 0.35 s smack moves it.
++-- character holds its net, which net it shows, how the arm eases in and out and how the 0.62 s smack moves it.
+ -- Avatar.holdNet, Avatar.netHand and the net in the hand need a real character, so they are checked in Studio.
+ -- Written by the Animation-Engineer (QA said new specs may go straight in here).
+ return function()
+@@ -76,17 +76,35 @@ return function()
+ 	end)
+ 
+ 	describe("Effects net smack", function()
+-		it("lasts 0.35 s and lands at NetSmackDelay (0.15 s)", function()
+-			expect(k.ends).to.be.near(0.35, 1e-9)
+-			expect(k.land).to.be.near(0.15, 1e-9)
+-			expect(k.rise > 0 and k.rise < k.land).to.equal(true)
+-			expect(k.land + k.bounce < k.ends).to.equal(true)
+-		end)
+-
+ 		-- a smack that hit (`missedAt` false) or heard it missed `missedAt` seconds in
+ 		local function smack(seconds: number, missedAt: number | boolean): any
+ 			return Avatar.smack(seconds, if missedAt == false then nil else missedAt)
+ 		end
++		it("lasts 0.62 s and lands at NetSmackDelay (0.22 s), inside the swing cooldown", function()
++			expect(k.ends).to.be.near(0.62, 1e-9)
++			expect(k.land).to.be.near(0.22, 1e-9)
++			expect(k.rise > 0 and k.rise < k.land).to.equal(true)
++			expect(k.land + k.bounce < k.ends).to.equal(true)
++			expect(k.land + k.impact < k.ends).to.equal(true)
++			expect(k.ends < 0.8).to.equal(true) -- Config.NetSwingCooldown: done before the next swing can start
++		end)
++
++		it("holds the net on the ground for the impact beat after a hit", function()
++			same(smack(k.land + k.impact * 0.5, false), k.poses.landed)
++			same(smack(k.land + k.impact - 1e-6, false), k.poses.landed, 0.01)
++		end)
++
++		it("swings a little past the hold on the way back, then settles on it", function()
++			local h6 = pole6(h)
++			local past = false
++			for i = 1, 40 do
++				local at = k.land + k.impact + (k.ends - k.land - k.impact) * i / 41
++				if pole6(smack(at, false)) > h6 + 0.5 then
++					past = true
++				end
++			end
++			expect(past).to.equal(true)
++		end)
+ 
+ 		it("is nothing before the swing and from its end on", function()
+ 			expect(Avatar.smack(-0.01)).to.equal(nil)
+@@ -150,7 +168,9 @@ return function()
+ 
+ 		it("joins its parts with no jump: the arm is where the last part left it", function()
+ 			for _, missedAt in { false, k.land, 0.25 } do
+-				for _, at in { k.rise, k.land, k.land + k.bounce, 0.25, 0.25 + k.bounce } do
++				for _, at in
++					{ k.rise, k.land, k.land + k.impact, k.land + k.bounce, 0.25, 0.25 + k.bounce }
++				do
+ 					local before, after = smack(at - 1e-4, missedAt), smack(at, missedAt)
+ 					expect(math.abs(pole(before) - pole(after)) < 1).to.equal(true)
+ 					expect(math.abs(pole6(before) - pole6(after)) < 1).to.equal(true)

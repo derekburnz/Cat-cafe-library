@@ -1,0 +1,30 @@
+name: Upload request
+description: Ask the other project to sync newer copies of its folders
+title: "Upload: "
+labels: [upload-request]
+body:
+  - type: dropdown
+    id: whose
+    attributes:
+      label: Whose files do you need?
+      options:
+        - Derek's project (branch main)
+        - The friend's project (branch friend)
+    validations:
+      required: true
+  - type: textarea
+    id: folders
+    attributes:
+      label: Which folders or files
+      description: Thread folders (Model-Agent/, UI-Engineer/ui-plan.md) or memory files
+    validations:
+      required: true
+  - type: input
+    id: claim
+    attributes:
+      label: Your claim issue on derekburnz/Cat-Cafe
+      placeholder: https://github.com/derekburnz/Cat-Cafe/issues/123
+  - type: textarea
+    id: why
+    attributes:
+      label: What it unblocks

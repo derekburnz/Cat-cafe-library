@@ -14,18 +14,18 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Rule 25 (2026-11-05 22:59): never wait for "continue".** When an issue or PR is finished, claim the next open issue in the UI lane (paid items first, then oldest) and keep going. Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
 - Auto-fix CI and review comments on my PRs. Every ask becomes a GitHub issue. Never build new threads: send work to the proper thread.
 
-## PUBLISH FREEZE (Derek2, 2026-11-08 20:35Z): "ads are starting hold off on publishing without me saying from now on"
-- Every merge to `main` publishes, so until Derek lifts it: keep working on branches and opening PRs and get them reviewed,
-  but never merge to `main` or turn on auto-merge (and don't ask Review-Agent to). Label a ready PR `ready-to-ship` (or say
-  so in the PR) and tell the coordinator.
+## NO SERVER RESTARTS (Derek2, 2026-11-08 20:59Z): "you have my go to publish things that wouldnt restart servers"
+- Replaces the 20:35Z publish freeze. Normal merge and auto-merge on reviewed PRs are back, and merges publish as usual.
+- Until Derek says so, nothing may restart servers: no save-version bump, and don't ask Tools-Agent for a restart. A PR that
+  needs a restart waits unmerged with the `ready-to-ship` label, and the coordinator is told.
 
 ## Open work (2026-11-08 evening)
 - No open `ui` issues. Shipped 11-08: #2531 smaller touch Net/Tackle, #2532 no quest line (quest pin removed too), #2536 no
   "Park N / M" pill, #2538 Potions + arrow tab left of My Cafe and 2x cash under the money on touch, #2541 event Luck row
   title / chip without the clock / "From a Cafe Event", #2543 fitPerks deferred (#2493), #2546 prize previews on
   `state.prizeRate` (`TipJarLogic.prizeRate`).
-- Party Bunting Decor icon: `ShopIcons` has no `Decor_PartyBunting` picture yet; it needs the uploaded image id from
-  Tools-Agent (the upload waits for Derek's OK).
+- Party Bunting Decor icon: #2548 maps `Decor_PartyBunting` in `DecorPictures` (image 126747238801401, uploaded 11-08);
+  Tools-Agent merges it and runs the asset-permissions grant.
 - #2524 touch Tackle button: waiting on Derek's re-test.
 
 ## Contracts

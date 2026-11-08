@@ -6,7 +6,7 @@ Research-Agent, 2026-11-08. Derek2's ask: owner-run events like other games' "ad
 - **Grow a Garden "Admin Abuse":** the developer triggers it by hand, usually about **1 hour before a weekly update** goes live. It gives rare weather, boosted mutations and glowing crops server-wide in every server, and the best boosts come early. Timing is deliberately loose, so players pile in around update time.
 - **Grow a Garden vs Steal a Brainrot "Admin Abuse War" (Aug 2025):** announced a week ahead on X with a public countdown, starting at a fixed time (Sat 7:00 AM PT = 14:00 UTC). It was judged on peak concurrent players. Both games hit record concurrency on update days.
 - **Why players come:** a free headstart (boosts and rares they'd otherwise grind for), the fear of missing a server-wide moment, and social buzz. The event mostly feeds the **launch boost window**, because the algorithm weighs session starts and retention (release-timing-2026-11-07.md).
-- **The hourglass icon:** the game icon gets a badge ("3 HOURS", then "NOW", then "NEW UPDATE!") swapped by hand or through Open Cloud. Roblox's icon guidance: 512x512, readable at about 150x150, matches what players get, and every upload passes moderation first (delay unknown). So **upload the variants early** and only swap at the time.
+- **The hourglass icon:** the game icon gets a badge ("3 HOURS", then "NOW", then "NEW UPDATE!") swapped by hand or through Open Cloud. Roblox's icon guidance: 512x512, readable at about 150x150, matches what players get, and every upload passes moderation first (delay unknown). So **upload the variants early** and only swap at the time. (Tools-Agent: Open Cloud has no API-key route for the experience icon, so swaps are manual or done by Remote Control.)
 - **Roblox's own tool: Experience Events** (Creator Hub > Engagement > Events & Updates). A shareable event page, a "Notify Me" RSVP that sends an inbox or push notification at the start, a Join Event button, and the "Trending Events" chart once an event has 1,000+ RSVPs. Up to 10 upcoming at once. Joiners carry the event id in `GetJoinData()`, so we can measure them. Updates: at most one announcement every 3 days, 60 characters.
 
 ## 2. What we already have to build on
@@ -34,7 +34,7 @@ Research-Agent, 2026-11-08. Derek2's ask: owner-run events like other games' "ad
 **Rules (young audience, our studio rules):**
 - Free for everyone. Nothing sold inside the event, no paid skip, no "buy now" pop-ups.
 - Countdowns are only for real, scheduled events. No fake urgency, and the end time is always shown.
-- Event rewards: Derek's rule is "no truly limited items" for the shop. For free event rewards, recommend they **come back at a later event** (rotating) rather than being gone forever. Derek decides.
+- Event rewards: **decided by Derek2 (2026-11-08):** free event rewards rotate back at later events, and there are no limited items at all.
 - Economy and server safety: cap the money window and the shower count so rares stay rare and servers don't flood.
 
 ## 4. Testing now, while the game is small
@@ -44,7 +44,7 @@ Research-Agent, 2026-11-08. Derek2's ask: owner-run events like other games' "ad
 4. Measure: event joiners (`GetJoinData` event id), first_hour by join source, D1 of event joiners against others.
 
 ## 5. Hand-offs (issues)
-Design-Agent: the spec and numbers. Gameplay-Engineer: the event system. UI-Engineer: the countdown and banner. Tools-Agent: the events workflow, the icon swap and the Experience Event checklist. Model-Agent: the hourglass icon variants. Monetization-Agent: the policy check (inside the spec).
+#2485 Design-Agent: the spec and numbers. #2486 Gameplay-Engineer: the event system. #2487 UI-Engineer: the countdown and banner. #2488 Tools-Agent: the events workflow, the icon swap and the Experience Event checklist (PR #2491). Model-Agent: the hourglass icon variants. Monetization-Agent: the policy check (inside the spec).
 
 ## Sources
 - https://www.digitalcitizen.life/grow-a-garden-admin-abuse-schedule/

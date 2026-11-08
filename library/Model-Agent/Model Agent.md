@@ -19,6 +19,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Standing rules
 - Rule 25 (Derek2, 2026-11-05): never wait for "continue". When an issue or PR is finished, claim the next open issue in my lane (`model`, `store-art`): paid items first, then oldest. Park needs-derek questions with the coordinator, and tell the coordinator when my lane is empty.
 
+- Rule (Derek2, 2026-11-08): every ad, thumbnail, store picture and icon is seen tiny in the Roblox feed and tinier on phone, so the key subject (the cat or character, the headline number) must be big and fill the frame. Check each at phone-tile size (about 150 px wide) and scale the hero up where it reads small. His example: scaling up only the character took a thumbnail from about 5.2k to 7.5k plays.
+
 ## Processes
 - Build: `cd assets/cat-cafe && /home/user/.venv-bpy/bin/python blender/build_all.py --only <substr> [--render --samples 16]`.
 - QA: `cd blender && /home/user/.venv-bpy/bin/python toolkit_qa.py --only X --out /tmp/qa.md` (0 visible overlaps, 0 floating; `QA_WHERE=1` to locate pairs).

@@ -11,14 +11,14 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`.
 
 ## Open work
-- #1138: put-down still pops (no fade-out yet); loaf placement stays centred (Derek 11-02).
-- #1174: a longer flight in seconds needs Gameplay to raise Config CannonCloudsAt/CannonLaunchSeconds; Effects follows via the drift guard.
-- #1080 net on cafe warp: server fix proposed (Gameplay's). #977 store video: on hold for Derek's PC.
-- Studio checks are outstanding for every merged PR; steps are in each PR's test plan.
+- 2026-11-05: #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. Studio checks: #1138's moved to QA #1139; #1391's steps are in its test plan.
+- #982 store video cut: blocked on real in-game footage from Derek's PC (same as #977). Storyboard in `trailer/`, track in Sound-Agent/trailer.
+- #1174 longer flight needs Gameplay's Config change; #1080 net on cafe warp is Gameplay's server fix.
 
 ## Gotchas
 - uigate opens scenes through a Lua closure (a pcall under a JS callback fails). Full uigate ~20 min: run per profile; don't `pkill -f uigate` from the same shell.
 - Spec runner has no CFrame; write testable math with Vector3 and numbers.
+- An if-expression keeps only the first return value: `local a, b = if x then f() else nil, nil` leaves b nil. CI luau-lsp catches it; cloudcheck does not.
 - Customer NPCs: loose anchored parts, PrimaryPart = head, pivot at the feet. Never clone HeldCat for visuals; use Assets.
 
 ## Every thread

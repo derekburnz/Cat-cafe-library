@@ -10,13 +10,25 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md` (Pace results), `bug-reports.md`, `fixing-phase-2026-11-01.md`, `friends-alpha-tester-note.md`, `world-scan-2026-11-01/`, `studio-2026-11-03/tickets.md`.
 
-## Open work
-- #1357 Pace.spec (stray top-ups, 4-friend server, Tier 2 cost 13,500): memory crash in CI; trim the spec if a re-run fails again.
-- Studio checks never run: #1345 at 1/4/8 players (strays at the back of each area by day, cap 12, none at night, phone frame rate at 8) and #1354 (pal chip, offline pay unchanged, bonus drops when a pal leaves).
-- Pace model gaps: other players on a shared floor, pal joins and leaves.
+## Standing rule (project rule 25, Derek 2026-11-05)
+Never wait to be told "continue". When an issue or PR is done, claim the next open issue in your lane and keep going. Park needs-derek questions with the coordinator and tell it when the lane is empty.
+
+## Open work (2026-11-05)
+- Studio-only, sheets ready in this folder: #949, #940, #937 (`studio-test-sheets-2026-11-05.md`) and #1139 (`carry-every-cat-sheet-1139.md`). Needs Device-Tester or a person with Studio. #1149 and #945 are needs-derek.
+- PR #1700 (Pace guard for Cafe Pass money by Tier 5, closes #1667): waiting on CI and review.
+- #1414 playtime reward boost: add a Pace profile once it is built.
+- Pace re-run whenever a PR changes economy numbers (costs, odds, waves, rewards).
+- Pace model gaps: other players on a shared floor, pal joins and leaves, quests and potions are left out.
+
+## Done this session
+- #1357 (top-ups and pals, merged), #1481 (lawn buyers, merged), #1462 re-check (14 of 14 at costs 28,000 / 700,000 / 60M / 2B).
 
 ## Gotchas
-- Run specs with `--filter` (Pace ~5 min); the unfiltered run can crash with a Luau memory error.
+- CI memory crash: every spec has its own Luau state but the wasm heap is shared, so long Pace profiles push the whole suite over the limit (error "memory error: not enough memory" at Waves.spec). Fix by trimming overlapping profiles; the suite passes with Pace at 18 tests.
+- Run specs with `--filter` (Pace about 3 to 4 min); a full local run takes about 8 min.
+- Use `git worktree add /tmp/x origin/<branch>` and symlink `node_modules` to run Pace on another PR's build.
+- A PR hidden after a GitHub login change still blocks a branch name ("a pull request already exists"): push the same commits to a new branch name.
+- Stacked PRs: do not turn on auto-merge until the base PR has merged.
 - Standing jobs when asked: post-publish live-check list, daily bug-reports.yml / analytics.yml read.
 
 ## Every thread

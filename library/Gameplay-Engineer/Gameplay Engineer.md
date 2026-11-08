@@ -1,6 +1,6 @@
 # Gameplay Engineer
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file, updated 2026-11-08. Update it before every context reset.
 
 - **Role:** Server, shared and client gameplay code: Config, remotes, saves, world placement. Repo role luau-engineer.
 - **Model:** Opus 5.5 high
@@ -8,26 +8,37 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Skills:** luau-conventions, remote-security-checklist, roblox-testing, roblox-dev-skill
 
 ## Start here
-- `handover-2026-11-05.md` (open PRs, the #1322 lawn bonus plan, gotchas); older: `handover-2026-11-03.md`, `bigger-cafes/`.
+- This file first. Older: `handover-2026-11-05.md`, `handover-2026-11-03.md`, `bigger-cafes/`.
 
 ## Standing rules from Derek2
-- **Rule 25 (2026-11-05): never wait for "continue".** When an issue or PR is finished, claim the next open issue in my lane (paid items first, then oldest) and keep going. Park needs-derek questions with the Coordinator, and tell the Coordinator when my lane is empty.
-- Auto-merge on for every PR (present and future), auto-fix on. Never create new threads; send work to the right thread. Keep summaries brief.
+- **Never wait for "continue".** Work every open gameplay issue that isn't needs-derek. Keep the thread open and never resolve it. Tell the Coordinator when the lane is empty.
+- New asks from Derek become issues first: the Task form, the gameplay label, then the claim label and a claim comment. "Closes #n" in the PR that finishes one; "Refs" while other lanes still owe work.
+- Auto-merge on for every PR. Fix every PR myself (CI, reviews). Never create new threads; route questions to the Coordinator or the right thread. Keep summaries brief.
 - After each paid-item PR, message Monetization-Agent with the PR number.
+- UI edits need UI-Engineer's OK; Effects/ is Animation-Engineer's; tools/opencloud is Tools-Agent's.
 
-## Open work (2026-11-05 late)
-- Paid items (Monetization's order), all auto-merge on, each stacked on the last: #1687 looks core (themes, VIP plate, SetLook, save v38), #1705 uniform recolours (CatDress.wearUniform), #1708 cat accessories (friend/pass-cat-accessories; save v39; needs Model-Agent #1706 slots), PR D friend/pass-decor (Cafe Pass decor source "pass" + frame_golden_leaf sign style). Cafe Pass stays off sale until D lands; then tell Monetization.
-- #1716 Day Cart per-item daily stock (issue #1712, claimed).
-- Backlog: #1578, pity cat #1572, #1483, close claim #1586.
-- Next save version after v39 is 40; claim it first.
-- Hand-offs: ping VFX-Agent when PityService (#1586) sets PityCat, and when #1705/#1708 are on main (CafeWalk: dress(walker, role, clone, station.Accessory) then wearUniform(walker, station.UniformStyle)). UI: #1703 sign board, #1713 accessory row.
-- Branch name gotcha: friend/pass-accessories already existed (Model-Agent's old branch); check `git ls-remote` before naming.
+## State (2026-11-08 evening)
+- Merged today: Cafe Events in four parts (#2504 days/money/luck, #2520 money on tips plus analytics, #2521 rare showers, #2534 owner `/event` and the Party reward; claim #2490 closed, spec `docs/design/cat-cafe/live-events.md`). #2540 (`/event` under the legacy chat; `state.prizeRate` for prize previews). #2518 Tier 4 needs a Mythical and 160M. #2508 code fish cut (playtest 100, group 40, launch 10, release stays 60). #2511 and #2523 tackle lesson as the intro's last steps, on every play. #2512 stations auto-claim on walk-up.
+- Open: #2545 (Closes #2544), which removes the standalone tackle lesson trigger (Tips.due and the first check-in). #2539 is down to UI's icon (e), waiting on Model-Agent's #2537 picture upload.
+- Save version is **43** (eventRewards, eventLast). The next one is 44; claim before taking it.
+- Waiting on others: Tools-Agent makes the "Cafe Party Guest" badge (Config.Badges.partyGuest, still 0) after badge 20 in the daily queue (#1957), then sends the id. Model-Agent's #2537 is the `CatCafe_Decor_PartyBunting` model.
+
+## Cafe Events, how it fits
+- `shared/CafeEvents` (pure): parse, caps, shower keys and picks, `test` presets, `reward` and `rewardKey`. `EventService`: polls `CatCafe_Events`, sets the effects, ReplicatedStorage attributes, `startTest`. `EventRewardService`: the reward on a secure (called from CatService.checkIn), and everyone at an early end. A test event pays only in Studio or to an owner. `PityService`: the showers. `OwnerTestService`: `/event <preset> <minutes>` (TextChatCommand, or Player.Chatted under the legacy chat), Studio and private servers only. `Debug.event` in Studio.
+- Event decor: source "event", in `Catalog.eventDecor` and in `Catalog.passDecor` (for decor spots). Id `Decor_PartyBunting` (the UI derives the name from the id).
+- EventService can't require CafeService (a cycle), so the reward lives in its own service.
 
 ## Gotchas
 - Layout functions return numbers (the spec runtime has no CFrame).
 - Abuse client matches refusal toasts by prefix; keep constants as a prefix of the shown text.
 - Stacked PRs close when their base branch is auto-deleted; branch from main.
 - Never publish or run upload workflows yourself.
+- Luau: a line that starts with `(` after a statement is read as a call. Use a local instead.
+- Specs can't call HttpService:JSONEncode (shim stubs), so keep pure data functions apart (CafeEvents.effectsData).
+- Bumping the save version: update ProfileSchema.spec's version and isNewerThanCode cases too.
+- A required PlayerState field breaks UI init, Demo and fixtures; add new ones as optional.
+- The disk fills up with worktrees: remove merged ones (`git worktree remove --force` plus `git branch -D`).
+- The session can't close other agents' issues; ask the Coordinator.
 
 ## Every thread
 - Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.

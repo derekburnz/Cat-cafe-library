@@ -10,11 +10,16 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md`, `README.md`, `ui-plan.md`, `hud-declutter-note.md`, `mockups-2026-11-04/`, `ui-gate-2026-11-01/report.md`; running memory `memory/ui-engineer.md`.
 
-## Open work
-- #1370 Garden Nursery window: needs the luau-lsp strict fix (StallRow.rarity, LawnLogic.luau:298/:314); then merge with Gameplay's #1364.
-- #1255: remove the Corner Shop snack line and `_snack` label once #1325 merges.
-- #1200 §6: Lawn chip list, Money boosts "Lawn" row, remove LawnEdit once auto-placing lands.
-- #1198 needs a screenshot from the friend; #1280 spin wheel needs Derek's OK on the preview; #1157 follow-ups ("Go there", tap to dismiss).
+## Standing rules (Derek2)
+- **Rule 25 (2026-11-05 22:59): never wait for "continue".** When an issue or PR is finished, claim the next open issue in the UI lane (paid items first, then oldest) and keep going. Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
+- Auto-fix CI and review comments on my PRs. Every ask becomes a GitHub issue. Never build new threads: send work to the proper thread.
+
+## Open work (2026-11-05 23:50)
+- Open PRs (Review-Agent asked): #1701 money badge (#1606), #1703 CafeSigns board pick (#1624), #1707 text trims (#1688-#1695), #1709 snack pictures (#1616), #1713 Style tab accessory row (#1708), #1717 potion pack rows (#1715), #1718 decor rarity pill (#1711), #1719 Codes tab (#1714; Gameplay asked to add PlayerState.codesRedeemed). #1680 HUD tile size (#1676).
+- #1710 (lawn Edit button in live build): fixed on main by #1683; close once a published build shows it.
+- Closed today: #1646 (Cafe Pass, all parts merged), #1612 (odds clutter done).
+- Lane after these: no UI-only issue left; #1536/#1232 wait on QA, #1573 items all covered, #1572/#1154/#1133 need Gameplay/Design first.
+- After #1617 merges: drop LawnLogic pieceAction/styleAction/spotChoices/stall rows and their specs.
 
 ## Contracts
 - Garden Nursery: stall tagged `LawnStall`, prompt `LawnStallPrompt` under `PromptAnchor`, `Config.LawnStallRange` 14 (window closes past 18), buys via `BuyLawn(id)`.

@@ -10,12 +10,18 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md` (open PRs, the #1322 lawn bonus plan, gotchas); older: `handover-2026-11-03.md`, `bigger-cafes/`.
 
-## Open work
-- #1364 Garden Nursery stall placement: held until UI's #1370 is green; merge the pair together.
-- #1325 no food cap: auto-merge on.
-- From #1319: Golden Pond pass (collect from anywhere for owners, FishingHut_Gold as a client swap).
-- #1322 lawn money bonus by rarity + Equip Best: plan in the handover; open a claim first; may need save v34.
-- Save version: v33 is live on main (#1363). Next bump is 34; claim it first.
+## Standing rules from Derek2
+- **Rule 25 (2026-11-05): never wait for "continue".** When an issue or PR is finished, claim the next open issue in my lane (paid items first, then oldest) and keep going. Park needs-derek questions with the Coordinator, and tell the Coordinator when my lane is empty.
+- Auto-merge on for every PR (present and future), auto-fix on. Never create new threads; send work to the right thread. Keep summaries brief.
+- After each paid-item PR, message Monetization-Agent with the PR number.
+
+## Open work (2026-11-05 late)
+- Paid items (Monetization's order), all auto-merge on, each stacked on the last: #1687 looks core (themes, VIP plate, SetLook, save v38), #1705 uniform recolours (CatDress.wearUniform), #1708 cat accessories (friend/pass-cat-accessories; save v39; needs Model-Agent #1706 slots), PR D friend/pass-decor (Cafe Pass decor source "pass" + frame_golden_leaf sign style). Cafe Pass stays off sale until D lands; then tell Monetization.
+- #1716 Day Cart per-item daily stock (issue #1712, claimed).
+- Backlog: #1578, pity cat #1572, #1483, close claim #1586.
+- Next save version after v39 is 40; claim it first.
+- Hand-offs: ping VFX-Agent when PityService (#1586) sets PityCat, and when #1705/#1708 are on main (CafeWalk: dress(walker, role, clone, station.Accessory) then wearUniform(walker, station.UniformStyle)). UI: #1703 sign board, #1713 accessory row.
+- Branch name gotcha: friend/pass-accessories already existed (Model-Agent's old branch); check `git ls-remote` before naming.
 
 ## Gotchas
 - Layout functions return numbers (the spec runtime has no CFrame).
@@ -28,6 +34,6 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
 - Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
 - Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
+- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe` (CI checks only src; new spec files can be formatted, never reformat old ones). Code lines at most 100 columns, tab = 4.
 - GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
 - Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).

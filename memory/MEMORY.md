@@ -2,6 +2,8 @@
 
 Source: Derek's plan doc (Google Doc 17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y). Companion: Game Ideas.docx (the friend).
 
+## STANDING RULES 11-09 12:25 (newest, win over older notes): restart publishes wait for 20+ restart-needing changes except announced waves (11-09 23:00 UTC), no-restart merges go live as normal; ads by name, at least 8 running in learning; ad images one subject + 3-4 huge words checked at ~150 px; check model format against earlier cats/areas first; every ask an issue to an existing thread, no new threads; What's new board every 20-50 merges; daily report 10:45 UTC with PNG stats + separate funnels summary. [[cat-cafe-standing-rules-2026-11-09]]
+
 ## FREEZE LIFTED (Derek 11-09 03:57): publish all at once with a restart once everything doable is merged, QA first. Make assumptions while he sleeps. Never run library_sync.sh (it force-pushed over this repo 11-09). Start at the repo README.
 
 ## GAME FREEZE, now lifted (Derek 11-09 03:30, msg cmsg_013qN89qm42ki2LesckytTSM6yWrmBg3qdEbvJGhsbbDzx)

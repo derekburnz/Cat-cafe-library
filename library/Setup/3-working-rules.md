@@ -50,6 +50,14 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 - **Skip what the repo already records,** such as code structure or merged changes.
 - **Write for both projects.** Shared memory lives in the library's `memory/`, so write it so either project can read it. Never save secrets.
 
+## Derek's standing rules (2026-11-09)
+
+Full text: `memory/cat-cafe-standing-rules-2026-11-09.md`. These win over older notes.
+- **Restart publishes** wait for at least 20 restart-needing changes, except a wave announced ahead (2026-11-09 23:00 UTC). No-restart merges go live as normal.
+- **Ads** by name; keep at least 8 running while learning. **Ad images:** one big subject, 3 to 4 huge high-contrast words, checked at about 150 px wide.
+- **Cats and areas:** check the existing model format against earlier ones before building.
+- **What's new board** refreshed every 20 to 50 merges. **Daily report** at 10:45 UTC with PNG stats and a separate funnels summary.
+
 ## Safety and content
 
 - **Secrets** (keys, tokens, passwords) stay in environment variables. Never put them in files, memory, chat or the repo.

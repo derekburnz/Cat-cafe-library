@@ -53,7 +53,8 @@ This is the table Derek chose for the friend's project. Derek's first project ra
 
 - **No new threads unless Derek says so,** and only with a good reason. One thread per agent, named exactly as in the roster. Send each task to the thread that owns it (`library/README.md`), never to a new thread.
 - **Issues first, then build.** Every ask becomes a detailed GitHub issue on `derekburnz/Cat-Cafe` (Task form, an area label, `claim` when taken, `needs-derek` when it waits on him), then the owning thread builds it. New asks go to the bottom of a thread's queue unless Derek says urgent.
-- **Publish all at once.** When everything doable is merged, QA checks first, then one publish to the live game with a server restart. The live-game freeze of 11-09 03:30 was lifted at 03:57. Tools-Agent owns publishing (`publish.yml`); when no Tools-Agent thread runs, Gameplay-Engineer does it. No other thread dispatches publish, restart or upload workflows.
+- **Publishing.** Merges that need no restart go live as normal. A restart publish waits for at least 20 restart-needing changes, QA checks first, except a wave announced ahead. The live-game freeze of 11-09 03:30 was lifted at 03:57.
+- **Ads** by name, at least 8 running while learning; ad images one big subject and 3 to 4 huge words, checked at about 150 px. Check model format against earlier cats and areas before building. What's new board every 20 to 50 merges. Daily report 10:45 UTC with PNG stats and a separate funnels summary. Full list: `memory/cat-cafe-standing-rules-2026-11-09.md`. Tools-Agent owns publishing (`publish.yml`); when no Tools-Agent thread runs, Gameplay-Engineer does it. No other thread dispatches publish, restart or upload workflows.
 - **Make assumptions when Derek is asleep.** Go with the recommended option, write it down, and park only what truly needs him.
 - **Rescue Rally, Mystery Market and Mystery Gift** decisions are in their spec files in `docs/design/cat-cafe/` of the game repo.
 - **Review before merge.** Review-Agent reviews every PR; no thread signs off its own work. After review, GitHub auto-merge (merge commit).
@@ -70,6 +71,6 @@ This is the table Derek chose for the friend's project. Derek's first project ra
 
 ## Memory
 
-Project memory is off in Derek's Claude settings, so **this repo is the memory**: `memory/MEMORY.md` (index plus standing rules), the files it links in `memory/`, and each thread's `<Thread Name>.md`. If a new Project has memory on, seed it from `library/Setup/memory-seed/MEMORY.md` and copy in the facts from `memory/MEMORY.md`. Either way, write lasting facts the turn you learn them: shared facts in `memory/`, thread facts in the thread's own `<Thread Name>.md`. Facts only, never secrets.
+Derek turned project memory on (2026-11-09), but **this repo stays the shared memory** that every Project and thread can read: `memory/MEMORY.md` (index plus standing rules), the files it links in `memory/`, and each thread's `<Thread Name>.md`. In a new Project, seed its memory from `library/Setup/memory-seed/MEMORY.md` and copy in the facts from `memory/MEMORY.md`. Either way, write lasting facts the turn you learn them: shared facts in `memory/`, thread facts in the thread's own `<Thread Name>.md`. Facts only, never secrets.
 
 Older setup material is in `library/Setup/archive/` and `library/Research-Agent/collab-package/`, for reference only.

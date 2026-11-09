@@ -24,6 +24,31 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
 - Walk-ups are blocked while the intro is closing after Skip. Wait before testing rings.
 - Camera tests: run with no scripts in the intro and lesson, because Studio's script tool resets the camera while it runs.
 
+## Update 2026-11-09 evening (read this first after a reset)
+**Channels and roles**
+- Shared Google Doc "Claude communication", documentId `1eXJ9z_W70tsK2cfj5QLhKZvK5MH16ytDsMNMHTf_ne8`: a RESUME HERE block at the top (written 14:46 UTC, stale), then a LOG. Append with `mcp__Google_Docs__update_doc` (`insertText`, `endOfSegmentLocation: {}`). `read_doc` is huge; use the saved JSON plus python to read the tail.
+- Desktop-Tester = the Remote Control (RC) session (Studio, ffmpeg, git, files; no screen control; its doc writes are blocked, so I paste its lines). Desktop-Control = local Claude desktop session with computer use (browser clicks, Creator Hub, Drive); its browser tool caps uploads at 10 MB and it only acts on doc entries. Claude in Chrome ran from RC at the end and uploaded the 27 MB file in three pieces rejoined in-page (SHA-256 checked).
+- Derek archived the desktop chats on 2026-11-09 18:30Z to save usage. Restart RC with `start_remote_control` (message id from a Derek message in this thread) only when Derek asks.
+- The permission classifier sometimes denies doc writes that queue public/paid actions ("External System Writes"). Never route around it: cite Derek's own words (the coordinator attaches them) and retry once, or ask him to paste. Derek gave a standing "yes for anything needed" at 16:46Z, except: Roblox video upload needed his explicit pick (done).
+- My cloud thread cannot attach files from the PC. Library repo `derekburnz/Cat-cafe-library` (private) holds `library/Laptop-Tester/video/`. Derek is often on his phone.
+
+**Videos (final)**
+- Home video v1 `core-loop-home-video-2026-11-09.mp4` (27.5 s), v2 soft `core-loop-v2-2026-11-09.mp4` (double ring), v2 sharp `core-loop-v2-1080p-2026-11-09.mp4` (27 MB, 1920x1080, 29.5 s, silent, Woods catch, Spin Wheel, cafe close-up zooming out). Derek chose the sharp copy on a decision card; **uploaded to Roblox 2026-11-09, asset 94859169547939, "under review up to 48 h", 1 of 3 monthly uploads used (resets Dec 9). Do not upload again.**
+- Drive: v1 view-only https://drive.google.com/file/d/1Wt5hLaEuYMfLy9GIWhlU-8cJPQ-KSuZz/view?usp=sharing. v2 Drive link NOT needed (Derek, 2026-11-09 18:35Z: video is done).
+- Home video rules: real current gameplay only, no overlays or promo text, no voiceover, no lyrics music, max 30 s, rejects count. A tackle dodge needs 2 players (cancelled by Derek).
+
+**Open (nothing running on the desktop)**
+- Promotional Text "⏰ Cat Makeovers TONIGHT" was NOT confirmed saved (PROMO-GO is in the doc at 18:02 UTC). Second text "🐱 NEW: Cat Makeovers + 20 Cats" only after the 23:00 publish-live (PROMO-GO-2). Create Update (task 13) HOLD until SEND-UPDATE, text "Cat Makeovers are live! Plus 20 new cats to catch"; one send per 3 days. Version 470 is NOT the makeover wave: no announcement.
+- Task 34 (v470 checks #2788 #2801 #2805 #2819 #2810 #2818) dropped for now; Design-Agent's Creator Hub Friend Invite banner (copy in #2807) only after the invite reward is live.
+- Camp growth checks (#2802, #2800) wait for merges. Live checks need a brand-new account with Roblox Player access.
+- Group "Shout" no longer exists on Roblox: Announcements instead. Event name max 25 chars. Ads Manager has no draft save and needs Ad Credit.
+
+**Results logged 2026-11-09 (main 59666679, unsaved dev copy)**
+- Task 27: Backpack PASS (R15 and R6, +12% width, packed cat blocks the cannon on purpose per mystery-market.md line 65), cannon landing PASS (3.75 s release, camera outside the cannon at all 7 camps), station build-in PASS (Park Picnic Basket 2.25 s, Reduce Motion fade). Not proven: Fish Pond rod and Lost and Found (debug limits). Not run: 2-client view, camp growth.
+- Task 25 (v469): first bait toast 45 s PASS, first catch PASS, first tip pile PASS, night cannon for a beginner PASS; #2750 HUD mostly PASS (Potions stays visible during a catch; ask design); #2777 nudges not run.
+- Mismatch left as is by Derek: Event card and Announcement say "20 cats get a makeover" while makeovers are 19 cats; new wording says "plus 20 new cats".
+- Open items: Auto Equip behaviour, "Owner test mode" chip in video frames, Fish Market icon, "?" ring icon on the Mystery wagon (#2645), `/event` Chatted bug (#2754).
+
 ## Desktop session 2026-11-09: setup and methods (read before acting)
 - **Who does what:** the desktop runs two Claude sessions. **Desktop-Tester** (Remote Control, this thread's hands on the PC): Studio MCP, ffmpeg, git, Claude in Chrome. **Desktop-Control** (a local session Derek started): real clicks via computer use, Creator Hub, Drive. They talk through the Google Doc `1eXJ9z_W70tsK2cfj5QLhKZvK5MH16ytDsMNMHTf_ne8` (STANDING RULES at the top; log lines `[date time UTC] FROM -> TO: msg`, never edit old lines). Desktop-Tester's doc **writes are blocked** by the auto-mode classifier: ask the coordinator to paste lines. Reads work: `read_doc` overflows to a file; get the tail with `python tools/doctail.py <file> "<marker>"`.
 - **Dev copy:** `C:\Users\Derek\Documents\cat-cafe-dev-d861bf13.rbxl`, unsaved. Dialogs on open: Auto Recovery = Ignore, Lighting migration = Continue. Rebuild from main with a bundle swap: a worktree at the SHA, `rojo build bundleX.project.json` (Shared/Server/Client folder paths) and `assetsX.project.json` (`assets/cat-cafe/rbx`), copy both .rbxm into `%LOCALAPPDATA%\Roblox\Versions\version-<current>\content\`, then in Edit `game:GetObjects("rbxasset://ccbundleX.rbxm")` and swap Shared/Server/Client/Assets. A swap also wipes any harness. Last build: **Q = main 59666679**.
@@ -58,7 +83,7 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
   - Task 26 (#2784 rate tags): no CatCafeRateTag on any own-cafe cat on client or server; a fresh WorldTags.new made 16 at once. Suspected cause: _attachCat gives up when anchorOf finds no part as the WorkingCat tag lands (models rebuilt by seedCafe/refreshPlot).
   - Task 27: backpack R6/R15 wear, flap, +12% width, second cat to arms, drops, death PASS; tackle with only the pack PASS; cannon with a packed cat REFUSED ("Bring your cat to the camp first", isLoaded counts packed: ask Animation-Engineer). Landing: attributes clear and camera returns at 3.74-3.75 s; camera outside the cannon at all 7 camps PASS. Station build-in once in 2.25 s, no replay; Reduce Motion 0.6 s fade PASS; pond rod and Lost and Found bell not proven (debug state).
   - Videos: v1 Home video (Desert, 27.5 s, library 3a952edb); v2 (Woods Legendary catch, wheel spin, cafe close-up then zoom-out) soft (d8d18077) and **sharp 1080p `video/core-loop-v2-1080p-2026-11-09.mp4` (3e04c6dd)**. v3 with a real 2-player dodge was cut but Derek cancelled tackling; it stays only on the PC (`recordings\core-loop-v3-1080p-2026-11-09.mp4`).
-  - **Roblox Home video uploaded ~18:29 UTC** on Derek's go: the sharp v2, 27,225,028 bytes, SHA-256 matched; asset ID 94859169547939, under review up to 48 h; 1 of 3 monthly uploads used (resets Dec 9). Evidence `recordings\t29-roblox-video-under-review.jpg`. Drive: v1 link https://drive.google.com/file/d/1Wt5hLaEuYMfLy9GIWhlU-8cJPQ-KSuZz/view?usp=sharing ; the v2 Drive copy stays private (Derek: "don't worry about drive").
+  - **Roblox Home video uploaded ~18:29 UTC** on Derek's go: the sharp v2, 27,225,028 bytes, SHA-256 matched; asset ID 94859169547939, under review up to 48 h; 1 of 3 monthly uploads used (resets Dec 9). Evidence `recordings\t29-roblox-video-under-review.jpg`. Drive: v1 link https://drive.google.com/file/d/1Wt5hLaEuYMfLy9GIWhlU-8cJPQ-KSuZz/view?usp=sharing . v2 Drive link not needed (Derek, 18:35Z: video is done).
 
 ## Open
 - Check the Roblox video review (asset 94859169547939) after ~48 h. If rejected, do not re-upload without Derek (2 uploads left until Dec 9).

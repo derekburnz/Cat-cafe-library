@@ -26,3 +26,9 @@ Pick set A only if the every-cat makeover is really live by 23:00. Otherwise set
 - Group shout (about 215 chars): "🎒 NEW: your Backpack shows your cat, the Glyph, Golem and Torch cats got new looks, and every area has station perks! Hop in tonight at 6 PM ET (11 PM UTC). Tap Notify Me: https://www.roblox.com/events/8839991594911400494"
 - Event card: title "NEW UPDATE! Backpack and new looks", subtitle "Tap Notify Me!", description: "Your Backpack now shows the cat you carry, head poking out the top. The Glyph, Golem and Torch cats got new looks, and every area has new station perks. Plus the Desert and the Ruins with 20 new cats. Hop in tonight at 6 PM ET (11 PM UTC)!"
 - Update announcement (54/60): "Backpack shows your cat + new looks and station perks!" It can go out at 23:00 or right away, since the content is already live.
+
+## FINAL v2 (16:30, Derek2: "20 cats is fine because 20 are getting added for the new area")
+The 20 are the new Desert and Ruins cats. The makeovers are 19 cats, so lines say "20 new cats" and keep makeovers without a number, so every line stays true.
+- Update announcement after the 23:00 publish (49 chars): Cat Makeovers are live! Plus 20 new cats to catch
+- Store line after 23:00: 🐱 NEW: cat makeovers, and 20 new cats in the Desert and Ruins!
+- Event card: "20" can stay if it reads as 20 new cats, for example "...cat makeovers, plus 20 new cats in the Desert and the Ruins". Not "20 cats get a makeover".

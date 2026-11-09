@@ -114,3 +114,6 @@ Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 
 - 15:04 Final makeover count: 16 tonight (PR #2772) + Glyph, Golem, Torch = 19. Event description "16 cats"; Update line "Cat Makeovers are live! 19 cats got a brand new look" after the publish confirms #2772.
 - 15:05 Stats update (stats-2026-11-09-1505.md, dashboard + funnels PNGs). Ads $12, 50.4k imp, 825 clicks, 1.6%; Mythical! 2.0%, 1 in 5,000+ Rainbow Mythical 1.9%. onboarding_v6 35 > catch 18 > Tier 2 6; first_hour_v2 2 min 21 > 5 min 11. Tablet 0 of 10 past first rescue. No Desert/Ruins data (no area field). Event 1 interested.
 - 15:42 Coordinator: Ads Manager has no drafts, Ad Credit 0. START-AT-23UTC.md rewritten: add credit, build, publish in one sitting.
+- 15:49 Derek2 starting campaign 2 now (not 23:00). Sent campaign-2-ads.zip, title 'Update test 2026-11-09'.
+- 18:19 Derek2 started campaign 2 "Update test 2026-11-09" ($10/day). Ad names in Ads Manager are phone file names; map by thumbnail:
+  IMG_5443 = 1 in 77,777 | IMG_5444 = 20 new cats | IMG_5445 = Secret Ruins cat (FIND IT!) | IMG_5446 = Backpack 2 cats | IMG_5447 = Cat makeover | IMG_5448 = Cafe money (+$67,420)

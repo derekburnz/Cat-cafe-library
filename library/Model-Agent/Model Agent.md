@@ -74,3 +74,15 @@ Out of date in those notes (do not follow):
 - "Assign derekburnz and enable auto-merge myself": here Review-Agent reviews and turns on auto-merge. Tools-Agent's thread is gone (11-09 04:07); uploads now follow its notes in the Tools-Agent folder, still only after Derek's OK, and model done signals go to Gameplay-Engineer.
 - Blender Python is `/home/user/.venv-bpy/bin/python` in this container; the old `<scratch>/bpyenv` path is gone.
 - The 11-03 state (#949, #950, nets #989, bigger cafes) is history; check issues before acting on it.
+
+## Desert and Ruins area sets contract (Gameplay-Engineer, 2026-11-09, #2651 part 2)
+- Names: CatCafe_Desert_Set, CatCafe_Ruins_Set; camp sets CatCafe_Camp_Desert, CatCafe_Camp_Ruins (camps.py).
+- Frame: pivot at area centre on the floor, -Z to the camp/town end (like Sewer/Woods). WorldBuilder turns by townTurn:
+  Desert centre (1400,-1400), gate north edge (turn 180); Ruins centre (1400,1400), gate south edge (turn 0).
+- floorY 0.1, setLift 0.4 if the set brings its own slab. Half sizes: Desert 75 x 280, Ruins 70 x 300.
+- Gate opening 24 wide (CampOpeningWidth), centred at set (0, -halfDepth). Camp outside the set, 30 deep, camp space
+  z -30..0 (+Z into area): pad (0,-13), camp cannon (0,-26.5), basket (-11,-13), Index Board (-16,-4) turned -20,
+  camp extra about (20,-3.5).
+- Manifest points_roblox [x, y-above-floor, z, zone] near/deep (Desert ~26/40, Ruins ~28/42); 5 rescue spots with a turn.
+- Ruins mist catch: nothing solid off the plateau from floorY-15 down to floorY-45; mist art there CanCollide/CanQuery off.
+- Design: tier6-7-areas.md sections 3-5 (no grass, 9-stud blockers, long rectangular paths).

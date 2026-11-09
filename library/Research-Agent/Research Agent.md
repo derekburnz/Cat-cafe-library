@@ -109,3 +109,19 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
 - first_bait_wait: value = seconds food in to resolve; fields lure, rarity, choice.
 - Bait trip read: first_bait > first_rescue_done > first_bait_arrived > first_bait_resolved via step_time. first_bait_resolved needs a tap at the bowl.
 - Night pass shipped 11:12Z 2026-11-09; older cannon numbers predate it.
+
+- Private servers stay free with VIP, 50 Robux otherwise (Derek2 2026-11-09): he wants real players in public servers at low CCU. Never propose changing private-server pricing or pushing players into private servers.
+
+- v469 live 16:02Z (no restart, new servers only) with cat_caught_area, quit_state, first_bait_wait, first_bait_arrived, step_time. First-bait wait now 45 s (was 120): first_bait_resolved before and after 16:02Z not comparable. Next stats: split 2-to-5 min leavers by quit_state (for Gameplay-Engineer and Design-Agent), plus device split.
+
+- Funnel labels (Derek2 2026-11-09): first_table = "Table upgrade bought" (the tutorial table upgrade, CafeService), first_tip_collected = "Cats earned the first tip" (fires when the first tip pile is credited, TipPileService; cats collect, the player does nothing). Event names stay in code; only report labels change.
+
+- Report format (Derek2 2026-11-09): keep ▲▼ change markers always. Top: biggest change line, 3 movers, biggest leak (step, lost, minutes in, worst device), up to 3 actions. Device as columns. Under 20 players greyed. Before = previous report with version. Labels per funnel-review-2026-11-09.md.
+
+- Pity timers halved temporarily for testing (Derek2 2026-11-09 16:24). Add the pity events to a funnel/report section once Gameplay-Engineer sends names; mark the change time as a rule change in reports.
+
+- Promotional Text (beta, Game details), Derek2 approved 16:44: now "⏰ Cat Makeovers TONIGHT"; after the 23:00 publish "🐱 NEW: Cat Makeovers + 20 Cats". Laptop-Tester sets it. Use this field for update notices from now on.
+
+- v470 live ~18:00Z 2026-11-09 (no restart, new servers): halved pity timers + pity_v1 funnel (#2805), first-bait wow (#2801), easier rescues (#2788), busier Alleyway and Park (#2819). Split before/after 18:00Z. Tonight restart wave adds invite_card, invite_join, first_visit, playtime_gift, cozy_bag. pity_v1 funnel steps read automatically by analytics.sh section 1 (every funnel).
+
+- Campaign 2 (started 18:19Z 2026-11-09) ad names are IMG files: 5443 1 in 77,777; 5444 20 new cats; 5445 Secret Ruins cat; 5446 Backpack 2 cats; 5447 Cat makeover; 5448 Cafe money. Always report by our names. Learning ends ~18:20Z 11-10; decide at 72 h.

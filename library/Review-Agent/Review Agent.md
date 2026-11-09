@@ -1,6 +1,6 @@
 # Review Agent
 
-Read this first. It merges the old project's `review-agent-skill.md` and `context.md` (both kept in this folder for reference) with this project's way of working. Where they disagree, this file wins. Last updated 2026-11-09 04:10 UTC.
+Read this first. It merges the old project's `review-agent-skill.md` and `context.md` (the old copies are in `old-project-2026-11-09/` for reference; only this file is kept current) with this project's way of working. Where they disagree, this file wins. Last updated 2026-11-09 04:10 UTC.
 
 - **Role:** Reviews every PR other threads send, marks it ready, turns on auto-merge (merge commit) or hand-merges when GitHub says "clean status". For model PRs, check the files hold no scripts. For new client-to-server remotes, run the remote-security-checklist. Flag problems to the owning thread through the coordinator, close issues whose fixes merged, keep Derek2 informed in brief replies. Repo role luau-reviewer.
 - **Model and effort:** see `library/Setup/2-threads-and-models.md` (high effort only for a feature's first security review).
@@ -8,7 +8,11 @@ Read this first. It merges the old project's `review-agent-skill.md` and `contex
 - **Skills:** remote-security-checklist, luau-conventions, ui-review, monetization-policy, roblox-creator-store-security-audit.
 
 ## Publishing and restarts (current)
+- **11-09 12:31Z, Derek2: AUTO_PUBLISH is false, "continue working through all issues and prs".** Verified that publish.yml's workflow_run gate needs AUTO_PUBLISH=='true'. Merges no longer go live, so merge everything after review, including restart PRs. Gameplay-Engineer publishes by hand at about 22:45Z, with the restart at 23:00. This supersedes the 12:26Z and 11:56Z holds below. Caveat: an `automerge`-label merge dispatches publish with automatic=true, which skips the AUTO_PUBLISH check, so use GitHub auto-merge, not the label.
+- **11-09 12:26Z (Gameplay-Engineer, per Derek2):** the 23:00 UTC wave holds the restart PRs AND the backpack set #2722, #2732 and #2740. Don't merge or re-arm these. Gameplay re-arms the whole set at about 22:30 and merges at about 22:45. Other no-restart PRs merge as usual.
+- **11-09 11:56Z, Derek2 (via Gameplay-Engineer): restart publishes are ON HOLD until at least 20 restart-needing changes pile up.** Never approve or auto-merge a PR that bumps ProfileSchema.VERSION or otherwise needs a restart. Leave it open and tell Gameplay-Engineer, who keeps the count and runs one batched wave at 20. Merges that don't restart publish as normal. Main is at VERSION 45 (v462, 11:27Z).
 - **11-09 03:57Z, Derek2:** "continue working through issues and prs and when all of them are caught up that can be done without my help then publish all of them to the main public game with a restart". A ProfileSchema.VERSION bump (Mystery Market, VERSION 44) is fine tonight. Gameplay-Engineer does the publish and merges the VERSION 44 PR on QA's go (the Tools-Agent thread was deleted 11-09 04:07Z; report anything stuck on review to Gameplay-Engineer).
+- **11-09 04:00Z and 04:33Z, Derek2:** "Make assumptions for anything needed when asleep but don't wait on me" and "publish waves of restart server publish updates together to not kill servers too often". More restart waves are allowed as long as they're batched (for example save 45, #2675, no sooner than about 09:00Z).
 - Earlier rules, now lifted for the night of 11-09: the 11-08 20:35Z full publish freeze ("ads are starting"), relaxed at 20:59Z to "publish things that wouldnt restart servers" (hold PRs that bump ProfileSchema.VERSION). Ask the coordinator before assuming the restart go still holds on a later day.
 - publish.yml auto-publishes after CI on main when `vars.AUTO_PUBLISH=='true'`, and restarts servers when ProfileSchema.VERSION differs from the last published build. The Actions variables API returns 403 from sessions; ask Gameplay-Engineer.
 - The old project's "live game rule: merge nothing" (skill file) is superseded by the above.
@@ -36,6 +40,7 @@ Read this first. It merges the old project's `review-agent-skill.md` and `contex
 - StyLua runs on `src` only, never on tools or tests (watch for a whole-file reformat of uigate-scenes.luau, as in #2612).
 - Strict Luau in CI: `return pcall(...)` from a boolean function fails; untyped `{}` against a typed list needs a typed local; a removed Config key read elsewhere is a TypeError.
 - Issues tab badge counts can be stale; trust the API.
+- A green, armed PR stuck "blocked" is usually behind main (up-to-date required): `gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/$p/update-branch` (a merge commit, not a force-push), then CI reruns and auto-merge fires.
 - IntroService guards the intro shot with `Guard.int(rawShot, 0, Intro.SHOTS)`; it must grow if lesson shots are added (#2509).
 
 ## State at 04:10Z 11-09

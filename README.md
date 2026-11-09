@@ -1,48 +1,75 @@
 # Catch a Cat Cafe: start here
 
-This repo (`derekburnz/Cat-cafe-library`) is the shared library and memory for every Claude project that works on **Catch a Cat Cafe**, a Roblox game led by Derek (GitHub `derekburnz`). The game itself is in `derekburnz/Cat-Cafe`, the source of truth for code, design docs, assets, reviews and playtests.
+This repo (`derekburnz/Cat-cafe-library`, branch `main`) is the shared library **and the memory** for every Claude project that works on **Catch a Cat Cafe**, a Roblox game led by Derek (GitHub `derekburnz`). The game itself is `derekburnz/Cat-Cafe`, the source of truth for code, design docs, assets, reviews and playtests. Updated 2026-11-09 by Sync-Agent.
 
-**For the person:** create a Claude Project, attach both repos (`derekburnz/Cat-Cafe` and `derekburnz/Cat-cafe-library`), and say: *"go through the readme of cat-cafe-library repo to start"*. The Project's coordinator does the rest below and asks you only what it can't work out.
+**For the person:** create a Claude Project, attach both repos (`derekburnz/Cat-Cafe` and `derekburnz/Cat-cafe-library`), and say: *"read the README of the cat-cafe-library repo and set everything up"*. The coordinator does every step below and asks you only what it can't work out.
 
-## For the coordinator: set up the Project (do these in order)
+## Layout
 
-1. **Read the setup.** In this repo: `library/Setup/1-coordinator-guide.md` (your job, day to day), `library/Setup/2-threads-and-models.md` (every thread, its model, what it owns, the brief that starts it), `library/Setup/3-working-rules.md` (rules every thread follows), `library/Setup/4-library-and-sync.md` (how files and memory are shared). Then `library/README.md` (routing table and folders).
-2. **Catch up on the game.** Read `library/Coordinator/handover-2026-11-05.md` (state at the last hand-off), `memory/MEMORY.md` (shared memory index) and, in the game repo, `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, `docs/design/cat-cafe/gdd.md` and the newest part of `docs/decisions.md`. Check open issues labelled `claim` and `needs-derek`, and open PRs.
-3. **Ask the person three things, in one message:**
-   - Whose project is this: **Derek's** or **the friend's**? (It sets the branch prefix: `claude/` for Derek, `friend/` for the friend, and who does uploads and store settings.)
-   - Their lane (for example UI and quests) and how they like replies written.
-   - Their plan size (Pro, Max or Ultra), which decides how many threads run at once.
-4. **Propose the project instructions.** Fill in `library/Setup/0-project-instructions.txt` with their answers and show it to them to paste into the Project's instructions. Don't wait on it to continue.
-5. **Set up memory.** Copy `library/Setup/memory-seed/MEMORY.md` into the Project's memory, filled in. Shared, long-lived facts go in this repo's `memory/` (see `4-library-and-sync.md`).
-6. **Propose threads, then start only what the person OKs.** Use the starter sets in `2-threads-and-models.md` (small plan: Coordinator plus one builder and Review-Agent). Start each thread with the brief there, on the model and effort in the table. Each thread's first read is its own file, `library/<Thread>/<Thread Name>.md`.
-7. **Report** in one short message: what is set up, which threads are running and on what, and what is waiting on the person (the `needs-derek` or friend-labelled issues).
+| Path | Holds |
+|---|---|
+| `README.md` | This file: setup steps, thread roster, standing rules, memory rules |
+| `library/<Thread>/` | One folder per thread, named exactly like the thread. Its context file is `library/<Thread>/<Thread Name>.md` (for example `library/UI-Engineer/UI Engineer.md`). Older copies from Derek's first project are in `library/<Thread>/old-project-2026-11-09/` for history only |
+| `library/Setup/` | `0-project-instructions.txt` (universal project instructions), `1-coordinator-guide.md`, `2-threads-and-models.md`, `3-working-rules.md`, `4-library-and-sync.md`, `memory-seed/`. Old setups are in `Setup/archive/` (read only, never run anything there) |
+| `library/Coordinator/` | The coordinator's context file `Coordinator.md`, handovers, `cloud-coordinator/` (Derek's CLI coordinator notes) and `old-project-uploads/` (attachments from Derek's first project) |
+| `library/README.md` | Routing table: which thread gets which ask, and what each folder holds |
+| `memory/` | The shared memory, one file per subject, indexed in `memory/MEMORY.md` |
 
-## New collaborator: step-by-step setup (follow in order)
+## Setup for the coordinator (do these in order)
 
-Anyone joining (or restarting) the project does exactly this. Nothing is skipped and no extra threads are made.
+1. **Read.** `library/Setup/1-coordinator-guide.md`, `2-threads-and-models.md`, `3-working-rules.md`, `4-library-and-sync.md`, then `library/Coordinator/Coordinator.md`, `memory/MEMORY.md` and `library/README.md`. In the game repo: `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, `docs/design/cat-cafe/gdd.md` and the newest part of `docs/decisions.md`. Check open issues labelled `claim` and `needs-derek`, and open PRs.
+2. **Ask the person, in one message:** whose project this is (Derek's, branch prefix `claude/`, or the friend's, prefix `friend/`), their lane, how they like replies, and their plan size (Pro, Max or Ultra).
+3. **Project instructions.** Fill in the blanks of `library/Setup/0-project-instructions.txt` from the answers and give it to the person to paste into the Project's instructions box. Carry on without waiting.
+4. **Fill the shared folder.** Copy each `library/<Thread>/` from `main` into `/mnt/project-files/<Thread>/`, one folder per thread, plus `README.md` at the top. `Setup/`, `Coordinator/` and `uploads/` from old projects stay in the repo only. Ask before deleting anything already in the shared folder.
+5. **Memory.** See the Memory section below.
+6. **Threads.** Propose the starter set for the person's plan (in `2-threads-and-models.md`) and start only the threads the person OKs, each with the brief in that file, named exactly as in the roster and set to the model and effort in the roster when started. Each thread first reads its own `<Thread Name>.md`, then `3-working-rules.md`.
+7. **Report** in one short message: what is set up, which threads run on which model, and what waits on the person.
 
-1. **Create the Claude Project.** Attach both repos: `derekburnz/Cat-Cafe` and `derekburnz/Cat-cafe-library`.
-2. **Paste the project instructions.** The coordinator fills in the bracketed blanks of the universal template `library/Setup/0-project-instructions.txt` (your name, GitHub login, lane, reply style, branch prefix `claude/` or `friend/`, who handles uploads) from your answers (step 3 above). Paste that text into the Project's instructions box. Every thread follows it.
-3. **Start exactly one thread per agent, named exactly after the agent** (`Gameplay-Engineer`, not "gameplay thread"). Start each from the brief in `library/Setup/2-threads-and-models.md` and set its model and effort **when you start it**:
+## Thread roster
 
-   | Model and effort | Threads |
-   |---|---|
-   | Opus 5.5 **high** | Gameplay-Engineer, UI-Engineer, Model-Agent |
-   | Opus 5.5 **medium** | Review-Agent, Design-Agent, VFX-Agent, Animation-Engineer |
-   | Sonnet 5.5 | Sync-Agent, QA-Planner, Sound-Agent, Monetization-Agent, Tools-Agent, Research-Agent |
+| Thread | Model and effort | Context file (read first) |
+|---|---|---|
+| Coordinator (the project chat) | Opus 5.5 medium | `library/Coordinator/Coordinator.md` |
+| Gameplay-Engineer | Opus 5.5 high | `library/Gameplay-Engineer/Gameplay Engineer.md` |
+| UI-Engineer | Opus 5.5 high | `library/UI-Engineer/UI Engineer.md` |
+| Model-Agent | Opus 5.5 high | `library/Model-Agent/Model Agent.md` |
+| Review-Agent | Opus 5.5 medium (high for a feature's first security review) | `library/Review-Agent/Review Agent.md` |
+| Design-Agent | Opus 5.5 medium | `library/Design-Agent/Design Agent.md` |
+| VFX-Agent | Opus 5.5 medium | `library/VFX-Agent/VFX Agent.md` |
+| Animation-Engineer | Opus 5.5 medium | `library/Animation-Engineer/Animation Engineer.md` |
+| Tutorial-Agent | Opus 5.5 medium (only when asked) | `library/Tutorial-Agent/Tutorial Agent.md` |
+| Sync-Agent | Sonnet 5.5 | `library/Sync-Agent/Sync Agent.md` |
+| QA-Planner | Sonnet 5.5 | `library/QA-Planner/QA Planner.md` |
+| Sound-Agent | Sonnet 5.5 | `library/Sound-Agent/Sound Agent.md` |
+| Monetization-Agent | Sonnet 5.5 | `library/Monetization-Agent/Monetization Agent.md` |
+| Tools-Agent | Sonnet 5.5 | `library/Tools-Agent/Tools Agent.md` |
+| Research-Agent | Sonnet 5.5 | `library/Research-Agent/Research Agent.md` |
+| Laptop-Tester | Sonnet 5.5 (only when asked; runs Studio on the person's PC) | `library/Laptop-Tester/Laptop Tester.md` |
+| Planning-Manager | Sonnet 5.5 (only when asked; library cleanup) | `library/Planning-Manager/Planning Manager.md` |
 
-   Other threads (Tutorial-Agent, Laptop-Tester, Planning-Manager) use the model in `2-threads-and-models.md` and are started only when the owner asks. Small plans start only the starter set listed there.
-4. **No other threads, ever, without the owner's OK.** Never start a thread "for a task". The coordinator sends the task to the thread that owns it. A new thread needs the owner to say so and a good reason.
-5. **One folder per agent in the Project's shared folder.** The shared folder (`/mnt/project-files`) has one folder per agent, named exactly like the thread, plus `README.md` at the top: `Animation-Engineer`, `Design-Agent`, `Friend`, `Gameplay-Engineer`, `Laptop-Tester`, `Model-Agent`, `Monetization-Agent`, `Planning-Manager`, `QA-Planner`, `Research-Agent`, `Review-Agent`, `Sound-Agent`, `Sync-Agent`, `Tools-Agent`, `Tutorial-Agent`, `UI-Engineer`, `VFX-Agent`. No other folders. Copy each folder's current contents from `library/<Agent>/` on `main` of this repo, because this repo is always the most current. Ask before deleting anything already there.
-6. **Each thread reads before its first task:** `library/Setup/3-working-rules.md` and its own `library/<Thread>/<Thread Name>.md`.
-7. **Report** to the owner in one short message: threads running, model and effort of each, what waits on them.
+This is the table Derek chose for the friend's project. Derek's first project ran Review-Agent on high and Tools-Agent and Sound-Agent on Opus medium (kept in `Setup/archive/derek-project-2026-11-09/2-threads-and-models.md`). If a thread's model is unclear, ask that thread or the person. A Sonnet thread that hits breakage it can't explain hands it to an Opus medium thread. Models change only when the person types `/model` or `/effort` in the thread, or through a fresh replacement thread.
 
-## Rules for everyone who writes here
-- **One branch, `main`.** Add, don't replace: `git pull --rebase`, add or update files, commit, `git push`. Never force-push, never push a snapshot, never make per-project branches.
-- **Write only in your own thread folder** (`library/<Thread>/`) and in `memory/` files you own. Don't delete during normal work; a cleanup agent, started by hand, removes what is no longer needed after the person OKs it.
-- **Sync on request only:** when another collaborator asks for info, when a hand-off issue needs it, or when the person asks. No schedules.
-- **Need something from the other project?** Open an issue here with the Upload request form (label `upload-request`) or comment on the game repo issue.
-- **No secrets, ever.** Keys and tokens stay in environment variables and repo secrets. Scan before each push and stop on a hit.
-- **Size:** the library is several hundred MB because of pictures and clips, and every thread with the repo attached clones it. Keep big renders and clips under 95 MB each, and let the cleanup agent trim old media.
+## Coordinator standing rules (from Derek)
 
-Older setup material (the collaborator package of 11-02/11-03, the old READMEs) is kept in `library/Setup/old-package-2026-11-03/` and `library/Research-Agent/collab-package/` for reference only.
+- **No new threads unless Derek says so,** and only with a good reason. One thread per agent, named exactly as in the roster. Send each task to the thread that owns it (`library/README.md`), never to a new thread.
+- **Issues first, then build.** Every ask becomes a detailed GitHub issue on `derekburnz/Cat-Cafe` (Task form, an area label, `claim` when taken, `needs-derek` when it waits on him), then the owning thread builds it. New asks go to the bottom of a thread's queue unless Derek says urgent.
+- **Publish all at once.** When everything doable is merged, QA checks first, then one publish to the live game with a server restart. The live-game freeze of 11-09 03:30 was lifted at 03:57. Tools-Agent owns publishing (`publish.yml`); when no Tools-Agent thread runs, Gameplay-Engineer does it. No other thread dispatches publish, restart or upload workflows.
+- **Make assumptions when Derek is asleep.** Go with the recommended option, write it down, and park only what truly needs him.
+- **Rescue Rally, Mystery Market and Mystery Gift** decisions are in their spec files in `docs/design/cat-cafe/` of the game repo.
+- **Review before merge.** Review-Agent reviews every PR; no thread signs off its own work. After review, GitHub auto-merge (merge commit).
+- **Call the collaborator only "friend".** Keys and tokens stay in environment variables and repo secrets, never in files, memory or chat.
+
+## Library and the shared folder
+
+- `/mnt/project-files/<Thread>/` in each Project mirrors `library/<Thread>/` here. Threads write deliverables there; Sync-Agent copies both ways (the newer file wins) and pushes to `main`.
+- **Never run `library_sync.sh`.** It force-pushed a snapshot over this repo on 11-09 and dropped 319 files. The only copies are `Setup/archive/derek-project-2026-11-09/library_sync.sh.DO-NOT-RUN` and `Research-Agent/collab-package/tools/`, kept as history.
+- One branch, `main`. Pull with rebase, add files, commit, plain `git push`. Never force-push, never push a snapshot, never make per-project branches. Before each sync, check that the last known head is still an ancestor of `origin/main`.
+- Write only in your own thread folder and in `memory/` files you own. Don't delete in normal work; Planning-Manager cleans up with the person's OK.
+- Scan for secrets before every push and stop on a hit. Keep files under 95 MB.
+- Need files from the other project? Open an Upload request issue here (label `upload-request`).
+
+## Memory
+
+Project memory is off in Derek's Claude settings, so **this repo is the memory**: `memory/MEMORY.md` (index plus standing rules), the files it links in `memory/`, and each thread's `<Thread Name>.md`. If a new Project has memory on, seed it from `library/Setup/memory-seed/MEMORY.md` and copy in the facts from `memory/MEMORY.md`. Either way, write lasting facts the turn you learn them: shared facts in `memory/`, thread facts in the thread's own `<Thread Name>.md`. Facts only, never secrets.
+
+Older setup material is in `library/Setup/archive/` and `library/Research-Agent/collab-package/`, for reference only.

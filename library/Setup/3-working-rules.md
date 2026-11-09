@@ -1,9 +1,6 @@
-# Working rules for every thread (Derek's project)
+# Working rules for every thread
 
-**FREEZE (Derek 2026-11-09): the game is live. No pull requests, merges or publishes on derekburnz/Cat-Cafe until Derek lifts the freeze. The library sync never force-pushes.**
-
-
-The studio rules in `CLAUDE.md` come first; they load in every thread. These are the habits on top that Derek's project settled on. The friend's project shares the repo; call the collaborator only "friend".
+The studio rules in `CLAUDE.md` come first; they load in every thread. These are the habits on top that both projects settled on (updated 2026-11-05 for one shared library on `main`).
 
 ## Working with the person
 
@@ -17,40 +14,41 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 
 - **Names.** Threads are named `Category-Agent` or `Category-Engineer`, and each thread's library folder has exactly the same name.
 - **No new threads without asking.** The coordinator asks the person before starting a thread, unless the person says to create one, and routes work to the thread that owns it (Derek's rule, 2026-11-01).
-- **Resolve finished threads.** When a long-running thread's context gets large, resolve it and start a fresh one with the same name.
+- **Fresh context.** When your task is done or your context is large, update `library/<Thread>/<Thread Name>.md` (open work, decisions, tools and processes, gotchas, hand-offs), push it, then reset or restart from it.
+- **Models.** Use the model and effort for your thread in `2-threads-and-models.md`. Default Opus 5.5 medium.
 - **Explain Roblox concepts** the first time they come up (CLAUDE.md rule 14).
 
 ## Code and pull requests
 
-- **One feature per branch and pull request,** with a test plan in the description. Branch names start with `claude/`.
+- **One feature per branch and pull request,** with a test plan in the description. Branch names start with `friend/` in the friend's project and `claude/` in Derek's.
 - **Check the claim board first.** Before a feature, list open `claim` issues on `derekburnz/Cat-Cafe`. If one from the other project names your files or feature, leave them alone and comment on the issue.
 - **Open a claim** with the Claim work form for work that needs more than one pull request or touches shared files: `src/shared/Config.luau`, `src/shared/Remotes.luau`, `Services/DataService.luau` and the GDD. Close the claim when its last pull request merges. A one-PR change inside your own folders needs no claim.
 - **Start from the latest main** and merge main in again before the final checks. Both projects merge many pull requests a day.
-- **The gate.** Run `games/cat-cafe/check.sh` where you can (rojo sourcemap, luau-lsp, selene and stylua). CI runs it on every pull request. Getting the tools working in a cloud thread is covered in `Derek/memory/cloud-session-tooling-limits.md`.
+- **The gate.** Run `games/cat-cafe/check.sh` where you can (rojo sourcemap, luau-lsp, selene and stylua). CI runs it on every pull request. In a cloud thread: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`; StyLua 2.1.0 via `npm i @johnnymorganz/stylua-bin@2.1.0`, only on `src`. CI's luau-lsp is stricter than cloudcheck. More in `memory/cloud-session-tooling-limits.md`.
 - **Review.** Review-Agent checks every build, and QA-Planner plans the playtest. No thread signs off its own work.
 - **Merge.** After the review findings are addressed, turn on GitHub auto-merge with a merge commit. Use the `automerge` label only when GitHub refuses, and report the merge to the person.
 - **Save version bumps.** A pull request that raises `ProfileSchema.VERSION` says so in its first line, so Derek's publish restarts the servers. Bumps collide easily, so claim `DataService.luau` first.
-- **Publishing** runs from GitHub Actions after merges (skill `merge-and-publish`, Tools-Agent). Frozen right now.
+- **Publishing.** Derek publishes all at once (2026-11-09): when everything doable is merged, QA checks, then one publish with a server restart. Only merge what is ready to ship. Don't dispatch `publish.yml`, `restart-servers.yml` or upload workflows unless the coordinator asks (Tools-Agent runs them).
 - **Studio** runs on your own PC with a local place built by Rojo (see `3-threads-and-roles.md`). Never edit a Rojo-managed script inside Studio.
 
 ## Files
 
-- **Deliverables are files** in `/mnt/project-files/<Thread-Name>/`: write-ups, sheets, previews and clips. Update the file rather than making a new one.
-- **Artifacts are allowed, never on their own** (Derek, 2026-11-02). An artifact or Claude Doc can present the work. Its content, or an export of it, also goes in your folder as a file, because only the library syncs to the other project. When you update the artifact, update the file too.
+- **Deliverables are files** in `library/<Thread-Name>/` of `derekburnz/Cat-cafe-library`: write-ups, sheets, previews and clips. Update the file rather than making a new one. How to push: `4-library-and-sync.md`.
+- **Artifacts are allowed, never on their own** (Derek, 2026-11-02). An artifact or Claude Doc can present the work. Its content, or an export of it, also goes in your library folder as a file. When you update the artifact, update the file too.
 - **Attachments.** Keep only the ones you are using and move the rest into your folder.
 - **No copies of repo files.** Link to the repo instead.
-- **`/mnt/project-files/Friend/` is read only.** It holds the friend's library and is replaced by each sync.
+- **Write only in your own library folder.** Read the others freely. Don't delete in normal work; the cleanup agent does that with the person's OK.
 - **Upload requests.** If you need newer files from Derek's project than the copy you have:
   1. Open an issue on `derekburnz/Cat-cafe-library` with the Upload request form: whose files, which folders and a link to your claim.
   2. Work on something else until it closes.
-  3. Your Sync-Agent's next run brings the files in.
-- **Big files.** Files over 95 MB are left out of the sync. Keep big renders and clips smaller than that.
+  3. The owner pushes the files to `main` and closes it.
+- **Big files.** GitHub refuses files over 100 MB; keep renders and clips under 95 MB.
 
 ## Memory
 
 - **Save as you learn.** Save lasting facts to project memory in the turn you learn them: one file per subject with frontmatter, plus a line in `MEMORY.md`.
 - **Skip what the repo already records,** such as code structure or merged changes.
-- **Write for Derek too.** Memory is copied to the library repo, so write it so the friend can read it. Never save secrets.
+- **Write for both projects.** Shared memory lives in the library's `memory/`, so write it so either project can read it. Never save secrets.
 
 ## Safety and content
 
@@ -77,7 +75,7 @@ These are the short form of `CLAUDE.md` and `docs/plan.md` section 9. Every thre
 
 ## Derek's game rules
 
-Derek set these while building the game. They hold for both projects. The history behind each one is in `Derek/memory/` (start at `MEMORY.md`); if a rule there is newer than this list, the newer one wins.
+Derek set these while building the game. They hold for both projects. The history behind each one is in the library's `memory/` (start at `MEMORY.md`); if a rule there is newer than this list, the newer one wins.
 
 **Design and money**
 - The same rarity odds apply everywhere. Rare cats come from bait food and how long the bowl waits, and areas further out pay more.
@@ -91,7 +89,7 @@ Derek set these while building the game. They hold for both projects. The histor
 - Cats use the W mouth by default.
 - Renders and sheets show scale with cats and never use placeholder Roblox characters. Store thumbnails are the one exception: they show a real Roblox avatar as it appears in game, like front-page games do.
 
-**UI** (full list in `Derek/memory/cat-cafe-ui-rules.md`)
+**UI** (full list in `memory/cat-cafe-ui-rules.md`)
 - Menus are brief, calm and easy to read. Extra detail sits behind a click or a Details button.
 - Only a window's X closes it.
 - HUD counters, the clock and status lines are outlined text with no box. Only things you press look like buttons.

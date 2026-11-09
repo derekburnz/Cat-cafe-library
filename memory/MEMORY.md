@@ -2,7 +2,9 @@
 
 Source: Derek's plan doc (Google Doc 17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y). Companion: Game Ideas.docx (the friend).
 
-## GAME FREEZE (Derek 11-09 03:30, msg cmsg_013qN89qm42ki2LesckytTSM6yWrmBg3qdEbvJGhsbbDzx)
+## FREEZE LIFTED (Derek 11-09 03:57): publish all at once with a restart once everything doable is merged, QA first. Make assumptions while he sleeps. Never run library_sync.sh (it force-pushed over this repo 11-09). Start at the repo README.
+
+## GAME FREEZE, now lifted (Derek 11-09 03:30, msg cmsg_013qN89qm42ki2LesckytTSM6yWrmBg3qdEbvJGhsbbDzx)
 Game is LIVE: NO PRs, merges or publishes to derekburnz/Cat-Cafe until Derek lifts it. All 13 threads told to write/update a skill .md in library/<Thread>/ on the library repo; Derek then deletes the old threads. Reset steps 11-08 done (all context.md saved, full library sync 22:05).
 
 ## AT USAGE RESET (Derek 11-04 14:59, msg cmsg_013qN89qm42ki2LesckytTSMHDj8YfVuw6JSpa3UTHWEeC) DO FIRST

@@ -43,7 +43,9 @@ When an ask spans threads, send it to the first step of the pipeline (design, th
 | `Research-Agent/` | Research write-ups, such as `claude-mods-2026-11-01.md`, and `collab-package/` (the setup package for the friend's project, with the sync script) |
 | `Friend/` | The friend's project, imported by each sync once that project pushes: `Friend/library/<Thread>/` and `Friend/memory/`. Read only, since each sync replaces it. |
 | `Planning-Manager/` | Offline copy of the retired Three Game Sketches page (game 2 ideas) |
-| `uploads/hearth/` | Derek's uploads by id. Leave them in place, since threads read them by path. `6ece5e83-...` is the plan doc. |
+| `Coordinator/` | The coordinator's context file, handovers, `cloud-coordinator/` notes and `old-project-uploads/` (Derek's first project's uploads by id; `6ece5e83-...` is the plan doc) |
+| `Setup/` | How to set up a Project; old setups in `Setup/archive/` |
+| `<Thread>/old-project-2026-11-09/` | Superseded skill and context files from Derek's first project, merged into each `<Thread Name>.md` |
 
 Gameplay-Engineer and Review-Agent work only in the repo, so they have no folder.
 
@@ -51,7 +53,7 @@ Gameplay-Engineer and Review-Agent work only in the repo, so they have no folder
 
 - Artifacts and Claude Docs are allowed again (Derek, 2026-11-02 19:05), but never on their own: every important page, plan or preview is also a file (`.md`, `.html`, `.png`, `.mp4`) in your own thread folder, because only this library syncs to the private repo for the friend's project. Update the file when you update the artifact.
 - Each thread keeps its files in a folder named exactly like the thread. A new thread gets a folder only once it has files.
-- Nothing loose at the root except this README.
+- Nothing loose at the root except this README. Each thread's context file is `<Thread>/<Thread Name>.md`.
 - Don't copy repo files here. Link to the repo instead.
 - The owning thread deletes or replaces its files when they go stale.
 - Everything here except `_to-delete/` and `Friend/`, plus project memory, is copied once a day to the private repo `derekburnz/Cat-cafe-library` for the friend's project. No secrets in any file.

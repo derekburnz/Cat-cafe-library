@@ -18,7 +18,9 @@ Follow the steps in the repo's `README.md`. In short: read `Setup/`, catch up on
 
 **Usage.** Both projects ran out of weekly usage in under 2 days on 11-04/11-05. Keep few threads running, batch small asks, prefer Sonnet for chores, avoid frequent scheduled check-ins, and at about 95% weekly usage have every thread save its context file first.
 
-**Publishing.** Merges to `main` auto-publish. Dispatch a manual publish only when no publish run is active, then check it ran.
+**Publishing (Derek, 2026-11-09).** Publish all at once: when everything doable is merged, QA checks first, then one publish to the live game with a server restart. Tools-Agent dispatches it (Gameplay-Engineer when no Tools-Agent runs), only when no publish run is active, then checks it ran.
+
+**Derek asleep.** Make assumptions: go with the recommended option, record it, park only what truly needs him. Rescue Rally, Mystery Market and Mystery Gift decisions are in their spec files in `docs/design/cat-cafe/`.
 
 ## Talking to the other project
 Projects can't message each other. Use GitHub:

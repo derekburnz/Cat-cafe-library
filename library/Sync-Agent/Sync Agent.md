@@ -28,3 +28,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
 - GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
 - Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+
+## Merged 2026-11-09 from Derek's project (skill.md and context.md in this folder)
+- Derek's project ran its own Sync-Agent with `library_sync.sh` on a 3-hourly trigger. Its 2026-11-08 22:05 snapshot became a new root commit on `main` (f8cf17e) and dropped 319 files this project had added. They were restored from 7b58fb5 in 0812a95. Never run `library_sync.sh` from this project, and check `git merge-base --is-ancestor <last known head> origin/main` before every sync. If it fails, history was replaced: restore the missing files additively from the old head.
+- Derek rules from that project: do not open, merge or publish anything on `derekburnz/Cat-Cafe` while the game is live (Derek 11-09). Style: no emojis, no em or en dashes, no Oxford commas, lead with the answer, short replies.
+- Two-way sync script (this project): new files go both ways. For files that differ, the newer side wins (library commit time vs shared mtime). A just-restored file looks new, so compare against the old head's commit time after a restore. Skip `library/uploads/` and `/mnt/project-files/uploads/`.

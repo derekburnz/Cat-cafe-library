@@ -30,8 +30,9 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. Th
   - #2387 floating doors with the old model left showing (#2386). DoorController now poses leaves part by part with BulkMoveTo and re-hides late parts of the old door.
   - #2451 intro carry shot: staged copies always count as near in Tackle.luau (#2445).
   - #2471 tackle lesson: NetPin pins a `StagedStray`, and a staged copy smacks its net from `SmackAt` (Refs #2469; the stage side is Gameplay's #2470).
+- **Open 11-09:** #2698 cannon landing lock cut to 0.25 s, camera handed back at release (Closes #2690). #2722 worn backpack (Closes #2719): `HeldCat.wearPack`/`openPack`, the packed cat at 0.7 scale with its head over the rim, put on in `CatService.wearBackpack` at spawn and on purchase. Flap opens 90 degrees, not 125 (125 hits the head). Also merged 11-09: #2674 stuck poses (#2651).
 - **Closed:** #2250 (blue blur near cafes) as not reproducible. Reopen it with a screenshot, the cafe and the Low performance result.
-- **Waiting on Derek2 in Studio:** door check (walk away and back, toggle day and night); intro carry shot arms; tackle lesson shot 4 swing and pin once #2470 is in.
+- **Waiting on Derek2 in Studio:** backpack on R6/R15 and in cannon flight; cannon landing feel; stuck poses; door check (walk away and back, toggle day and night); intro carry shot arms; tackle lesson shot 4 swing and pin once #2470 is in.
 - **Paused:** #977 / #982 store video and trailer, until outstanding PRs and issues are done. It needs real footage from Derek's PC. The storyboard is in `trailer/` and the track is in Sound-Agent/trailer.
 - **Old-project leftovers, check before taking:** #1021 (drift guard spec tying Presets cannon and net beats to Config), #968 (UI turns Portrait.play on in CatPortrait), #951 (live check of one catch), #1174 (longer flight, needs Gameplay's Config) and #1080 (net on cafe warp, Gameplay's server fix).
 

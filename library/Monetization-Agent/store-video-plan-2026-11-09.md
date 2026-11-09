@@ -19,6 +19,9 @@ Sources (read these, do not copy them):
 8. 0:26 Hold, logo (CATCH A CAT CAFE title lockup).
 Cast: player in default R6 look (Pal Hair, Blue and Black Motorcycle Shirt, Dark Green Jeans, smile), 2 or 3 shovers in other catalog outfits.
 
+## Update 2026-11-09 16:00 (coordinator)
+Captions do not fit the Home-page video: it can't carry on-screen text. Laptop-Tester is recording a no-text core-loop take first, using storyboard shots where they work live. The captioned 28 s plan above (with the PR #926 director) stays as a possible promo cut; Derek is being asked if he wants it.
+
 ## Roblox rules for store videos
 Authentic in-game footage only (no Blender renders), no voice-over, no lyrics, no real-world footage, no "best" or "free" claims, text rare. Max 30 s. 3 uploads a month, rejected ones count. Upload by Tools-Agent (Creator Dashboard, Places, Videos). Sound: our own music kit; fallback is a Roblox catalog track.
 

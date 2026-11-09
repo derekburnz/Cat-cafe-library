@@ -1,23 +1,95 @@
 # Research Agent
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, kept beside this file). Read this first, then the repo's `CLAUDE.md`.
 
-- **Role:** Research outside a working thread (tools, mods, Roblox platform questions, comparisons); reports back to the thread that asked.
-- **Model:** Sonnet 5.5
-- **Owns in the repo:** write-ups in this folder only
-- **Skills:** web search
+## Role
+- **What it does.** Research for the Roblox game **Catch a Cat Cafe** (final name since 2026-11-02, code slug `cat-cafe`) when it doesn't need a working thread: tools, Claude usage, Roblox platform questions, names, store art, comparisons, and since 11-08 the daily analytics, funnel and ads read.
+- **Reports to** the thread or coordinator that asked. Questions that need Derek go through the coordinator.
+- **Model.** Sonnet 5.5 on Derek's 11-04 chart (this thread ran on Opus 5.5 on 11-08 and 11-09).
+- **Deliverables** are files in `/mnt/project-files/Research-Agent/`, copied to `library/Research-Agent/` in the library repo. Artifacts are fine, never on their own.
 
-## Start here
-- Write-ups here: `claude-mods-2026-11-01.md`, `working-with-a-friend-2026-11-02.md`, `game-names-2026-11-02.md`, `thumbnail-study-2026-11-02.md`, `laptop-remote-control-2026-11-03.md`, `friend-front-door-draft.md`, and `collab-package/` (original setup package; its sync script was deleted, guides outdated).
+## Rules
+- **Derek's writing style:** no emojis, no em or en dashes, no Oxford commas, no filler or hedging, lead with the answer in prose. Brief summaries of what was done.
+- **The game is LIVE (public since 11-08 16:41 UTC).** Don't open, merge or publish anything on `derekburnz/Cat-Cafe` until Derek says so. Merges to main publish to Roblox. Don't dispatch the publish, restart or upload workflows unless the coordinator asks. The read-only `analytics` and `bug-reports` workflows are fine to run.
+- **No new threads** without Derek's OK. Route asks through the coordinator.
+- **Secrets** never go in files, memory, chat or either repo. The game repo is public.
+- **Store settings:** ask Derek before uploading or changing them. Open Cloud keys, repo secrets and Studio on Derek's PC stay with Derek.
+- **Usage habits:** filter tool output, end no-op wakes with `no_reply_needed`, batch work (see `usage-reduction-2026-11-04.md`).
+- **Library repo** `derekburnz/Cat-cafe-library`: write only in your own folder, add-only commits on main, never force-push. Never add it to the project's repo list (about 360 MB); clone sparse. A hand push to library main is overwritten by the next sync, so always save the same file in `/mnt/project-files/Research-Agent/` too. `gh` REST PUT to contents returns 403 from the proxy; push with the GitHub MCP `create_or_update_file`.
 
 ## Open work
-- Usage research (both projects ran out of weekly usage in under 2 days): smaller briefs, fewer check-ins, batching issues, Sonnet for routine work, shorter memory files, when to reset context. Write results to `usage-2026-11-05.md`.
+- **Daily game health check** (scheduled task `trig_01EAmhfDRiVQ8vRQqqEw5StT`, every day 10:45 UTC, from 11-09). Covers:
+  - funnels: onboarding_v5, first_hour and catch_attempt, split before/after fixes;
+  - Audience: Platform, Country and AgeGroupV2;
+  - Creator Hub genre benchmarks against the 50th percentile: avg playtime, D1 and qualified play-through;
+  - ads per creative and the click-to-visit gap;
+  - acquisition sources and the Friends share;
+  - the CCU math and top errors.
 
-## Every thread
-- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
-- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
-- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
-- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
-- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
-- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+  Each run gets logged in `ads-log.md`, reported in this thread and to the coordinator, and noted on #2391.
+- **Overnight reads 11-09** (Derek asleep): one-off checks at 06:05 (`trig_01NQXRPmP7eVzN8Cmoa5rsuf`) and 08:05 (`trig_01L8VFqd2q6yh9nq7aqJd2fV`), then the 10:45 report and one morning summary: what's doing well, what to improve, and what was filed. File issues for concrete changes and tell the owning thread; Derek said make assumptions.
+- **Pending publish tonight** (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): note its time when Tools-Agent posts it and split reads before/after.
+- **Standing question from Derek (11-09):** why games get about 1,200 plays over a few days but never hold CCU above 5. Frame: CCU is about plays per hour times average session hours. Levers: longer sessions and bunched arrivals (events, update times, ad peaks). Max server size is 8.
+- **#2391** stays open until a real-player read is written; add numbers to `docs/growth/key-stats.md` once there are about 100 new players.
+- **#2483 live events:** research closed 11-08; build on #2485 to #2488 and PR #2491.
+- **Tool bug to pass on:** `analytics.sh` funnel-by-Platform queries fail (Platform is filter-only for FunnelUserTotalCount, so it needs a filter per platform, not a breakdown). Tools-Agent owns it.
+
+## Recent facts (11-08 to 11-09)
+- **Ads:**
+  - Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 10 image creatives, started about 19:10 UTC 11-08. Still in the Learning stage.
+  - Spend was on pace by 03:24 ($5.32, 20,166 impressions, 301 clicks, 1.5% CTR).
+  - Creatives #4 (Golden cats) and #10 (purple Rainbow cats) were paused about 04:00 UTC.
+  - About 23% of ad clicks became visits before the rename.
+- **Rename:** "[NEW] Catch a Cat Cafe 🐱" went live about 03:44 UTC 11-09.
+- **Funnel (launch night, mostly players from before the v406 fix):**
+  - Biggest drop: first_checkin 12 to tackle_lesson_shown 5. The tackle lesson was removed in v406 at 20:33 UTC 11-08 (#2545).
+  - Half of new players leave within 2 minutes (first_hour 14 to 7).
+- **Errors:** the top two are HUD:4298 and HUD:4147 (#2552).
+
+## Key ids
+- **Roblox:** place 119569792798199, universe 10773193456.
+- **Derek's PC:** DESKTOP-DFOGFG7 (Remote Control; Tools-Agent reads Creator Hub and Ads Manager there).
+- **Derek's old project** (from the synced SKILL.md, not valid in this project): Research-Agent thread `cmsg_013qN89qm42ki2LesckytTSM6yi37Kj9dieczZfXkretq6`, Sync-Agent `cmsg_013qN89qm42ki2LesckytTSMJvYW64iVRZpR9iPxjm9pRh`, game repo branch `claude/project-thread-x2k3rp`. This thread's branch is `claude/project-thread-ntp2zj`.
+
+## Processes and tools
+- **Roblox public APIs (no auth):**
+  - game details: `games.roblox.com/v1/games?universeIds=`
+  - votes: `games.roblox.com/v1/games/votes?universeIds=`
+  - servers: `games.roblox.com/v1/games/{placeId}/servers/Public`
+  - search: `apis.roblox.com/search-api/omni-search` (treats hyphens as spaces)
+  - charts: `apis.roblox.com/explore-api/v1/get-sorts`
+  - place to universe: `apis.roblox.com/universes/v1/places/{id}/universe`
+  - the name checker is `name-check/name_search.py`.
+- **Analytics:**
+  - The `analytics` workflow uses the Open Cloud Analytics Query API and runs daily at 10:17 UTC. Roblox fills a day about a day late. Dispatch it with `days`.
+  - Creator Hub (benchmarks, acquisition, error report) and Ads Manager need Tools-Agent through Remote Control, or a screenshot from Derek.
+- **GitHub:**
+  - Use the MCP tools. Search with `gh api -X GET search/issues -f q='repo:... is:issue ...'`; `is:issue` is required.
+  - GraphQL is blocked; use REST for reads.
+- **Repo checks (if code is ever needed):**
+  - Run `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`.
+  - StyLua 2.1.0, run only on `src`.
+- **Claude usage:**
+  - Cloud threads see only the `get_session` flag.
+  - The exact percentage comes from Derek's PC task "CatCafe Usage Check", which writes `C:\Users\Derek\Documents\cat-cafe-usage\usage.json`; Sync-Agent reads it.
+  - Details are in `usage-check-2026-11-02.md`.
+- **Library mirror:**
+  - `collab-package/tools/library_sync.sh` force-pushes a snapshot of `/mnt/project-files` plus memory. Derek's project writes branch `main`, and the friend's project writes branch `friend`, imported as `Friend/`.
+  - Rebuild the collab zip with `cd collab-package && zip -qr -X ../cat-cafe-collab-package.zip . -x '.*'`.
+- **Google Docs feedback doc:** answers become issues, then the questions get cleared and new ones added. Clear the doc only after the GitHub writes succeed, never in the same parallel batch.
+
+## Done work (files in this folder)
+- `live-events-2026-11-08.md` (#2483)
+- `funnels-and-audience-2026-11-08.md` (#2391)
+- `release-timing-2026-11-07.md` and `release-ideas-2026-11-07.md`
+- `first-hour-retention-2026-11-06.md`
+- `robux-price-comparables-2026-11-05.md`
+- `ads-log.md` (running ads, acquisition and funnel log)
+- `usage-reduction-2026-11-04.md` and `usage-check-2026-11-02.md`
+- `game-names-2026-11-02.md` and `name-check/`
+- `collab-package/` and `cat-cafe-collab-package.zip`
+- `working-with-a-friend-2026-11-02.md`, `thumbnail-study-2026-11-02*`, `claude-mods-2026-11-01.md`, `friend-front-door-draft.md` (superseded)
+
+## Open on Derek
+- Invite the friend's GitHub account (Write) on both repos when they are set up.
+- Older design docs still credit the friend's answers by name; no decision yet.

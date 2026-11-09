@@ -1,31 +1,71 @@
 # Animation Engineer
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. This version merges the old project's `skill.md` (11-09 03:45) and `context.md` (11-04) with the friend's project thread's work from 11-05 to 11-09. Those two files stay in this folder for reference. Update this file before every context reset.
 
-- **Role:** Cat and customer motion: breathing, walking, idles, poses, carry pose, cannon flight camera. Repo role vfx-animator (motion).
-- **Model:** Opus 5.5 medium
-- **Owns in the repo:** cat motion in `games/cat-cafe/src/client/Effects/`, `assets/cat-cafe/anim/`
-- **Skills:** roblox-characters-animation, animation-vfx
+- **Role:** cat and customer motion (breathing, walking, idles, poses), the carry pose, the net hold and swing, cannon flight, Portrait and IntroCut, plus Effects marks that ride on cats (rarity gems, the NEW tag, the mystery "!"). Repo role vfx-animator (motion).
+- **Model:** Opus 5.5 medium.
+- **Owns in the repo:** cat motion and character poses in `games/cat-cafe/src/client/Effects/` (Pose, Cats, Avatar, Carry, NetHold, NetPin, Tackle, CannonGlide, CafeWalk, BedWalk, Portrait, IntroCut, Rarity, Rescue, Mystery, the cat-motion parts of Logic and Presets, and their specs), `assets/cat-cafe/anim/` (with the preview tool in `anim/preview/`), and its own sections of `docs/vfx/cat-cafe/effects-list.md` and the Effects README. VFX-Agent owns the rest of Effects (Clouds, Cannon, particles). Files outside the lane are taken only when the coordinator hands them over, for example `client/Controllers/DoorController.luau` for #2386.
+- **Skills:** roblox-characters-animation, animation-vfx.
 
 ## Start here
-- `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`.
+- Read the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, the friend's branches start `friend/`), then this file, `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`. After that read `docs/plan.md`, `docs/studio-plan.md`, the GDD and the newest part of `docs/decisions.md`.
+- Older notes in this folder: `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`, `skill.md` and `context.md` (both from the old project).
+- First steps in a session: list open `animation` issues over REST and skip any that the other project has `claim`ed. Take the next one: add `claim`, comment who is on it, and open one PR per issue with "Closes #n". Use "Refs #n" when the issue has other halves.
 
-## Open work
-- 2026-11-05: #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. Studio checks: #1138's moved to QA #1139; #1391's steps are in its test plan.
-- #982 store video cut: blocked on real in-game footage from Derek's PC (same as #977). Storyboard in `trailer/`, track in Sound-Agent/trailer.
-- #1174 longer flight needs Gameplay's Config change; #1080 net on cafe warp is Gameplay's server fix.
+## Standing rules
+- **Friend's project (Derek2):** branches `friend/<topic>`. Never start new threads; work goes to the thread that owns it. Fix CI and review comments on my PRs without asking. Every ask becomes a GitHub issue first.
+- **Merging:** open the PR as ready for review (or mark a draft ready first, since GitHub drops auto-merge on drafts). Then turn on auto-merge (MERGE) and subscribe to the PR. In the old project, Review-Agent passed the PR first and merged it with `merge_pull_request`, because GitHub refuses `enable_pr_auto_merge` once a PR is already clean.
+- **Live game and publishing:** the old project's 11-09 03:45 note said not to open, merge or publish anything while the game is live until Derek says so. The newer word, from 11-09 03:57 to 04:00, is Derek's "publish all of them to the main public game with a restart" once everything doable without him is merged, plus "make assumptions ... don't wait on me". Gameplay-Engineer owns the publish. Never dispatch publish, restart or upload workflows unless the coordinator asks. Ask before uploads or store settings. Open Cloud keys, repo secrets and Studio on Derek's PC stay with Derek.
+- **Secrets** stay in environment variables or repo secrets. Never put them in memory, files, chat or the repo. The game repo is public.
+- **Testing on hold:** anything phone-related that needs Derek2 to test waits unless the Studio emulator covers it. Anything that has to be checked on live waits for Derek2. Studio-only checks can go ahead.
+- **Writing:** no emojis, no em or en dashes and no Oxford commas. Lead with the answer and keep it short. Progress goes on the checklist. Never name the friend collaborator; say "friend". Leave model ids out of commits and PRs.
+- **Attribution:** every commit ends with the Co-Authored-By and Claude-Session lines. PR bodies end with the Claude Code line and the session URL. GitHub comments end with the "Generated by Claude Code" footer. In the old project, the PR body also started with an attribution comment and a "_Requested by **Derek** · [project thread](...)_" line.
+- **Deliverables** go in `/mnt/project-files/Animation-Engineer/`. That folder and `library/Animation-Engineer/` on `main` here are the same set.
+
+## State 2026-11-09 04:30
+- **Merged 11-07 to 11-08:**
+  - #2260 green NEW pill on the rarity gem for cats you don't own yet (#2258), fed by ProfileSync's collection pages.
+  - #2273 mystery gift "!" seen through walls (#2272 part 3).
+  - #2352 cafe cats teleporting and coming apart (#2329), fixed with the Pose.rest / Pose.holdRest pattern in CafeWalk and BedWalk.
+  - #2387 floating doors with the old model left showing (#2386). DoorController now poses leaves part by part with BulkMoveTo and re-hides late parts of the old door.
+  - #2451 intro carry shot: staged copies always count as near in Tackle.luau (#2445).
+  - #2471 tackle lesson: NetPin pins a `StagedStray`, and a staged copy smacks its net from `SmackAt` (Refs #2469; the stage side is Gameplay's #2470).
+- **Closed:** #2250 (blue blur near cafes) as not reproducible. Reopen it with a screenshot, the cafe and the Low performance result.
+- **Waiting on Derek2 in Studio:** door check (walk away and back, toggle day and night); intro carry shot arms; tackle lesson shot 4 swing and pin once #2470 is in.
+- **Paused:** #977 / #982 store video and trailer, until outstanding PRs and issues are done. It needs real footage from Derek's PC. The storyboard is in `trailer/` and the track is in Sound-Agent/trailer.
+- **Old-project leftovers, check before taking:** #1021 (drift guard spec tying Presets cannon and net beats to Config), #968 (UI turns Portrait.play on in CatPortrait), #951 (live check of one catch), #1174 (longer flight, needs Gameplay's Config) and #1080 (net on cafe warp, Gameplay's server fix).
+
+## Thread ids
+- Friend's project (prefix `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ`): Gameplay-Engineer ...RuTf8kcPvEWXGdiKswqsnF, UI-Engineer ...2VHs5rHFYNKZSpU9rkshHQ, Model-Agent ...GtFkGbNXv97XmxbmKUaCFo. This thread is ...EsgqpDjjiZpPu5oHEgAcPe.
+- Old project (prefix `cmsg_013qN89qm42ki2LesckytTSM`): Gameplay-Engineer ...CALY28AUxC14bvzTQyq3bb, UI-Engineer ...6QXL8ExqqUuFhCdYaGLXJ4, Review-Agent ...7P975XMiTxA9sN6Ft85cEZ, VFX-Agent ...D7EaraCumtL1284Pp5jMCu, Sound-Agent ...T3QTy8WanaTnXFX4NnPcob. That thread was ...JUGKdWH1vRZt4ySXtx5hGH.
+
+## Tools and processes
+- **Gate:** `cd games/cat-cafe && ./check.sh` runs rojo sourcemap, luau-lsp, selene and `stylua --check src`. In a cloud session use cloudcheck instead: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests`.
+- **CI is stricter than cloudcheck:** native luau-lsp and Selene catch more. Annotate literal-union locals and typed-table reads. Known misses:
+  - `return pcall(...)` from a function declared `(): boolean`.
+  - Comparing a typed-table read to nil (`{[K]: CFrame}` read, then `== nil`). Read it into a `CFrame?` local first.
+  - `local a, b = if x then f() else nil, nil`, where an if-expression keeps only the first return value.
+- **Tests:** always pass `--filter`, for example `timeout 110 node run-tests.mjs --filter Effects` (about 3 s). The full suite (2500+ tests) times out or hits a Luau memory error in a session.
+- **StyLua 2.1.0** (`./tools/cloudcheck/node_modules/.bin/stylua`): run it on `src` only, from `games/cat-cafe`, never on `tests/`. Code lines are at most 100 columns and comments at most 120. Tab = 4.
+- **GitHub from sessions:** GraphQL is blocked, so use REST through `gh api repos/derekburnz/Cat-Cafe/...`. For PRs: `gh api repos/derekburnz/Cat-Cafe/pulls -f title=... -f head=friend/<topic> -f base=main -F body=@file`, then the MCP `enable_pr_auto_merge` and `subscribe_pr_activity`. For a failed job: `gh api repos/derekburnz/Cat-Cafe/actions/jobs/<id>/logs | grep -iE "error"`. Jobs that never started 404; read `check-runs/<id>/annotations` instead.
+- **CI** takes about 10 to 12 minutes. A cancelled run superseded on the same sha shows as a failure and can be ignored once the new run is green.
+- **Preview renders:** Lune runs `assets/cat-cafe/anim/preview/avatar.luau`, then `python render.py <json> <outdir> --samples N --res N`. Neither is installed in a fresh container.
 
 ## Gotchas
-- uigate opens scenes through a Lua closure (a pcall under a JS callback fails). Full uigate ~20 min: run per profile; don't `pkill -f uigate` from the same shell.
-- Spec runner has no CFrame; write testable math with Vector3 and numbers.
-- An if-expression keeps only the first return value: `local a, b = if x then f() else nil, nil` leaves b nil. CI luau-lsp catches it; cloudcheck does not.
-- Customer NPCs: loose anchored parts, PrimaryPart = head, pivot at the feet. Never clone HeldCat for visuals; use Assets.
+- **Pose drift:** Pose.read adopts any part whose CFrame differs from what was last written. A rig that is walked or posed every frame should hold a bound rest pose (`Pose.rest(rig)` once, then `Pose.holdRest(rig, rest, floor)` each frame) so a replicated server pose can't pull parts apart (#2232, #2352).
+- **Streaming:** `Model:PivotTo` moves only the parts the client has. Parts that stream in later arrive at the server pose. Move part by part with `Workspace:BulkMoveTo`, keep per-part offsets, treat new parts as drift, and set `WorldPivot` when there is no PrimaryPart (#2386).
+- **Staged characters** (tagged `StagedCharacter`, no player): `Context.distance` measures from your real character, which waits at the spawn during the intro. Anything gated on the animation radius has to treat staged models as near (#2445, #2471).
+- **Through-wall marks:** use `BillboardGui.AlwaysOnTop` (as the rich tip and mystery "!" do) or a Highlight. Use `LocalTransparencyModifier` for hiding on this client only.
+- **Carry:** the HeldCat is the server's (#1964, #1968), welded to the torso already folded. Never unweld it or clone it for visuals; use Assets. The older local-copy approach showed a grey block on live (#1480).
+- **Customer NPCs:** loose anchored parts, PrimaryPart = head, pivot at the feet.
+- **Spec runner:** the test shim has no CFrame at load time, so specs can't require Pose. Keep pure pose math in Logic, written with Vector3 and numbers.
+- **Lune 0.10's** `CFrame.lookAt` is reversed along Z, so the preview harness builds lookAt with fromMatrix.
+- **Effects-list version note:** it sits at the start of line 3 and gets a new number each time. Two PRs editing it at once conflict.
+- **uigate:** it opens scenes through a Lua closure, because a pcall under a JS callback fails. A full uigate run takes about 20 minutes, so run it per profile, and don't `pkill -f uigate` from the same shell.
+- **Studio playtests can miss landed work:** check the build you test.
 
-## Every thread
-- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
-- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
-- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
-- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
-- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
-- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+## History
+- **11-03:** Derek's usage ran out mid-batch. The cannon and intro patches were handed off in `handoff/` (README) and landed as #1022. The 11-03 playtest batch then merged: carry (#952), net swing (#1005), living card picture (#1009), and cannon flight plus intro cloud dip (#1022), with Gameplay-Engineer's cannon beats (#1002).
+- **11-04:** full handover in `context.md`.
+- **11-05:** #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. The friend's project took over this lane on `friend/` branches.
+- **11-07 to 11-09:** see State above. Also the rarity gem glow, the carry pose sheets and the R6 carry checks (pictures in this folder).

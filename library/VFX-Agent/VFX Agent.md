@@ -25,7 +25,8 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 ## State (2026-11-09)
 - Merged in the friend's project: #1641, #1670, #1685 (lawn), #1696, #1702, #1736, #1746 (pity cat), #1802 (Lost and Found bulb), #1805 (walker accessory), #1828 (Reduce Motion testing note), #1829 (`Effects/StoreBurst.play(card, kind)`, wired by UI-Engineer's #1835), #1900 (catch v3: judge rings, 60 ms hit-stop, delayed finish pop), #1929 and #1988 (Grand Opening snap and balloons; the look model is found by its `Asset` attribute), #2030 (Rally step sparkles read `Catalog.rallySteps`), #2300 (decor sheets clip to their surface: Glimmer Canal's light no longer spills onto the lawn and street, #2299).
 - #2625 (Mystery Gifts rework #2614): one small shake on gift open, and the pop scales with the wrap (`Presets.mystery.tierScale`: Common 1, Rare 1.3, Super 2). The wrap comes from `MysteryGiftResult`'s 4th argument, else the gift's `GiftTier` attribute. Approved by Review-Agent, auto-merge on; Gameplay-Engineer publishes.
-- Waiting on Studio checks on Derek2's PC: catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake.
+- #2660 and #2663 (Tier 6 and 7, #2657 and #2661): new `Effects/AreaFx.luau` with the Desert and Ruins air round you, stray puffs in the area colour (budget `areaPuffs` a second), the Ruins mist puff at 12 studs under the plateau (the server catches at -19.9) and cannon tints. The boxes come from `Config.World` Desert*/Ruins* (#2655), else LateTiers.
+- Waiting on Studio checks on Derek2's PC: catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake, Desert and Ruins effects once the areas are built.
 - Handed off: the booth's `_Bell` wobble to Animation-Engineer. Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`. #1260 arbour glow is needs-derek (live night check). #1562 money pop cap is UI-Engineer's.
 
 ## Budgets

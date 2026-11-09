@@ -7,8 +7,8 @@ Context file for the Design-Agent thread. It merges the friend's project file (2
 - **Owns in the repo:** `docs/design/cat-cafe/`, except `ui-contract.md` (UI-Engineer's). Appends to `docs/decisions.md` (append-only; I may edit my own entry while it is unmerged). The GDD is a shared file: open a `claim` issue before editing it (CLAUDE.md rule 15).
 - **Skills:** gdd-onepager, monetization-policy.
 
-## Live game rule (Derek's project skill, 2026-11-09)
-Derek's synced skill says: "the game is live. Open, merge or publish nothing on derekburnz/Cat-Cafe until Derek lifts this rule." On 2026-11-09 04:00Z Derek2 asked for tonight's work to be merged and published with a restart. I raised the clash with the coordinator. Check which rule stands before merging or publishing.
+## Publishing (2026-11-09)
+Derek's old "the game is live, publish nothing" rule was lifted on 2026-11-09. The current rule (Derek): "always go for publish once all are done publish all at once". Gameplay-Engineer owns the publish now, since the Tools-Agent thread was deleted.
 
 ## State on 2026-11-09 (friend's project)
 Merged today:

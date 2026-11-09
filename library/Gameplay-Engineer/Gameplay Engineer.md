@@ -35,7 +35,7 @@ Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:55 UTC, aft
 ## Tier 6/7 build (claim #2651, epic #2580; tier6-7-areas.md)
 - Part 1 #2652 merged: `shared/LateTiers` (areas desert/ruins, tiers Sunstone/Wonder Cafe, 20 cats), read by nothing yet.
 - Part 2a #2655 merged: Config.World Desert*/Ruins*, `Layout.desert`/`Layout.ruins` (placeholder grid spots, 5 traps each, sets `CatCafe_Desert_Set`/`CatCafe_Ruins_Set`) in `Layout.lateAreas`/`lateCamps`, apart from Layout.areas. `Layout.cannonAim` aims at the pad now (Alleyway -132, Desert 128.3, Ruins 52.2).
-- Part 2b #2665: Ruins mist catch (`catchBelow` 20, `catchMargin` 40, `Layout.fallCaught`, FallCatchService, `CatService.dropForFall`, `CannonService.landOnPad`), dormant until the Ruins join Layout.areas.
+- Part 2b #2665: Ruins mist catch (`catchBelow` 20, `catchMargin` 40, `Layout.fallCaught`, FallCatchService, `CatService.dropForFall`, `CannonService.landOnPad`), dormant until the Ruins join Layout.areas. Part 3 must add a `CatService.inFlight(player)` skip in check() (Review-Agent), so a flight arc under the plateau is never cut short.
 - Part 3 (open: LateTiers rows into Catalog/Types.Area/Layout.areas, crates and Index prizes from Design's 7b #2659 (12 decor per area, CratePrice 40, traps all "bar"), espresso/lucky_cat 6 and 7 levels, PityAreaWeights 35/40, EventShowerAreaWeights, stuck poses for the 6 trap kinds, Pace run, ProfileSchema v45, restart wave) waits on Model-Agent's sets and decor. No flat-placeholder opening (Derek: "no flat grassland").
 - Other lanes: UI #2658 (colours, names, Index pages; reads Catalog.areas), VFX #2660/#2663 (AreaFx reads Config.World), Sound heads-up given.
 

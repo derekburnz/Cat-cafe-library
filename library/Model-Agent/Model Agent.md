@@ -15,6 +15,9 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 - Rule (Derek2, 2026-11-08): every ad, thumbnail, store picture and icon is seen tiny in the Roblox feed and tinier on phone, so the key subject (the cat or character, the headline number) must be big and fill the frame. Check each at phone-tile size (about 150 px wide) and scale the hero up where it reads small. His example: scaling up only the character took a thumbnail from about 5.2k to 7.5k plays.
 
+- Rule (Derek2, 2026-11-09 19:33): every button and icon must be high quality, above all the ones that ship with a new update. A new icon is a finished Blender picture (chunky Cozy Cream object, clear silhouette, dark outline) in its first PR: no emoji fallbacks, flat placeholders or blurry art go live. Check each at about 48 px and 150 px before the PR. Redo work and the full audit are tracked on #2836 (Mystery Market HUD icon, Bag icon, Extended Net Reach perk first); UI-Engineer wires the ids.
+- Cat theme extras (Derek2, 2026-11-09 19:27): go through all 70 cats and add theme extras (hats, glasses, clothes, markings, glow on parts, antlers-style props); hip bags stay rare. Plan: `/mnt/project-files/Model-Agent/cat-theme-extras/cat-theme-extras-plan.md`, tracked on #2739. Desert and Ruins finish tracker: #2834.
+
 - NO SERVER RESTARTS (Derek2, 2026-11-08 20:59 UTC, replaces the 20:35 publish freeze): ads are serving. Merging, auto-merge and publishing are allowed, but nothing that restarts live servers until Derek says so. Ask before any change that needs a restart (for example #2218). Restored 11-09 04:08 after the library sync overwrote it.
 - Attachments: the thread has 24 attached outputs, so link `/mnt/project-files/...` paths in text instead of attaching.
 

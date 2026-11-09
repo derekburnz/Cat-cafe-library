@@ -33,3 +33,4 @@ Check trigger: trig_01F49FbVQELiM7nttGWtVQk8 (every 3 hours, prompt "Sync check"
 | 2026-11-04 12:42 | Scheduled check: no upload requests; synced; friend branch unchanged (26 files). PC reachable briefly: usage.json says 100% (23:19 UTC Nov 3) | Pushed main, 964 files, 415M, 2 min 58 s. Asked Derek whether to drop to daily until the 11-08 22:00 UTC reset. |
 | 2026-11-04 12:50 | Coordinator relay: switch to DAILY syncs until the reset 11-08 22:00 UTC (checks every 3 h only list upload requests) | No sync run. Last sync 12:42 UTC. |
 2026-11-08 22:05 UTC full sync (post-reset, coordinator-requested): pushed main, 972 files, 415M, friend branch still absent, no upload requests checked via sync only
+2026-11-09 03:53 UTC add-only sync (plain push): 1002 files, 416M; Setup, Coordinator and 15 skill files in repo; issue #2607 filed and closed by mistake

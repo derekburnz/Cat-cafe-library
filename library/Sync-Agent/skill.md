@@ -13,6 +13,7 @@ Keep `/mnt/project-files/` (the library) and project memory (`/tmp/claude/memory
 - No secrets in the library. The script stops on anything that looks like a key.
 - Do not push to the friend's branch. Do not edit inside `Friend/`.
 - Keep GitHub Actions use at zero.
+- Before each sync, pull main and copy any file that is in the repo but missing from /mnt/project-files/ (other threads may push straight to the library).
 - Do not open, merge or publish anything on the game repo `derekburnz/Cat-Cafe` while the game is live (Derek 11-09).
 - Derek's style: no emojis, no em or en dashes, no Oxford commas, prose over bullets, lead with the answer, short replies.
 
@@ -21,11 +22,11 @@ Keep `/mnt/project-files/` (the library) and project memory (`/tmp/claude/memory
 Sync (about 3 minutes, use a 10 minute timeout, 27 s to 9 min seen, a long run is not a failure):
 `bash /mnt/project-files/Research-Agent/collab-package/tools/library_sync.sh derekburnz/Cat-cafe-library main friend:Friend`
 
-The script clones the repo itself, imports the friend branch, force-pushes a one-commit snapshot (library under `library/<Thread>/`, memory under `memory/`) to `main`, skips files over 95 MB, and regenerates the repo README and the Upload request issue form. Rules for the README go inside the script. If a read fails with an I/O error while another thread rewrites a file, retry once.
+The script clones the repo itself, imports the friend branch, fetches `main`, copies the library (`library/<Thread>/`) and memory (`memory/`) on top, commits and pushes with a plain push (add-only, never a force-push, Derek rule 11-09; nothing already in the repo is removed), skips files over 95 MB, and regenerates the repo README and the Upload request issue form. Rules for the README go inside the script. If a read fails with an I/O error while another thread rewrites a file, retry once.
 
 Upload requests: `add_repo` (owner derekburnz, repo Cat-cafe-library, access push, this session only, never save to the project), then GitHub MCP `list_issues` for open issues labeled `upload-request` (load the tool with ToolSearch first). To answer one for Derek's files: sync, comment with the time and folders, close as completed. None has ever been opened.
 
-Add-only push of a single file (when told never to force-push): GitHub MCP `create_or_update_file` on `main` at `library/<Thread>/<file>`. The next regular sync includes the file anyway.
+Add-only push of a single file: GitHub MCP `create_or_update_file` on `main` at `library/<Thread>/<file>`. The next regular sync includes the file anyway.
 
 Log: append one line per run to `/mnt/project-files/Sync-Agent/sync-log.md`.
 

@@ -1,6 +1,6 @@
 # Gameplay Engineer
 
-Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:20 UTC, after merging Derek's synced old-project `SKILL.md` and `context.md` (this folder) into this file. Update it before every context reset.
+Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:55 UTC, after merging Derek's synced old-project `SKILL.md` and `context.md` (this folder) into this file. Update it before every context reset.
 
 - **Role:** Server, shared and client gameplay code: Config, remotes, saves, world placement. Repo role luau-engineer.
 - **Model:** Opus 5.5 high
@@ -31,6 +31,13 @@ Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:20 UTC, aft
 - **Next wave (no restart unless needed, at most one restart about every 3 h, next no sooner than ~09:00Z):** Model-Agent's ring icon disc fix, UI #2648 "!" above the wagon, #2632 (15 s script timeout, needs a Studio repro). Skipped: badges 16-20 (need the 00:10Z 11-10 slot reset), Tier 6/7 (#2580-#2586).
 - **Automatic publish** restarts by itself when ProfileSchema.VERSION changes (with 10/5/3/1 min + 10 s warnings); the publish concurrency group queues runs, so a follow-up merge doesn't restart twice. No manual dispatch needed for a save bump.
 - Earlier tonight: #2605, #2606, #2613, #2615, #2618. Earlier (11-08): Cafe Events in four parts (#2504, #2520, #2521, #2534), #2540, #2518 Tier 4, #2508, #2511/#2523 tackle lesson, #2512, #2545. `Config.Badges.partyGuest` is still 0.
+
+## Tier 6/7 build (claim #2651, epic #2580; tier6-7-areas.md)
+- Part 1 #2652 merged: `shared/LateTiers` (areas desert/ruins, tiers Sunstone/Wonder Cafe, 20 cats), read by nothing yet.
+- Part 2a #2655 merged: Config.World Desert*/Ruins*, `Layout.desert`/`Layout.ruins` (placeholder grid spots, 5 traps each, sets `CatCafe_Desert_Set`/`CatCafe_Ruins_Set`) in `Layout.lateAreas`/`lateCamps`, apart from Layout.areas. `Layout.cannonAim` aims at the pad now (Alleyway -132, Desert 128.3, Ruins 52.2).
+- Part 2b #2665: Ruins mist catch (`catchBelow` 20, `catchMargin` 40, `Layout.fallCaught`, FallCatchService, `CatService.dropForFall`, `CannonService.landOnPad`), dormant until the Ruins join Layout.areas.
+- Part 3 (open: LateTiers rows into Catalog/Types.Area/Layout.areas, crates and Index prizes from Design's 7b #2659 (12 decor per area, CratePrice 40, traps all "bar"), espresso/lucky_cat 6 and 7 levels, PityAreaWeights 35/40, EventShowerAreaWeights, stuck poses for the 6 trap kinds, Pace run, ProfileSchema v45, restart wave) waits on Model-Agent's sets and decor. No flat-placeholder opening (Derek: "no flat grassland").
+- Other lanes: UI #2658 (colours, names, Index pages; reads Catalog.areas), VFX #2660/#2663 (AreaFx reads Config.World), Sound heads-up given.
 
 ## How things fit
 - **Cafe Events:** `shared/CafeEvents` (pure: parse, caps, shower keys and picks, `test` presets, `reward`, `rewardKey`). `EventService` polls `CatCafe_Events`, sets effects and ReplicatedStorage attributes. `EventRewardService` pays on a secure (from CatService.checkIn) and everyone at an early end; a test event pays only in Studio or to an owner. `PityService` runs showers. `OwnerTestService`: `/event <preset> <minutes>`, Studio and private servers only. EventService can't require CafeService (a cycle).

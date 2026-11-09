@@ -1,6 +1,6 @@
 # Research Agent
 
-Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, kept beside this file). Read this first, then the repo's `CLAUDE.md`.
+Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, kept beside this file). Read this first, then the repo's `CLAUDE.md`.
 
 ## Role
 - **What it does.** Research for the Roblox game **Catch a Cat Cafe** (final name since 2026-11-02, code slug `cat-cafe`) when it doesn't need a working thread: tools, Claude usage, Roblox platform questions, names, store art, comparisons, and since 11-08 the daily analytics, funnel and ads read.
@@ -18,6 +18,8 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. M
 - **Library repo** `derekburnz/Cat-cafe-library`: write only in your own folder, add-only commits on main, never force-push. Never add it to the project's repo list (about 360 MB); clone sparse. A hand push to library main is overwritten by the next sync, so always save the same file in `/mnt/project-files/Research-Agent/` too. `gh` REST PUT to contents returns 403 from the proxy; push with the GitHub MCP `create_or_update_file`.
 
 ## Open work
+- **Stats dashboard format (Derek 11-09):** every "update on stats" ask and the daily 10:45 report go out as a dashboard PNG built from `dashboard/` (`template.html`, `render.js`, `data-<stamp>.json`, see `dashboard/README.md`). Sections: headline, live tiles, genre benchmarks against the 50th and 90th percentiles, onboarding and first-hour funnels, ads totals and per-creative click rate (later cost per play), acquisition sources, doing well, needs work, and what to improve and how. Copy the latest JSON, update the numbers, run `node render.js` from a copy outside `/mnt/project-files`, attach the PNG. Derek called the owner "monetization agent"; no such thread exists, so Research-Agent owns it.
+- **Creator Hub reads:** Remote Control on DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\catch a cat cafe` (Derek approved threads using it 11-09; skip if it prompts him while he's asleep). Screenshots go to `stats-<date>\` there.
 - **Daily game health check** (scheduled task `trig_01EAmhfDRiVQ8vRQqqEw5StT`, every day 10:45 UTC, from 11-09). Covers:
   - funnels: onboarding_v5, first_hour and catch_attempt, split before/after fixes;
   - Audience: Platform, Country and AgeGroupV2;
@@ -28,7 +30,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. M
 
   Each run gets logged in `ads-log.md`, reported in this thread and to the coordinator, and noted on #2391.
 - **Overnight reads 11-09** (Derek asleep): one-off checks at 06:05 (`trig_01NQXRPmP7eVzN8Cmoa5rsuf`) and 08:05 (`trig_01L8VFqd2q6yh9nq7aqJd2fV`), then the 10:45 report and one morning summary: what's doing well, what to improve, and what was filed. File issues for concrete changes and tell the owning thread; Derek said make assumptions.
-- **Pending publish tonight** (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): note its time when Tools-Agent posts it and split reads before/after.
+- **Pending publish tonight** (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): Gameplay-Engineer posts its time (Tools-Agent thread deleted 11-09 04:08); split reads before/after. #4/#10 ad pause unconfirmed.
 - **Standing question from Derek (11-09):** why games get about 1,200 plays over a few days but never hold CCU above 5. Frame: CCU is about plays per hour times average session hours. Levers: longer sessions and bunched arrivals (events, update times, ad peaks). Max server size is 8.
 - **#2391** stays open until a real-player read is written; add numbers to `docs/growth/key-stats.md` once there are about 100 new players.
 - **#2483 live events:** research closed 11-08; build on #2485 to #2488 and PR #2491.
@@ -38,7 +40,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. M
 - **Ads:**
   - Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 10 image creatives, started about 19:10 UTC 11-08. Still in the Learning stage.
   - Spend was on pace by 03:24 ($5.32, 20,166 impressions, 301 clicks, 1.5% CTR).
-  - Creatives #4 (Golden cats) and #10 (purple Rainbow cats) were paused about 04:00 UTC.
+  - Creatives #4 (Golden cats) and #10 (purple Rainbow cats) were reportedly paused about 04:00 UTC (unconfirmed: the Tools-Agent thread was deleted mid-task).
   - About 23% of ad clicks became visits before the rename.
 - **Rename:** "[NEW] Catch a Cat Cafe 🐱" went live about 03:44 UTC 11-09.
 - **Funnel (launch night, mostly players from before the v406 fix):**
@@ -62,7 +64,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:10 UTC. M
   - the name checker is `name-check/name_search.py`.
 - **Analytics:**
   - The `analytics` workflow uses the Open Cloud Analytics Query API and runs daily at 10:17 UTC. Roblox fills a day about a day late. Dispatch it with `days`.
-  - Creator Hub (benchmarks, acquisition, error report) and Ads Manager need Tools-Agent through Remote Control, or a screenshot from Derek.
+  - Creator Hub (benchmarks, acquisition, error report) and Ads Manager need a Remote Control session on Derek's PC (Tools-Agent was deleted 11-09), or a screenshot from Derek.
 - **GitHub:**
   - Use the MCP tools. Search with `gh api -X GET search/issues -f q='repo:... is:issue ...'`; `is:issue` is required.
   - GraphQL is blocked; use REST for reads.

@@ -10,12 +10,6 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Start here
 - `handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `bigger-cafes/gameplay-handoff-44x34.md`.
 
-## Open work (2026-11-07)
-- #2181 King Cat pass icon MERGED 11-07 17:48 (#2180): `store_icons.king_cat`, `CatCafe_Icon_Pass_KingCat`. Upload to pass 2074682301 waits for Derek2's OK (Tools-Agent). Files: `/mnt/project-files/Model-Agent/king-cat-pass/`.
-- #2155 Tail Bow MERGED 11-07 15:58 (#2109): `CatCafe_Accessory_TailBow` (sit/work) and `_TailBow_Walk`, `Outfit_TailBow` in the Tail part of all 375 cats (accessories.tail_bow_slot, TAIL_LOOKS). Gameplay's #2144 adds the Looks entry and Follows = "Tail". Sheet: `tail-bow-sheet.jpg`.
-- Lane empty as of 02:25 UTC. Merged 11-06/07: #1921 Cafe Pass 31 to 34 (Maple set), #1928 Grand Opening ribbon and bunting (#1922), #1941 all 20 badge icons (#1934). Branch `claude/project-thread-f717r8` sits at main after #1941; restart it from origin/main for new work.
-- Winter Cafe kit (#1949) PARKED: Derek's Set 11 answers dropped the event for launch (PR #1958). Everything is in `winter-cafe-kit/` (patch against ce542575, `winter.py`, renders, sheet, README with restore steps and what is left). Never opened as a PR. Pick it up only if the event comes back.
-
 ## Standing rules
 - Rule 25 (Derek2, 2026-11-05): never wait for "continue". When an issue or PR is finished, claim the next open issue in my lane (`model`, `store-art`): paid items first, then oldest. Park needs-derek questions with the coordinator, and tell the coordinator when my lane is empty.
 
@@ -24,11 +18,32 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - NO SERVER RESTARTS (Derek2, 2026-11-08 20:59 UTC, replaces the 20:35 publish freeze): ads are serving. Merging, auto-merge and publishing are allowed, but nothing that restarts live servers until Derek says so. Ask before any change that needs a restart (for example #2218). Restored 11-09 04:08 after the library sync overwrote it.
 - Attachments: the thread has 24 attached outputs, so link `/mnt/project-files/...` paths in text instead of attaching.
 
-## Open work (2026-11-09, restored after the sync)
-- PR #2611 (branch claude/project-thread-f717r8): Tier 6 Desert cats (10 cats, props, gold twins, Neck slot for the Pharaoh collar, Mirage Transparency 0.15) plus the #2614 Mystery Gift wraps `CatCafe_Item_MysteryGift_{Common,Rare,Super}` for tonight's release. Tell Tools-Agent when it merges.
-- Next: the 10 Ruins cats (#2584, tier6-7-areas.md 6b), one PR, "Closes #2584". Then the Mystery Market wagon in the Town Square SW (Design's draft positions, clearance check, replace mystery-market-corner.svg), then the Backpack and Long Net pictures.
-- #2592 merged: Cafe Pass uniform and chat tag pictures, uploaded; UI-Engineer wires PassLogic.itemArt and StyleLogic.
-- #2218 parked: it needs a restart.
+## Hand-off 2026-11-09 evening (read this first; older open-work notes were history and are removed)
+Merged today, all in the 22:45 publish: #2822 cat makeovers take 2, #2823 Desert and Ruins overhaul (with Gameplay's #2825 moving six Desert spots), #2826 soft decor cacti. Earlier today: #2611 Tier 6 Desert cats, Ruins cats, pass icons (uploaded and live).
+
+Open work, in order:
+1. #2812 Alleyway: lower, jumpable blockers, no invisible barriers. #2813 Park: more open, no invisible barriers. Both mine; check if Gameplay owns any code side (WorldBuilder).
+2. 7-area detail-props pass. Research: `/mnt/project-files/research/area-detail-props.md`. Plan: Claude Doc "Desert and Ruins prop quality pass" https://claude.ai/artifact/VEPqWBNjEsjUrqtE4kZGdd. Next steps in order: Desert trail kit (market stalls, urn and crate clusters, rope posts, darker path); Ruins palette and moss pass; colossus head, waterfall, rune stones; remakes of columns, piers, rubble, fountain. Then the other five areas.
+3. Park trap spot within about 40 studs of the camp pad (#2794).
+4. Two pending PRs never opened: Nooks (cherry-pick 96fecbc9) and decor effects (9e71a1ad). Check they still apply on main before opening.
+5. #2631 waits on Laptop-Tester. UI-Engineer swaps the 8 new pass icon ids into ShopIcons.luau after moderation (nothing for me unless asked).
+6. Backdrops for other areas only if Derek asks; the Alleyway one is approved.
+7. Parked: #2218 (needs a restart), Winter Cafe kit (`winter-cafe-kit/`, event dropped).
+
+Derek's art decisions (2026-11-09):
+- Cats: no face symbols or lines on faces; use accessories instead (hip bags built into the Body, `_hip_bag`/`_bag_contents`, HIP_BAG_K 1.45). Socks, Glyph and Golem approved. Snow has a clear snowflake (fz+0.31). Torch's tail is a glow, not a flame mesh.
+- Desert: dunes not too big, no clumps, no giant block; soft rounded decor cacti approved (`soft_cactus` kinds 0 paddle, 1 barrel, 2 arm). Canyon is buttes and hoodoos.
+- Ruins: stone-henge style places and rock carvings (glowing glyphs), rocky mountain sides, no trees.
+- Quality should rise the further into the game you get.
+- No invisible barriers in the early areas.
+- Ads and pictures use Legendary or Mythical cats; only true claims. Big-hero rule still applies (150 px tile check).
+- "Make sure you're using Blender and the skills repo for quality models" (EL4CTEO/blender-skills, qa_check.py in `.claude/skills/blender-asset-qa/scripts/`).
+- Derek's standing yes: "you have my yes here for anything needed from now on". NO SERVER RESTARTS still applies.
+
+Key files (Cat-Cafe repo, `assets/cat-cafe/blender/`):
+- `cats.py`, `props.py` (cat looks, hip bags); `desertset.py` (BUTTES, HOODOOS, ALCOVES for spots, `_dune_ridge`, DUNE_TOP 8.5, `soft_cactus`); `ruinsset.py` (`_glyph`, `_carved_wall`, `_halls`); `wildbackdrop.py` (`theme_desert` with `cat_sphinx`, `theme_ruins` with `crag`, `carved_cliff`, `stone_circle`, STONY_RGB); `camps.py` (Desert palm at px-8.5, pz-8.0); `campgrowth.py` (SPOTS).
+- Sheets: `docs/concepts/cat-cafe/cat-makeovers-take2.png`, `desert-ruins-overhaul.png`, `desert-soft-cacti.png`; copies in `/mnt/project-files/Model-Agent/for-derek-2026-11-09/` and `/mnt/project-files/Model-Agent/cat-makeovers/`.
+- Spot tables: `games/cat-cafe/src/server/World/Layout.luau` (Gameplay owns). Desert spa/stall pivot `Layout.lateStations.desert` (25, 0, -289.5).
 
 ## Processes
 - Build: `cd assets/cat-cafe && /home/user/.venv-bpy/bin/python blender/build_all.py --only <substr> [--render --samples 16]`.
@@ -37,6 +52,15 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - Never upload: list needed uploads in the PR for Tools-Agent.
 
 ## Gotchas
+- This thread's 24-attachment cap: a new thread starts at 0, but if it fills, link GitHub blob URLs or `/mnt/project-files/...` paths instead.
+- Any set change that moves a cat spot: manifest `points_roblox` must match Gameplay's hand-copied tables in `Layout.luau`, so ship a paired Gameplay PR (like #2823 + #2825). `build_all` prints "spot moved" from the spot_clear settle when it happens.
+- Squashed spheres export as a Part with a Sphere SpecialMesh, which collides as a box: size barriers with that in mind. `_Barrier` parts are invisible colliders (Derek wants none in early areas).
+- Coplanar crossing boxes render black in Cycles (butte tops): offset heights by about 0.06 per piece.
+- Builder conventions: `bl(x,z)=(-x,z,h)`, builder y is Roblox z, wedge high side at +Y.
+- Force-push is denied. After a merge: `git switch -C claude/project-thread-f717r8 origin/main` then a normal push works when the old branch is already in main; otherwise cherry-pick onto that.
+- A rebuild that only changes timestamps: `git checkout -- assets/cat-cafe/exports`.
+- Z-fight check: `python3 blender/rbx_zfight.py --only X`.
+- Area renders: scratch `arearender.py OUT models cams.json` (Roblox-coordinate cameras, drops alpha-0 barriers) and `propsheet.py --out DIR --set desert|ruins`. Copies of these scratch tools (and qa_cats.py, catlist.py, hipbag.py, cactisheet.py) are in library `Model-Agent/tools/`; paths inside them may point at the old scratch dir.
 - A prop baked into a cat's Head frame (like the stall's scarf) must transform `common.PRIMS[mesh]` with the mesh, or rbx_export places the parts wrong and toolkit_qa shows false overlaps. Use `common.bake_transform`/`scale_mesh` or update PRIMS by hand.
 - Plot overlays (snow, bunting) are QA'd alone, so icicles or frost that only touch the cafe count as floating: hang them off the overlay's own snow instead.
 - Cloud bpy: no venv is preinstalled; `uv venv -p 3.13 /home/user/.venv-bpy && uv pip install -p /home/user/.venv-bpy/bin/python bpy numpy` (about 10 minutes).
@@ -48,6 +72,8 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 ## Every thread
 - Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
+- PR flow here: draft PR, subscribe to PR activity, when CI is green mark it ready and message Review-Agent, who reviews and turns on auto-merge. Main requires up-to-date branches. PR body opens with `<!-- claude-projects-attribution: {"github_login":"2573351"} -->` and "Requested by **Derek2**" plus the project thread link.
+- Rule 27 (coordinator): send important results, such as PNGs with their Library path, to the coordinator for the main chat.
 - Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
 - Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
 - Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.

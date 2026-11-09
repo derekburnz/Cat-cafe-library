@@ -1,6 +1,6 @@
 # Monetization Agent
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file. Thread restarted 2026-11-09 (the old thread was lost) in Derek's project; model Sonnet 5.5 per `Setup/2-threads-and-models.md`. Update it before every context reset.
 
 - **Role:** Key stats, store copy, shop and pass plans. Pricing and policy calls go to Design-Agent. Repo role growth-analyst.
 - **Model:** Sonnet 5.5
@@ -15,6 +15,11 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - #1197 Creator Hub to-dos (genre Simulation / Tycoon, console decision, release-day on-sale rules, 6 developer products to create).
 - #1182: stale lines in store-skus.md, Golden Pond and Second Bait Bowl as specced, stacking check, regional pricing, icons.
 - Next analytics read after the first week with real players.
+
+## Standing decisions (Derek)
+- **Private servers: free for VIP holders, 50 Robux otherwise (Derek, 2026-11-09).** Final. He wants real players in public servers at low CCU so he can join and learn. Do not propose changes.
+- Cat Makeover update goes live 2026-11-09 23:00 UTC (16 cats, 19 later). Ad campaign 2 ($10/day, 6 ads) is run by Research-Agent from `Research-Agent/ads-campaign-2/`.
+- Store video plan: `store-video-plan-2026-11-09.md` (points at Animation-Engineer's storyboard; on hold until Derek says the build is ready).
 
 ## Policy (keep)
 - No Robux item gives coins, golden fish, crates, spins, Lucky, Gold Rush or Quick Bait. Nothing random for Robux. The Bellhop Cat is never sold.

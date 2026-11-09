@@ -30,7 +30,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
 
   Each run gets logged in `ads-log.md`, reported in this thread and to the coordinator, and noted on #2391.
 - **Overnight reads 11-09** (Derek asleep): one-off checks at 06:05 (`trig_01NQXRPmP7eVzN8Cmoa5rsuf`) and 08:05 (`trig_01L8VFqd2q6yh9nq7aqJd2fV`), then the 10:45 report and one morning summary: what's doing well, what to improve, and what was filed. File issues for concrete changes and tell the owning thread; Derek said make assumptions.
-- **Pending publish tonight** (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): Gameplay-Engineer posts its time (Tools-Agent thread deleted 11-09 04:08); split reads before/after. #4/#10 ad pause unconfirmed.
+- **Pending publish tonight** (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): Gameplay-Engineer posts its time (Tools-Agent thread deleted 11-09 04:08); split reads before/after. All 10 ads confirmed ON at 04:35 (no pause happened). Derek2 (11-09 04:29): no ad changes for a day, recommend only.
 - **Standing question from Derek (11-09):** why games get about 1,200 plays over a few days but never hold CCU above 5. Frame: CCU is about plays per hour times average session hours. Levers: longer sessions and bunched arrivals (events, update times, ad peaks). Max server size is 8.
 - **#2391** stays open until a real-player read is written; add numbers to `docs/growth/key-stats.md` once there are about 100 new players.
 - **#2483 live events:** research closed 11-08; build on #2485 to #2488 and PR #2491.

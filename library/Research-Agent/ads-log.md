@@ -63,3 +63,8 @@ Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 
 - **Paused:** creatives #4 (Golden cats) and #10 (purple Rainbow cats) were paused by Tools-Agent at about 04:00 UTC 11-09.
 - **Overnight plan (Derek asleep, 11-09):** reads about every 2 h (06:05 and 08:05 UTC) plus the 10:45 daily report. Tonight's publish (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): split before/after once its time is posted.
 - 04:08 UTC: the Tools-Agent thread was deleted mid-task, so the #4/#10 pause is unconfirmed. Check their state at the next read. Publish status now comes from Gameplay-Engineer.
+- 04:30 UTC: Derek2 asked to cut the tackle steps from the tutorial, make it about 20% faster and teach tackling the first time a player is back in the safe zone after being tackled (#2626, UI-Engineer). Log the ship time and split retention before/after.
+- 04:29 UTC: Derek2 wants no ad changes for a day (until about 11-10 04:30 UTC). Recommendations only; check whether #4/#10 are off and tell him.
+- 04:35 UTC Ads Manager read (Remote Control, read-only): **all 10 creatives ON** (the #4/#10 pause never happened). Totals $5.56, 20,606 impressions, 1.5% CTR, 314 clicks, plays still "—". #4 Golden 1.1% (17 clicks), #10 purple Rainbow 1.2% (18). Derek: no ad changes until about 11-10 04:30 UTC.
+- Acquisition page: daily data only to Nov 7 (6 new users, all "Other"); Nov 8 not selectable yet.
+- Benchmarks: no "Benchmarks based on simulation genre" card for our game yet (likely needs more players or data). Overview 7-day: D1 9.05%, avg playtime 97.6 min, DAU 1 (testers, not meaningful).

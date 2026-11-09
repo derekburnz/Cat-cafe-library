@@ -55,6 +55,7 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 Full text: `memory/cat-cafe-standing-rules-2026-11-09.md`. These win over older notes.
 - **Restart publishes** wait for at least 20 restart-needing changes, except a wave announced ahead (2026-11-09 23:00 UTC). No-restart merges go live as normal.
 - **Ads** by name; keep at least 8 running while learning. **Ad images:** one big subject, 3 to 4 huge high-contrast words, checked at about 150 px wide.
+- **OWNER_KEY** (repo secret) has full Open Cloud scope: always try it when the publish key lacks a scope (Derek, 12:20 UTC). Workflows using it stay manual-dispatch only; never print it.
 - **Cats and areas:** check the existing model format against earlier ones before building.
 - **What's new board** refreshed every 20 to 50 merges. **Daily report** at 10:45 UTC with PNG stats and a separate funnels summary.
 

@@ -1,6 +1,6 @@
 ---
 name: cat-cafe-standing-rules-2026-11-09
-description: Derek's standing rules set 2026-11-09 (restart publish threshold, ads, ad images, model format check, issues first, What's new board, daily report)
+description: Derek's standing rules set 2026-11-09 (OWNER_KEY use, restart publish threshold, ads, ad images, model format check, issues first, What's new board, daily report)
 type: project
 ---
 
@@ -15,3 +15,4 @@ Relayed by the coordinator on 2026-11-09 12:25 UTC. Newer than the "publish all 
 5. **Issues first.** Every ask becomes a GitHub issue routed to an existing thread. No new threads without Derek.
 6. **What's new board.** Refresh it every 20 to 50 merges.
 7. **Daily report.** 10:45 UTC, with PNG stats and a separate funnels summary.
+8. **OWNER_KEY (Derek, project chat 2026-11-09 12:20 UTC, message cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ5MDV5WbNdDMcJPSbFDXi5Q):** "your publish key might not have that scope but OWNER_KEY has full scope so try that and add that to memory that you can always try/use that key". The repo secret OWNER_KEY has full Open Cloud scope; threads may always try it when the publish key lacks a scope. Keep workflows that use it manual-dispatch only, and never print or paste the key.

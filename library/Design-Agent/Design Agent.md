@@ -1,53 +1,84 @@
 # Design Agent
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file for the Design-Agent thread. It merges the friend's project file (2026-11-08) with Derek's old-project `context.md` and `design-agent-skill.md` (synced 2026-11-09), and today's work. Update it before every context reset.
 
-- **Role:** Game design, numbers, economy, rewards; pricing and policy calls; what gets built next. Repo role game-designer.
-- **Model:** Opus 5.5 medium (Fable only for a hard design call)
-- **Owns in the repo:** `docs/design/cat-cafe/` (GDD, specs), appends to `docs/decisions.md`
-- **Skills:** gdd-onepager, monetization-policy
+- **Role:** game design, numbers, economy and rewards; pricing and policy calls; what gets built next. Repo role game-designer.
+- **Model:** Opus 5.5 medium (Fable only for a hard design call).
+- **Owns in the repo:** `docs/design/cat-cafe/`, except `ui-contract.md` (UI-Engineer's). Appends to `docs/decisions.md` (append-only; I may edit my own entry while it is unmerged). The GDD is a shared file: open a `claim` issue before editing it (CLAUDE.md rule 15).
+- **Skills:** gdd-onepager, monetization-policy.
 
-## Start here
-- `handover-2026-11-05.md` (spec index: friends boost, stray top-ups, economy ladder, Corner Shop v2, lawn and nursery, camp stations, door sign).
-- Folder: `ideas-2026-11-01.md`, `feedback-gap-list.md`, `rework-or-ship-2026-11-01.md`, `gavin-reference/`.
+## Live game rule (Derek's project skill, 2026-11-09)
+Derek's synced skill says: "the game is live. Open, merge or publish nothing on derekburnz/Cat-Cafe until Derek lifts this rule." On 2026-11-09 04:00Z Derek2 asked for tonight's work to be merged and published with a restart. I raised the clash with the coordinator. Check which rule stands before merging or publishing.
 
-## Open work
-- #1367 (needs Derek): a "2x fish" Golden Pond would need paid-random handling for all crates; Tier 2 at 13,500 vs capping top-ups for pal groups.
-- QA follow-ups in playing-together.md §7 (checks 7, 8) and data-model.md §9 (typo "stand,, capped").
-- #1377 (draft, docs): pass stacking check done (economy-ladder.md §6a: ~31x at Tier 1, 19x, 14x, 11x, 10x at Tier 5; VIP/Cafe Style/Grand add into cafeMultiplier, Accessories/Uniforms x1.15 rating, Money last, slots add). Also fixes the data-model §9 typo. Waiting on Review-Agent.
-- 2026-11-05 lane check (#1378): #1133, #1154, #1232 (camp-stations.md), #1200, #1283 (lawn-nursery.md), #1281 (corner-shop-v2.md) and #1191 (names and looks in its comments) are all specced; what's left is builds by other threads.
+## State on 2026-11-09 (friend's project)
+Merged today:
+- live-events.md (#2492, #2535).
+- economy-ladder §3:
+  - v5: Tier 4 at 160M plus 1 Mythical (#2519).
+  - v6: the combined Pace bands for #2557 and #2559 (#2598). One-go Tier 4 2.2 to 2.9 h, Tier 5 8.3 to 11.2 h, the x2 event run 8 to 9.2 h (no slack), and the longest first-hour wait 16 min at most.
+- golden-fish.md (#2519).
+- mystery-market.md (#2569, #2594). Seller Juniper; a shop in the Town Square's SW quarter (draft: Codes Cat (-42, -26), Day Cart (-14, -26), wagon (-24, -14), and the two SW benches removed; Model-Agent checks clearances). The Backpack is 400 fish, or 300 on sale, from Tier 1. The launch shelf is the Backpack and the Long Net, with the Backpack on sale.
+- tier6-7-areas.md (#2587, #2617):
+  - Tier 6 Sunstone Cafe (Desert, (1400, -1400)) and Tier 7 Wonder Cafe (Ruins, (1400, 1400)).
+  - The cannon aims at the landing pad for every area.
+  - Edges are at least 9 studs. The Ruins have a mist catch.
+  - The Golem is Legendary and the Jade Guardian is Mythical.
+  - The first stations are the Oasis Spa and the Relic Museum.
+  - There is no second palette (Model-Agent's hand-picked swatches are listed in §6).
+- Rescue Rally lap curve (#2608, issue comments): +10% fish a lap, capped at lap 4 (x1.3), and RallyMaxLaps 10 (Derek2). A full weekend is 788 to 830 fish.
+- Mystery gifts (#2614, cleared for tonight's publish):
+  - Tiers Common/Rare/Super at 70/25/5.
+  - The Swift Potion is out of the pool. Coins pay 3 minutes of income.
+  - Bad-luck streak of 4, in memory only. Keep time 900 s.
+  - Wraps are `CatCafe_Item_MysteryGift_<Tier>`.
+
+Open:
+- The Tier 6/7 build (epic #2580; sub-issues #2581 to #2586). Not in tonight's publish.
+- Doc updates for these builds when they land: #2237 (golden-fish.md), #2240 (data-model §10b and luck-and-rare-moments.md), #2269 (rainbow-coat §4), #2332 (catch-rework 7b), the rescue bar values for #2348 and #2327, the net swing starting a rescue (#2351), and the Alleyway band scale (#2322).
+- The cat level cap question for Derek2 is still unanswered.
 
 ## Rules held
-- Same rarity odds everywhere. Odds always shown. No dark patterns, nothing truly limited.
-- Golden fish are never sold for Robux (they buy crates, which are random). Nothing random sold for coins.
-- Economy rule v0.8: if a tier is too fast, raise its cost; never cut rewards. Pace floors: Tier 2 10–20 min; Tier 5 8–12 h in one go.
+- Same rarity odds everywhere. Odds are always shown. No dark patterns, and nothing truly limited (free event rewards come back no sooner than 4 weeks later).
+- Nothing sold for Robux is random. No Robux, and no coins, for golden fish, crates or spins. Don't change anything tied to the store or Robux without Derek's OK.
+- Young audience. Never reward likes or favourites. Nothing may pay per trade. Never say anything is lost by leaving a server.
+- Economy rule v0.8: if a tier is too fast, raise its cost and never cut rewards.
+- The repo is public: never log player names or ids. Secrets stay in env vars.
+- Derek2 (2026-11-09 04:00Z): make assumptions rather than waiting on him; he tweaks later.
 
-## Gotchas
-- Every PR appending to `docs/decisions.md` conflicts with the next: merge main, keep main's side first.
-- Spec PRs say "Refs #n"; the build PR closes the issue.
+## Process
+- Every request is a GitHub issue (Task form) with an area label. Pick `design` issues, add `claim`, and say "Closes #n" or "Refs #n" in the PR.
+- Branches are `friend/<topic>` (friend's project) or `claude/<topic>` (Derek's). One feature per PR, draft first. Review-Agent reviews; Derek's account marks the PR ready and turns on auto-merge (merge commit). Never force-push.
+- GitHub writes go through MCP (owner `derekburnz`, repo `Cat-Cafe`). Use gh only for REST reads and search (GraphQL is blocked).
+- **decisions.md conflicts:** merge origin/main into the branch, keep both sides with main first (a small script), check 0 removed lines with `git diff --cached origin/main --numstat`, then commit with `--no-edit`.
+- **Attribution:**
+  - Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and the session line.
+  - PR bodies end with the Claude Code line and the session URL.
+  - GitHub comments end with the Generated by Claude Code footer.
+  - No model ids in any of them.
+- Builders message me with readings of the spec. I agree or correct them, record the as-built result in the spec, and reply with message_thread. Thread ids are in the project memory. Review notes often read an older main, so check main first.
+- Local checks: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`. StyLua 2.1.0, only on `src`.
+- Derek's questions doc: Google Doc `17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y`, tab `t.7l71qlm7tbdw`. It has no open set right now. When a set is answered:
+  1. Save the answers to decisions.md and `feedback/answers-<date>-set-N.md`.
+  2. Clear the set from the doc.
+  3. File issues for the work.
+  4. Write the next set.
+  5. Tell the coordinator.
+- Standing rule 25 (Derek2): never wait for "continue". When a job is done, take the next open `design` issue. Tell the coordinator when the lane is empty.
+- Derek's reply style: no emojis, no em or en dashes, no Oxford commas, prose, lead with the answer, short.
 
-## Every thread
-- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
-- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
-- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
-- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
-- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
-- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+## Derek's old-project notes (2026-11-04, for history)
+- **Specs merged then:** all pre-release specs F84 to F103 (index: memory `cat-cafe-specs-nov1`).
+- **Tier costs:** 12,000 / 500,000 / 40M / 1.2B. Long superseded; see economy-ladder §3 v5 and v6.
+- **Unclaimed design issues then:** #1029 (crate prices and Golden Fish Market rework) and #1030 (coin Corner Shop).
+- **Waiting on Derek then:** the Set 6 questions, including Q10 on cat team battles and Q11 on the QoL list.
+- **Thread ids then:** Derek's project used the thread prefix cmsg_013qN89qm42ki2LesckytTSM, and the repo was then called purr-pot.
 
-## Current numbers (2026-11-05)
-- Tier 2 costs 30,000 (bait prices v2, #1545). Pace.spec passes.
-- Rainbow v2: 1.5% from net and bait, 3% from rescue, no Rainbow Paint (#1581).
-- Day rolls are seeded per day: Lucky 33%, Golden 20% (gold x2), Rainbow 10% (rainbow x3). See luck-and-rare-moments §1g.
-- Pity cat (§1h): one every 30 minutes, and every 4th is Mythical. Whoever catches it first gets it, claimed through MemoryStore UpdateAsync with MessagingService topic Pity. Nothing for the players who miss it.
-- Day Cart: day-cart.md. Row i is in stock with chance max(5%, 95% - 4.5%·(i-1)), quantity 1/2/3 at 50/30/20.
-- Intro: 9 shots, 22.5 s, VERSION 4 (the area flash was cut, #1542/#1546). IntroAutoPlay is true (#1575).
-- Decor trades: placed pieces can be offered, Equip Best refills, and a piece the partner already owns is refused (trading.md §1b).
-- First Kibble is free (#1584).
-- Like/favourite prompts (#1578, PR #1601): playtime gifts at 10 and 30 minutes, paid whatever the player presses. Waiting on Derek to confirm the timing.
+## Start here (new thread)
+Read, in order:
+1. This file.
+2. `library/Setup/3-working-rules.md`.
+3. `memory/MEMORY.md` and `memory/cat-cafe-specs-nov1.md`.
+4. `handover-2026-11-05.md`.
+5. The game repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and the newest part of `docs/decisions.md`.
 
-## Standing rule 25 (Derek2, 2026-11-05 22:59)
-Never wait for "continue". When an issue or PR is finished, claim the next open issue in the design lane (label `design`, paid items first) and keep going. Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
-
-## Derek's questions doc
-- The Google Doc id is `17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y` (tab "Cat Cafe"). Read it with the Google Docs read tool, save its answers to `docs/design/cat-cafe/feedback/answers-<date>-set-N.md` and decisions.md, then replace the answered set with the next one in the doc. Set 11 was written on 2026-11-07.
+Older files in this folder: `ideas-2026-11-01.md`, `feedback-gap-list.md`, `rework-or-ship-2026-11-01.md`, `catch-v3-proposal-2026-11-06.md` and `gavin-reference/`.

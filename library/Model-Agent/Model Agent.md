@@ -24,6 +24,12 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 ## Hand-off 2026-11-09 evening (read this first; older open-work notes were history and are removed)
 Merged today, all in the 22:45 publish: #2822 cat makeovers take 2, #2823 Desert and Ruins overhaul (with Gameplay's #2825 moving six Desert spots), #2826 soft decor cacti. Earlier today: #2611 Tier 6 Desert cats, Ruins cats, pass icons (uploaded and live).
 
+Session 2026-11-09 20:30 (thread 2gc0kn, branch claude/project-thread-2gc0kn):
+- PR #2837 (cat extras batches 1 and 2, 47 cats; icons pass 1): Review-Agent passed it at 4d1edee8 and arms it after the 22:45 publish. Ids for the 22 pass-1 icons: `assets/cat-cafe/exports/icons/icons-2836-asset-ids.md`; UI-Engineer wired them on #2838 (which says "Closes #2836": reopen #2836 for pass 2).
+- Rule learned: never add a Back prop to a cat that had none. It removes Outfit_TinyLantern (and on walk, Apron and Sash), so owned cosmetics vanish. Use a hip bag (`bag=`, contents now include letters, tools, scroll, star, coins, jar) or a Head, Face or Neck prop.
+- Icons pass 2 is committed locally only (01c42cf6: 24 CatCafe_Icon_Lawn_*, 11 CatCafe_Icon_Hud_Set*, sheet icons-2836-pass2.png). It is held back so it doesn't reset #2837's review. After #2837 merges: restart the branch from main, cherry-pick 01c42cf6, push, open a PR, dispatch upload-image.yml (branch input) and send the ids to UI-Engineer. Settings: Income reuses Icon_Coins, Tutorial reuses Icon_Hud_Tutorial.
+- Still to do: Glyph glyph glow (needs the glyphs split off the Body).
+
 Open work, in order:
 1. #2812 Alleyway: lower, jumpable blockers, no invisible barriers. #2813 Park: more open, no invisible barriers. Both mine; check if Gameplay owns any code side (WorldBuilder).
 2. 7-area detail-props pass. Research: `/mnt/project-files/research/area-detail-props.md`. Plan: Claude Doc "Desert and Ruins prop quality pass" https://claude.ai/artifact/VEPqWBNjEsjUrqtE4kZGdd. Next steps in order: Desert trail kit (market stalls, urn and crate clusters, rope posts, darker path); Ruins palette and moss pass; colossus head, waterfall, rune stones; remakes of columns, piers, rubble, fountain. Then the other five areas.

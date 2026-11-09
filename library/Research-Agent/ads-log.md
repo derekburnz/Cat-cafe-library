@@ -62,3 +62,4 @@ Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 
 - **Rename:** the game was renamed to "[NEW] Catch a Cat Cafe 🐱" at about 03:44 UTC 11-09. Split click-to-visit before and after this time. Before: about 23% (00:11 to 03:24).
 - **Paused:** creatives #4 (Golden cats) and #10 (purple Rainbow cats) were paused by Tools-Agent at about 04:00 UTC 11-09.
 - **Overnight plan (Derek asleep, 11-09):** reads about every 2 h (06:05 and 08:05 UTC) plus the 10:45 daily report. Tonight's publish (Mystery Market, Buy All, Rally prizes, Mystery Gifts, UI fixes, save v44): split before/after once its time is posted.
+- 04:08 UTC: the Tools-Agent thread was deleted mid-task, so the #4/#10 pause is unconfirmed. Check their state at the next read. Publish status now comes from Gameplay-Engineer.

@@ -21,6 +21,15 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 - Rule (Derek2, 2026-11-08): every ad, thumbnail, store picture and icon is seen tiny in the Roblox feed and tinier on phone, so the key subject (the cat or character, the headline number) must be big and fill the frame. Check each at phone-tile size (about 150 px wide) and scale the hero up where it reads small. His example: scaling up only the character took a thumbnail from about 5.2k to 7.5k plays.
 
+- NO SERVER RESTARTS (Derek2, 2026-11-08 20:59 UTC, replaces the 20:35 publish freeze): ads are serving. Merging, auto-merge and publishing are allowed, but nothing that restarts live servers until Derek says so. Ask before any change that needs a restart (for example #2218). Restored 11-09 04:08 after the library sync overwrote it.
+- Attachments: the thread has 24 attached outputs, so link `/mnt/project-files/...` paths in text instead of attaching.
+
+## Open work (2026-11-09, restored after the sync)
+- PR #2611 (branch claude/project-thread-f717r8): Tier 6 Desert cats (10 cats, props, gold twins, Neck slot for the Pharaoh collar, Mirage Transparency 0.15) plus the #2614 Mystery Gift wraps `CatCafe_Item_MysteryGift_{Common,Rare,Super}` for tonight's release. Tell Tools-Agent when it merges.
+- Next: the 10 Ruins cats (#2584, tier6-7-areas.md 6b), one PR, "Closes #2584". Then the Mystery Market wagon in the Town Square SW (Design's draft positions, clearance check, replace mystery-market-corner.svg), then the Backpack and Long Net pictures.
+- #2592 merged: Cafe Pass uniform and chat tag pictures, uploaded; UI-Engineer wires PassLogic.itemArt and StyleLogic.
+- #2218 parked: it needs a restart.
+
 ## Processes
 - Build: `cd assets/cat-cafe && /home/user/.venv-bpy/bin/python blender/build_all.py --only <substr> [--render --samples 16]`.
 - QA: `cd blender && /home/user/.venv-bpy/bin/python toolkit_qa.py --only X --out /tmp/qa.md` (0 visible overlaps, 0 floating; `QA_WHERE=1` to locate pairs).
@@ -45,3 +54,23 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
 - GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
 - Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+
+## Merged from the old project's skill.md and context.md (Derek's first project, written 11-03 to 11-09 03:45; merged 11-09 04:25)
+Still true, and not said above:
+- Write only in my folders; never edit game code. A model change that needs code goes to the owner: Gameplay-Engineer (WorldBuilder, Layout, Config, and now the publish), UI-Engineer (UI), Animation-Engineer (Effects).
+- QA, all must pass: `QA_WHERE=1 $PY blender/toolkit_qa.py --only X --out f.md`, then `python3 tools/merge_qa.py exports/toolkit_qa.md f.md` (visible 0, floating 0); `python3 blender/rbx_zfight.py --only A,B` shows 0; `exports/gates.md` shows 0 FAIL.
+- Removing an asset: delete it from the generator's ASSETS, filter its entry out of `exports/manifest.json` (indent=2), run any `--only` build so `gates.md` regenerates, delete its rbx, fbx and glb files and its toolkit_qa rows. WorldBuilder builds primitive stand-ins for some missing assets, so the code PR that stops building an asset merges first.
+- Generated files clash on merge (`manifest.json`, `gates.md`, `toolkit_qa.md`), usually only on the header timestamp and count: take main's, put my rows back or rebuild them. Never blanket-revert my own fbx/glb, never check out origin/main over a dirty tree.
+- Nets: NetHold clones `CatCafe_Item_Net_L<n>` and puts its `Grip` in the hand; NetTrail takes the part farthest from the Grip as the hoop, so the rim's far end stays farthest. Pole 3.0 + 0.3k, rim radius 0.9 + 0.15k; `_Handle`, `_Hoop`, `_Bag` are fixed names.
+- Render scripts live in library `Model-Agent/tools/` (`rbx_shot2.py <blender dir> <out> <prefix> model.json@x,z,roty ... -- name:ax,ay,az:lx,ly,lz:lens`, `rot_model.py`, `net_sheet.py`, `cafe_scene_final.py`, `cafe_seam.py`). Every render has a cat in it for scale.
+- Quality: models solid and climbable, no placeholder characters, the "W" mouth by default, original IP only. The quality bar is the Fish Market stall. Post a sheet before any visible redesign.
+- Contracts: F90 menu models in memory `cat-cafe-f90-menu-models`; F96 Bellhop and VFX child names in `cat-cafe-model-agent-queue`.
+- Reply style: no emojis, no em or en dashes, no Oxford commas. Lead with the answer, keep it short. Call the collaborator "friend".
+- Keep this file current before every context reset; the library sync copies this folder to library/Model-Agent/.
+
+Out of date in those notes (do not follow):
+- "The game is LIVE, do not open, merge or publish": replaced by the NO SERVER RESTARTS rule above (Derek2, 11-08 20:59).
+- Repo name `purr-pot` and attribution login `derekburnz`: this project uses repo `Cat-Cafe`, login `2573351`, "Requested by **Derek2**".
+- "Assign derekburnz and enable auto-merge myself": here Review-Agent reviews and turns on auto-merge. Tools-Agent's thread is gone (11-09 04:07); uploads now follow its notes in the Tools-Agent folder, still only after Derek's OK, and model done signals go to Gameplay-Engineer.
+- Blender Python is `/home/user/.venv-bpy/bin/python` in this container; the old `<scratch>/bpyenv` path is gone.
+- The 11-03 state (#949, #950, nets #989, bigger cafes) is history; check issues before acting on it.

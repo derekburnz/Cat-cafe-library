@@ -30,3 +30,18 @@ ON HOLD since 2026-11-03 00:59 (Derek): record only when Derek says the build is
 
 ## Ads note (Monetization)
 The 10 still ads (`ads-final-2026-11-08/`) are pictures, not video. Video footage worth grabbing for ads and the Home-page video: the catch (shots 2 to 4), a dodge (5a), and the cafe payoff (7). Ads rules still apply: one big subject, 3 to 4 huge words, cooler cat (Legendary or Mythic) when possible. For the Cat Makeover update (2026-11-09 23:00 UTC), new footage should show the new cats.
+
+## Revised shot list v2 (2026-11-09 16:05, per Derek: "update the plan, most of it should be fine")
+No captions, no logo card, no voice, under 30 s, 16:9, recorded live in the real game (Home-page video cannot carry text). Roblox rules above still apply. Use whatever is live at recording time; skip a shot if its feature is not live yet. I have not re-checked each feature in the live build; Laptop-Tester confirms on screen.
+
+| # | Time | Shot | Notes |
+|---|---|---|---|
+| 1 | 0:00 to 0:03 | Town Square, cat cafe row, a cat or two working | Replaces the Alleyway establishing shot. Show cafe visitors (customers) at tables. |
+| 2 | 0:03 to 0:07 | Cat Cannon flight (cloud glide) from the hub to an area, landing in camp | NEW since the old plan. Good hook, short. Keep to about 4 s. |
+| 3 | 0:07 to 0:11 | Run at a stray, net swing and smack | Same as old shots 2 and 3. |
+| 4 | 0:11 to 0:14 | Catch lands: the cat in the carry (backpack carry if live, up to 2 cats), catch sparkle | Old shot 4. Skip the minigame. |
+| 5 | 0:14 to 0:20 | Run home, dodge 1 or 2 shove dives, reach camp, check-in toast | Old shots 5 and 6, trimmed. |
+| 6 | 0:20 to 0:24 | Rarity reveal: a Legendary or Mythical cat (a makeover cat if available) shown off | NEW. Our best ad hook is rarity. Prefer a cooler cat over a Common. |
+| 7 | 0:24 to 0:29 | Cafe payoff: that cat working at its station, tips popping, visitors seated | Old shot 7. End on a held shot, no card. |
+
+Cuts: music is optional; if used, the Sound-Agent cue is ours. Hold total at 29 s or less. Rocker Cat is no longer required as the star; use whichever cat reads best (Legendary or Mythic preferred).

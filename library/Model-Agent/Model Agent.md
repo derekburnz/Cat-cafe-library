@@ -122,3 +122,8 @@ Out of date in those notes (do not follow):
 - Manifest points_roblox [x, y-above-floor, z, zone] near/deep (Desert ~26/40, Ruins ~28/42); 5 rescue spots with a turn.
 - Ruins mist catch: nothing solid off the plateau from floorY-15 down to floorY-45; mist art there CanCollide/CanQuery off.
 - Design: tier6-7-areas.md sections 3-5 (no grass, 9-stud blockers, long rectangular paths).
+
+## Rule: upload pictures as the group (2026-11-09, #2866)
+Every image the game shows must be owned by the Creampuff Games group (107520049), which owns the experience since #2022.
+Run upload-image.yml with `owner: group` (never the default `user`): user-owned ids (Derek's 40908216) do not load in
+game. The #2836 pass 1 and pass 2 icons were first uploaded as user by mistake and re-uploaded as group on 2026-11-09.

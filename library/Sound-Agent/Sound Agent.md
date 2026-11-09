@@ -1,32 +1,74 @@
 # Sound Agent
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Derek's project), merging the old project's `skill.md` (11-04, state 11-03) and `context.md`, the 11-05 handover and this thread's work from 11-05 to 11-07. Where they disagreed, the newer fact wins and the old one is noted. Update this file before every context reset.
 
-- **Role:** Sounds and music, audio uploads, the client Audio module. Repo role sound-designer.
-- **Model:** Sonnet 5.5
-- **Owns in the repo:** `docs/audio/`, `assets/cat-cafe/audio/`, `games/cat-cafe/src/client/Audio/`
-- **Skills:** audio-pipeline, roblox-audio
+- **Role:** sounds and music, audio uploads, the client Audio module. Repo role sound-designer.
+- **Model:** Sonnet 5.5 for chores, Opus 5.5 for wiring work.
+- **Owns in the repo:** `docs/audio/` (sound list `docs/audio/cat-cafe/sound-list.md`), `assets/cat-cafe/audio/` (OGGs, `synth/`, `upload.py`, `uploaded.json`, the sources and licence log `README.md`), `games/cat-cafe/src/client/Audio/` (`Cues.luau` is the only place audio ids live; `Logic.luau` pure rules; `init.luau` playback; `README.md`). Editing `tests/specs/AudioLogic.spec.luau` has precedent. Anything else: ask the owning thread, or note it in `docs/decisions.md` under Proposed.
+- **Skills:** audio-pipeline (`.claude/skills/audio-pipeline/SKILL.md` in the game repo), roblox-audio.
 
 ## Start here
-- `handover-2026-11-05.md` (live sheets and ids, licences, how sheets and cues work), `HANDOVER-2026-11-03.md`, `trailer/README.md`.
+- Read the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, friend branches start `friend/`), then this file, `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`.
+- Older notes in this folder: `handover-2026-11-05.md` (music, bait and shift chime sheets), `HANDOVER-2026-11-03.md`, `skill.md` and `context.md` (both superseded by this file), `trailer/README.md` (store video kit).
+- First steps: list open `sound` issues, skip any the other project `claim`ed, take the next one (add `claim`, comment), one PR per issue with "Closes #n".
 
-## State
-- Nothing in progress. Live: music sheet (sheetMusic), bait sheet (sheetBait), shift chime (shiftChime 83420169775937). All original, synthesized from `assets/cat-cafe/audio/synth/` with fixed seeds; nothing to credit.
+## Standing rules (Derek)
+- **Publishing (2026-11-09):** the old "game is live, publish nothing" rule is lifted. Current rule: "always go for publish once all are done, publish all at once". Gameplay-Engineer owns the publish since the Tools-Agent thread was deleted.
+- **Auto-merge:** Derek approved auto-merge for all PRs, present and future (2026-11-06). Open the PR, then `enable_pr_auto_merge` with method MERGE. If GitHub refuses (checks still queued, or the PR is already clean), retry later or use the `automerge` label.
+- Never wait for "continue": when an issue or PR is done, take the next open one in the lane. Every ask becomes a GitHub issue first (Task form, area label `sound`).
+- Overnight runs: go with the recommended option and log each choice, one line with its issue or PR number, in `/mnt/project-files/overnight-decisions-<date>.md`.
+- Replies: prose, lead with the answer, short. No emojis. Never name the friend collaborator; say "friend". Explain a Roblox concept the first time it comes up.
+- Secrets stay in env vars and repo secrets, never printed. The game repo is public.
+- Content: original IP only, never synthesized voices, gentle for a young audience.
+
+## Derek's taste
+- Quiet and sparse. Anything that repeats per order, customer or tick gets a long `minGap` or plays only in your own space.
+- No heavy kick or bass thump in music. He likes our own music (the store video uses our "Open for Business" track).
+- Tutorial music quieter than the text (now volume 0.18). The Day Cart food ding should match the other items and not be loud.
+
+## Live audio (2026-11-09)
+- **Every sound is owned by the group Creampuff Games (107520049)** since 2026-11-07 (#2022, PR #2069): 97 files re-uploaded, all Approved, ids swapped in `uploaded.json`, `Cues.luau`, the README log and the sound list. The ids before 11-07 (Derek's account) are retired. The new ids need granting to the experience before a publish, or the game goes silent.
+- Sheets (one upload holds many sounds): Music (Paw Prints, Market Morning, Night Owls), MusicJukebox (Rainy Window, Catnap Waltz, Bakery Bounce, Starlight Purr), Bait, World, Moments, Decor, Catch, Catch3, Rescue, Cafe. Singles include the tutorial song `musicTutorial`, `stationReady` chime and `shiftChime`.
+- All original: composed and synthesized from `assets/cat-cafe/audio/synth/{synth.py,music.py}` with fixed seeds. Nothing to credit.
+
+## Done 2026-11-05 to 11-07 (all merged)
+- Tutorial song (`musicTutorial`, then quieter), Station ready chime (picnic, yard sale, pond), night town dings removed, Day Cart food ding fixed (#1779), Lawn tab "Yard Sale, Neighbourhood camp (Tier 3)" wording (#1831, #1881).
+- Jukebox songs (#1168): four songs in `sheetMusicJukebox`, `Audio.setJukebox(cue)` plays a pick in place of the rotation.
+- Catch v3 (#1884, PRs #1901, #1987): `sheetCatch3` with `pawSwat`, `netWobble`, `netPop`, `wordNice`. The trust purr is the `purr` cue sped 1.0 to 1.5 (`Audio.setCatchTrust`, fed by `CatchJudged`'s 4th arg). `CatchResult`'s 6th arg `{ trust, trustNeed, finish, streak }` picks GREAT or NICE. Moments `PawSwat(strayId)`, `NetWobble`, `NetPop`, `CatchTrust` are skipped until Gameplay or UI fire them.
+- Rally cheer comment for the five steps (#2028); the logic already followed `Catalog.rallySteps`.
+- Group move tooling: `upload.py --record <file>` (#2026), and a group run swaps every old id by value (#2045), because six cues share another cue's file (strayFlee, catDrop, catPlaced, tipPile, uiTab, uiRankReady).
+- Jukebox Shuffle (#2077, PR #2170): `Audio.setJukeboxShuffle(cues?)` plays the tracks in random order, never the same twice in a row.
+- Music style defaults to Shuffle (#2347, PR #2349): `Jukebox.shown` turns nil or a stale pick into `shuffle`, and picking the rotation saves `"default"`.
+
+## Open
+- Nobody has listened in Studio yet to: the Jukebox songs, tutorial song, station chime, Day Cart ding fix, Catch v3 sounds or Shuffle. Ask for a listen after the next publish.
+- Catch v3 moments wait on Gameplay-Engineer and UI-Engineer to fire them.
+- #982 store video: the sound side is done; the video cut belongs to Animation-Engineer.
 
 ## Processes
-- Only `sheets/CatCafe_Sheet_*.ogg` is uploaded; parts render to `sheet-parts/`. `synth.py`/`music.py` print the regions for `Cues.luau`.
-- Uploads: `upload-audio.yml` on main (optionally `ONLY=<stem>`), then commit the printed diff on a branch; Tools-Agent grants permissions after the wiring merges.
-- Previews: `python assets/cat-cafe/audio/synth/synth.py --only <Names> --preview DIR`.
+- **Sheets:** parts render to `sheet-parts/<kind>/` and are never uploaded alone; only `sheets/CatCafe_Sheet_*.ogg` goes up. `synth.py`/`music.py` print the regions to copy into Cues. A part's cue has `ids = {}` plus `sheet` and `region = { start, stop }`; a sheet with no ids is silent and the game falls back. Add new parts to `SOUNDS` and `SHEETS` in `synth.py`, then run `python3 synth.py --only <Names>` (it re-renders only those names and rebuilds their sheet). `--preview DIR` makes a listening mp3.
+- **Music in a sheet:** a song cue needs `seconds` and `sections` (4). `crossfade` starts at `region[1] + from`.
+- **Audio gate:** `python3 .claude/skills/audio-pipeline/scripts/audio_gate.py --out <file> assets/cat-cafe/audio`. It scans every OGG on disk, so keep drafts out of the repo. A sheet named `CatCafe_Sheet_Music*` is a music sheet (30 to 420 s, -18 LUFS); effect sheets keep the 120 s limit. Sheet names have a length limit (`Sheet_Jukebox` failed, `Sheet_MusicJukebox` passed). Loop-seam WARNs on plucked-chord starts are fine.
+- **Uploads:** run `upload-audio.yml` on main (inputs `branch`, `only` = file stem, `dry_run`, `owner` = user or group, `record`). Commit the printed diff (`uploaded.json`, README id column, Cues.luau) on a `claude/` branch, PR with auto-merge, then ask for the experience grant (Gameplay-Engineer now that Tools-Agent is gone). The quota was full on 11-03 until 11-25; check the dry run count before a big run.
+- **Reading a big upload log:** the MCP job log overflows. It saves to a file: parse the `uploaded <file> rbxassetid://<id> (Approved)` lines (tail about 3000 lines) or the `uploaded-group.json` diff, rather than reading the whole diff.
+- **upload.py rewrites ids by cue name:** `write_cues` rewrites every row named after an uploaded file. To keep a reused id, put a comment right after the row's `{`, as on `uiError`. A `--record` run also swaps old ids by value.
+
+## Local checks (cloud session)
+- `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter AudioLogic` (the full run takes about 8 minutes).
+- StyLua: `npm i @johnnymorganz/stylua-bin@2.1.0` (the pinned version; a newer one formats differently and broke CI once). CI's StyLua checks `src` only, so run it on `src` files, never on `tests/`.
+- Luau typing gotcha: an `if ... then ... else` expression feeding `Audio.play(cue)` failed the type check (`(string?) & ~nil`). Move it into a small helper that returns `string?`.
+- `node uigate.mjs --scene <Name>` checks UI text sizes (at least 9 px) when an Audio change touches a UI label.
 
 ## Gotchas
-- Music sheet kind: 30–420 s at -18 LUFS; effect sheets keep the 120 s limit.
-- The bait spec's `has()` must mirror Audio's `idsOf`.
+- A RemoteEvent fired before anyone listens queues its events for the first listener only. Audio hooks ProfileSync, TradeState and RallyState through `followServerState` with `task.defer`.
+- The bait spec's `has()` must mirror Audio's `idsOf` (a sheet part has a file only when its sheet has ids).
+- `Logic.foodCue` camelCases lure ids (`star_treat` to `foodStarTreat`).
+- Shift chime: only a seen change from off duty to working fires it (`Logic.shiftStarted`).
+- GitHub MCP tools disconnect often; reload them with ToolSearch. CI runs can be cancelled by a second run of the same commit, which isn't a code failure. Wait for the newer run.
+- Repo name is `Cat-Cafe` (it was `purr-pot` until 10-27; old notes use the old name). Branches are `claude/<topic>` in Derek's project, made fresh from main per PR.
 
-## Every thread
-- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
-- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
-- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
-- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
-- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
-- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+## Hand-offs (this project's threads)
+- Gameplay-Engineer `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJRuTf8kcPvEWXGdiKswqsnF`: publishes and grants; fires catch moments.
+- UI-Engineer `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ2VHs5rHFYNKZSpU9rkshHQ`: calls `setJukebox`, `setJukeboxShuffle` and `setTutorial` from UIController.
+- Review-Agent `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJG53bnAmJ9EnAVW5KKjeWep`. Sync-Agent `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ24AEUHRQBVCB7gsFXaiQS9` (library).
+- Old project ids (prefix `cmsg_013qN89qm42ki2LesckytTSM`) in `skill.md` no longer apply.

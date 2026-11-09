@@ -1,40 +1,56 @@
 # VFX Agent
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 from this file, the old project's `context.md` and `vfx-agent-skill.md` (kept beside it for reference), and the friend's-project work through 11-09. Update it before every context reset.
 
-- **Role:** Particles, glows and world effects (client Effects except cat motion). Repo role vfx-animator (effects).
-- **Model:** Opus 5.5 medium
-- **Owns in the repo:** `games/cat-cafe/src/client/Effects/` (not cat motion), `assets/cat-cafe/vfx/`, `docs/vfx/cat-cafe/`
-- **Skills:** animation-vfx
+- **Role:** particles, glows and world effects (client Effects except cat motion). Repo role vfx-animator (effects). Game: Catch a Cat Cafe (Roblox, Rojo + Luau), repo `derekburnz/Cat-Cafe`.
+- **Model:** Opus 5.5 medium.
+- **Owns:** `games/cat-cafe/src/client/Effects/` except Animation-Engineer's parts (Pose, Cats, Avatar, CannonGlide, CafeWalk motion, NetHold, CampExtras.luau, LuckyPaw, PullHop, PalWave and the cat-motion parts of Logic and Presets). Also `assets/cat-cafe/vfx/`, `docs/vfx/cat-cafe/` and `library/VFX-Agent/`.
+- **Skill:** `.claude/skills/animation-vfx/SKILL.md`.
+- **Read first:** CLAUDE.md, the skill, `games/cat-cafe/src/client/Effects/README.md`, `docs/vfx/cat-cafe/effects-list.md`, `library/Setup/3-working-rules.md`, then the latest handover (`handover-2026-11-05.md`, `handoff-2026-11-03.md`; `effect-drafts.html` holds the drafts).
 
-## Start here
-- `handover-2026-11-05.md`, `handoff-2026-11-03.md`, `effect-drafts.html`.
+## Rules of the lane
+- Effects are client only. They read tags, attributes and remotes the server fires; they never fire remotes or change game state. Tune numbers only in `Presets.luau`.
+- Never wait for "continue" (Derek2, project rule 25, 2026-11-05). When an issue or PR is done, take the next open issue in the VFX lane (label `vfx`). Park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
+- Never start new threads. Send work to the thread that owns it.
+- Overnight (Derek2, 11-06 and 11-07): go with the recommended option, log assumptions one line each in `/mnt/project-files/overnight-decisions-<date>.md`, skip only what truly needs Derek.
 
-## Open work
-- Standing rule (Derek2, project rule 25, 2026-11-05): never wait for "continue". When an issue or PR is done, claim the next open issue in the VFX lane and keep going; park needs-derek questions with the coordinator, and tell the coordinator when the lane is empty.
-- Merged by 2026-11-06 morning: #1641, #1670, #1685 (lawn), #1696, #1702, #1736, #1746 (pity cat), #1802 (Lost and Found bulb), #1805 (walker accessory), #1828 (Reduce Motion testing note), #1829 (`Effects/StoreBurst.play(card, kind)`, wired by UI-Engineer's #1835 on `PassShop.changed`; the pack and bundle kinds come with the store v2 cards).
-- Lane empty as of 2026-11-06 07:15 UTC (no open vfx issues; #1483 and #1133 are done on VFX's side).
-- Handed off: the booth's `_Bell` ring-wobble to Animation-Engineer (Effects/CampExtras is theirs). Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`.
-- #1260 arbour glow: needs-derek for a live night check.
-- #1562 money pop distance cap: UI-Engineer's.
+## Process (friend's project, since 11-05)
+1. Branch `friend/<topic>` from `origin/main`. One feature per PR. Never force-push. Merges to `main` auto-publish to Roblox.
+2. Check open `claim` issues first. Open a claim (Task form, area label `vfx`) for multi-PR work or shared files. New asks from Derek become issues first.
+3. Checks, from `games/cat-cafe/tools/cloudcheck`: `npm ci` once, then `node analyze.mjs --tests` (0 type errors) and `node run-tests.mjs --filter Effects`. StyLua from `games/cat-cafe`: `npx --yes @johnnymorganz/stylua-bin@2.1.0 --check src` (only `src`, never `tests/`). Lines at most 100 columns, tab = 4.
+4. PR: create as a draft, then mark it ready, `subscribe_pr_activity`, `enable_pr_auto_merge` (MERGE). Message Review-Agent with a summary; no thread signs off its own work. The PR body starts with the claude-projects attribution comment and the "Requested by Derek2" line; commits end with the Co-Authored-By and Claude-Session lines. No model names in repo text.
+5. Docs: update the effects-list rows (Look and Hook) and README rows for the module. The Draft line at the top conflicts on almost every Effects PR: put yours as the next version ahead of main's.
+6. After a merge that someone is publishing on, tell that thread it's done (for example Gameplay-Engineer for the 11-09 publish).
+
+## State (2026-11-09)
+- Merged in the friend's project: #1641, #1670, #1685 (lawn), #1696, #1702, #1736, #1746 (pity cat), #1802 (Lost and Found bulb), #1805 (walker accessory), #1828 (Reduce Motion testing note), #1829 (`Effects/StoreBurst.play(card, kind)`, wired by UI-Engineer's #1835), #1900 (catch v3: judge rings, 60 ms hit-stop, delayed finish pop), #1929 and #1988 (Grand Opening snap and balloons; the look model is found by its `Asset` attribute), #2030 (Rally step sparkles read `Catalog.rallySteps`), #2300 (decor sheets clip to their surface: Glimmer Canal's light no longer spills onto the lawn and street, #2299).
+- #2625 (Mystery Gifts rework #2614): one small shake on gift open, and the pop scales with the wrap (`Presets.mystery.tierScale`: Common 1, Rare 1.3, Super 2). The wrap comes from `MysteryGiftResult`'s 4th argument, else the gift's `GiftTier` attribute. Approved by Review-Agent, auto-merge on; Gameplay-Engineer publishes.
+- Waiting on Studio checks on Derek2's PC: catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake.
+- Handed off: the booth's `_Bell` wobble to Animation-Engineer. Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`. #1260 arbour glow is needs-derek (live night check). #1562 money pop cap is UI-Engineer's.
 
 ## Budgets
-- Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance. Lost and Found bulb: a Neon swap 0.6 s on and 0.6 s off, kept on with Reduce Motion and Low performance.
-- Door flip: 0.6 s smoothstep + 8° swing over 0.4 s; snaps with Reduce Motion, past 200 studs and on join.
+- Every burst stays at or under the low tier's `maxBurst` (12); `Particles.burst` clamps to it and confetti to `maxLive`. Low performance is at or under the phone budget in every field. At most 31 Highlights.
+- Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance. Lost and Found bulb: a Neon swap 0.6 s on and 0.6 s off, kept with Reduce Motion and Low performance.
+- Door flip: 0.6 s smoothstep plus an 8 degree swing over 0.4 s; snaps with Reduce Motion, past 200 studs and on join.
+- Camera shakes go through `Context.shake`, which is off with Reduce Motion or Screen shake off.
 
 ## Gotchas
-- GitHub account switch (2026-11-05): PRs from the old agent account are hidden, but they still hold their branch, so a new PR needs a copy of the branch (`<branch>-v2`).
-- `Logic.wheelRest`/`pointerTilt` take `spans` (degrees, from the Wheel's `SliceSpans`), not a slice count.
-- The effects-list Draft line conflicts on almost every Effects PR: put yours as the next version ahead of main's.
+- For a remote that may not exist yet, hook it with `FindFirstChild` plus `ChildAdded`; `Remotes.event` and `Net.on` wait forever.
+- CI's luau-lsp is stricter than cloudcheck: write `local x: T? = t[k]`, cast `:: BasePart` after IsA, annotate literal-union locals, and don't assign nil to indexer fields. It rejects `~= nil` on non-optional types.
+- Cloud check is the strict new solver: an array index gives `T?`, and a string-keyed map needs an indexer type. The test runner mocks `typeof(Color3)`: assert `~= nil`.
+- SurfaceGuis that hold sliding bands or stars need `ClipsDescendants = true`, or the bands draw past the part (#2299).
+- Tagged templates in ReplicatedStorage.Assets carry tags too, so check `IsDescendantOf(Workspace)`.
 - StyLua `sort_requires` is on: a renamed module's require moves to its alphabetical place in `Effects/init.luau`.
-- The test runner mocks `typeof(Color3)`: assert `~= nil`.
-- Ownership: `Effects/CampExtras.luau` is Animation-Engineer's; WorldController is Gameplay's.
+- `Logic.wheelRest` and `pointerTilt` take `spans` (degrees, from the Wheel's `SliceSpans`), not a slice count.
+- Hook new moments with `(Moments :: any).X` when present.
+- GitHub account switch (11-05): PRs from the old agent account are hidden but still hold their branch, so a new PR needs a copy of it (`<branch>-v2`).
+- `/mnt/project-files` writes can be lost when several threads write at once; re-check about 10 s after appending.
 
-## Every thread
-- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
-- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
-- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
-- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
-- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
-- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
-- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+## Old project notes (Derek's project, before 11-05)
+- Branch was `claude/project-thread-55vx3z`, restarted from main and force-pushed after each merge; merges were done by hand with `expectedHeadSha`, and Tools-Agent was told "client only, publish with the next build". The friend's project uses `friend/` branches, no force-push and auto-merge instead.
+- That project ran the full gate with local binaries (rojo sourcemap, luau-lsp analyze with the ignores, selene with robloxlite.yml; main's own 5 warnings: PalService and TradeService IsFriendsWith, ResetSaveService GetRankInGroup, CustomerController and RescueBar LocalShadow). Specs went in `docs/vfx/cat-cafe/specs` for QA to move to `tests/specs`.
+- Live before 11-03: F90 order puffs, oven glow and door (#779, #783), serve, tip sweep and till (#893); F100 camp water (#755) and collect bursts (#897); F98 crown glint (#899; `Crown` is nil until the save loads, see `Logic.crownSeen`); F101 Rally pop fix (#830); earlier F84 to F103 in effects-list.md. #1018 and #1019 are closed.
+- Memory file: `memory/cat-cafe-vfx-animation.md`.
+
+## Style for Derek
+Prose, no emojis, no em or en dashes, no Oxford commas, no filler. Lead with the answer. Under 80 words when he has been away.

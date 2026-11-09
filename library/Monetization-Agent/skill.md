@@ -25,6 +25,14 @@ Prose replies, no emojis, no em or en dashes, no Oxford commas, lead with the an
 ## Key ids and facts
 Place 119569792798199, universe 10773193456. DevEx rate $0.0038 per Robux. Game passes are created through Tools-Agent's game-passes.yml workflow (passes.json, PR #663). One-time items are passes; consumables are developer products; code takes the highest money pass. Store window is UI-Engineer's (PR #914): first version shows the next money rung and Long Nap; other cards are added as pass ids land in Config.
 
+## Research facts (checked 2026-11-01 to 11-02, re-check before relying on them)
+- Discovery ranks on per-user averages of organic Recommended For You players: play-through, bounce (under 60 s, 61 to 180 s), play days (D1, D2-7, D8-28), playtime (60 min a day cap), then co-play days, qualified sessions, spend days, Robux per user. Ads only speed up consideration.
+- Ads Manager: 1 ad credit = US$1 by card (18+), or 263 to 285 Robux converted (docs differ by language; the preview shows the live rate). Group-owned games can pay with the owner's card, personal ad credits or group ad credit.
+- Kids and Select: requirements sit on the group owner (ID verification, 2FA, Minimal/Mild/Moderate rating, 2 months Plus/Premium or the 1,000 fee). The 1,000 fee is per game, refunded 90 days after eligibility or 90 days after payment, lost on moderation. Expedited review is 50,000 Robux, refund requested after 90 days only with 25 HEPs. HEP = account age, playtime, recent platform spend, age-checked.
+- Roblox Plus: a subscription bought through our prompt (PromptRobloxSubscriptionPurchase) pays us 250 Robux a month for 3 months. Plus discounts of 10 to 20% are paid by Roblox, so read prices with GetProductInfoAsync. Paid private servers pay 70% of price up to 100 Robux per Plus subscriber with 60 min a month. Premium Payouts ended 2025-07-24.
+- Experience notifications: 13+ opt-in, cannot gate gameplay. No API to check likes; favourites only client-side; group membership server-side (IsInGroupAsync).
+- Ownership transfer: 30-day lock only blocks transferring again; game keeps its ids; servers close and it must be released again. Group ownership changes cannot be undone. Creating a group costs 100 Robux.
+
 ## Open items
 - No open PRs of mine. PR #36 was closed as superseded.
 - Small cleanup for later: docs/growth analytics-plan.md and launch-ops.md still say catnip for the bait_rolled buff; the code logs lucky or none.
@@ -36,8 +44,9 @@ Place 119569792798199, universe 10773193456. DevEx rate $0.0038 per Robux. Game 
 Design-Agent: economy hooks, starter cat stand, prompt placement, Pace re-timing. Tools-Agent: going public, Creator Hub prices, passes workflow, group setup, Open Cloud. UI-Engineer: Store window. Thread ids are in project memory (MEMORY.md, Threads section). message_thread is limited to 2000 characters.
 
 ## Tools and process
-- Research: Roblox docs as raw markdown with curl https://create.roblox.com/docs/en-us/<path>.md. Help center via https://en.help.roblox.com/api/v2/help_center/en-us/articles/<id>.json (WebFetch gets 403). Groups are called Communities in the help center.
+- Research: Roblox docs as raw markdown with curl https://create.roblox.com/docs/en-us/<path>.md. Help center via https://en.help.roblox.com/api/v2/help_center/en-us/articles/<id>.json (WebFetch gets 403); search with /api/v2/help_center/articles/search.json?query=. Groups are called Communities in the help center.
 - GitHub through mcp__github__ tools; comments end with the Claude Code footer. Merge via native auto-merge (merge commit) once CI is green and reviewed.
+- Library repo is large (about 350 MB): edit single files with mcp__github__get_file_contents and create_or_update_file instead of cloning.
 - Memory: /tmp/claude/memory/team/silo/cat-cafe-ads-and-key-stats.md (keep under 4KB; re-read before writing, the coordinator writes too).
 - Deliverables go in /mnt/project-files/Monetization-Agent/ (syncs to this library repo). Questions for Derek go under a "Set N questions" heading in his Google Doc.
 

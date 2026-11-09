@@ -28,7 +28,7 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 
 ## Live audio (2026-11-09)
 - **Every sound is owned by the group Creampuff Games (107520049)** since 2026-11-07 (#2022, PR #2069): 97 files re-uploaded, all Approved, ids swapped in `uploaded.json`, `Cues.luau`, the README log and the sound list. The ids before 11-07 (Derek's account) are retired. The new ids need granting to the experience before a publish, or the game goes silent.
-- Sheets (one upload holds many sounds): Music (Paw Prints, Market Morning, Night Owls), MusicJukebox (Rainy Window, Catnap Waltz, Bakery Bounce, Starlight Purr), Bait, World, Moments, Decor, Catch, Catch3, Rescue, Cafe. Singles include the tutorial song `musicTutorial`, `stationReady` chime and `shiftChime`.
+- Sheets (one upload holds many sounds): Music (Paw Prints, Market Morning, Night Owls), MusicAreas (Desert, Ruins), MusicJukebox (Rainy Window, Catnap Waltz, Bakery Bounce, Starlight Purr), Bait, World, Moments, Decor, Catch, Catch3, Rescue, Cafe. Singles include the tutorial song `musicTutorial`, `stationReady` chime and `shiftChime`.
 - All original: composed and synthesized from `assets/cat-cafe/audio/synth/{synth.py,music.py}` with fixed seeds. Nothing to credit.
 
 ## Done 2026-11-05 to 11-07 (all merged)
@@ -40,8 +40,10 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 - Jukebox Shuffle (#2077, PR #2170): `Audio.setJukeboxShuffle(cues?)` plays the tracks in random order, never the same twice in a row.
 - Music style defaults to Shuffle (#2347, PR #2349): `Jukebox.shown` turns nil or a stale pick into `shuffle`, and picking the rotation saves `"default"`.
 
+- Area music (#2662, PRs #2664 and #2668, 2026-11-09): `musicAreaDesert` "Sunstone Caravan" and `musicAreaRuins` "Glyph Halls" in `sheetMusicAreas` (group id 133058435990072). `Audio.setZone` with the zone box names ("Desert", "Ruins", from WorldBuilder `def.id` capitalized) plays the area song in place of shuffle, jukebox and rotation; leaving waits 4 s (`AREA_LEAVE_DELAY`, run counter `areaLeaveRun`). A new area gets music by adding a `musicArea<Zone>` cue. Grant asked of Gameplay-Engineer.
+
 ## Open
-- Nobody has listened in Studio yet to: the Jukebox songs, tutorial song, station chime, Day Cart ding fix, Catch v3 sounds or Shuffle. Ask for a listen after the next publish.
+- Nobody has listened in Studio yet to: the Jukebox songs, tutorial song, station chime, Day Cart ding fix, Catch v3 sounds, Shuffle or the Desert and Ruins songs. Ask for a listen after the next publish.
 - Catch v3 moments wait on Gameplay-Engineer and UI-Engineer to fire them.
 - #982 store video: the sound side is done; the video cut belongs to Animation-Engineer.
 

@@ -8,9 +8,9 @@ Read this first. It merges the old project's `review-agent-skill.md` and `contex
 - **Skills:** remote-security-checklist, luau-conventions, ui-review, monetization-policy, roblox-creator-store-security-audit.
 
 ## Publishing and restarts (current)
-- **11-09 03:57Z, Derek2:** "continue working through issues and prs and when all of them are caught up that can be done without my help then publish all of them to the main public game with a restart". A ProfileSchema.VERSION bump (Mystery Market, VERSION 44) is fine tonight. Tools-Agent does the publish and merges the VERSION 44 PR.
+- **11-09 03:57Z, Derek2:** "continue working through issues and prs and when all of them are caught up that can be done without my help then publish all of them to the main public game with a restart". A ProfileSchema.VERSION bump (Mystery Market, VERSION 44) is fine tonight. Gameplay-Engineer does the publish and merges the VERSION 44 PR on QA's go (the Tools-Agent thread was deleted 11-09 04:07Z; report anything stuck on review to Gameplay-Engineer).
 - Earlier rules, now lifted for the night of 11-09: the 11-08 20:35Z full publish freeze ("ads are starting"), relaxed at 20:59Z to "publish things that wouldnt restart servers" (hold PRs that bump ProfileSchema.VERSION). Ask the coordinator before assuming the restart go still holds on a later day.
-- publish.yml auto-publishes after CI on main when `vars.AUTO_PUBLISH=='true'`, and restarts servers when ProfileSchema.VERSION differs from the last published build. The Actions variables API returns 403 from sessions; ask Tools-Agent.
+- publish.yml auto-publishes after CI on main when `vars.AUTO_PUBLISH=='true'`, and restarts servers when ProfileSchema.VERSION differs from the last published build. The Actions variables API returns 403 from sessions; ask Gameplay-Engineer.
 - The old project's "live game rule: merge nothing" (skill file) is superseded by the above.
 
 ## Per-PR routine
@@ -40,7 +40,7 @@ Read this first. It merges the old project's `review-agent-skill.md` and `contex
 
 ## State at 04:10Z 11-09
 - Reviewed and on auto-merge: #2606, #2609, #2612, #2613, #2615, #2616 (stacked on #2613), #2617 (docs), #2618 (trading from anywhere, security re-run passed; note: an open trade makes a player untackleable, not blocking), #2619 (Mystery part 2, stacked on #2609; Long Net reach is server-side).
-- Waiting: #2611 (Tier 6 Desert cats, draft, needs the model script check), the Backpack carry slot PR, the VERSION 44 PR (Tools-Agent merges). Then Tools-Agent publishes with a restart.
+- Waiting: #2611 (Tier 6 Desert cats, draft, needs the model script check), the Backpack carry slot PR, the VERSION 44 PR (Gameplay-Engineer merges). Then Gameplay-Engineer publishes with a restart.
 
 ## Standing rules from Derek2
 - Never create new threads. Never force-push. Never skip or disable tests. Brief replies.

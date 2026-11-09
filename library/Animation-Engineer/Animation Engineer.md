@@ -1,6 +1,6 @@
 # Animation Engineer
 
-Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. This version merges the old project's `skill.md` (11-09 03:45) and `context.md` (11-04) with the friend's project thread's work from 11-05 to 11-09. Those two files stay in this folder for reference. Update this file before every context reset.
+Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. This version merges the old project's `skill.md` (11-09 03:45) and `context.md` (11-04) with the friend's project thread's work from 11-05 to 11-09. Those two files now live in `old-project-2026-11-09/` for reference. Keep updating only this file; don't recreate `skill.md` or `context.md` at the top of the folder. Update this file before every context reset.
 
 - **Role:** cat and customer motion (breathing, walking, idles, poses), the carry pose, the net hold and swing, cannon flight, Portrait and IntroCut, plus Effects marks that ride on cats (rarity gems, the NEW tag, the mystery "!"). Repo role vfx-animator (motion).
 - **Model:** Opus 5.5 medium.
@@ -9,7 +9,7 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. Th
 
 ## Start here
 - Read the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, the friend's branches start `friend/`), then this file, `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`. After that read `docs/plan.md`, `docs/studio-plan.md`, the GDD and the newest part of `docs/decisions.md`.
-- Older notes in this folder: `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`, `skill.md` and `context.md` (both from the old project).
+- Older notes in this folder: `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`, and the old project's `old-project-2026-11-09/skill.md` and `old-project-2026-11-09/context.md`.
 - First steps in a session: list open `animation` issues over REST and skip any that the other project has `claim`ed. Take the next one: add `claim`, comment who is on it, and open one PR per issue with "Closes #n". Use "Refs #n" when the issue has other halves.
 
 ## Standing rules
@@ -66,6 +66,6 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 04:30 UTC. Th
 
 ## History
 - **11-03:** Derek's usage ran out mid-batch. The cannon and intro patches were handed off in `handoff/` (README) and landed as #1022. The 11-03 playtest batch then merged: carry (#952), net swing (#1005), living card picture (#1009), and cannon flight plus intro cloud dip (#1022), with Gameplay-Engineer's cannon beats (#1002).
-- **11-04:** full handover in `context.md`.
+- **11-04:** full handover in `old-project-2026-11-09/context.md`.
 - **11-05:** #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. The friend's project took over this lane on `friend/` branches.
 - **11-07 to 11-09:** see State above. Also the rarity gem glow, the carry pose sheets and the R6 carry checks (pictures in this folder).

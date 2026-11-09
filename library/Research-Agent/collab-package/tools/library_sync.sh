@@ -8,9 +8,9 @@
 #   1. Imports every other project's branch into this library as a read-only folder named after
 #      that person (Derek's project gets /mnt/project-files/Friend/, the friend's gets /mnt/project-files/Derek/).
 #      The folder is replaced on each run, so never edit inside it.
-#   2. Pushes a fresh snapshot of this project's library (minus those imported folders) and its project
-#      memory to its own branch, as a single commit. One commit each time keeps the repo near the
-#      library's size instead of stacking a copy of every re-rendered picture in history.
+#   2. Adds this project's library (minus those imported folders) and its project memory on top of its
+#      own branch as one new commit and pushes it with a plain push (add-only, never a force-push,
+#      per Derek's rule 8, changed 2026-11-09). Files already in the repo are never removed.
 #
 # Git only: no GitHub Actions run, so it costs 0 Actions minutes.
 #
@@ -63,10 +63,15 @@ for pair in "$@"; do
 	fi
 done
 
-# 2. Snapshot this project's library and memory onto its own branch.
-git checkout --quiet --orphan snapshot
-git rm -rq --cached . >/dev/null 2>&1 || true
-find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+# 2. Add this project's library and memory on top of its own branch (add-only: no force-push, history kept).
+# Files other threads pushed straight to the branch stay; files deleted from the library stay in the repo.
+if git fetch --quiet --depth 1 origin "$MINE" 2>/dev/null; then
+	git checkout --quiet -B work FETCH_HEAD
+else
+	git checkout --quiet --orphan work
+	git rm -rq --cached . >/dev/null 2>&1 || true
+	find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+fi
 mkdir -p library memory
 cp -a "$LIB." ./library/
 rm -rf ./library/_to-delete ./library/.git ./library/.*.incoming ./library/.*.previous
@@ -126,7 +131,7 @@ cat >README.md <<EOF
 # Cat Cafe library mirror: branch $MINE
 
 This branch is one Claude project's library (library/, one folder per thread) and project memory
-(memory/, start at memory/MEMORY.md). Only that project writes it, and every sync replaces it whole.
+(memory/, start at memory/MEMORY.md). Syncs only add or update files on top of it (add-only, no force-push).
 
 ## Rules for every project
 
@@ -154,5 +159,5 @@ EOF
 git add -A
 git -c user.name="Cat Cafe library sync" -c user.email="noreply@anthropic.com" \
 	commit --quiet -m "Library snapshot ($MINE) $(date -u '+%Y-%m-%d %H:%M UTC')"
-git -c push.negotiate=false push --quiet --force origin "snapshot:$MINE"
+git -c push.negotiate=false push --quiet origin "work:$MINE"
 echo "Pushed $MINE: $(git ls-files | wc -l) files, $(du -sh --exclude=.git . | cut -f1)"

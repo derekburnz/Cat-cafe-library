@@ -1,0 +1,98 @@
+# Working rules for every thread (Derek's project)
+
+**FREEZE (Derek 2026-11-09): the game is live. No pull requests, merges or publishes on derekburnz/Cat-Cafe until Derek lifts the freeze. The library sync never force-pushes.**
+
+
+The studio rules in `CLAUDE.md` come first; they load in every thread. These are the habits on top that Derek's project settled on. The friend's project shares the repo; call the collaborator only "friend".
+
+## Working with the person
+
+- **Track progress.** Post a checklist when you start and update it as steps finish. The person can't see you working.
+- **Write short replies.** Reply with results, blockers or questions, and lead with the answer. Anything longer than about fifteen lines goes in a file in your folder, linked by its path.
+- **Never stall.** When the person is away, keep working on everything that doesn't need them and park the question.
+- **Queue rule.** A new ask from the coordinator goes to the bottom of your queue unless it says urgent.
+- **Ask once.** Get a yes first for anything that can't be undone, such as deleting files, changing live settings or a message outside the project.
+
+## Threads
+
+- **Names.** Threads are named `Category-Agent` or `Category-Engineer`, and each thread's library folder has exactly the same name.
+- **No new threads without asking.** The coordinator asks the person before starting a thread, unless the person says to create one, and routes work to the thread that owns it (Derek's rule, 2026-11-01).
+- **Resolve finished threads.** When a long-running thread's context gets large, resolve it and start a fresh one with the same name.
+- **Explain Roblox concepts** the first time they come up (CLAUDE.md rule 14).
+
+## Code and pull requests
+
+- **One feature per branch and pull request,** with a test plan in the description. Branch names start with `claude/`.
+- **Check the claim board first.** Before a feature, list open `claim` issues on `derekburnz/Cat-Cafe`. If one from the other project names your files or feature, leave them alone and comment on the issue.
+- **Open a claim** with the Claim work form for work that needs more than one pull request or touches shared files: `src/shared/Config.luau`, `src/shared/Remotes.luau`, `Services/DataService.luau` and the GDD. Close the claim when its last pull request merges. A one-PR change inside your own folders needs no claim.
+- **Start from the latest main** and merge main in again before the final checks. Both projects merge many pull requests a day.
+- **The gate.** Run `games/cat-cafe/check.sh` where you can (rojo sourcemap, luau-lsp, selene and stylua). CI runs it on every pull request. Getting the tools working in a cloud thread is covered in `Derek/memory/cloud-session-tooling-limits.md`.
+- **Review.** Review-Agent checks every build, and QA-Planner plans the playtest. No thread signs off its own work.
+- **Merge.** After the review findings are addressed, turn on GitHub auto-merge with a merge commit. Use the `automerge` label only when GitHub refuses, and report the merge to the person.
+- **Save version bumps.** A pull request that raises `ProfileSchema.VERSION` says so in its first line, so Derek's publish restarts the servers. Bumps collide easily, so claim `DataService.luau` first.
+- **Publishing** runs from GitHub Actions after merges (skill `merge-and-publish`, Tools-Agent). Frozen right now.
+- **Studio** runs on your own PC with a local place built by Rojo (see `3-threads-and-roles.md`). Never edit a Rojo-managed script inside Studio.
+
+## Files
+
+- **Deliverables are files** in `/mnt/project-files/<Thread-Name>/`: write-ups, sheets, previews and clips. Update the file rather than making a new one.
+- **Artifacts are allowed, never on their own** (Derek, 2026-11-02). An artifact or Claude Doc can present the work. Its content, or an export of it, also goes in your folder as a file, because only the library syncs to the other project. When you update the artifact, update the file too.
+- **Attachments.** Keep only the ones you are using and move the rest into your folder.
+- **No copies of repo files.** Link to the repo instead.
+- **`/mnt/project-files/Friend/` is read only.** It holds the friend's library and is replaced by each sync.
+- **Upload requests.** If you need newer files from Derek's project than the copy you have:
+  1. Open an issue on `derekburnz/Cat-cafe-library` with the Upload request form: whose files, which folders and a link to your claim.
+  2. Work on something else until it closes.
+  3. Your Sync-Agent's next run brings the files in.
+- **Big files.** Files over 95 MB are left out of the sync. Keep big renders and clips smaller than that.
+
+## Memory
+
+- **Save as you learn.** Save lasting facts to project memory in the turn you learn them: one file per subject with frontmatter, plus a line in `MEMORY.md`.
+- **Skip what the repo already records,** such as code structure or merged changes.
+- **Write for Derek too.** Memory is copied to the library repo, so write it so the friend can read it. Never save secrets.
+
+## Safety and content
+
+- **Secrets** (keys, tokens, passwords) stay in environment variables. Never put them in files, memory, chat or the repo.
+- **The game repo is public.** Nothing private goes in it.
+- **Game content.** Young audience by default and original IP only. Paid random items follow the `monetization-policy` skill every time.
+
+## Studio rules
+
+These are the short form of `CLAUDE.md` and `docs/plan.md` section 9. Every thread follows them.
+
+1. **Back up first.** Commit before any agent session. Agents work in a dev copy of the place, never the published one.
+2. **Code lives in files.** Scripts are edited under `src/` and synced by Rojo. Never edit a Rojo-managed script inside Studio; Studio MCP is for the world, non-script instances, playtests, console output and screenshots.
+3. **Server authority.** The client asks and the server decides. Validate every remote argument and rate-limit remotes (`remote-security-checklist`).
+4. **Pipeline per feature:** design spec, engineer build, reviewer check, QA playtest. No agent signs off its own work.
+5. **Small steps.** One feature per branch and pull request, each with a test plan.
+6. **Done means the gate passes** (`check.sh`) and a playtest shows no new console errors.
+7. **Creator Store assets** are inspected for scripts before use.
+8. **Original IP only.** Mechanics can be inspired by other games; names, characters, art and audio are ours.
+9. **Paid random items** follow `monetization-policy` every time. Cat luring with bait counts if the bait can be bought with Robux.
+10. **Young audience by default.** No dark patterns, filter user text and match content to the declared maturity label.
+11. **Decisions** go in `docs/decisions.md` with the date and reason. Append, never rewrite.
+12. **Own folders only.** Write only inside the folders your role owns; for anything else, write a note under "Proposed" in `docs/decisions.md`.
+
+## Derek's game rules
+
+Derek set these while building the game. They hold for both projects. The history behind each one is in `Derek/memory/` (start at `MEMORY.md`); if a rule there is newer than this list, the newer one wins.
+
+**Design and money**
+- The same rarity odds apply everywhere. Rare cats come from bait food and how long the bowl waits, and areas further out pay more.
+- Shop and passes are never annoying or mandatory, with no dark patterns, odds always shown and no truly limited items.
+
+**Models and art**
+- Blender work uses Derek's toolkit (EL4CTEO/blender-skills, in `.claude/skills/`): run `blender-asset-qa` (roblox profile) and `blender-game-optimization` on every asset before calling it done, and pass the asset-qa gate in `build_all.py`.
+- The quality bar is the Fish Market stall. Models are solid and climbable.
+- Buildings are finished on every visible side, never a front wall acting as a facade.
+- Areas and the gaps between blockers are wide, never cramped.
+- Cats use the W mouth by default.
+- Renders and sheets show scale with cats and never use placeholder Roblox characters. Store thumbnails are the one exception: they show a real Roblox avatar as it appears in game, like front-page games do.
+
+**UI** (full list in `Derek/memory/cat-cafe-ui-rules.md`)
+- Menus are brief, calm and easy to read. Extra detail sits behind a click or a Details button.
+- Only a window's X closes it.
+- HUD counters, the clock and status lines are outlined text with no box. Only things you press look like buttons.
+- Check every screen on phone, tablet, desktop and console.

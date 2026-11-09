@@ -1,7 +1,7 @@
 # Cat Cafe library mirror: branch main
 
 This branch is one Claude project's library (library/, one folder per thread) and project memory
-(memory/, start at memory/MEMORY.md). Only that project writes it, and every sync replaces it whole.
+(memory/, start at memory/MEMORY.md). Syncs only add or update files on top of it (add-only, no force-push).
 
 ## Rules for every project
 
@@ -23,4 +23,4 @@ This branch is one Claude project's library (library/, one folder per thread) an
   its thread's folder in the library, because only the library and memory sync to this repo.
 - No secrets here: no keys, tokens or passwords in any library or memory file.
 
-Last sync: 2026-11-08 22:05 UTC
+Last sync: 2026-11-09 03:52 UTC

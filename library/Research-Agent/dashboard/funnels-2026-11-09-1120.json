@@ -1,0 +1,247 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-09 11:20 UTC",
+ "window": "Before = launch day on the old tutorial (onboarding_v5, first_hour). After = since the 06:08 UTC restart (onboarding_v6, first_hour_v2). Creator Hub, data to about 09:00 UTC",
+ "sampleNote": "After: 12 players. Under 100, a single player moves a step by 8 points. Read as direction, not proof",
+ "headline": "Mid-tutorial got much better (first customer 24% to 50%, Tier 2 9% to 25%). The new weak spot is the first minute: first move to first cannon to first catch.",
+ "funnels": [
+  {
+   "name": "Onboarding: the tutorial step by step",
+   "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
+   "before": "onboarding_v5, 76 players",
+   "after": "onboarding_v6, 12 players",
+   "steps": [
+    [
+     "Joined",
+     76,
+     12
+    ],
+    [
+     "Loaded",
+     null,
+     11
+    ],
+    [
+     "First move",
+     64,
+     10
+    ],
+    [
+     "First cannon flight",
+     60,
+     8
+    ],
+    [
+     "Catch card opened",
+     56,
+     7
+    ],
+    [
+     "First catch",
+     52,
+     6
+    ],
+    [
+     "First check-in",
+     52,
+     null
+    ],
+    [
+     "(old) Tackle lesson shown",
+     25,
+     null
+    ],
+    [
+     "First customer served",
+     18,
+     6
+    ],
+    [
+     "Second cat",
+     12,
+     5
+    ],
+    [
+     "First bait",
+     12,
+     5
+    ],
+    [
+     "First rescue done",
+     9,
+     5
+    ],
+    [
+     "Five cats",
+     null,
+     4
+    ],
+    [
+     "Tier 2",
+     7,
+     3
+    ],
+    [
+     "First park catch",
+     7,
+     2
+    ]
+   ],
+   "extra": "The old tutorial lost half its players at the tackle lesson right after the first check-in (52 to 25). That step is gone, and the players who catch a cat now nearly all serve a customer (6 of 6).",
+   "good": [
+    "Catch to first customer: 6 of 6 now, was 18 of 52 (the tackle lesson was the wall)",
+    "Tier 2: 25% of new players, was 9%",
+    "Bait and rescue: everyone who gets a second cat also does a first bait and rescue"
+   ],
+   "bad": [
+    "First move to first cannon: 10 to 8, and cannon to first catch 8 to 6, so 1 in 3 who start moving never catch a cat",
+    "First catch is 50% of joiners, was 68% (small sample, but the wrong way)",
+    "1 in 12 never loads or never moves"
+   ],
+   "todo": [
+    [
+     "Night pass (#2692), next wave",
+     "Joining at night means up to 70 s with a cannon that won't fly, which sits right on this drop. Ship it, plus a join-time phase field to confirm."
+    ],
+    [
+     "Watch first cannon to catch card",
+     "At 30 players, if it still loses more than 15%, file a fix: a closer first stray or an arrow to it after landing."
+    ],
+    [
+     "Never moved (1 of 12)",
+     "Keep the 30 s first-move nudge; the tablet check (#2635) found no blocked control."
+    ]
+   ]
+  },
+  {
+   "name": "First hour: how long new players stay",
+   "sub": "Share of new players still in the game at each mark.",
+   "before": "first_hour, 67 players",
+   "after": "first_hour_v2, 11 players",
+   "steps": [
+    [
+     "Joined",
+     67,
+     11
+    ],
+    [
+     "30 s",
+     null,
+     10
+    ],
+    [
+     "60 s",
+     null,
+     6
+    ],
+    [
+     "2 min",
+     37,
+     6
+    ],
+    [
+     "5 min",
+     25,
+     4
+    ],
+    [
+     "10 min",
+     18,
+     4
+    ],
+    [
+     "20 min",
+     10,
+     1
+    ],
+    [
+     "30 min",
+     10,
+     null
+    ],
+    [
+     "45 min",
+     6,
+     null
+    ],
+    [
+     "60 min",
+     5,
+     null
+    ]
+   ],
+   "extra": "After by device: phone 8 joined, 5 at 2 min, 4 at 10 min, 1 at 20 min. Computer 2, 1 at 2 min, none at 5 min. Tablet 1, gone before 60 s. Before at 2 min: phone 24 of 38, computer 6 of 10, tablet 4 of 12.",
+   "good": [
+    "30 s: 10 of 11 still in, so loading and the intro are not the problem",
+    "Phone players who pass 2 minutes mostly reach 10 (4 of 5)",
+    "Before: once past 20 minutes, players stayed to 30 (10 of 10)"
+   ],
+   "bad": [
+    "30 s to 60 s loses 4 of 10: the single biggest drop, before any cat is caught",
+    "2 min rate 55%, same as before, so the tutorial change hasn't moved the early exit yet",
+    "Computer and tablet: 0 of 3 past 5 minutes (tiny sample)"
+   ],
+   "todo": [
+    [
+     "Fix the first minute first",
+     "Night pass (#2692) and, if the cannon step still leaks, a faster first stray. This is where most players go."
+    ],
+    [
+     "Ask unhappy players earlier (#2681)",
+     "The feedback faces show at 12 minutes, after 64% have left. Ask once at about 4 minutes and log the step."
+    ],
+    [
+     "Re-read at 30 and 100 players",
+     "Split by device; if computer stays at 0 past 5 minutes, test keyboard and mouse on the first catch."
+    ]
+   ]
+  },
+  {
+   "name": "Catching a cat: from swing to working",
+   "sub": "Every catch attempt, all players (Open Cloud API, Nov 7 to 8, mostly testers and launch night).",
+   "before": null,
+   "after": "catch_attempt, 92 swings",
+   "steps": [
+    [
+     "Net hit a stray",
+     null,
+     92
+    ],
+    [
+     "Catch started",
+     null,
+     92
+    ],
+    [
+     "Caught",
+     null,
+     88
+    ],
+    [
+     "Checked in at the cafe",
+     null,
+     84
+    ],
+    [
+     "Working a cafe role",
+     null,
+     50
+    ]
+   ],
+   "extra": "slots_full fired 29 times for 6 players in the same window: their cafe had no free role for the new cat.",
+   "good": [
+    "The catch minigame works: 96% of started catches succeed",
+    "95% of caught cats make it back to the cafe"
+   ],
+   "bad": [
+    "Only 60% of checked-in cats start working (84 to 50); full role slots are the likely reason"
+   ],
+   "todo": [
+    [
+     "Check after 100 players",
+     "If new players also see slots_full early, file a nudge to the next station or rank-up when slots fill (Gameplay-Engineer)."
+    ]
+   ]
+  }
+ ]
+}

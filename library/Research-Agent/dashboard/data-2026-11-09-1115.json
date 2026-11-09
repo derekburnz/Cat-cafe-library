@@ -1,0 +1,267 @@
+{
+ "title": "Catch a Cat Cafe stats update",
+ "asOf": "2026-11-09 11:15 UTC",
+ "window": "Public since 11-08 16:41 UTC, ads since 11-08 19:10 UTC, wave 1 (new tutorial) since 06:08 UTC",
+ "sampleNote": "After the new tutorial: only 12 new players (Creator Hub funnels to about 09:00 UTC). Under 100: read as direction, not proof",
+ "headline": "The new tutorial looks better: 50% of new players serve a first customer, up from 24%. But almost half still leave in the first minute.",
+ "tiles": [
+  {
+   "label": "Visits (all time)",
+   "value": "211",
+   "sub": "public API, 10:45 UTC"
+  },
+  {
+   "label": "First customer served",
+   "value": "50%",
+   "sub": "6 of 12 now, was 18 of 76 (24%)"
+  },
+  {
+   "label": "Still playing at 60 s",
+   "value": "55%",
+   "sub": "6 of 11 (first_hour_v2); 10 of 11 at 30 s"
+  },
+  {
+   "label": "Likes",
+   "value": "4 / 1",
+   "sub": "first dislike 04:20 to 06:05, before the fix"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average playtime",
+   "unit": "min",
+   "ours": null,
+   "pct": null,
+   "p50": 11.8,
+   "p90": 24.9
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 8.09,
+   "p90": 12.86
+  },
+  {
+   "name": "Qualified play-through",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 1.19,
+   "p90": 2.12
+  }
+ ],
+ "benchmarkNote": "Creator Hub still shows no genre benchmark card for our game, and its daily charts stop at Nov 7 (testers). Targets are the simulation-genre 50th and 90th percentiles.",
+ "funnels": [
+  {
+   "name": "Onboarding after the fix (onboarding_v6)",
+   "note": "Before (onboarding_v5, 76 players): first catch 68%, first customer 24%, Tier 2 9%. After: first catch 50%, first customer 50%, Tier 2 25%.",
+   "steps": [
+    [
+     "Joined",
+     12
+    ],
+    [
+     "Loaded",
+     11
+    ],
+    [
+     "First move",
+     10
+    ],
+    [
+     "First cannon",
+     8
+    ],
+    [
+     "Catch card",
+     7
+    ],
+    [
+     "First catch",
+     6
+    ],
+    [
+     "First customer served",
+     6
+    ],
+    [
+     "Second cat",
+     5
+    ],
+    [
+     "First bait",
+     5
+    ],
+    [
+     "Five cats",
+     4
+    ],
+    [
+     "Tier 2",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "First hour after the fix (first_hour_v2)",
+   "note": "Phone 8 to 5 at 2 min, computer 2 to 1, tablet 1 to 0. Before the fix: 37 of 67 (55%) at 2 min, the same rate so far.",
+   "steps": [
+    [
+     "Joined",
+     11
+    ],
+    [
+     "30 s",
+     10
+    ],
+    [
+     "60 s",
+     6
+    ],
+    [
+     "2 min",
+     6
+    ],
+    [
+     "5 min",
+     4
+    ],
+    [
+     "10 min",
+     4
+    ],
+    [
+     "20 min",
+     1
+    ]
+   ]
+  }
+ ],
+ "ads": {
+  "campaign": "CCC Launch Test, 16 USD/day, all 10 creatives ON, Learning stage, no changes until 11-10 04:30 UTC",
+  "tiles": [
+   {
+    "label": "Spent",
+    "value": "$8.74",
+    "sub": "about 16 h, under the $16/day pace"
+   },
+   {
+    "label": "Impressions",
+    "value": "30,510",
+    "sub": "about $0.29 per 1,000"
+   },
+   {
+    "label": "Clicks",
+    "value": "490",
+    "sub": "CTR 1.6%, $0.018 per click"
+   },
+   {
+    "label": "Clicks that became visits",
+    "value": "~16%",
+    "sub": "since 04:35 (28 visits for 176 clicks), was ~23%"
+   },
+   {
+    "label": "Cost per play",
+    "value": "pending",
+    "sub": "plays still show as late (up to 48 h)"
+   }
+  ],
+  "creatives": [
+   [
+    "Ad 1",
+    2.0,
+    2072,
+    "on"
+   ],
+   [
+    "Ad 2",
+    1.9,
+    4583,
+    "on"
+   ],
+   [
+    "Ad 6",
+    1.8,
+    5929,
+    "on"
+   ],
+   [
+    "Ad 7",
+    1.7,
+    1896,
+    "on"
+   ],
+   [
+    "Ad 3",
+    1.6,
+    3088,
+    "on"
+   ],
+   [
+    "Ad 9",
+    1.6,
+    3484,
+    "on"
+   ],
+   [
+    "Ad 5",
+    1.5,
+    2357,
+    "on"
+   ],
+   [
+    "Ad 8",
+    1.5,
+    2135,
+    "on"
+   ],
+   [
+    "Ad 10",
+    1.2,
+    2487,
+    "low"
+   ],
+   [
+    "Ad 4",
+    1.0,
+    2479,
+    "low"
+   ]
+  ]
+ },
+ "acquisition": null,
+ "acquisitionNote": "Creator Hub acquisition still stops at Nov 7 (6 new users, all Other; 56 days: Other 12, Friends 1). Launch day and today show in 24 to 48 h.",
+ "good": [
+  "Removing the tackle step worked so far: first customer served 50%, was 24%",
+  "Tier 2 reached by 25% of new players, was 9%",
+  "Ads stay cheap: 490 clicks for $8.74, CTR up to 1.6%",
+  "Players who reach 5 minutes mostly stay to 10 (4 of 4)"
+ ],
+ "bad": [
+  "4 of 10 players leave between 30 and 60 seconds, before the first catch",
+  "Only about 1 in 6 ad clicks becomes a visit since the rename",
+  "HUD errors still 51 each in the 24 h window (mostly before the 06:08 restart)",
+  "The 15 s script freeze showed up on a newer version (V446), so #2632 is still open",
+  "First dislike came from a player on an old server"
+ ],
+ "improve": [
+  [
+   "First minute",
+   "Watch first move to first cannon (10 to 8) and cannon to catch card (8 to 7) as players grow; at 30 players, file a fix for the step that loses most."
+  ],
+  [
+   "Ads (from 11-10)",
+   "Ad 4 (1.0%) and Ad 10 (1.2%) have the lowest click rate; pause them after Derek's wait if plays agree."
+  ],
+  [
+   "Feedback",
+   "#2681: ask new players how it is going at about 4 minutes and log where they are, so a \"Not for me\" shows where."
+  ],
+  [
+   "Store page",
+   "#2684: Updates section draft, waits on Derek and the Desert and Ruins opening."
+  ]
+ ]
+}

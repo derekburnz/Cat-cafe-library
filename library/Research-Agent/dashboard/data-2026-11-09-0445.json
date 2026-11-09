@@ -1,0 +1,263 @@
+{
+ "title": "Catch a Cat Cafe stats update",
+ "asOf": "2026-11-09 04:45 UTC",
+ "window": "Public since 11-08 16:41 UTC, ads since 11-08 19:10 UTC",
+ "sampleNote": "68 new players so far (funnel data to Nov 8 22:00 Toronto). Under 100: read as direction, not proof",
+ "headline": "43% of new players leave before 2 minutes. The biggest loss is right after the first check-in, and tablets do worst.",
+ "tiles": [
+  {
+   "label": "Visits (all time)",
+   "value": "183",
+   "sub": "public API, 04:20 UTC"
+  },
+  {
+   "label": "New players in funnel",
+   "value": "68",
+   "sub": "Phone 42, Computer 13, Tablet 13"
+  },
+  {
+   "label": "Still playing at 2 min",
+   "value": "57%",
+   "sub": "34 of 60 (first_hour)"
+  },
+  {
+   "label": "Likes",
+   "value": "4 / 0",
+   "sub": "100% liked, 7 favorites"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average playtime",
+   "unit": "min",
+   "ours": null,
+   "pct": null,
+   "p50": 11.8,
+   "p90": 24.9
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 8.09,
+   "p90": 12.86
+  },
+  {
+   "name": "Qualified play-through",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 1.19,
+   "p90": 2.12
+  }
+ ],
+ "benchmarkNote": "Creator Hub doesn't show the genre benchmark card for our game yet (too little data). Targets here are the simulation-genre 50th and 90th percentiles from Derek's example screenshot.",
+ "funnels": [
+  {
+   "name": "Onboarding (onboarding_v5, key steps)",
+   "note": "Phone 42 to 13 at the tackle step, Computer 13 to 5, Tablet 13 to 6. The tutorial change in #2626 removes the tackle steps.",
+   "steps": [
+    [
+     "Joined",
+     67
+    ],
+    [
+     "First move",
+     57
+    ],
+    [
+     "First check-in",
+     47
+    ],
+    [
+     "Tackle lesson shown",
+     24
+    ],
+    [
+     "Tackle lesson done",
+     18
+    ],
+    [
+     "First customer served",
+     17
+    ],
+    [
+     "Second cat",
+     12
+    ],
+    [
+     "First bait",
+     12
+    ],
+    [
+     "Tier 2",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "First hour (first_hour)",
+   "note": "At 2 minutes: Phone 24 of 38, Computer 6 of 10, Tablet only 4 of 12.",
+   "steps": [
+    [
+     "Joined",
+     60
+    ],
+    [
+     "2 min",
+     34
+    ],
+    [
+     "5 min",
+     24
+    ],
+    [
+     "10 min",
+     18
+    ],
+    [
+     "20 min",
+     10
+    ],
+    [
+     "30 min",
+     9
+    ],
+    [
+     "45 min",
+     5
+    ],
+    [
+     "60 min",
+     4
+    ]
+   ]
+  }
+ ],
+ "ads": {
+  "campaign": "CCC Launch Test, 16 USD/day, all 10 creatives ON, no changes until 11-10",
+  "tiles": [
+   {
+    "label": "Spent",
+    "value": "$5.56",
+    "sub": "on pace for $16/day"
+   },
+   {
+    "label": "Impressions",
+    "value": "20,606",
+    "sub": "about $0.27 per 1,000"
+   },
+   {
+    "label": "Clicks",
+    "value": "314",
+    "sub": "CTR 1.5%, $0.018 per click"
+   },
+   {
+    "label": "Clicks that became visits",
+    "value": "~23%",
+    "sub": "before the 03:44 rename"
+   },
+   {
+    "label": "Cost per play",
+    "value": "pending",
+    "sub": "Roblox reports plays up to 48 h late"
+   }
+  ],
+  "creatives": [
+   [
+    "Mythical!",
+    2.0,
+    1605,
+    "on"
+   ],
+   [
+    "1 in 5,000 Rainbow Mythical",
+    1.8,
+    3575,
+    "on"
+   ],
+   [
+    "50 cats grid",
+    1.7,
+    1821,
+    "on"
+   ],
+   [
+    "Barista and waiter cats",
+    1.7,
+    1484,
+    "on"
+   ],
+   [
+    "Logo with orange cat",
+    1.6,
+    3503,
+    "on"
+   ],
+   [
+    "Decorate your cafe!",
+    1.5,
+    1751,
+    "on"
+   ],
+   [
+    "Earn while offline!",
+    1.2,
+    1529,
+    "on"
+   ],
+   [
+    "+$6,075/s",
+    1.2,
+    2184,
+    "on"
+   ],
+   [
+    "Rainbow cats (purple)",
+    1.2,
+    1555,
+    "on"
+   ],
+   [
+    "Golden cats!",
+    1.1,
+    1599,
+    "on"
+   ]
+  ]
+ },
+ "acquisition": null,
+ "acquisitionNote": "Creator Hub's acquisition data only reaches Nov 7 (6 new users, all Other). Launch day shows tomorrow. Healthy sign: Friends share of non-ad joins rising toward 10%.",
+ "good": [
+  "Ad spend is on pace and reach is cheap (about 2 cents a click)",
+  "Mythical and rarity ads pull the best click rate (1.7% to 2.0%)",
+  "Players who pass 10 minutes mostly stay: 18 at 10 min, 9 at 30 min",
+  "HUD errors fixed (#2554); every rating so far is a like"
+ ],
+ "bad": [
+  "43% of new players leave before 2 minutes",
+  "Half are lost between the first check-in and the tackle step (47 to 24)",
+  "Tablet: only 4 of 12 reach 2 minutes",
+  "10 of 67 never move at all, mostly on phone",
+  "About 3 in 4 ad clicks leave the game page without playing"
+ ],
+ "improve": [
+  [
+   "Tackle step",
+   "Ship #2626: tackle steps out of the tutorial, tutorial about 20% faster, tackle taught once after the first tackle."
+  ],
+  [
+   "Touch and tablet",
+   "#2635: check the first 2 minutes on tablet and phone screens (HUD, buttons, first-move hint). #2636 adds 30 s and 60 s funnel steps."
+  ],
+  [
+   "Errors",
+   "#2630 to #2632 filed; restart in tonight's publish clears the old HUD errors."
+  ],
+  [
+   "Measure",
+   "Compare these funnels before and after tonight's publish waves at 10:45 UTC."
+  ]
+ ]
+}

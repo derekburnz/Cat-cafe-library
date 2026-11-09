@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Funnels Detail</title>
+<style>
+:root{--surface:#fcfcfb;--page:#f9f9f7;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--base:#c3c2b7;
+--s1:#2a78d6;--s2:#a8a79f;--good:#0ca30c;--warn:#fab219;--crit:#d03b3b;}
+*{box-sizing:border-box}body{margin:0;background:var(--page);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#app{width:1600px;padding:28px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 4px}
+.meta{color:var(--ink2);margin-top:4px}.chip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:12px;background:#fff4d6;border:1px solid var(--warn);font-size:13px}
+.headline{font-size:19px;font-weight:600;margin:14px 0 18px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:18px;margin-bottom:16px}
+.sub{color:var(--ink2);font-size:13px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--grid);padding:6px 8px}
+td{padding:5px 8px;border-bottom:1px solid #efeee9}td.n{text-align:right}th.n{text-align:right}
+.barc{width:300px}.bt{position:relative;height:12px;background:var(--grid);border-radius:0 3px 3px 0;margin:2px 0}
+.bf{height:12px;border-radius:0 3px 3px 0}.bf.b{background:var(--s2)}.bf.a{background:var(--s1)}
+.up{color:var(--good);font-weight:600}.dn{color:var(--crit);font-weight:600}.mut{color:var(--muted)}
+tr.worst td{background:#fdf0ee}.tag{font-size:11px;color:var(--crit);font-weight:600;margin-left:6px}
+.leg{font-size:12px;color:var(--ink2);margin:6px 0 10px}.leg i{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px;margin-top:14px}
+.cols h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin:0 0 6px}
+ul{margin:0;padding-left:0;list-style:none}li{margin:6px 0;padding-left:22px;position:relative}
+.gd li:before{content:"\2713";position:absolute;left:0;color:var(--good);font-weight:700}
+.bd li:before{content:"\2715";position:absolute;left:0;color:var(--crit);font-weight:700}
+.do li:before{content:"\2192";position:absolute;left:0;color:var(--s1);font-weight:700}
+.do b{display:block}
+</style></head><body><div id="app"></div>
+<script src="fdata.js"></script>
+<script>
+const D=window.FDATA,esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const pct=(n,d)=>(n==null||!d)?null:n/d*100, f=v=>v==null?'—':Math.round(v)+'%';
+let h=`<h1>${esc(D.title)}</h1><div class="meta">${esc(D.asOf)} · ${esc(D.window)}</div>${D.sampleNote?`<div class="chip">&#9888; ${esc(D.sampleNote)}</div>`:''}<div class="headline">${esc(D.headline)}</div>`;
+for(const F of D.funnels){
+ const b0=F.steps[0][1],a0=F.steps[0][2];
+ // worst step = largest loss since previous in the "after" column (or before when no after)
+ let worst=-1,wl=0;F.steps.forEach((s,i)=>{if(!i)return;const col=a0?2:1,p=F.steps[i-1][col],c=s[col];if(p&&c!=null){const l=p-c;if(l>wl){wl=l;worst=i}}}); // most players lost, so a 3 to 2 tail step can't win
+ h+=`<div class="card"><h2>${esc(F.name)}</h2><div class="sub">${esc(F.sub)}</div>`;
+ h+=`<div class="leg">${F.before?`<i style="background:var(--s2)"></i>Before: ${esc(F.before)}`:''}${F.after?`<i style="background:var(--s1)"></i>After: ${esc(F.after)}`:''}</div>`;
+ h+=`<table><tr><th>Step</th>${F.before?'<th class="n">Before</th><th class="n">of start</th>':''}${F.after?'<th class="n">After</th><th class="n">of start</th><th class="n">lost since step before</th><th class="n">change vs before</th>':'<th class="n">lost since step before</th>'}<th class="barc"></th></tr>`;
+ F.steps.forEach((s,i)=>{const [nm,b,a]=s,bp=pct(b,b0),ap=pct(a,a0);
+  const col=a0?a:b,prev=i?F.steps[i-1][a0?2:1]:null,lost=(i&&prev&&col!=null)?`${prev-col} (${Math.round((prev-col)/prev*100)}%)`:'';
+  let ch='';if(F.after&&F.before&&bp!=null&&ap!=null&&i){const d=Math.round(ap-bp);ch=d>0?`<span class="up">+${d} pts</span>`:d<0?`<span class="dn">${d} pts</span>`:'<span class="mut">0</span>'}
+  h+=`<tr class="${i===worst?'worst':''}"><td>${esc(nm)}${i===worst?'<span class="tag">biggest drop</span>':''}</td>${F.before?`<td class="n">${b??'—'}</td><td class="n">${f(bp)}</td>`:''}${F.after?`<td class="n">${a??'—'}</td><td class="n">${f(ap)}</td><td class="n">${lost}</td><td class="n">${ch}</td>`:`<td class="n">${lost}</td>`}<td class="barc">${F.before?`<div class="bt"><div class="bf b" style="width:${bp??0}%"></div></div>`:''}${F.after?`<div class="bt"><div class="bf a" style="width:${ap??0}%"></div></div>`:''}</td></tr>`});
+ h+=`</table>${F.extra?`<div class="sub" style="margin-top:10px">${esc(F.extra)}</div>`:''}<div class="cols"><div><h3>Good</h3><ul class="gd">${F.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Bad</h3><ul class="bd">${F.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>What to do</h3><ul class="do">${F.todo.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul></div></div></div>`;
+}
+document.getElementById('app').innerHTML=h;
+</script></body></html>

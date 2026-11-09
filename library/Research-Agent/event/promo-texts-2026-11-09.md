@@ -8,7 +8,13 @@ Pick set A only if the every-cat makeover is really live by 23:00. Otherwise set
 - Event card: no change ("NEXT UPDATE! Cat Makeover").
 - Update announcement after the publish (57/60): "Cat Makeover is live! New looks + Backpack shows your cat"
 
-## Set A2: partial makeover tonight (Model-Agent scope 12 to 16 cats; put the final count N in place of 15)
+## FINAL (Derek2 go 14:49, count 15:03): 16 cats tonight (PR #2772), 19 with Glyph, Golem and Torch
+- Event description: "Tonight at 11 PM UTC (6 PM ET) 16 cats get a brand new look. Already here: the Backpack shows the cat you carry, new station perks, and the Desert and the Ruins with 20 new cats. Tap Notify Me and we'll tell you when it's live!" Title "NEXT UPDATE! Cat Makeovers".
+- Shout (sent 14:50): "...TONIGHT at 6 PM ET (11 PM UTC) more cats get a makeover..." (true).
+- Update line after the publish (52/60): "Cat Makeovers are live! 19 cats got a brand new look"
+- Store line after 23:00: "🐱 NEW: 19 cats got new looks, and the Backpack shows your cat!"
+
+## Set A2 (draft): partial makeover tonight (Model-Agent scope 12 to 16 cats; put the final count N in place of 15)
 - Store top line now: "⏰ UPDATE TONIGHT, 11 PM UTC (6 PM ET): 15 cats get a makeover, and the Backpack shows your cat!"
 - Store line after 23:00: "🐱 NEW: 18 cats got new looks, and the Backpack shows your cat!" (15 tonight plus Glyph, Golem and Torch, so N + 3)
 - Group shout: "🎒 NEW now: your Backpack shows the cat you carry! 🐱 TONIGHT at 6 PM ET (11 PM UTC) 15 cats get a makeover. Tap Notify Me so you don't miss it: https://www.roblox.com/events/8839991594911400494"

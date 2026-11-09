@@ -1,250 +1,69 @@
 window.DATA={
  "title": "Catch a Cat Cafe stats update",
- "asOf": "2026-11-09 04:20 UTC",
- "window": "Public since 11-08 16:41 UTC, ads since 11-08 19:10 UTC",
- "sampleNote": "Under 100 new players: every rate here is noise until the 10:45 UTC read",
- "headline": "Ads are cheap and on budget. The game loses half its new players in the first 2 minutes.",
+ "asOf": "2026-11-09 15:05 UTC",
+ "window": "Public since 11-08 16:41 UTC, ads since 11-08 19:10 UTC. Funnels to 13:00 UTC (Creator Hub, last 7 days). v467 (Backpack, new looks for 3 cats) live since 14:42 UTC",
+ "sampleNote": "35 new players in the funnels. Under 100, read as direction, not proof",
+ "headline": "Ads keep bringing cheap clicks (825 for $12), and the two Mythical ads lead. The tutorial now loses most players between 2 and 5 minutes, and tablets do worst.",
  "tiles": [
-  {
-   "label": "Visits (all time)",
-   "value": "183",
-   "sub": "+69 since 00:11 UTC"
-  },
-  {
-   "label": "Playing now",
-   "value": "3",
-   "sub": "1 server, max 8 per server"
-  },
-  {
-   "label": "New players in funnel",
-   "value": "15",
-   "sub": "Creator Hub, data to 00:00 UTC"
-  },
-  {
-   "label": "Likes",
-   "value": "4 / 0",
-   "sub": "100% liked, 7 favorites"
-  }
+  {"label": "Visits (all time)", "value": "250", "sub": "+39 since 10:45; 0 to 3 playing"},
+  {"label": "Still playing at 5 min", "value": "33%", "sub": "11 of 33 new players; 21 of 33 at 2 min"},
+  {"label": "First customer served", "value": "51%", "sub": "18 of 35 new players (was 24% before the fix)"},
+  {"label": "Likes", "value": "5 / 1", "sub": "83% liked, 7 favorites"}
  ],
  "benchmarks": [
-  {
-   "name": "Average playtime",
-   "unit": "min",
-   "ours": null,
-   "pct": null,
-   "p50": 11.8,
-   "p90": 24.9
-  },
-  {
-   "name": "Day 1 retention",
-   "unit": "%",
-   "ours": null,
-   "pct": null,
-   "p50": 8.09,
-   "p90": 12.86
-  },
-  {
-   "name": "Qualified play-through",
-   "unit": "%",
-   "ours": null,
-   "pct": null,
-   "p50": 1.19,
-   "p90": 2.12
-  }
+  {"name": "Average session", "unit": "min", "ours": 16.6, "pct": null, "p50": 11.8, "p90": 24.9},
+  {"name": "Day 1 retention", "unit": "%", "ours": 30.77, "pct": null, "p50": 8.09, "p90": 12.86},
+  {"name": "Qualified play-through", "unit": "%", "ours": null, "pct": null, "p50": 1.19, "p90": 2.12}
  ],
- "benchmarkNote": "Targets are the simulation-genre 50th and 90th percentiles from Derek's example screenshot. Our own values arrive with the first Creator Hub benchmark read.",
+ "benchmarkNote": "Creator Hub 28-day averages, mostly from launch day and testers: session 16.6 min (new players 22.6), D1 31%, D7 0%. Too few players for Roblox's benchmark card. Targets are the simulation-genre 50th and 90th percentiles.",
  "funnels": [
-  {
-   "name": "Onboarding (onboarding_v5, key steps)",
-   "note": "Tackle lesson removed in v406 at 20:33 UTC; most of these players joined before the fix",
-   "steps": [
-    [
-     "Joined",
-     15
-    ],
-    [
-     "First move",
-     13
-    ],
-    [
-     "First check-in",
-     12
-    ],
-    [
-     "Tackle lesson",
-     5
-    ],
-    [
-     "First customer served",
-     5
-    ],
-    [
-     "Second cat",
-     3
-    ],
-    [
-     "First rescue",
-     2
-    ],
-    [
-     "Tier 2",
-     2
-    ]
-   ]
-  },
-  {
-   "name": "First hour (first_hour)",
-   "note": "Half leave before 2 minutes",
-   "steps": [
-    [
-     "Joined",
-     14
-    ],
-    [
-     "2 min",
-     7
-    ],
-    [
-     "5 min",
-     5
-    ],
-    [
-     "10 min",
-     3
-    ],
-    [
-     "20 min",
-     2
-    ],
-    [
-     "30 min",
-     2
-    ]
-   ]
-  }
+  {"name": "Onboarding (onboarding_v6, last 7 days)", "note": "Phone 19 players: 10 first catch, 5 Tier 2. Tablet 10: 3 first catch, none past the first rescue. Computer 5: 4 first catch, 1 Tier 2.",
+   "steps": [["Joined",35],["First move",31],["First cannon",27],["Catch card",21],["First catch",18],["First customer served",18],["Second cat",16],["First tip",12],["First bait",12],["Bait resolved",7],["Tier 2",6],["First park catch",4]]},
+  {"name": "First hour (first_hour_v2)", "note": "Phone 18: 14 at 2 min, 7 at 5 min, 1 at 30 min. Tablet 9: 3 at 2 min, 0 at 10 min. Computer 5: 1 at 5 min.",
+   "steps": [["Joined",33],["30 s",29],["60 s",25],["2 min",21],["5 min",11],["10 min",6],["20 min",2],["30 min",1]]}
  ],
  "ads": {
-  "campaign": "CCC Launch Test, 16 USD/day, all creatives in Learning",
+  "campaign": "CCC Launch Test, $16/day, 8 of 10 ads on (Golden cats and Rainbow cats purple paused by Derek), Learning stage",
   "tiles": [
-   {
-    "label": "Spent",
-    "value": "$5.32",
-    "sub": "on pace for $16/day"
-   },
-   {
-    "label": "Impressions",
-    "value": "20,166",
-    "sub": "about $0.26 per 1,000"
-   },
-   {
-    "label": "Clicks",
-    "value": "301",
-    "sub": "CTR 1.5%, $0.018 per click"
-   },
-   {
-    "label": "Clicks that became visits",
-    "value": "~23%",
-    "sub": "about $0.08 per new visit"
-   },
-   {
-    "label": "Cost per play",
-    "value": "pending",
-    "sub": "Roblox reports plays up to 48 h late"
-   }
+   {"label": "Spent", "value": "$12.00", "sub": "about 20 h"},
+   {"label": "Impressions", "value": "50,400", "sub": "about $0.24 per 1,000"},
+   {"label": "Clicks", "value": "825", "sub": "CTR 1.6%, $0.015 per click"},
+   {"label": "Ad players in analytics", "value": "2", "sub": "acquisition lags; Sponsored ads 2, Other 12"},
+   {"label": "Cost per play", "value": "pending", "sub": "Ads Manager plays still blank (up to 48 h late)"}
   ],
   "creatives": [
-   [
-    "Mythical!",
-    2.0,
-    1583,
-    "on"
-   ],
-   [
-    "1 in 5,000 Rainbow Mythical",
-    1.7,
-    3507,
-    "on"
-   ],
-   [
-    "50 cats grid",
-    1.7,
-    1746,
-    "on"
-   ],
-   [
-    "Logo with orange cat",
-    1.6,
-    3469,
-    "on"
-   ],
-   [
-    "Cafe interior with logo",
-    1.6,
-    1455,
-    "on"
-   ],
-   [
-    "Earn while offline!",
-    1.3,
-    1500,
-    "on"
-   ],
-   [
-    "Decorate your cafe!",
-    1.3,
-    1725,
-    "on"
-   ],
-   [
-    "+$6,075/s",
-    1.2,
-    2126,
-    "on"
-   ],
-   [
-    "Golden cats!",
-    1.1,
-    1542,
-    "pause unconfirmed"
-   ],
-   [
-    "Rainbow cats (purple)",
-    1.0,
-    1513,
-    "pause unconfirmed"
-   ]
+   ["Mythical!", 2.0, 3596, "on"],
+   ["1 in 5,000+ Rainbow Mythical", 1.9, 8498, "on"],
+   ["Logo orange cat", 1.7, 8236, "on"],
+   ["+$6,075/s", 1.7, 6061, "on"],
+   ["Barista and waiter", 1.7, 3475, "on"],
+   ["50 cats grid", 1.6, 6701, "on"],
+   ["Earn while offline", 1.4, 4156, "on"],
+   ["Decorate your cafe", 1.4, 3273, "on"],
+   ["Golden cats", 1.4, 3345, "off"],
+   ["Rainbow cats purple", 1.2, 3059, "off"]
   ]
  },
  "acquisition": null,
- "acquisitionNote": "Needs the Creator Hub Acquisition chart. Healthy sign: Friends share of non-ad joins rising toward 10%.",
+ "acquisitionNote": "Creator Hub acquisition (56 days, new players who played): Other 12, Sponsored ads 2, Friends 1. Ad visits show in 24 to 48 h.",
  "good": [
-  "Ad spend is on pace and reach is cheap (about 2 cents a click)",
-  "Mythical and rarity ads pull the best click rate (1.7% to 2.0%)",
-  "Errors down 99.8% after the fixes; no player bug reports",
-  "Every rating so far is a like"
+  "Ads: 825 clicks for $12, and both Mythical ads lead at 2.0% and 1.9%",
+  "Half of new players serve a first customer (18 of 35), was 24% before the fix",
+  "Day 1 return about 31% (latest day about 50%), well above the genre's 8%",
+  "Phones do best: 5 of 19 reach Tier 2"
  ],
  "bad": [
-  "Half of new players leave within 2 minutes",
-  "Only 3 of 14 reach 10 minutes",
-  "About 3 in 4 ad clicks leave from the game page without playing",
-  "Two new HUD errors (17 each, #2552)"
+  "Biggest leave: 2 to 5 minutes (21 to 11 players)",
+  "Tablets: 10 players, 3 catch a cat, nobody past the first rescue",
+  "First tip collected loses 1 in 3 (18 to 12), first bait waits lose 5 of 12",
+  "Desert and Ruins: no travel events yet, and catches have no area field",
+  "HUD errors still 51 each from old V408 servers"
  ],
  "improve": [
-  [
-   "First 2 minutes",
-   "Players quit right after the first check-in. Recheck at 10:45 with post-fix players; if the drop holds, shorten what follows the check-in."
-  ],
-  [
-   "Game page",
-   "Rename is live; next test a rarity-led icon matching the best ads (Mythical, Rainbow) to lift clicks into plays."
-  ],
-  [
-   "Ads",
-   "Keep the 8 live creatives until each has plays data; then rank by cost per play, not CTR."
-  ],
-  [
-   "Errors",
-   "Fix the two HUD errors (#2552)."
-  ]
+  ["2 to 5 minutes", "This is where the first tip and the first bait sit. Look at the tip step (18 to 12) and a shorter first bait wait."],
+  ["Tablets", "File a tablet pass: 0 of 10 get past the first rescue (layout or touch issue likely)."],
+  ["New areas", "Add an area field to cat_caught and check travel logs Desert and Ruins, so we can read the new areas."],
+  ["Ads", "Campaign 2 (6 new ads) ready for you to start at 23:00 UTC; read both by name after Learning."]
  ]
-};
+}
+;

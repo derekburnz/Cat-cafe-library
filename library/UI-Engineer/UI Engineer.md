@@ -1,6 +1,6 @@
 # UI Engineer
 
-Context file for the UI-Engineer thread. Updated 2026-11-09 04:25 UTC, after merging Derek's synced `skill.md` (11-09 03:40) and `context.md` (11-04) into this file. Update it before every context reset.
+Context file for the UI-Engineer thread. Updated 2026-11-09 05:05 UTC, after merging Derek's synced `skill.md` (11-09 03:40) and `context.md` (11-04) into this file. Update it before every context reset.
 
 - **Role:** HUD, screens, menus, buttons, the Index display, the UI gate. Repo role ui-designer.
 - **Model:** Opus 5.5 high
@@ -20,15 +20,11 @@ Context file for the UI-Engineer thread. Updated 2026-11-09 04:25 UTC, after mer
 - Keep replies short. Move a thread to idle when its task is done and nothing waits on Derek.
 - Old style asks: clean style approved ("Build it as shown"), the store must stand out, dark windows, no dark patterns, young audience.
 
-## State 2026-11-09 04:25 (tonight's batch)
-- **Merged:** #2579 Night Dealer Buy all, #2596 crate waits (#2577), #2602 no "Bought" toasts (#2600), #2589 window corner badges (#2588), #2599 Cafe Pass and Style pictures (#2592), #2604 Day Cart Buy all (#2593).
-- **Open, auto-merge on or with Review-Agent:**
-  - #2612 Codes tab "Check the game description for codes" (#2610).
-  - #2616 Rally "Lap N: bigger prizes!" and per-lap step pictures (#2608), after Gameplay's #2613.
-  - #2620 Mystery Market window, cart "!" and walk-in (#2574), after #2609. The cart itself is Gameplay's #2619.
-  - #2622 offline earnings line on the money card and night tip (#2621).
-  - #2624 Mystery gift tiers: HUD waiting line, "Rare/Super gift!" card, odds by wrap (#2614), after #2623. VFX-Agent owns the open shake and Super burst.
-- **Next:** when the last of these merges, tell Gameplay-Engineer "UI done" with the PR list. Then remove worktrees and go idle.
+## State 2026-11-09 05:05 (tonight's batch, all merged)
+- **Merged for the restart publish (Gameplay-Engineer publishes):** #2579, #2596, #2602, #2589, #2599, #2604, #2612 Codes hint, #2616 Rally laps, #2620 Mystery Market window, #2622 offline earnings line, #2624 Mystery gift tiers, #2629 tutorial (#2626), #2633 client rate-limit spacing (#2630), #2638 next_goal_shown (#2636). Gameplay-Engineer was told "UI done" at 05:05.
+- **#2626 tutorial:** the intro's tackle tail is off (`IntroController` `TAIL_ON`), captions hold 0.8 + 0.32 s a word (about 20% faster), `Intro.VERSION` 10. The tackling lesson plays once as a context tip the first time a tackled player is back on the safe street, after the tutorial strip (`TackleLessonLogic.contextDue`, `Moments.Shove` target), saved as tip `tackle_lesson`.
+- **Client Net (#2630):** `SPACED` drops repeats inside each server limiter's window; `QUEUED` sends TipSeen one every 1.1 s in order.
+- **Next wave:** #2632 "Script has run for over 15 seconds" (no stack; every client loop checked, needs a Studio repro with a big save). Gameplay's #2627 Backpack sets character attribute `PackedCatId` (a HUD carry hint could read it). uigate tablet `IntroNext` asserts a hidden lower bar on touch (fails on main too; fix the assert).
 - **Follow-ups I left:** Mystery Market gold "sale and you can afford it" dot after the first visit (spec 4c); real item art for the Mystery shelf (emoji now).
 
 ## Contracts

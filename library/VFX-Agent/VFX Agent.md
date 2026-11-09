@@ -1,6 +1,6 @@
 # VFX Agent
 
-The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 from this file, the old project's `context.md` and `vfx-agent-skill.md` (kept beside it for reference), and the friend's-project work through 11-09. Update it before every context reset.
+The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 from this file, the old project's `context.md` and `vfx-agent-skill.md` (the old copies are in `old-project-2026-11-09/`; only this file is kept current), and the friend's-project work through 11-09. Update it before every context reset.
 
 - **Role:** particles, glows and world effects (client Effects except cat motion). Repo role vfx-animator (effects). Game: Catch a Cat Cafe (Roblox, Rojo + Luau), repo `derekburnz/Cat-Cafe`.
 - **Model:** Opus 5.5 medium.

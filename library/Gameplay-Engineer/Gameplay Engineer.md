@@ -1,6 +1,6 @@
 # Gameplay Engineer
 
-Context file for the Gameplay-Engineer thread. Updated 2026-11-09 04:30 UTC, after merging Derek's synced old-project `SKILL.md` and `context.md` (this folder) into this file. Update it before every context reset.
+Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:20 UTC, after merging Derek's synced old-project `SKILL.md` and `context.md` (this folder) into this file. Update it before every context reset.
 
 - **Role:** Server, shared and client gameplay code: Config, remotes, saves, world placement. Repo role luau-engineer.
 - **Model:** Opus 5.5 high
@@ -24,17 +24,17 @@ Context file for the Gameplay-Engineer thread. Updated 2026-11-09 04:30 UTC, aft
 - **Publishing (2026-11-09 03:57):** Derek went to sleep with "publish all of them to the main public game with a restart" once everything doable without him is merged; "make assumptions ... don't wait on me"; "always go for publish once all are done, publish all at once". The Tools-Agent thread was deleted, so Gameplay-Engineer owns the publish. The 03:30 "live game freeze" in the old SKILL.md is lifted.
 - **Overnight waves (Derek2 04:33, 2026-11-09):** after the main publish, keep watching, fix errors, follow the funnel and change things if needed. Batch the restart-worthy changes into waves: at most one restart about every 3 hours, and only when something restart-worthy is waiting (sooner only if players are broken). Non-restart changes auto-publish on merge. I am the release owner for every wave and post one summary line per wave in the thread.
 
-## State 2026-11-09 04:30 (tonight's batch)
-- **Merged tonight:** #2605 leave-in-phase telemetry (#2562), #2606 another server's catch puffs out of your net, pity banner (#2567), #2613 Rescue Rally lap prizes up to lap 4, 10 laps max (#2608), #2615 Back Door / Cat Flap set after models, rollback on half a set (#2572), #2618 trade safe-zone rule gone, "They're trading" shove refusal (#2568).
-- **Open, auto-merge:** #2609 Mystery Market part 1 (shared `MysteryMarket`, `MysteryMarketService`, `BuyMystery`/`MarkMysterySeen` remotes, `Config.MysteryOpen = false`), #2619 Juniper's cart in the Town Square plus the Long Net (+8 studs, `NetExtraStuds` attribute; stacked on #2609), #2623 Mystery gift tiers Common/Rare/Super (#2614).
-- **In flight:** `friend/backpack` (#2565 part 3): the Backpack carries a second cat on your back (`packed` table in CatService, `HeldCat.attachBack`, character attribute `PackedCatId`, model `PackedCat`; `CatService.isLoaded`/`packedOf`; Shove and Cannon use `isLoaded`; a tackle drops both). Then the VERSION 44 PR: `ProfileSchema.VERSION = 44` (mystery, mysterySeen), `Config.MysteryOpen = true`, no auto-merge.
-- **Publish plan:** Review approves VERSION 44; collect done signals (UI-Engineer #2612/#2616/#2620/#2622/#2624, Model-Agent #2611, Design done); QA-Planner says go on main; merge VERSION 44, then dispatch publish.yml once with `restart_servers` (players get 10/5/3/1 min and 10 s warnings). Status line: build number, shipped, skipped (badges 16–20 need the 00:10Z 11-10 slot reset; Tier 6/7 #2580–#2586 not ready). No ad changes for a day (Derek 11-09), so the ad pauses are dropped on purpose..
-- **Save version is 43** until the VERSION 44 PR merges.
-- Earlier (11-08): Cafe Events in four parts (#2504, #2520, #2521, #2534; spec `docs/design/cat-cafe/live-events.md`), #2540, #2518 Tier 4, #2508 code fish cut, #2511/#2523 tackle lesson, #2512 station auto-claim, #2545 standalone tackle trigger removed. The "Cafe Party Guest" badge (`Config.Badges.partyGuest`) is still 0.
+## State 2026-11-09 06:20 (after the main publish)
+- **Shipped:** version 440 (main e02654ab, #2628) live 05:57:45Z, all servers restarted 06:07:47Z (save 43 -> 44). Versions 441/442 (5ccde1c8: Model-Agent's wagon #2645, intro shot 8 #2646) at 06:09Z/06:12Z, no restart. Times on #2391.
+- **In it:** Mystery Market open (#2609, #2619 Long Net, #2623 gift tiers, `Config.MysteryOpen = true`), Backpack (#2627), Net drop summary log (#2634), onboarding funnel v6 (`onboarding_v6`, 49 steps, tackle lesson out, `next_goal_shown` in; `first_hour_v2`), south-west corner (#2643: codesCat (-41, -25), mysteryCart (-27, -17), dayCart (-15, -25), six benches; Layout.spec guard: stations 8 studs apart, 6.5 from every square prop).
+- **Save version is 44.**
+- **Next wave (no restart unless needed, at most one restart about every 3 h, next no sooner than ~09:00Z):** Model-Agent's ring icon disc fix, UI #2648 "!" above the wagon, #2632 (15 s script timeout, needs a Studio repro). Skipped: badges 16-20 (need the 00:10Z 11-10 slot reset), Tier 6/7 (#2580-#2586).
+- **Automatic publish** restarts by itself when ProfileSchema.VERSION changes (with 10/5/3/1 min + 10 s warnings); the publish concurrency group queues runs, so a follow-up merge doesn't restart twice. No manual dispatch needed for a save bump.
+- Earlier tonight: #2605, #2606, #2613, #2615, #2618. Earlier (11-08): Cafe Events in four parts (#2504, #2520, #2521, #2534), #2540, #2518 Tier 4, #2508, #2511/#2523 tackle lesson, #2512, #2545. `Config.Badges.partyGuest` is still 0.
 
 ## How things fit
 - **Cafe Events:** `shared/CafeEvents` (pure: parse, caps, shower keys and picks, `test` presets, `reward`, `rewardKey`). `EventService` polls `CatCafe_Events`, sets effects and ReplicatedStorage attributes. `EventRewardService` pays on a secure (from CatService.checkIn) and everyone at an early end; a test event pays only in Studio or to an owner. `PityService` runs showers. `OwnerTestService`: `/event <preset> <minutes>`, Studio and private servers only. EventService can't require CafeService (a cycle).
-- **Mystery Market:** weekly rotation from `Config.MysteryEpoch` (Sat 2026-11-07), `MysteryRotateSeconds` 604800, sale share 0.75. Buying refuses with "Juniper's cart opens soon" unless `Config.MysteryOpen` or Studio, because an older server would drop `profile.mystery`.
+- **Mystery Market:** weekly rotation from `Config.MysteryEpoch` (Sat 2026-11-07), `MysteryRotateSeconds` 604800, sale share 0.75. `Config.MysteryOpen` is true since v44 (an older server would drop `profile.mystery`). Backpack: `CatService.isLoaded`/`packedOf`, attribute `PackedCatId`, model `PackedCat`.
 - **Pity / cross-server catch:** `markCaught(c, winner?)` and `showerCaught(s, winner?)` take nil for another server's catch; `pity: boolean?` rides on Stray, Carry and Kept.
 - **Rally laps:** `Rally.lapMultiplier`, `Rally.prizeFor(index, lap)`; `RallyLapFishStep` 0.10, `RallyLapCap` 4, `RallyMaxLaps` 10.
 - **Net swing:** the server judges NetSmackDelay after arrival. `NetHidden` (carrying or on the Town Square) hides the net and blocks the swing. Long Net reach via `NetSwing.extraFor(profile.mystery)`.

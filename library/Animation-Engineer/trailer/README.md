@@ -1,4 +1,6 @@
-# Store page video, 2026-11-09 (#977)
+# Store page video, 2026-11-09 (#977): ads option only
+
+**Not for the store page.** Derek picked the Laptop-Tester recording for the Home video and is directing its re-record (Woods, the cafe close-up, then a zoom out). Roblox's Home video rules ban on-screen text, captions, title cards and voice-over, so this cut's captions and end card would be rejected. Keep it as an option for ads.
 
 `CatCafe_StoreVideo_28s_2026-11-09.mp4`: 28.0 s, 1920x1080, 30 fps, H.264 High, AAC 48 kHz stereo, about 12 MB, -14.8 LUFS. Contact sheet (one frame a second) beside it.
 

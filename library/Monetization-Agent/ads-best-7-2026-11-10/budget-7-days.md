@@ -34,3 +34,6 @@ How to read it:
 - A Home recommendation sends organic players that Ads Manager does not charge for, so do not credit them to the ads. Compare ads by paid clicks, CTR and cost per play, and compare plays against Creator Hub's recommended-for-you traffic separately.
 - The old campaigns had a Learning phase already; the new ones are in theirs for 24 h. Judge new vs old from Day 2 or 3, never Day 1.
 - Day 4 call: turn off any ad under 1.5% CTR (Derek's rule), keep the campaign with the lower cost per play, and keep any ad that coincides with a Home recommendation surge for a few more days.
+
+## Update 2026-11-10 18:55 UTC: funding
+Derek paid for the 2 new campaigns with leftover Robux, so their spend is not a concern. No need to flag the combined daily spend again. Day 4 (Nov 14) and Day 7 (Nov 17) CTR reads stay as planned.

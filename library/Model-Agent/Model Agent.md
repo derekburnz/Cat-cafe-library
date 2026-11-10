@@ -2,6 +2,10 @@
 
 Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
 
+**TOP RULE (Derek2, 2026-11-10 02:23 UTC): never start or ask for a new thread unless Derek explicitly says so.**
+
+Latest hand-off: `handover-2026-11-10.md` (PRs #2900 and #2918 merged, the museum ExhibitSpot and SpaTowel HeadAttach contracts, the #2917 thumbnail renders in progress, and open concerns).
+
 - **Role:** 3D models: cats, outfits, props, areas, sheets, model fixes. Repo role asset-artist.
 - **Model:** Opus 5.5 high
 - **Owns in the repo:** `assets/cat-cafe/blender/`, `exports/`, `rbx/`, `docs/concepts/cat-cafe/`, `docs/art/style-guide.md`

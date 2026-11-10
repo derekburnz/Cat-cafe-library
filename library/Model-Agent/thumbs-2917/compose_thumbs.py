@@ -41,7 +41,7 @@ def t_alley():
 
 def t_cool():
     img = base("cool_16x9", MYTH)
-    gold_title(img, "20 NEW CATS!", (0.24, 0.12), size=128, tilt=4)
+    gold_title(img, "20 NEW CATS!", (0.5, 0.075), size=118, tilt=0)
     return save(img, "CatCafe_Thumb_CoolCats")
 
 
@@ -53,7 +53,7 @@ def t_pack():
 
 def t_cafe():
     img = base("cafe_16x9", MYTH, glow=0.3)
-    gold_title(img, "YOUR CAFE!", (0.24, 0.12), size=170)
+    gold_title(img, "YOUR CAFE!", (0.17, 0.1), size=124)
     return save(img, "CatCafe_Thumb_CafeFlex")
 
 

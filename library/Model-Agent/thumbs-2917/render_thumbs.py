@@ -139,11 +139,11 @@ def shot_alley():
 
 
 # ------------------------------------------------------------------------------------------------- cool --
-COOL = [  # name, x, y, z, rot, scale: three in front, the Pharaoh on a sandstone block behind the middle
-    ("Sphinx", 0.0, 0.0, 0.0, -4.0, 1.0),
-    ("JadeGuardian", -1.85, 0.7, 0.0, 18.0, 1.0),
-    ("Golem", 1.9, 0.75, 0.0, -18.0, 1.0),
-    ("Pharaoh", 0.1, 2.2, 1.5, 0.0, 1.15),
+COOL = [  # name, x, y, z, rot, scale: shoulder to shoulder, facing the camera on the pyramid side (+Y)
+    ("Pharaoh", -1.85, 0.8, 0.0, 194.0, 1.3),
+    ("Sphinx", -0.6, 0.0, 0.0, 186.0, 1.0),
+    ("JadeGuardian", 0.66, 0.05, 0.0, 174.0, 1.0),
+    ("Golem", 1.9, 0.85, 0.0, 166.0, 1.05),
 ]
 COOL_AT = fv("T_COOL_AT", "0,183")
 
@@ -152,23 +152,21 @@ def shot_cool():
     ox, oy = COOL_AT
     place("Desert_Set", (0, 0, 0), 0.0)
     hero = []
-    slab((ox + 0.1, oy + 2.2, 0.75), (2.0, 1.6, 1.5), "fur_sand")                            # the Pharaoh's block
-    slab((ox + 0.1, oy + 2.2, 1.45), (2.2, 1.8, 0.12), "terracotta")
     for name, x, y, z, rot, sc in COOL:
         hero += place("Cat_%s_Sit" % name, (ox + x, oy + y, z), rot, sc * float(ENV("T_COOL_SCALE", "1.0")))
     c, lo, hi = centre(hero)
-    h = hi.z - lo.z
-    dist = h / (float(ENV("T_COOL_FRAC", "0.72")) * 0.405)
-    light("SUN", (0, 0, 60), float(ENV("T_SUN", "3.6")), (1.0, 0.94, 0.82), size=3, rot=fv("T_SUNROT", "50,4,-30"))
-    lights_around((c.x, c.y, c.z), key=60, fill=30, rim=110, warm=(1.0, 0.95, 0.9), r=4)
-    cz = c.z + CAM_DZ
-    camera((c.x + CAM_DX, c.y - dist, cz), (c.x + CAM_DX, c.y, cz + float(ENV("T_TILT", "0.0"))), lens=50)
+    light("SUN", (0, 0, 60), float(ENV("T_SUN", "3.4")), (1.0, 0.94, 0.82), size=3, rot=fv("T_SUNROT", "50,4,150"))
+    # a rim from behind and a warm key from the front, so each cat stands off the sky and the sand
+    light("AREA", (c.x - 3, c.y - 5, c.z + 4), float(ENV("T_RIM", "900")), (1.0, 0.92, 0.85), size=4, target=tuple(c))
+    light("AREA", (c.x + 2, c.y + 7, c.z + 2), float(ENV("T_KEY", "420")), (1.0, 0.95, 0.9), size=6, target=tuple(c))
+    cam = c + Vector(fv("T_COOL_CAM", "0,9.3,-0.35"))
+    camera(tuple(cam), tuple(c + Vector(fv("T_COOL_LOOK", "0,0,-0.1"))), lens=float(ENV("T_LENS", "50")))
     dof(c, float(ENV("T_FSTOP", "2.8")))
     finish("cool_16x9", hero, {"cat_lo": lo, "cat_hi": hi, "head_top": (c.x, c.y, hi.z)})
 
 
 # ------------------------------------------------------------------------------------------------- pack --
-PACK_CAT = ENV("T_PACK_CAT", "Eclipse")
+PACK_CAT = ENV("T_PACK_CAT", "Wisp")
 PACK_GROW = float(ENV("T_PACK_GROW", "1.4"))
 PACK_BOOST = float(ENV("T_PACK_BOOST", "2.0"))          # the packed cat over the game's 0.4 of the pack
 PACK_KEEP = ("_Head", "_Eye1", "_Eye2", "_EarL", "_EarR", "_Prop")
@@ -224,9 +222,11 @@ def shot_pack():
     c, lo, hi = centre(hero)
     light("SUN", (0, 0, 60), float(ENV("T_SUN", "3.6")), (1.0, 0.95, 0.85), size=3, rot=fv("T_SUNROT", "45,6,-150"))
     lights_around((c.x, c.y, c.z), key=140, fill=70, rim=260, warm=(1.0, 0.95, 0.9), r=7)
+    hc2, _, hhi2 = centre(cat, "_Head")
+    if ENV("T_PACK_CLOSE"):                      # a close-up on the packed cat's face, over the player's shoulder
+        c = hc2
     cam = c + Vector(fv("T_CAM_OFF", "2.2,-7.0,1.0"))
     camera(tuple(cam), tuple(c + Vector(fv("T_LOOK_OFF", "0.3,0,0.4"))), lens=float(ENV("T_LENS", "30")))
-    hc2, _, hhi2 = centre(cat, "_Head")
     dof(hc2, float(ENV("T_FSTOP", "4.0")))
     finish("pack_16x9", hero, {"cat_lo": lo, "cat_hi": hi, "head": hc2, "head_top": (hc2.x, hc2.y, hhi2.z),
                                "player_lo": lo, "player_hi": hi})

@@ -30,3 +30,10 @@ A real check needs Studio's Controller Emulator (Test tab, a click) or a physica
 | ProximityPrompt X (catch, pick-up, stations) | NOT TESTABLE |
 
 No confirmed gaps, so no qa issues filed. Every NOT TESTABLE row needs the Controller Emulator or a real controller (#2871 item 7).
+
+## Second pass attempt (01:35 UTC): blocked
+Goal: put the game in gamepad mode (GetLastInputType = Gamepad1) to test auto-focus, restore, key caps, DPad navigation, A clicks, rings, rescue and prompt X.
+- computer-use request_access for Roblox Studio (to toggle Test > Device > Controller emulator): user_denied (auto, Remote Control session).
+- VirtualInputManager:HandleGamepadConnect / HandleGamepadButtonInput: "lacking capability RobloxScript".
+- Studio MCP user_keyboard_input: gamepad KeyCodes arrive as UserInputType.Keyboard.
+Nothing tested, changed or saved. Needs Derek: a real controller plugged into the PC (fastest), or screen control allowed for a local session, or the emulator clicked by hand. The 10-item checklist was sent to Derek in the project thread.

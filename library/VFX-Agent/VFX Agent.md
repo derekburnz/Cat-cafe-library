@@ -22,11 +22,12 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 5. Docs: update the effects-list rows (Look and Hook) and README rows for the module. The Draft line at the top conflicts on almost every Effects PR: put yours as the next version ahead of main's.
 6. After a merge that someone is publishing on, tell that thread it's done (for example Gameplay-Engineer for the 11-09 publish).
 
-## State (2026-11-09)
+## State (2026-11-10)
 - Merged in the friend's project: #1641, #1670, #1685 (lawn), #1696, #1702, #1736, #1746 (pity cat), #1802 (Lost and Found bulb), #1805 (walker accessory), #1828 (Reduce Motion testing note), #1829 (`Effects/StoreBurst.play(card, kind)`, wired by UI-Engineer's #1835), #1900 (catch v3: judge rings, 60 ms hit-stop, delayed finish pop), #1929 and #1988 (Grand Opening snap and balloons; the look model is found by its `Asset` attribute), #2030 (Rally step sparkles read `Catalog.rallySteps`), #2300 (decor sheets clip to their surface: Glimmer Canal's light no longer spills onto the lawn and street, #2299).
 - #2625 (Mystery Gifts rework #2614): one small shake on gift open, and the pop scales with the wrap (`Presets.mystery.tierScale`: Common 1, Rare 1.3, Super 2). The wrap comes from `MysteryGiftResult`'s 4th argument, else the gift's `GiftTier` attribute. Approved by Review-Agent, auto-merge on; Gameplay-Engineer publishes.
 - #2660 and #2663 (Tier 6 and 7, #2657 and #2661): new `Effects/AreaFx.luau` with the Desert and Ruins air round you, stray puffs in the area colour (budget `areaPuffs` a second), the Ruins mist puff at 12 studs under the plateau (the server catches at -19.9) and cannon tints. The boxes come from `Config.World` Desert*/Ruins* (#2655), else LateTiers.
-- Waiting on Studio checks on Derek2's PC: catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake, Desert and Ruins effects once the areas are built.
+- #2672 (AreaFx reads Config.World only; LateTiers can go), #2926 (`Effects/LateStationFx.luau`, #2925: Oasis Spa steam on the `LateStation` model with StationId "spa", splash and level-up glints from `LateStationResult`, Museum donation sparkle at `SparkleAnchor` plus confetti, ring and beam on a room finish; `StoreBurst` kinds `exhibit` and `room` for UI-Engineer), #2929 (sand plumes off the nearest 2 or 3 Desert dune crests, `Presets.areaFx.dunes`). All merged 11-10. The first-catch freeze pulse is UI's #2920 (pointed at ScreenFx.ring).
+- Waiting on Studio checks on Derek2's PC: spa steam and Museum bursts, dune sand, catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake, Desert and Ruins effects once the areas are built.
 - Handed off: the booth's `_Bell` wobble to Animation-Engineer. Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`. #1260 arbour glow is needs-derek (live night check). #1562 money pop cap is UI-Engineer's.
 
 ## Budgets
@@ -37,7 +38,7 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 
 ## Gotchas
 - For a remote that may not exist yet, hook it with `FindFirstChild` plus `ChildAdded`; `Remotes.event` and `Net.on` wait forever.
-- CI's luau-lsp is stricter than cloudcheck: write `local x: T? = t[k]`, cast `:: BasePart` after IsA, annotate literal-union locals, and don't assign nil to indexer fields. It rejects `~= nil` on non-optional types.
+- CI's luau-lsp is stricter than cloudcheck (cloudcheck passes what CI fails): write `local x: T? = t[k]` before any `== nil` on a map lookup, cast `:: BasePart` after IsA, annotate literal-union locals, and don't assign nil to indexer fields. It rejects `~= nil` on non-optional types.
 - Cloud check is the strict new solver: an array index gives `T?`, and a string-keyed map needs an indexer type. The test runner mocks `typeof(Color3)`: assert `~= nil`.
 - SurfaceGuis that hold sliding bands or stars need `ClipsDescendants = true`, or the bands draw past the part (#2299).
 - Tagged templates in ReplicatedStorage.Assets carry tags too, so check `IsDescendantOf(Workspace)`.

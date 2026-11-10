@@ -46,6 +46,7 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 - Owner `/event` chat command (#2754, PR #2949, 2026-11-10): `shared/OwnerTest.luau` (`isEventCommand`, `isRepeat`) plus a legacy-chat `RegisterProcessCommandsFunction` hook that swallows only `/event` lines, with a 1 s repeat guard. The Studio check is parked with Derek.
 - First bait eat purr (#2946, PR #2951): handler `FirstBaitEat(position, seconds)` loops `purr` at the spot for 2.5 s (clamped 0.5 to 5). Animation-Engineer was asked to add and fire the moment.
 - Cat sold (#2952, PRs #2953 and #2989): `catSold` (coins, pouch rustle, celesta bye), group id 74026102899667 (run 42830310860). Gameplay-Engineer fires `Moments.CatSold` (#2956).
+- Second cat call (#3022, PRs #3040 and #3048): `strayCall` (mrrp then a rising mew), group id 115966888994390 (run 42858357100). It plays from the stray whose `WaitsFor` is your user id: within 60 studs, every 45 s, at most 4 times (`Logic.strayCallDue`). Next: an update gift chime on `Moments.UpdateGift` once #2997 is built.
 
 ## Open
 - Nobody has listened in Studio yet to: the Jukebox songs, tutorial song, station chime, Day Cart ding fix, Catch v3 sounds, Shuffle or the Desert and Ruins songs. Ask for a listen after the next publish.

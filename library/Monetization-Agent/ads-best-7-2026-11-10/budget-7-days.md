@@ -25,3 +25,12 @@ Total at these numbers: about $161 (Plays $119 to $128, Engagement $42).
 - Judge on plays and day-1 retention, not clicks alone.
 - Ads show true claims only: the odds numbers are understatements, the $ numbers are real earn rates.
 - Derek approves the spend and starts the campaigns; I do not touch Ads Manager.
+
+## Update 2026-11-10 18:55 (Derek2): old campaigns are back on
+Derek turned the 2 old campaigns back on, with the bad ads off, to compare with the 2 new ones over the first 3 days. He had paused them just as their stats were turning good after a Home recommendation.
+
+How to read it:
+- Four campaigns now run, so total daily spend is about $49 if the old two stay at $16 and $10 plus the new $23. Check Ads Manager totals before Day 4 and decide then whether to keep all four.
+- A Home recommendation sends organic players that Ads Manager does not charge for, so do not credit them to the ads. Compare ads by paid clicks, CTR and cost per play, and compare plays against Creator Hub's recommended-for-you traffic separately.
+- The old campaigns had a Learning phase already; the new ones are in theirs for 24 h. Judge new vs old from Day 2 or 3, never Day 1.
+- Day 4 call: turn off any ad under 1.5% CTR (Derek's rule), keep the campaign with the lower cost per play, and keep any ad that coincides with a Home recommendation surge for a few more days.

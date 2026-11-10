@@ -140,3 +140,10 @@ Design-Agent: economy hooks, starter cat stand, prompt placement, Pace re-timing
 - A Studio session holding the place blocks publishes. Studio playtests miss landed work and never write leaderboards, so test on the live build.
 - Group text filter blocks "Roblox" and "games" in names and text.
 - Library pushes are add-only; never force-push.
+
+## Watch list added 2026-11-10 (evening)
+- Potion Packs vs Day Cart (#3118, PR #3121): Money 300K uncapped, Lucky 1.5M, Big Money 2.5M, Gold Rush 3M, 2 a day each. Big Money is the packs' main item (XS R$10 for 2). After it goes live, compare potion_pack sales (robux_purchase by sku) against the days before; flag if coin sales eat into them. My advice sent to Gameplay-Engineer: gate Big Money to Tier 4, price at 30-60 min of tier income, check Money Potion stacking and the 24 h cap. Derek decides.
+- Golden Pond pass R$99 now 2x pond fish (#3093): notes/golden-pond-pass-2x-2026-11-10.md. Accepted exception to "golden fish never sold"; do not add fish products.
+- First five minutes funnel: issue #3098, plan notes/first-five-minutes-funnel-plan-2026-11-10.md. Events P1 (#3099), P2 and quit_scene (#3101), Research-Agent builds the panel; first readable rows about Nov 11-12. Intro per-shot funnel is retired; VFX-Agent adds per-shot reporting.
+- station_open (ring vs prompt) first split readable Nov 11; station_near event proposed only if Derek wants open rates.
+- Honest 100 CCU read: notes/home-rec-100ccu-honest-read-2026-11-10.md. New 2 campaigns paid from leftover Robux; do not flag spend.

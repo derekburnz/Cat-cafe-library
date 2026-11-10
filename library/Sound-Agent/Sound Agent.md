@@ -1,6 +1,6 @@
 # Sound Agent
 
-Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Derek's project), merging the old project's skill and context notes (now in `old-project-2026-11-09/`), the 11-05 handover and this thread's work from 11-05 to 11-07. Where they disagreed, the newer fact wins and the old one is noted. Update this file before every context reset.
+Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Derek's project), merging the old project's skill and context notes (now in `archive/old-project-2026-11-09/`), the 11-05 handover and this thread's work from 11-05 to 11-07. Where they disagreed, the newer fact wins and the old one is noted. Update this file before every context reset.
 
 - **Role:** sounds and music, audio uploads, the client Audio module. Repo role sound-designer.
 - **Model:** Sonnet 5.5 for chores, Opus 5.5 for wiring work.
@@ -9,7 +9,7 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 
 ## Start here
 - Read the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, friend branches start `friend/`), then this file, `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`.
-- Older notes in this folder: `handover-2026-11-05.md` (music, bait and shift chime sheets), `HANDOVER-2026-11-03.md`, `old-project-2026-11-09/skill.md` and `old-project-2026-11-09/context.md` (both superseded by this file; only this file is kept current), `trailer/README.md` (store video kit).
+- Older notes in this folder: `handovers/handover-2026-11-05.md` (music, bait and shift chime sheets), `handovers/HANDOVER-2026-11-03.md`, `archive/old-project-2026-11-09/skill.md` and `archive/old-project-2026-11-09/context.md` (both superseded by this file; only this file is kept current), `trailer/README.md` (store video kit).
 - First steps: list open `sound` issues, skip any the other project `claim`ed, take the next one (add `claim`, comment), one PR per issue with "Closes #n".
 
 ## Standing rules (Derek)
@@ -78,4 +78,4 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 - Gameplay-Engineer `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJRuTf8kcPvEWXGdiKswqsnF`: publishes and grants; fires catch moments.
 - UI-Engineer `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ2VHs5rHFYNKZSpU9rkshHQ`: calls `setJukebox`, `setJukeboxShuffle` and `setTutorial` from UIController.
 - Review-Agent `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJG53bnAmJ9EnAVW5KKjeWep`. Sync-Agent `cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ24AEUHRQBVCB7gsFXaiQS9` (library).
-- Old project ids (prefix `cmsg_013qN89qm42ki2LesckytTSM`) in `old-project-2026-11-09/skill.md` no longer apply.
+- Old project ids (prefix `cmsg_013qN89qm42ki2LesckytTSM`) in `archive/old-project-2026-11-09/skill.md` no longer apply.

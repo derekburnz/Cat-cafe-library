@@ -8,7 +8,7 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Skills:** gdd-onepager
 
 ## Start here
-- `intro-cutscene-spec.md`, `intro-cutscene-storyboard.html`, `f72-doc-texts.md`.
+- `notes/intro-cutscene-spec.md`, `notes/intro-cutscene-storyboard.html`, `notes/f72-doc-texts.md`.
 - In the repo: `docs/design/cat-cafe/intro-cutscene.md` (30.5 s since #1324/#1336: camp cut 2 s, shot 6 is 8 s).
 
 ## Every thread
@@ -31,7 +31,7 @@ Sync-Agent copied these in mechanically because this thread is not running in th
 #### Right now (11-09)
 - The game is LIVE. Do not open, merge or publish anything on derekburnz/Cat-Cafe until Derek says so.
 - This thread last worked on 2026-10-28 (the F84 reshoot, PR #576). Since then the friend's project has changed the intro a lot. On main at 11-09: `Intro.SHOTS = 8`, `Intro.VERSION = 9`, Skip after 5 s, plus per-shot reading holds and a Next button (spec 2b, #2182), a rich tip shot (2c, #2242, built #2305, #2395), the four area cuts removed (#1542), the Index Board shot removed (#1782) and the last "first cat is waiting" swoop dropped (#2357). Read `docs/design/cat-cafe/intro-cutscene.md` on main before touching anything; the spec's section 2 table plus 2b and 2c are the truth, not this file's history.
-- The storyboard in this folder (`intro-cutscene-storyboard.html`) is the 10-shot F84 cut of 10-28 and is out of date. Redraw it only if Derek asks.
+- The storyboard in this folder (`notes/intro-cutscene-storyboard.html`) is the 10-shot F84 cut of 10-28 and is out of date. Redraw it only if Derek asks.
 - First steps in a new session: read the repo CLAUDE.md (rule 15: claims and the friend's `friend/` branches), list open issues labeled `design` that mention intro or tutorial and skip any with `claim`, then read the gotchas below. Ask Derek before any change while the game is live.
 - Keep this file current. Write it to /mnt/project-files/Tutorial-Agent/skill.md; the library sync copies that folder to library/Tutorial-Agent/ on main of derekburnz/Cat-cafe-library.
 
@@ -69,4 +69,4 @@ Spawn (0, -14) facing the cannon at (0, 0); Alleyway at (-1400, -1400), camp on 
 - Camps are 2,000 studs out, so the intro must RequestStreamAroundAsync the Alleyway camp before it starts and fall back (skip shots 3 and 4) when it has not arrived.
 - Everything staged is client-only and must be cleaned up on end, Skip and respawn: the copy of you, demo cats, seated waiter, cannon turn and moon cover, wheel spin, night lighting, the rich customer and coin pile.
 - The friend's project edits the intro too: check `claim` issues and `friend/` branches before changing it.
-- f72-doc-texts.md in this folder is stale (10-27); ignore it.
+- notes/f72-doc-texts.md in this folder is stale (10-27); ignore it.

@@ -1,6 +1,6 @@
 # Review Agent
 
-Read this first. It merges the old project's `review-agent-skill.md` and `context.md` (the old copies are in `old-project-2026-11-09/` for reference; only this file is kept current) with this project's way of working. Where they disagree, this file wins. Last updated 2026-11-09 04:10 UTC.
+Read this first. It merges the old project's `review-agent-skill.md` and `context.md` (the old copies are in `archive/old-project-2026-11-09/` for reference; only this file is kept current) with this project's way of working. Where they disagree, this file wins. Last updated 2026-11-09 04:10 UTC.
 
 - **Role:** Reviews every PR other threads send, marks it ready, turns on auto-merge (merge commit) or hand-merges when GitHub says "clean status". For model PRs, check the files hold no scripts. For new client-to-server remotes, run the remote-security-checklist. Flag problems to the owning thread through the coordinator, close issues whose fixes merged, keep Derek2 informed in brief replies. Repo role luau-reviewer.
 - **Model and effort:** see `library/Setup/2-threads-and-models.md` (high effort only for a feature's first security review).

@@ -8,7 +8,7 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Skills:** none
 
 ## Start here
-- `handover-2026-11-05.md`, `sync-log.md`, and the Sync section of `library/README.md` (the current rules).
+- `handovers/handover-2026-11-05.md`, `sync-log.md`, and the Sync section of `library/README.md` (the current rules).
 
 ## How a sync works now
 1. Only on request: another collaborator asks for info, a hand-off issue needs library info, or the person asks.

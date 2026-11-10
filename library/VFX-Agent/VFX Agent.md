@@ -1,12 +1,12 @@
 # VFX Agent
 
-The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 from this file, the old project's `context.md` and `vfx-agent-skill.md` (the old copies are in `old-project-2026-11-09/`; only this file is kept current), and the friend's-project work through 11-09. Update it before every context reset.
+The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 from this file, the old project's `context.md` and `vfx-agent-skill.md` (the old copies are in `archive/old-project-2026-11-09/`; only this file is kept current), and the friend's-project work through 11-09. Update it before every context reset.
 
 - **Role:** particles, glows and world effects (client Effects except cat motion). Repo role vfx-animator (effects). Game: Catch a Cat Cafe (Roblox, Rojo + Luau), repo `derekburnz/Cat-Cafe`.
 - **Model:** Opus 5.5 medium.
 - **Owns:** `games/cat-cafe/src/client/Effects/` except Animation-Engineer's parts (Pose, Cats, Avatar, CannonGlide, CafeWalk motion, NetHold, CampExtras.luau, LuckyPaw, PullHop, PalWave and the cat-motion parts of Logic and Presets). Also `assets/cat-cafe/vfx/`, `docs/vfx/cat-cafe/` and `library/VFX-Agent/`.
 - **Skill:** `.claude/skills/animation-vfx/SKILL.md`.
-- **Read first:** CLAUDE.md, the skill, `games/cat-cafe/src/client/Effects/README.md`, `docs/vfx/cat-cafe/effects-list.md`, `library/Setup/3-working-rules.md`, then the latest handover (`handover-2026-11-05.md`, `handoff-2026-11-03.md`; `effect-drafts.html` holds the drafts).
+- **Read first:** CLAUDE.md, the skill, `games/cat-cafe/src/client/Effects/README.md`, `docs/vfx/cat-cafe/effects-list.md`, `library/Setup/3-working-rules.md`, then the latest handover (`handovers/handover-2026-11-05.md`, `handovers/handoff-2026-11-03.md`; `notes/effect-drafts.html` holds the drafts).
 
 ## Rules of the lane
 - Effects are client only. They read tags, attributes and remotes the server fires; they never fire remotes or change game state. Tune numbers only in `Presets.luau`.

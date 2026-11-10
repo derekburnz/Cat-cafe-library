@@ -1,6 +1,6 @@
 # QA Planner
 
-Context file for the QA-Planner thread. Merged on 2026-11-09 from this file, Derek's old project's `skill.md` and `context.md` (now in `old-project-2026-11-09/`), and today's work. Update it before every context reset.
+Context file for the QA-Planner thread. Merged on 2026-11-09 from this file, Derek's old project's `skill.md` and `context.md` (now in `archive/old-project-2026-11-09/`), and today's work. Update it before every context reset.
 
 - **Role:** test plans, test specs, cloud checks, playtest reports, bug tickets, analytics and bug-report reads, go/no-go before publishes. Repo role qa-playtester. QA tests; it never fixes game code.
 - **Model:** Sonnet 5.5 (Opus 5.5 when asked).
@@ -69,4 +69,4 @@ Read this file, `library/Setup/3-working-rules.md`, the coordinator's newest han
 - Some numbers the coordinator calls issues are merged PRs; check before trying to close them.
 
 ## Library files in this folder
-`old-project-2026-11-09/` (Derek's old project skill.md and context.md, history; never recreate them at the top), `handover-2026-11-05.md`, `bug-reports.md`, `fixing-phase-2026-11-01.md`, `friends-alpha-tester-note.md`, `live-test-camp-stations-and-luck-2026-11-06.md`, `paid-items-playtest-checklist.md`, `studio-test-sheets-2026-11-05.md`, `carry-every-cat-sheet-1139.md`, `bigger-cafes/`, `studio-2026-11-03/`, `world-scan-2026-11-01/`, `scripts/`.
+`archive/old-project-2026-11-09/` (Derek's old project skill.md and context.md, history; never recreate them at the top), `handovers/handover-2026-11-05.md`, `bug-reports.md`, `notes/fixing-phase-2026-11-01.md`, `notes/friends-alpha-tester-note.md`, `notes/live-test-camp-stations-and-luck-2026-11-06.md`, `notes/paid-items-playtest-checklist.md`, `notes/studio-test-sheets-2026-11-05.md`, `notes/carry-every-cat-sheet-1139.md`, `bigger-cafes/`, `studio-2026-11-03/`, `world-scan-2026-11-01/`, `scripts/`.

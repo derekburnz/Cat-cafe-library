@@ -1,6 +1,6 @@
 # Animation Engineer
 
-Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. This version merges the old project's `skill.md` (11-09 03:45) and `context.md` (11-04) with the friend's project thread's work from 11-05 to 11-09. Those two files now live in `old-project-2026-11-09/` for reference. Keep updating only this file; don't recreate `skill.md` or `context.md` at the top of the folder. Update this file before every context reset.
+Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. This version merges the old project's `skill.md` (11-09 03:45) and `context.md` (11-04) with the friend's project thread's work from 11-05 to 11-09. Those two files now live in `archive/old-project-2026-11-09/` for reference. Keep updating only this file; don't recreate `skill.md` or `context.md` at the top of the folder. Update this file before every context reset.
 
 - **Role:** cat and customer motion (breathing, walking, idles, poses), the carry pose, the net hold and swing, cannon flight, Portrait and IntroCut, plus Effects marks that ride on cats (rarity gems, the NEW tag, the mystery "!"). Repo role vfx-animator (motion).
 - **Model:** Opus 5.5 medium.
@@ -9,7 +9,7 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. Th
 
 ## Start here
 - Read the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, the friend's branches start `friend/`), then this file, `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`. After that read `docs/plan.md`, `docs/studio-plan.md`, the GDD and the newest part of `docs/decisions.md`.
-- Older notes in this folder: `handover-2026-11-05.md`, `handoff/README.md`, `trailer/storyboard.md`, `stuck-placements.md`, and the old project's `old-project-2026-11-09/skill.md` and `old-project-2026-11-09/context.md`.
+- Older notes in this folder: `handovers/handover-2026-11-05.md`, `tasks/handoff/README.md`, `trailer/storyboard.md`, `notes/stuck-placements.md`, and the old project's `archive/old-project-2026-11-09/skill.md` and `archive/old-project-2026-11-09/context.md`.
 - First steps in a session: list open `animation` issues over REST and skip any that the other project has `claim`ed. Take the next one: add `claim`, comment who is on it, and open one PR per issue with "Closes #n". Use "Refs #n" when the issue has other halves.
 
 ## Standing rules
@@ -33,7 +33,7 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. Th
 - **Merged 11-09:** #2698 cannon landing lock cut to 0.25 s, camera handed back at release (#2690). #2722 worn backpack (#2719, #2733): `HeldCat.wearPack`/`openPack`, the packed cat at 0.7 scale with its head over the rim, the bag bulging 12% wider and 10% deeper while full (`PackPart` Welds with Rest attributes), put on in `CatService.wearBackpack` at spawn and on purchase. Flap opens 90 degrees, not 125 (125 hits the head). #2674 stuck poses (#2651).
 - **Merged 11-09 (afternoon):** #2756 station build-in (`Effects/StationBuild.luau` on `Moments.StationReveal`, pieces drop bottom to top over about 2.3 s, fade only with Reduce Motion; CanCollide off during the build). #2780 cannon landing camera steers clear of CatCannon models (`CannonGlide.clearOfCannons`, closes #2779). #2800 `Effects/Townsfolk.luau`: `CatCafe_NPC_Townsfolk_*` models idle (head, tail, ear flick) and greet within 14 studs with a paw wave (Presets.townsfolk). #2802 `Effects/CampGrowth.luau`: per owned tier, clones `CatCafe_Camp_<Area>_Growth` to the area's CampExtra station pivot and seats three townsfolk on its `Townsfolk_1..3` Attachments (own area first, `Logic.folkAt`); builds in with StationBuild on the reveal. Desert and Ruins have no station yet, so they grow nothing.
 - **Also 11-09:** #2818 (closes #2808): `BuffChips.setFocus` keeps the potion and Luck rows down for the whole catch (the 1 s timer redraw used to bring them back). A packed cat can't ride the cannon: that's by design (mystery-market.md lines 65 and 206); QA-Planner was asked to mark the check as expected. Store video: Derek picked Laptop-Tester's re-record for the Home video (no on-screen text is allowed there); my 28 s cut in `trailer/` is an ads option only.
-- **Tester checklist:** `/mnt/project-files/Animation-Engineer/studio-checks-2026-11-09.md` (backpack, cannon landing, station build-in, camp growth). Laptop-Tester runs Studio checks, not Derek.
+- **Tester checklist:** `/mnt/project-files/Animation-Engineer/notes/studio-checks-2026-11-09.md` (backpack, cannon landing, station build-in, camp growth). Laptop-Tester runs Studio checks, not Derek.
 - **CI gotcha:** luau-lsp rejects `x ~= nil` when x comes from indexing a `{ [string]: Model }` map ("Types Model and nil cannot be compared"); type the map's values as `Model?`. cloudcheck doesn't catch it.
 - **Publishing 11-09:** Derek2 turned AUTO_PUBLISH off at about 12:30 UTC, so merges no longer go live; everything rides Gameplay-Engineer's manual publish at about 22:45 for the 23:00 UTC update. Never use the `automerge` label: a label merge dispatches publish.yml with automatic=true and publishes live anyway.
 - **CI memory:** the unit test job runs specs in batches of 30 per WebAssembly process; batch 6 (Pace then Pals) sits near the memory limit. A change that makes Pace's simulated runs longer can crash it with "unreachable" / "not enough memory" on Pals.spec. Reproduce with `node run-tests.mjs --batch 6/9 --batch-out <file>` (about 10 to 20 min).
@@ -72,8 +72,8 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. Th
 - **Studio playtests can miss landed work:** check the build you test.
 
 ## History
-- **11-03:** Derek's usage ran out mid-batch. The cannon and intro patches were handed off in `handoff/` (README) and landed as #1022. The 11-03 playtest batch then merged: carry (#952), net swing (#1005), living card picture (#1009), and cannon flight plus intro cloud dip (#1022), with Gameplay-Engineer's cannon beats (#1002).
-- **11-04:** full handover in `old-project-2026-11-09/context.md`.
+- **11-03:** Derek's usage ran out mid-batch. The cannon and intro patches were handed off in `tasks/handoff/` (README) and landed as #1022. The 11-03 playtest batch then merged: carry (#952), net swing (#1005), living card picture (#1009), and cannon flight plus intro cloud dip (#1022), with Gameplay-Engineer's cannon beats (#1002).
+- **11-04:** full handover in `archive/old-project-2026-11-09/context.md`.
 - **11-05:** #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. The friend's project took over this lane on `friend/` branches.
 - **11-07 to 11-09:** see State above. Also the rarity gem glow, the carry pose sheets and the R6 carry checks (pictures in this folder).
 - **11-10:**

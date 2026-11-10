@@ -1,6 +1,6 @@
 # Research Agent
 
-Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, now in `old-project-2026-11-09/`; only this file is kept current). Read this first, then the repo's `CLAUDE.md`.
+Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, now in `archive/old-project-2026-11-09/`; only this file is kept current). Read this first, then the repo's `CLAUDE.md`.
 
 ## Role
 - **What it does.** Research for the Roblox game **Catch a Cat Cafe** (final name since 2026-11-02, code slug `cat-cafe`) when it doesn't need a working thread: tools, Claude usage, Roblox platform questions, names, store art, comparisons, and since 11-08 the daily analytics, funnel and ads read.
@@ -14,7 +14,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
 - **No new threads** without Derek's OK. Route asks through the coordinator.
 - **Secrets** never go in files, memory, chat or either repo. The game repo is public.
 - **Store settings:** ask Derek before uploading or changing them. Open Cloud keys, repo secrets and Studio on Derek's PC stay with Derek.
-- **Usage habits:** filter tool output, end no-op wakes with `no_reply_needed`, batch work (see `usage-reduction-2026-11-04.md`).
+- **Usage habits:** filter tool output, end no-op wakes with `no_reply_needed`, batch work (see `notes/usage-reduction-2026-11-04.md`).
 - **Library repo** `derekburnz/Cat-cafe-library`: write only in your own folder, add-only commits on main, never force-push. Never add it to the project's repo list (about 360 MB); clone sparse. A hand push to library main is overwritten by the next sync, so always save the same file in `/mnt/project-files/Research-Agent/` too. `gh` REST PUT to contents returns 403 from the proxy; push with the GitHub MCP `create_or_update_file`.
 
 ## Open work
@@ -63,7 +63,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
   - search: `apis.roblox.com/search-api/omni-search` (treats hyphens as spaces)
   - charts: `apis.roblox.com/explore-api/v1/get-sorts`
   - place to universe: `apis.roblox.com/universes/v1/places/{id}/universe`
-  - the name checker is `name-check/name_search.py`.
+  - the name checker is `research/name-check/name_search.py`.
 - **Analytics:**
   - The `analytics` workflow uses the Open Cloud Analytics Query API and runs daily at 10:17 UTC. Roblox fills a day about a day late. Dispatch it with `days`.
   - Creator Hub (benchmarks, acquisition, error report) and Ads Manager need a Remote Control session on Derek's PC (Tools-Agent was deleted 11-09), or a screenshot from Derek.
@@ -76,26 +76,26 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
 - **Claude usage:**
   - Cloud threads see only the `get_session` flag.
   - The exact percentage comes from Derek's PC task "CatCafe Usage Check", which writes `C:\Users\Derek\Documents\cat-cafe-usage\usage.json`; Sync-Agent reads it.
-  - Details are in `usage-check-2026-11-02.md`.
+  - Details are in `notes/usage-check-2026-11-02.md`.
 - **Library mirror:**
-  - `collab-package/tools/library_sync.sh` force-pushes a snapshot of `/mnt/project-files` plus memory. Derek's project writes branch `main`, and the friend's project writes branch `friend`, imported as `Friend/`.
-  - Rebuild the collab zip with `cd collab-package && zip -qr -X ../cat-cafe-collab-package.zip . -x '.*'`.
+  - `research/collab-package/tools/library_sync.sh` force-pushes a snapshot of `/mnt/project-files` plus memory. Derek's project writes branch `main`, and the friend's project writes branch `friend`, imported as `Friend/`.
+  - Rebuild the collab zip with `cd research/collab-package && zip -qr -X ../../notes/cat-cafe-collab-package.zip . -x '.*'`.
 - **OWNER_KEY (Derek2, 2026-11-09):** the repo secret OWNER_KEY is the group owner's Open Cloud key with full scope. I can always try or use it: when a workflow call answers 401 or 403 with ROBLOX_PUBLISH_KEY, rerun with OWNER_KEY (events.yml already prefers it). It stays a repo secret; never print or copy it.
 - **Cool cats in every picture (Derek2, 2026-11-09):** pictures and ads almost always show a Legendary or Mythical cat (a ninja, a rainbow Mythical), never a plain common cat. Put it in every art brief.
 - **Ads are tiny on mobile (Derek2, 2026-11-09):** mobile is the main player base, so the main subject in every ad fills about 85 to 90% of the frame height, cropped close, bigger than seems needed. Huge text, 3 words max, check at 150 px.
 - **Google Docs feedback doc:** answers become issues, then the questions get cleared and new ones added. Clear the doc only after the GitHub writes succeed, never in the same parallel batch.
 
 ## Done work (files in this folder)
-- `live-events-2026-11-08.md` (#2483)
-- `funnels-and-audience-2026-11-08.md` (#2391)
-- `release-timing-2026-11-07.md` and `release-ideas-2026-11-07.md`
-- `first-hour-retention-2026-11-06.md`
-- `robux-price-comparables-2026-11-05.md`
+- `notes/live-events-2026-11-08.md` (#2483)
+- `notes/funnels-and-audience-2026-11-08.md` (#2391)
+- `notes/release-timing-2026-11-07.md` and `notes/release-ideas-2026-11-07.md`
+- `notes/first-hour-retention-2026-11-06.md`
+- `notes/robux-price-comparables-2026-11-05.md`
 - `ads-log.md` (running ads, acquisition and funnel log)
-- `usage-reduction-2026-11-04.md` and `usage-check-2026-11-02.md`
-- `game-names-2026-11-02.md` and `name-check/`
-- `collab-package/` and `cat-cafe-collab-package.zip`
-- `working-with-a-friend-2026-11-02.md`, `thumbnail-study-2026-11-02*`, `claude-mods-2026-11-01.md`, `friend-front-door-draft.md` (superseded)
+- `notes/usage-reduction-2026-11-04.md` and `notes/usage-check-2026-11-02.md`
+- `notes/game-names-2026-11-02.md` and `research/name-check/`
+- `research/collab-package/` and `notes/cat-cafe-collab-package.zip`
+- `notes/working-with-a-friend-2026-11-02.md`, `research/thumbnail-study-2026-11-02*`, `notes/claude-mods-2026-11-01.md`, `notes/friend-front-door-draft.md` (superseded)
 
 ## Open on Derek
 - Invite the friend's GitHub account (Write) on both repos when they are set up.

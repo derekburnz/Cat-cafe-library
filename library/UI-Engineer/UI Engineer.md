@@ -9,7 +9,7 @@ Context file for the UI-Engineer thread. Updated 2026-11-09 05:05 UTC, after mer
 
 ## Start here
 - Read the repo `CLAUDE.md` (rules 1 to 15; rule 15 is claims, two projects share the repo, friend branches start `friend/`), then this file, `library/Setup/3-working-rules.md`, your latest handover and `memory/ui-engineer.md`.
-- Older notes: `handover-2026-11-05.md`, `README.md`, `ui-plan.md`, `hud-declutter-note.md`, `mockups-2026-11-04/`, `ui-gate-2026-11-01/report.md`.
+- Older notes: `handovers/handover-2026-11-05.md`, `README.md`, `notes/ui-plan.md`, `notes/hud-declutter-note.md`, `mockups/mockups-2026-11-04/`, `qa-and-feedback/ui-gate-2026-11-01/report.md`.
 - First steps in a session: list open `ui` issues (REST), skip ones another project `claim`ed, take the next (add `claim`, comment), one PR per issue with "Closes #n".
 
 ## Standing rules (Derek2)

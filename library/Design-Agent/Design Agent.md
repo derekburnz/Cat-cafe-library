@@ -78,7 +78,7 @@ Read, in order:
 1. This file.
 2. `library/Setup/3-working-rules.md`.
 3. `memory/MEMORY.md` and `memory/cat-cafe-specs-nov1.md`.
-4. `handover-2026-11-05.md`.
+4. `handovers/handover-2026-11-05.md`.
 5. The game repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and the newest part of `docs/decisions.md`.
 
-Older files in this folder: `ideas-2026-11-01.md`, `feedback-gap-list.md`, `rework-or-ship-2026-11-01.md`, `catch-v3-proposal-2026-11-06.md` and `gavin-reference/`.
+Older files in this folder: `notes/ideas-2026-11-01.md`, `notes/feedback-gap-list.md`, `notes/rework-or-ship-2026-11-01.md`, `notes/catch-v3-proposal-2026-11-06.md` and `gavin-reference/`.

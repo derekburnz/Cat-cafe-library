@@ -8,7 +8,7 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Skills:** none
 
 ## Start here
-- `three-game-sketches-2026-10-25.html`: offline copy of the retired Three Game Sketches page (game 2 ideas).
+- `notes/three-game-sketches-2026-10-25.html`: offline copy of the retired Three Game Sketches page (game 2 ideas).
 
 ## Cleanup agent job (started by hand)
 - List stale, duplicated or superseded files; delete or merge only what the person OKs, in one commit that says what went and why.
@@ -75,7 +75,7 @@ It does not own game code, design or assets. The game repo `derekburnz/Cat-Cafe`
 - Sync: Sync-Agent owns the daily library sync; guide at `Research-Agent/collab-package/5-sync-agent-guide.md`.
 
 #### Files in this folder
-- `three-game-sketches-2026-10-25.html`: offline copy of the deleted Three Game Sketches page (game 2 ideas: wandering merchant, cat auto battler).
+- `notes/three-game-sketches-2026-10-25.html`: offline copy of the deleted Three Game Sketches page (game 2 ideas: wandering merchant, cat auto battler).
 - `SKILL.md`: this file.
 
 #### History

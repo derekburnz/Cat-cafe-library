@@ -9,7 +9,7 @@ Context file for the Gameplay-Engineer thread. Updated 2026-11-09 06:55 UTC, aft
 
 ## Start here
 - This file first, then the repo `CLAUDE.md` (rule 15: claims, two projects share the repo, friend branches start `friend/`), `docs/plan.md`, `docs/studio-plan.md`, `docs/engineering/modules.md`, the GDD and `docs/decisions.md`. Then `library/Setup/3-working-rules.md` and `library/Coordinator/handover-2026-11-05.md`.
-- Older notes: `handover-2026-11-05.md`, `handover-2026-11-03.md`, `bigger-cafes/` world scans, `leaderboards/` diagnostics. `SKILL.md` and `context.md` are Derek's old-project copies, merged here.
+- Older notes: `handovers/handover-2026-11-05.md`, `handovers/handover-2026-11-03.md`, `bigger-cafes/` world scans, `leaderboards/` diagnostics. `SKILL.md` and `context.md` are Derek's old-project copies, merged here.
 - First steps: list open `gameplay` issues (REST), skip ones another project `claim`ed, post a checklist, claim one (add `claim`, comment) and work it on a branch.
 
 ## Standing rules from Derek2

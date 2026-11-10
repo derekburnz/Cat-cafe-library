@@ -8,7 +8,7 @@ Context file. Thread restarted 2026-11-09 (the old thread was lost) in Derek's p
 - **Skills:** monetization-policy, roblox-publishing-discovery
 
 ## Start here
-- `handover-2026-11-05.md` (SKU and price state, build order, Creator Hub to-dos, policy notes), `key-stats-plan-2026-11-01.md`, `shop-and-pass-plan-2026-11-01.md`, `under-16-unlock-2026-11-01.md`, `description-examples/`.
+- `handovers/handover-2026-11-05.md` (SKU and price state, build order, Creator Hub to-dos, policy notes), `notes/key-stats-plan-2026-11-01.md`, `notes/shop-and-pass-plan-2026-11-01.md`, `notes/under-16-unlock-2026-11-01.md`, `description-examples/`.
 - In the repo: `docs/growth/key-stats.md`, `store-page.md`, `store-skus.md`; `games/cat-cafe/tools/opencloud/store-page.txt`.
 
 ## Open work
@@ -19,7 +19,7 @@ Context file. Thread restarted 2026-11-09 (the old thread was lost) in Derek's p
 ## Standing decisions (Derek)
 - **Private servers: free for VIP holders, 50 Robux otherwise (Derek, 2026-11-09).** Final. He wants real players in public servers at low CCU so he can join and learn. Do not propose changes.
 - Cat Makeover update goes live 2026-11-09 23:00 UTC (16 cats, 19 later). Ad campaign 2 ($10/day, 6 ads) is run by Research-Agent from `Research-Agent/ads-campaign-2/`.
-- Store video plan: `store-video-plan-2026-11-09.md` (points at Animation-Engineer's storyboard; on hold until Derek says the build is ready).
+- Store video plan: `notes/store-video-plan-2026-11-09.md` (points at Animation-Engineer's storyboard; on hold until Derek says the build is ready).
 
 ## Policy (keep)
 - No Robux item gives coins, golden fish, crates, spins, Lucky, Gold Rush or Quick Bait. Nothing random for Robux. The Bellhop Cat is never sold.
@@ -49,9 +49,9 @@ Read this first. It replaces the old thread's history.
 Monetization and key stats for Catch a Cat Cafe (repo derekburnz/Cat-Cafe, public). I own the shop and Cafe Pass plan, the key stats and ads plan and the under-16 unlock facts. Derek is the lead (new to Roblox; explain concepts once). Prose replies, no emojis, no em or en dashes, no Oxford commas, lead with the answer.
 
 #### My files (all in /mnt/project-files/Monetization-Agent/)
-- key-stats-plan-2026-11-01.md: ranking signals, targets, rebloxed trends, ads plan (section 7: benchmarks, money, test, daily health table, day 7 Home recs rule).
-- shop-and-pass-plan-2026-11-01.md: every Robux item, Cafe Pass, launch week, Plus/Premium, prompts and gates, analytics.
-- under-16-unlock-2026-11-01.md: Kids and Select requirements, HEP, fees and refunds.
+- notes/key-stats-plan-2026-11-01.md: ranking signals, targets, rebloxed trends, ads plan (section 7: benchmarks, money, test, daily health table, day 7 Home recs rule).
+- notes/shop-and-pass-plan-2026-11-01.md: every Robux item, Cafe Pass, launch week, Plus/Premium, prompts and gates, analytics.
+- notes/under-16-unlock-2026-11-01.md: Kids and Select requirements, HEP, fees and refunds.
 - context.md: this file.
 
 #### Decisions by Derek (keep)
@@ -93,9 +93,9 @@ Own monetization and key stats for Catch a Cat Cafe (Roblox game, repo derekburn
 Prose replies, no emojis, no em or en dashes, no Oxford commas, lead with the answer, keep turns short (usage is tight). Never name the friend collaborator, say "friend". Never mention any source of the 50k Robux other than "bought from Roblox".
 
 #### My files (this folder)
-- key-stats-plan-2026-11-01.md: ranking signals, targets, trends, ads plan. Section 7 has benchmarks, money, test, daily health table and the day 7 Home recs rule.
-- shop-and-pass-plan-2026-11-01.md: every Robux item, Cafe Pass, launch week, Plus/Premium, prompts and gates, analytics.
-- under-16-unlock-2026-11-01.md: Kids and Select requirements, HEP, fees and refunds.
+- notes/key-stats-plan-2026-11-01.md: ranking signals, targets, trends, ads plan. Section 7 has benchmarks, money, test, daily health table and the day 7 Home recs rule.
+- notes/shop-and-pass-plan-2026-11-01.md: every Robux item, Cafe Pass, launch week, Plus/Premium, prompts and gates, analytics.
+- notes/under-16-unlock-2026-11-01.md: Kids and Select requirements, HEP, fees and refunds.
 - context.md: handover of 2026-11-04.
 
 #### Decisions by Derek (keep)

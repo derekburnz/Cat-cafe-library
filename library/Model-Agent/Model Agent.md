@@ -4,7 +4,7 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 
 **TOP RULE (Derek2, 2026-11-10 02:23 UTC): never start or ask for a new thread unless Derek explicitly says so.**
 
-Latest hand-off: `handover-2026-11-10.md` (PRs #2900 and #2918 merged, the museum ExhibitSpot and SpaTowel HeadAttach contracts, the #2917 thumbnail renders in progress, and open concerns).
+Latest hand-off: `handovers/handover-2026-11-10.md` (PRs #2900 and #2918 merged, the museum ExhibitSpot and SpaTowel HeadAttach contracts, the #2917 thumbnail renders in progress, and open concerns).
 
 - **Role:** 3D models: cats, outfits, props, areas, sheets, model fixes. Repo role asset-artist.
 - **Model:** Opus 5.5 high
@@ -12,7 +12,7 @@ Latest hand-off: `handover-2026-11-10.md` (PRs #2900 and #2918 merged, the museu
 - **Skills:** asset-pipeline, blender-to-roblox, EL4CTEO/blender-skills on every asset (blender-core, blender-asset-qa roblox profile, blender-game-optimization, blender-export-pipelines, blender-retopology-uv; memory `blender-skills-usage`)
 
 ## Start here
-- `handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `bigger-cafes/gameplay-handoff-44x34.md`.
+- `handovers/handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `areas/bigger-cafes/gameplay-handoff-44x34.md`.
 
 ## Standing rules
 - Rule 25 (Derek2, 2026-11-05): never wait for "continue". When an issue or PR is finished, claim the next open issue in my lane (`model`, `store-art`): paid items first, then oldest. Park needs-derek questions with the coordinator, and tell the coordinator when my lane is empty.
@@ -20,7 +20,7 @@ Latest hand-off: `handover-2026-11-10.md` (PRs #2900 and #2918 merged, the museu
 - Rule (Derek2, 2026-11-08): every ad, thumbnail, store picture and icon is seen tiny in the Roblox feed and tinier on phone, so the key subject (the cat or character, the headline number) must be big and fill the frame. Check each at phone-tile size (about 150 px wide) and scale the hero up where it reads small. His example: scaling up only the character took a thumbnail from about 5.2k to 7.5k plays.
 
 - Rule (Derek2, 2026-11-09 19:33): every button and icon must be high quality, above all the ones that ship with a new update. A new icon is a finished Blender picture (chunky Cozy Cream object, clear silhouette, dark outline) in its first PR: no emoji fallbacks, flat placeholders or blurry art go live. Check each at about 48 px and 150 px before the PR. Redo work and the full audit are tracked on #2836 (Mystery Market HUD icon, Bag icon, Extended Net Reach perk first); UI-Engineer wires the ids.
-- Cat theme extras (Derek2, 2026-11-09 19:27): go through all 70 cats and add theme extras (hats, glasses, clothes, markings, glow on parts, antlers-style props); hip bags stay rare. Plan: `/mnt/project-files/Model-Agent/cat-theme-extras/cat-theme-extras-plan.md`, tracked on #2739. Desert and Ruins finish tracker: #2834.
+- Cat theme extras (Derek2, 2026-11-09 19:27): go through all 70 cats and add theme extras (hats, glasses, clothes, markings, glow on parts, antlers-style props); hip bags stay rare. Plan: `/mnt/project-files/Model-Agent/cats/cat-theme-extras/cat-theme-extras-plan.md`, tracked on #2739. Desert and Ruins finish tracker: #2834.
 
 - NO SERVER RESTARTS (Derek2, 2026-11-08 20:59 UTC, replaces the 20:35 publish freeze): ads are serving. Merging, auto-merge and publishing are allowed, but nothing that restarts live servers until Derek says so. Ask before any change that needs a restart (for example #2218). Restored 11-09 04:08 after the library sync overwrote it.
 - Attachments: the thread has 24 attached outputs, so link `/mnt/project-files/...` paths in text instead of attaching.
@@ -31,9 +31,9 @@ Merged today, all in the 22:45 publish: #2822 cat makeovers take 2, #2823 Desert
 Session 2026-11-09 20:30 (thread 2gc0kn, branch claude/project-thread-2gc0kn):
 - PR #2837 (cat extras batches 1 and 2, 47 cats; icons pass 1): Review-Agent passed it at 4d1edee8 and arms it after the 22:45 publish. Ids for the 22 pass-1 icons: `assets/cat-cafe/exports/icons/icons-2836-asset-ids.md`; UI-Engineer wired them on #2838 (which says "Closes #2836": reopen #2836 for pass 2).
 - Rule learned: never add a Back prop to a cat that had none. It removes Outfit_TinyLantern (and on walk, Apron and Sash), so owned cosmetics vanish. Use a hip bag (`bag=`, contents now include letters, tools, scroll, star, coins, jar) or a Head, Face or Neck prop.
-- Icons pass 2 is committed locally only (01c42cf6: 24 CatCafe_Icon_Lawn_*, 11 CatCafe_Icon_Hud_Set*, sheet icons-2836-pass2.png). It is held back so it doesn't reset #2837's review. After #2837 merges: restart the branch from main, cherry-pick 01c42cf6, push, open a PR, dispatch upload-image.yml (branch input) and send the ids to UI-Engineer. Settings: Income reuses Icon_Coins, Tutorial reuses Icon_Hud_Tutorial.
+- Icons pass 2 is committed locally only (01c42cf6: 24 CatCafe_Icon_Lawn_*, 11 CatCafe_Icon_Hud_Set*, sheet images/sheets/icons-2836-pass2.png). It is held back so it doesn't reset #2837's review. After #2837 merges: restart the branch from main, cherry-pick 01c42cf6, push, open a PR, dispatch upload-image.yml (branch input) and send the ids to UI-Engineer. Settings: Income reuses Icon_Coins, Tutorial reuses Icon_Hud_Tutorial.
 - Still to do: Glyph glyph glow (needs the glyphs split off the Body).
-- Also held locally on the branch (20:40): 3a61c5fd Alleyway #2812 (piles 5.2, no `_Barrier`), 068f3856 Park #2813 (hedges 4, rails 4.6, inner barriers gone; outer walls and the glasshouse keep theirs), 904ae557 Park starter trap (plaza bin at (-11, -134) is a trap_trashcan; Gameplay must add it to Layout.luau's Park setPropTrap lists). A scheduled check at 23:05 UTC pushes them as one follow-up PR after #2837 merges. If this thread was reset, the commits are gone: redo from these notes (sheets in /mnt/project-files/Model-Agent/alley-low-blockers-2812.png, park-open-2813.png, icons-2836-pass2.png).
+- Also held locally on the branch (20:40): 3a61c5fd Alleyway #2812 (piles 5.2, no `_Barrier`), 068f3856 Park #2813 (hedges 4, rails 4.6, inner barriers gone; outer walls and the glasshouse keep theirs), 904ae557 Park starter trap (plaza bin at (-11, -134) is a trap_trashcan; Gameplay must add it to Layout.luau's Park setPropTrap lists). A scheduled check at 23:05 UTC pushes them as one follow-up PR after #2837 merges. If this thread was reset, the commits are gone: redo from these notes (sheets in /mnt/project-files/Model-Agent/images/sheets/alley-low-blockers-2812.png, images/sheets/park-open-2813.png, images/sheets/icons-2836-pass2.png).
 
 Open work, in order:
 1. #2812 Alleyway: lower, jumpable blockers, no invisible barriers. #2813 Park: more open, no invisible barriers. Both mine; check if Gameplay owns any code side (WorldBuilder).
@@ -42,7 +42,7 @@ Open work, in order:
 4. Two pending PRs never opened: Nooks (cherry-pick 96fecbc9) and decor effects (9e71a1ad). Check they still apply on main before opening.
 5. #2631 waits on Laptop-Tester. UI-Engineer swaps the 8 new pass icon ids into ShopIcons.luau after moderation (nothing for me unless asked).
 6. Backdrops for other areas only if Derek asks; the Alleyway one is approved.
-7. Parked: #2218 (needs a restart), Winter Cafe kit (`winter-cafe-kit/`, event dropped).
+7. Parked: #2218 (needs a restart), Winter Cafe kit (`props-and-decor/winter-cafe-kit/`, event dropped).
 
 Derek's art decisions (2026-11-09):
 - Cats: no face symbols or lines on faces; use accessories instead (hip bags built into the Body, `_hip_bag`/`_bag_contents`, HIP_BAG_K 1.45). Socks, Glyph and Golem approved. Snow has a clear snowflake (fz+0.31). Torch's tail is a glow, not a flame mesh.
@@ -56,7 +56,7 @@ Derek's art decisions (2026-11-09):
 
 Key files (Cat-Cafe repo, `assets/cat-cafe/blender/`):
 - `cats.py`, `props.py` (cat looks, hip bags); `desertset.py` (BUTTES, HOODOOS, ALCOVES for spots, `_dune_ridge`, DUNE_TOP 8.5, `soft_cactus`); `ruinsset.py` (`_glyph`, `_carved_wall`, `_halls`); `wildbackdrop.py` (`theme_desert` with `cat_sphinx`, `theme_ruins` with `crag`, `carved_cliff`, `stone_circle`, STONY_RGB); `camps.py` (Desert palm at px-8.5, pz-8.0); `campgrowth.py` (SPOTS).
-- Sheets: `docs/concepts/cat-cafe/cat-makeovers-take2.png`, `desert-ruins-overhaul.png`, `desert-soft-cacti.png`; copies in `/mnt/project-files/Model-Agent/for-derek-2026-11-09/` and `/mnt/project-files/Model-Agent/cat-makeovers/`.
+- Sheets: `docs/concepts/cat-cafe/cat-makeovers-take2.png`, `desert-ruins-overhaul.png`, `desert-soft-cacti.png`; copies in `/mnt/project-files/Model-Agent/for-derek-2026-11-09/` and `/mnt/project-files/Model-Agent/cats/cat-makeovers/`.
 - Spot tables: `games/cat-cafe/src/server/World/Layout.luau` (Gameplay owns). Desert spa/stall pivot `Layout.lateStations.desert` (25, 0, -289.5).
 
 ## Processes
@@ -74,7 +74,7 @@ Key files (Cat-Cafe repo, `assets/cat-cafe/blender/`):
 - Force-push is denied. After a merge: `git switch -C claude/project-thread-f717r8 origin/main` then a normal push works when the old branch is already in main; otherwise cherry-pick onto that.
 - A rebuild that only changes timestamps: `git checkout -- assets/cat-cafe/exports`.
 - Z-fight check: `python3 blender/rbx_zfight.py --only X`.
-- Area renders: scratch `arearender.py OUT models cams.json` (Roblox-coordinate cameras, drops alpha-0 barriers) and `propsheet.py --out DIR --set desert|ruins`. Copies of these scratch tools (and qa_cats.py, catlist.py, hipbag.py, cactisheet.py) are in library `Model-Agent/tools/`; paths inside them may point at the old scratch dir.
+- Area renders: scratch `arearender.py OUT models cams.json` (Roblox-coordinate cameras, drops alpha-0 barriers) and `propsheet.py --out DIR --set areas/desert|areas/ruins`. Copies of these scratch tools (and qa_cats.py, catlist.py, hipbag.py, cactisheet.py) are in library `Model-Agent/tools/`; paths inside them may point at the old scratch dir.
 - A prop baked into a cat's Head frame (like the stall's scarf) must transform `common.PRIMS[mesh]` with the mesh, or rbx_export places the parts wrong and toolkit_qa shows false overlaps. Use `common.bake_transform`/`scale_mesh` or update PRIMS by hand.
 - Plot overlays (snow, bunting) are QA'd alone, so icicles or frost that only touch the cafe count as floating: hang them off the overlay's own snow instead.
 - Cloud bpy: no venv is preinstalled; `uv venv -p 3.13 /home/user/.venv-bpy && uv pip install -p /home/user/.venv-bpy/bin/python bpy numpy` (about 10 minutes).

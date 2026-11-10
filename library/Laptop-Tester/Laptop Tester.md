@@ -5,7 +5,7 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
 - **Role:** Studio and live tests on Derek's PC through Remote Control. Results go to the asking thread and QA-Planner. Never merges, never saves or publishes.
 - **Model:** Sonnet 5.5. **Owns in the repo:** nothing; tickets go to QA-Planner.
 - **Skills:** roblox-testing, roblox-mobile-playtest.
-- **Files here:** `studio_mcp.py` (minimal stdio MCP client for `StudioMCP.exe`: `python studio_mcp.py tools | call <tool> [json] | luau <studio_id> <file>`), `qa.py` (persistent Studio MCP session from a steps.json: `python -I qa.py <steps.json>`, images under `out/`), plus the 2026-11-07 evidence screenshots and check write-ups in this folder.
+- **Files here:** `tools/studio_mcp.py` (minimal stdio MCP client for `StudioMCP.exe`: `python tools/studio_mcp.py tools | call <tool> [json] | luau <studio_id> <file>`), `tools/qa.py` (persistent Studio MCP session from a steps.json: `python -I tools/qa.py <steps.json>`, images under `out/`), plus the 2026-11-07 test-runs/evidence screenshots and check write-ups in this folder.
 - Older refs: `library/Tools-Agent/desktop-tester-setup.md`, `library/Research-Agent/laptop-remote-control-2026-11-03.md`, QA-Planner's list of outstanding Studio checks.
 
 ## Which machine (2026-11-08)
@@ -64,7 +64,7 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
 
 ## Earlier lessons (2026-11-07 laptop thread)
 - Computer use (screen control) auto-denies from a Remote Control thread; anything needing real clicks in Studio chrome (Test tab, Device emulator, Rojo Connect, purchase dialogs) needs Derek or a local Claude session.
-- Studio MCP: `StudioMCP.exe --stdio`; run python as `python -I -X utf8`, JSON without BOM. Tools: execute_luau (Edit/Server/Client), start_stop_play, user_mouse_input by instance_path (game UI only), user_keyboard_input, screen_capture (needs capture_id). A qa.py `game_file` step shares the game's module cache; plain execute_luau gets separate module copies.
+- Studio MCP: `StudioMCP.exe --stdio`; run python as `python -I -X utf8`, JSON without BOM. Tools: execute_luau (Edit/Server/Client), start_stop_play, user_mouse_input by instance_path (game UI only), user_keyboard_input, screen_capture (needs capture_id). A tools/qa.py `game_file` step shares the game's module cache; plain execute_luau gets separate module copies.
 - Open the real place without clicks: `RobloxStudioBeta.exe -task EditPlace -placeId 119569792798199 -universeId 10773193456`. Studio playtests use the `_dev` ProfileStore; never save or publish from Studio.
 - Studio drifts from main: Rojo disconnects when Play starts or stops and never deletes removed scripts. `syncstudio.ps1` diffs every script's UTF-8 byte length against the repo (CRLF normalised), pushes via ScriptEditorService:UpdateSourceAsync (a direct Source set is capped at 200k characters), creates missing scripts, removes extras, and aborts if it can't read Studio. Read repo files with `[IO.File]::ReadAllText(path, UTF8)`; cp1252 once mangled emoji.
 - Live join without clicks: `Start-Process "roblox://experiences/start?placeId=119569792798199"`; prints land in `%LOCALAPPDATA%\Roblox\logs\*Player*_last.log` as `[FLog::CreatorOutput]`; screen grabs via .NET CopyFromScreen after SetForegroundWindow; no input to the live client.

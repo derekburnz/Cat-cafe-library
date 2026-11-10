@@ -1,0 +1,3 @@
+
+- 2026-11-09 Sound-Agent, #2662 / PR #2664: the Desert and Ruins songs play in place of the shuffle, the jukebox pick and the rotation while you are in those areas. Without that, Shuffle (now the default) would hide them from almost everyone. The tutorial song still comes first. Leaving an area waits 4 s before the cafe music returns, so the music doesn't bounce between zone boxes.
+- 2026-11-10 Sound-Agent, #2927 / PR #2928: added sounds for the spa, the museum and the first catch's held ring. A finished museum room reuses the Index fanfare, as late-stations.md says. No Desert or Ruins ambience: area ambience was retired on 10-27 and the area songs cover both areas. The station sounds follow the server's existing remotes, so the server needs no change.

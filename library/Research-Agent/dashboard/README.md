@@ -32,3 +32,6 @@ A second PNG goes out with every stats update: each funnel step by step, before 
 
 ## Ad tests (from 11-10)
 `ads.tests` is a list with one card per running campaign: `name`, `setup`, `day4`, `day7`, optional `tiles` and `note`, and `creatives` rows `[name, ctr, clicks, plays, verdict, "on"|"off"]`. Use `null` for ctr until the first read. The bars mark the 1.5% day-4 cut in red and the 2.5% day-7 keep line in green. `ads.campaign` and `ads.creatives` hold the paused CCC Launch Test baseline.
+
+## Baseline (Derek2 2026-11-10 14:29)
+`baseline/` holds the 14:15 pair (dashboard and funnels, data to the end of Nov 9 UTC: 85 onboarding_v6 players, 80 first_hour_v2). Every later stats update compares against it, with ▲▼ change markers measured from the baseline. Watch above all: first_circle_hit on phone (27 of 35, 77%), second_cat (41 of 52 after the first customer), first_bait_resolved over first_bait (22 of 34), 5 min survival (35%), Tier 2 (20%). The circle stop (#2922, v482), the bait cutscene (#2957/#2958, v483) and the 18+ ad tests all land after it.

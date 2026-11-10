@@ -27,8 +27,11 @@ Crates 40 each (bundle of 5 for 180), Star Treat 150, Golden Espresso 40/80/150/
 6. **Crates.** `alley_crate` tradeable (Rummage) and daily `classic_golden_crate` (arcade, 60) feed trades: golden crates untradeable (as the arcade issue says) and keep TradeMaxCrates 20.
 7. **Young audience.** Fine: free, skill or time based, odds shown, no Robux continue, no countdown text.
 
+## Decision (Derek2, 2026-11-10)
+Arcade fish milestones stay at 5/15/30: they keep players playing longer. Do not trim. Trade limit and the bot flag are still undecided.
+
 ## Suggested tuning (small, Derek's call)
-- Arcade fish milestones from 5/15/30 to 5/10/20 (35 a day max instead of 50) if the late-game spec stays at 8 to 12 an hour.
+- ~~Arcade fish milestones from 5/15/30 to 5/10/20~~ (declined by Derek).
 - Keep Rummage as designed.
 - TradeFishPerDay 400 to 150.
 - Add one or two more fish sinks within a week (Market decor or a perk row) so top players don't hoard.

@@ -76,3 +76,12 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. Th
 - **11-04:** full handover in `old-project-2026-11-09/context.md`.
 - **11-05:** #1373 (#1138 put-down fade) and #1391 (#976 ContextCut camera cuts) merged. The friend's project took over this lane on `friend/` branches.
 - **11-07 to 11-09:** see State above. Also the rarity gem glow, the carry pose sheets and the R6 carry checks (pictures in this folder).
+- **11-10:**
+  - #2957 is the first-bait cutscene (#2946). It's `Effects/FirstBaitCut`, which starts after ContextCut in the staggered `starts` slice from #2950. The bait cat walks in as a SlotWalk copy, and Cats reads the `FirstBaitEatingLocal` attribute for the eat dips.
+  - #2960 is the Park first hint, client side (#2915):
+    - Rules: `UI/Components/ParkFirstLogic`. Runtime: `Controllers/ParkFirstController`.
+    - The rank-up button switches with `RankUp:setFly`. The picker ring is `Cannon:setRing`, which uses `StepTarget.ui`.
+    - Fly state is `UI.cannon.fly`, `flyToPark` and `clearFly`. `UI.cannon.nearest` is set by CannonController.
+    - It needs Gameplay's `park_first` tip and the `park_first_hint` allowlist entry.
+  - #2806 (PlayerCharacterDestroyBehavior, Nov 11): Effects audited, nothing to fix.
+  - #2913: asked Gameplay for "missed_early", "missed_late" and "missed_none" in catch_circles field 3. I'll send the `screen_short` report once it's allowlisted.

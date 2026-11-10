@@ -49,6 +49,15 @@ h+=`<div class="row r2">${D.funnels.map(funnel).join('')}</div>`;
 const A=D.ads, maxc=Math.max(...A.creatives.map(c=>c[1]));
 h+=`<div class="card" style="margin-bottom:16px"><h2>Ads · ${esc(A.campaign)}</h2><div class="row r5">${A.tiles.map(t=>`<div class="tile"><div class="l">${esc(t.label)}</div><div class="v" style="font-size:24px">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>
 <div style="font-size:13px;color:var(--ink2);margin-bottom:4px">Click rate by creative</div>`+A.creatives.map(c=>`<div class="bar" style="grid-template-columns:260px 1fr 160px"><div>${esc(c[0])}${c[3]!=='on'?`<span class="pill">${esc(c[3])}</span>`:''}</div><div class="t"><div class="f ${c[3]!=='on'?'low':''}" style="width:${c[1]/maxc*100}%"></div></div><div class="n">${c[1].toFixed(1)}% · ${c[2].toLocaleString()} seen</div></div>`).join('')+`</div>`;
+// ad tests (11-10): one card per running campaign, each creative judged on day 4 (off under 1.5%) and day 7 (2.5%)
+(D.ads.tests||[]).forEach(T=>{const R=T.rules||{cut:1.5,keep:2.5},mx=Math.max(3.5,...T.creatives.map(c=>c[1]||0));
+const pct=v=>Math.min(100,v/mx*100);
+h+=`<div class="card" style="margin-bottom:16px"><h2>Ad test · ${esc(T.name)}</h2><div class="meta" style="margin:-4px 0 10px">${esc(T.setup)}</div>`+
+(T.tiles?`<div class="row r5">${T.tiles.map(t=>`<div class="tile"><div class="l">${esc(t.label)}</div><div class="v" style="font-size:24px">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>`:'')+
+`<div style="font-size:13px;color:var(--ink2);margin-bottom:4px">Click rate by creative · day 4 (${esc(T.day4)}) off under ${R.cut}% · day 7 (${esc(T.day7)}) keep at ${R.keep}%+</div>`+
+T.creatives.map(c=>{const ctr=c[1],col=ctr==null?'':ctr<R.cut?'background:var(--crit)':ctr>=R.keep?'background:var(--good)':'';
+return `<div class="bar" style="grid-template-columns:260px 1fr 300px"><div>${esc(c[0])}${c[5]&&c[5]!=='on'?`<span class="pill">${esc(c[5])}</span>`:''}</div><div class="t" style="position:relative">${ctr==null?'':`<div class="f" style="width:${pct(ctr)}%;${col}"></div>`}<div style="position:absolute;top:-2px;left:${pct(R.cut)}%;width:2px;height:20px;background:var(--crit)"></div><div style="position:absolute;top:-2px;left:${pct(R.keep)}%;width:2px;height:20px;background:var(--good)"></div></div><div class="n">${ctr==null?'waiting for first read':`${ctr.toFixed(1)}% · ${(c[2]||0).toLocaleString()} clicks · ${c[3]==null?'plays —':c[3]+' plays'} · ${esc(c[4]||'')}`}</div></div>`}).join('')+
+(T.note?`<div class="note">${esc(T.note)}</div>`:'')+`</div>`});
 // acquisition
 h+=`<div class="card" style="margin-bottom:16px"><h2>Where players come from</h2>`+(D.acquisition?Object.entries(D.acquisition).sort((a,b)=>b[1]-a[1]).map(([k,v],_,arr)=>{const tot=arr.reduce((s,x)=>s+x[1],0);return `<div class="bar"><div>${esc(k)}</div><div class="t"><div class="f" style="width:${v/tot*100}%"></div></div><div class="n">${v} · ${Math.round(v/tot*100)}%</div></div>`}).join(''):`<div class="empty">No acquisition data yet.</div>`)+`<div class="note">${esc(D.acquisitionNote||'')}</div></div>`;
 // good / bad

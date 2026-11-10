@@ -1,0 +1,278 @@
+{
+ "title": "Catch a Cat Cafe stats update",
+ "asOf": "2026-11-09 22:10 UTC",
+ "window": "Creator Hub read at 22:05 UTC (data to Nov 9 20:00 UTC, last 7 days). v470 (pity, easier rescues, busier Alley and Park) from 18:00, v471 (makeovers) from 21:26, mostly after this data",
+ "sampleNote": "68 new players in the funnels. Under 100, read as direction, not proof",
+ "headline": "Twice the players since 15:05 and the first minutes got better (59% catch a cat, was 51%). Half still leave between 2 and 5 minutes. Ads stay cheap at $0.014 a click, and campaign 2 started serving at 22:00.",
+ "tiles": [
+  {
+   "label": "Visits (all time)",
+   "value": "289",
+   "sub": "▲ 39 since 15:05; 8 favorites"
+  },
+  {
+   "label": "Still playing at 5 min",
+   "value": "30%",
+   "sub": "▼ 3 pts (19 of 64; was 33%)"
+  },
+  {
+   "label": "First catch",
+   "value": "59%",
+   "sub": "▲ 8 pts (40 of 68; was 51%)"
+  },
+  {
+   "label": "Revenue (28 days)",
+   "value": "3 R$",
+   "sub": "one 2x Money pass; no product sales"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average session",
+   "unit": "min",
+   "ours": 16.6,
+   "pct": null,
+   "p50": 11.8,
+   "p90": 24.9
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": 30.77,
+   "pct": null,
+   "p50": 8.09,
+   "p90": 12.86
+  },
+  {
+   "name": "Qualified play-through",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 1.19,
+   "p90": 2.12
+  }
+ ],
+ "benchmarkNote": "Creator Hub 28/56-day averages: session 16.6 min (new 22.6), D1 31% (last 7 days 50%), D7 0%. Avg playtime per player 58.8 min. Targets are the simulation-genre 50th and 90th percentiles.",
+ "funnels": [
+  {
+   "name": "Onboarding (onboarding_v6, last 7 days)",
+   "note": "▲ vs 15:05 (35 players): first catch 51% to 59%, close enough to catch 60% to 69%. ▼ Tier 2 17% to 15%. Device split not in this read.",
+   "steps": [
+    [
+     "Joined",
+     68
+    ],
+    [
+     "First move",
+     61
+    ],
+    [
+     "First cannon",
+     55
+    ],
+    [
+     "Close to catch",
+     47
+    ],
+    [
+     "First catch",
+     40
+    ],
+    [
+     "Cats served customer",
+     39
+    ],
+    [
+     "Second cat",
+     32
+    ],
+    [
+     "Table upgrade",
+     30
+    ],
+    [
+     "Cats earned tip",
+     26
+    ],
+    [
+     "Kibble in bowl",
+     25
+    ],
+    [
+     "Bait resolved",
+     15
+    ],
+    [
+     "Tier 2",
+     10
+    ],
+    [
+     "First park catch",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "First hour (first_hour_v2)",
+   "note": "▲ 60 s 76% to 78%, 20 min 6% to 8%. ▼ 2 min 64% to 61%, 5 min 33% to 30%.",
+   "steps": [
+    [
+     "Joined",
+     64
+    ],
+    [
+     "30 s",
+     56
+    ],
+    [
+     "60 s",
+     50
+    ],
+    [
+     "2 min",
+     39
+    ],
+    [
+     "5 min",
+     19
+    ],
+    [
+     "10 min",
+     10
+    ],
+    [
+     "20 min",
+     5
+    ],
+    [
+     "30 min",
+     3
+    ]
+   ]
+  }
+ ],
+ "ads": {
+  "campaign": "CCC Launch Test, $16/day, 8 of 10 on. Campaign 2 \"CCC - Nov 9\" ($12/day, 6 ads) starts serving 22:00 UTC, in Learning",
+  "tiles": [
+   {
+    "label": "Spent",
+    "value": "$17.71",
+    "sub": "▲ $5.71 since 15:05"
+   },
+   {
+    "label": "Impressions",
+    "value": "78,010",
+    "sub": "about $0.23 per 1,000"
+   },
+   {
+    "label": "Clicks",
+    "value": "1,306",
+    "sub": "CTR 1.7% ▲ 0.1 pt, $0.014 per click"
+   },
+   {
+    "label": "Ad players in analytics",
+    "value": "2",
+    "sub": "Sponsored ads 2, Other 12 (56 days, lags)"
+   },
+   {
+    "label": "Cost per play",
+    "value": "pending",
+    "sub": "Ads Manager plays still blank"
+   }
+  ],
+  "creatives": [
+   [
+    "1 in 5,000+ Rainbow Mythical",
+    2.0,
+    13817,
+    "on"
+   ],
+   [
+    "Mythical!",
+    1.9,
+    5655,
+    "on"
+   ],
+   [
+    "+$6,075/s",
+    1.9,
+    9815,
+    "on"
+   ],
+   [
+    "Logo orange cat",
+    1.6,
+    13437,
+    "on"
+   ],
+   [
+    "Barista and waiter",
+    1.6,
+    6012,
+    "on"
+   ],
+   [
+    "50 cats grid",
+    1.5,
+    11066,
+    "on"
+   ],
+   [
+    "Decorate your cafe",
+    1.5,
+    4814,
+    "on"
+   ],
+   [
+    "Earn while offline",
+    1.4,
+    6986,
+    "on"
+   ],
+   [
+    "Golden cats",
+    1.4,
+    3347,
+    "off"
+   ],
+   [
+    "Rainbow cats purple",
+    1.2,
+    3061,
+    "off"
+   ]
+  ]
+ },
+ "acquisition": null,
+ "acquisitionNote": "Creator Hub acquisition (56 days, new players who played): Other 12, Sponsored ads 2, Friends 1, Home 0, Search 0. Ad visits show in 24 to 48 h.",
+ "good": [
+  "First catch 59% of new players, ▲ 8 pts with twice the players",
+  "Ads: 1,306 clicks for $17.71; the Rainbow Mythical ad leads at 2.0%",
+  "Day 1 return 50% on the last 7 days (genre 50th percentile is 8%)",
+  "Players who stay play long: 58.8 min a day on average"
+ ],
+ "bad": [
+  "2 to 5 minutes still the cliff: 39 to 19 (half leave), ▼ 3 pts",
+  "Revenue 3 R$ in 28 days (one pass); the Store gets opened but rarely bought from",
+  "Kibble in bowl to bait resolved: 25 to 15 (before the 45 s wait shipped at 16:02)",
+  "Home and Search bring 0 players so far; nearly all come from ads and links"
+ ],
+ "improve": [
+  [
+   "2 to 5 minutes",
+   "v469 to v471 (45 s first bait, first-bait wow, easier rescues, busier Alley) mostly landed after this data. Read again tomorrow, split at 18:00."
+  ],
+  [
+   "Campaign 2",
+   "Started serving at 22:00 UTC. First read by name after Learning, about 22:00 tomorrow."
+  ],
+  [
+   "Store",
+   "22 Store opens to 1 purchase in the API data: check the Store's first screen and prices with Monetization-Agent."
+  ],
+  [
+   "Thumbnails",
+   "Swap the out-of-date thumbnails (1 IN 200, +$6,075/s, Blast Off) and turn on personalization."
+  ]
+ ]
+}

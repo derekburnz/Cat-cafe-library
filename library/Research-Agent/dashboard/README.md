@@ -29,3 +29,6 @@ A second PNG goes out with every stats update: each funnel step by step, before 
 1. Copy the latest `funnels-<stamp>.json` and update it. Each step is `[name, before, after]`; use `null` for a step a funnel version doesn't have. Set `"before": null` for a funnel with no earlier version.
 2. Run `node render-funnels.js funnels-<stamp>.json` from a copy outside `/mnt/project-files`, then copy the PNG back.
 3. The biggest drop is the step that loses the most players in the newest column.
+
+## Ad tests (from 11-10)
+`ads.tests` is a list with one card per running campaign: `name`, `setup`, `day4`, `day7`, optional `tiles` and `note`, and `creatives` rows `[name, ctr, clicks, plays, verdict, "on"|"off"]`. Use `null` for ctr until the first read. The bars mark the 1.5% day-4 cut in red and the 2.5% day-7 keep line in green. `ads.campaign` and `ads.creatives` hold the paused CCC Launch Test baseline.

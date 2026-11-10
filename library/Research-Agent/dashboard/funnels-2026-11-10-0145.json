@@ -1,0 +1,209 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-10 01:45 UTC",
+ "window": "Before = 15:05 read (Creator Hub, data to 13:00 UTC, 35 players). Now = Creator Hub last 7 days, data to 20:00 UTC (68 players). v470 changes (18:00) and v471 (21:26) are mostly after this data",
+ "sampleNote": "68 players. Under 100, one player moves a step by about 1.5 points. Read as direction, not proof",
+ "headline": "With twice the players the first five minutes held and the catch got better: 59% catch a cat (was 51%). Half still leave between 2 and 5 minutes, around the table, tip and bait steps.",
+ "funnels": [
+  {
+   "name": "Onboarding: the tutorial step by step",
+   "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
+   "before": "15:05, 35 players",
+   "after": "now, 68 players",
+   "steps": [
+    [
+     "Joined",
+     35,
+     68
+    ],
+    [
+     "Loaded",
+     34,
+     67
+    ],
+    [
+     "First move",
+     31,
+     61
+    ],
+    [
+     "First cannon flight",
+     27,
+     55
+    ],
+    [
+     "Near a stray",
+     24,
+     50
+    ],
+    [
+     "Close enough to catch (prompt shown)",
+     21,
+     47
+    ],
+    [
+     "First circle hit",
+     19,
+     41
+    ],
+    [
+     "First catch",
+     18,
+     40
+    ],
+    [
+     "Brought first cat home",
+     null,
+     40
+    ],
+    [
+     "Cats served the first customer (automatic)",
+     18,
+     39
+    ],
+    [
+     "Second cat",
+     16,
+     32
+    ],
+    [
+     "Tutorial 3: bought a table upgrade",
+     15,
+     30
+    ],
+    [
+     "Cats earned the first tip (automatic)",
+     12,
+     26
+    ],
+    [
+     "Tutorial 5: put Kibble in the bowl",
+     12,
+     25
+    ],
+    [
+     "First rescue started",
+     null,
+     20
+    ],
+    [
+     "First rescue (not a tutorial step)",
+     10,
+     19
+    ],
+    [
+     "Tamed or let go the bait cat",
+     7,
+     15
+    ],
+    [
+     "Five cats",
+     7,
+     12
+    ],
+    [
+     "Tier 2",
+     6,
+     10
+    ],
+    [
+     "First park catch",
+     4,
+     7
+    ]
+   ],
+   "extra": "No device split in this read (Creator Hub shows it per device only on request). pity_v1 (new at 18:00): seen 2, catch started 1, caught 1.",
+   "good": [
+    "First catch 59%, ▲ 8 pts; close enough to catch 69%, ▲ 9 pts",
+    "Everyone who catches brings the cat home (40 of 40)",
+    "Cats served a customer for 39 of 40 who caught"
+   ],
+   "bad": [
+    "Second cat to Kibble in bowl: 32 to 25, the table and tip steps",
+    "Kibble in bowl to bait resolved: 25 to 15 (old 120 s wait)",
+    "Five cats to Tier 2 to Park: 12 to 10 to 7"
+   ],
+   "todo": [
+    [
+     "Read again tomorrow",
+     "45 s first bait (16:02), first-bait wow, easier rescues and busier Alley (18:00) are mostly after this data."
+    ],
+    [
+     "Tablet pass",
+     "Still open from 15:05; Laptop-Tester's test list covers it."
+    ],
+    [
+     "Table and tip",
+     "Check how long the first tip takes after the table upgrade (step_time from v469 will show it)."
+    ]
+   ]
+  },
+  {
+   "name": "First hour: how long new players stay",
+   "sub": "Share of new players still in the game at each time mark (first session).",
+   "before": "15:05, 33 players",
+   "after": "now, 64 players",
+   "steps": [
+    [
+     "Joined",
+     33,
+     64
+    ],
+    [
+     "30 s",
+     29,
+     56
+    ],
+    [
+     "60 s",
+     25,
+     50
+    ],
+    [
+     "2 min",
+     21,
+     39
+    ],
+    [
+     "5 min",
+     11,
+     19
+    ],
+    [
+     "10 min",
+     6,
+     10
+    ],
+    [
+     "20 min",
+     2,
+     5
+    ],
+    [
+     "30 min",
+     1,
+     3
+    ]
+   ],
+   "extra": "No device split in this read. Creator Hub: 60% of first sessions still playing at 5 min (its own measure, 28 days).",
+   "good": [
+    "60 s held at 78% (▲ 2 pts)",
+    "20 and 30 min doubled: 5 and 3 players"
+   ],
+   "bad": [
+    "2 to 5 minutes: 39 to 19, half leave (▼ 3 pts at 5 min)",
+    "2 min slipped to 61% (▼ 3 pts)"
+   ],
+   "todo": [
+    [
+     "2 to 5 minutes",
+     "Read quit_state tomorrow: furthest step, place, carry and bait state of each leaver."
+    ],
+    [
+     "Restart effect",
+     "v471 restarted without warning at 21:26: check left_after_restart tomorrow."
+    ]
+   ]
+  }
+ ]
+}

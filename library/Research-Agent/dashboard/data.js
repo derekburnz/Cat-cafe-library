@@ -1,69 +1,278 @@
 window.DATA={
  "title": "Catch a Cat Cafe stats update",
- "asOf": "2026-11-09 15:05 UTC",
- "window": "Public since 11-08 16:41 UTC, ads since 11-08 19:10 UTC. Funnels to 13:00 UTC (Creator Hub, last 7 days). v467 (Backpack, new looks for 3 cats) live since 14:42 UTC",
- "sampleNote": "35 new players in the funnels. Under 100, read as direction, not proof",
- "headline": "Ads keep bringing cheap clicks (825 for $12), and the two Mythical ads lead. The tutorial now loses most players between 2 and 5 minutes, and tablets do worst.",
+ "asOf": "2026-11-10 11:00 UTC",
+ "window": "Open Cloud analytics Nov 8 and 9 (UTC), run 42802132021. v470 (18:00 Nov 9) and v471 to v475 are inside; v482 (03:35 Nov 10: first flight lands by the stray, store_v1) shows from tomorrow",
+ "sampleNote": "85 new players in onboarding_v6, 80 in first_hour_v2. Under 100: read as direction",
+ "headline": "More players got further: 62% catch a cat (was 59%) and 35% are still playing at 5 min (was 30%). The two biggest holes are the second cat (21% leave right after the first customer) and the phone catch circle (57% hit on phone against 75% on computer).",
  "tiles": [
-  {"label": "Visits (all time)", "value": "250", "sub": "+39 since 10:45; 0 to 3 playing"},
-  {"label": "Still playing at 5 min", "value": "33%", "sub": "11 of 33 new players; 21 of 33 at 2 min"},
-  {"label": "First customer served", "value": "51%", "sub": "18 of 35 new players (was 24% before the fix)"},
-  {"label": "Likes", "value": "5 / 1", "sub": "83% liked, 7 favorites"}
+  {
+   "label": "Visits (all time)",
+   "value": "424",
+   "sub": "▲ 88 since 01:45; 10 favorites, 6 likes to 1"
+  },
+  {
+   "label": "Still playing at 5 min",
+   "value": "35%",
+   "sub": "▲ 5 pts (28 of 80; was 30%)"
+  },
+  {
+   "label": "First catch",
+   "value": "62%",
+   "sub": "▲ 3 pts (53 of 85; was 59%)"
+  },
+  {
+   "label": "Under-16 unlock",
+   "value": "2 / 250",
+   "sub": "highly engaged 16+ players (Audience Reach)"
+  }
  ],
  "benchmarks": [
-  {"name": "Average session", "unit": "min", "ours": 16.6, "pct": null, "p50": 11.8, "p90": 24.9},
-  {"name": "Day 1 retention", "unit": "%", "ours": 30.77, "pct": null, "p50": 8.09, "p90": 12.86},
-  {"name": "Qualified play-through", "unit": "%", "ours": null, "pct": null, "p50": 1.19, "p90": 2.12}
+  {
+   "name": "Average session",
+   "unit": "min",
+   "ours": 16.6,
+   "pct": null,
+   "p50": 11.8,
+   "p90": 24.9
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": 30.77,
+   "pct": null,
+   "p50": 8.09,
+   "p90": 12.86
+  },
+  {
+   "name": "Qualified play-through",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 1.19,
+   "p90": 2.12
+  }
  ],
- "benchmarkNote": "Creator Hub 28-day averages, mostly from launch day and testers: session 16.6 min (new players 22.6), D1 31%, D7 0%. Too few players for Roblox's benchmark card. Targets are the simulation-genre 50th and 90th percentiles.",
+ "benchmarkNote": "Creator Hub 28/56-day averages: session 16.6 min (new 22.6), D1 31% (last 7 days 50%), D7 0%. Avg playtime per player 58.8 min. Targets are the simulation-genre 50th and 90th percentiles.",
  "funnels": [
-  {"name": "Onboarding (onboarding_v6, last 7 days)", "note": "Phone 19 players: 10 first catch, 5 Tier 2. Tablet 10: 3 first catch, none past the first rescue. Computer 5: 4 first catch, 1 Tier 2.",
-   "steps": [["Joined",35],["First move",31],["First cannon",27],["Catch card",21],["First catch",18],["First customer served",18],["Second cat",16],["First tip",12],["First bait",12],["Bait resolved",7],["Tier 2",6],["First park catch",4]]},
-  {"name": "First hour (first_hour_v2)", "note": "Phone 18: 14 at 2 min, 7 at 5 min, 1 at 30 min. Tablet 9: 3 at 2 min, 0 at 10 min. Computer 5: 1 at 5 min.",
-   "steps": [["Joined",33],["30 s",29],["60 s",25],["2 min",21],["5 min",11],["10 min",6],["20 min",2],["30 min",1]]}
+  {
+   "name": "Onboarding (onboarding_v6, Nov 8 to 9)",
+   "note": "▲ vs 22:10: first catch 59% to 62%, Tier 2 15% to 20%. Phone first circle hit 57% (computer 75%, tablet 65%).",
+   "steps": [
+    [
+     "Joined",
+     85
+    ],
+    [
+     "First move",
+     76
+    ],
+    [
+     "First cannon",
+     70
+    ],
+    [
+     "Close to catch",
+     62
+    ],
+    [
+     "First catch",
+     53
+    ],
+    [
+     "Cats served customer",
+     52
+    ],
+    [
+     "Second cat",
+     41
+    ],
+    [
+     "Table upgrade",
+     39
+    ],
+    [
+     "Cats earned tip",
+     35
+    ],
+    [
+     "Kibble in bowl",
+     34
+    ],
+    [
+     "Bait resolved",
+     22
+    ],
+    [
+     "Tier 2",
+     17
+    ],
+    [
+     "First park catch",
+     13
+    ]
+   ]
+  },
+  {
+   "name": "First hour (first_hour_v2)",
+   "note": "▲ 5 min 30% to 35%, 10 min 16% to 18%, 20 min 8% to 11%. Tablet: 47% at 5 min but 5% at 10 min.",
+   "steps": [
+    [
+     "Joined",
+     80
+    ],
+    [
+     "30 s",
+     71
+    ],
+    [
+     "60 s",
+     63
+    ],
+    [
+     "2 min",
+     49
+    ],
+    [
+     "5 min",
+     28
+    ],
+    [
+     "10 min",
+     15
+    ],
+    [
+     "20 min",
+     9
+    ],
+    [
+     "30 min",
+     5
+    ]
+   ]
+  }
  ],
  "ads": {
-  "campaign": "CCC Launch Test, $16/day, 8 of 10 ads on (Golden cats and Rainbow cats purple paused by Derek), Learning stage",
+  "campaign": "Campaign 2 \"CCC - Nov 9\" ($12/day, 6 ads) in Learning since 22:00 UTC; campaign 1 totals below. First read by ad name about 22:00 UTC",
   "tiles": [
-   {"label": "Spent", "value": "$12.00", "sub": "about 20 h"},
-   {"label": "Impressions", "value": "50,400", "sub": "about $0.24 per 1,000"},
-   {"label": "Clicks", "value": "825", "sub": "CTR 1.6%, $0.015 per click"},
-   {"label": "Ad players in analytics", "value": "2", "sub": "acquisition lags; Sponsored ads 2, Other 12"},
-   {"label": "Cost per play", "value": "pending", "sub": "Ads Manager plays still blank (up to 48 h late)"}
+   {
+    "label": "Spent",
+    "value": "$17.71",
+    "sub": "▲ $5.71 since 15:05"
+   },
+   {
+    "label": "Impressions",
+    "value": "78,010",
+    "sub": "about $0.23 per 1,000"
+   },
+   {
+    "label": "Clicks",
+    "value": "1,306",
+    "sub": "CTR 1.7% ▲ 0.1 pt, $0.014 per click"
+   },
+   {
+    "label": "Visits since ads",
+    "value": "~325",
+    "sub": "of 424; about 3 in 4 from ads (Home and Search 0)"
+   },
+   {
+    "label": "Cost per play",
+    "value": "pending",
+    "sub": "Ads Manager plays still blank"
+   }
   ],
   "creatives": [
-   ["Mythical!", 2.0, 3596, "on"],
-   ["1 in 5,000+ Rainbow Mythical", 1.9, 8498, "on"],
-   ["Logo orange cat", 1.7, 8236, "on"],
-   ["+$6,075/s", 1.7, 6061, "on"],
-   ["Barista and waiter", 1.7, 3475, "on"],
-   ["50 cats grid", 1.6, 6701, "on"],
-   ["Earn while offline", 1.4, 4156, "on"],
-   ["Decorate your cafe", 1.4, 3273, "on"],
-   ["Golden cats", 1.4, 3345, "off"],
-   ["Rainbow cats purple", 1.2, 3059, "off"]
+   [
+    "1 in 5,000+ Rainbow Mythical",
+    2.0,
+    13817,
+    "on"
+   ],
+   [
+    "Mythical!",
+    1.9,
+    5655,
+    "on"
+   ],
+   [
+    "+$6,075/s",
+    1.9,
+    9815,
+    "on"
+   ],
+   [
+    "Logo orange cat",
+    1.6,
+    13437,
+    "on"
+   ],
+   [
+    "Barista and waiter",
+    1.6,
+    6012,
+    "on"
+   ],
+   [
+    "50 cats grid",
+    1.5,
+    11066,
+    "on"
+   ],
+   [
+    "Decorate your cafe",
+    1.5,
+    4814,
+    "on"
+   ],
+   [
+    "Earn while offline",
+    1.4,
+    6986,
+    "on"
+   ],
+   [
+    "Golden cats",
+    1.4,
+    3347,
+    "off"
+   ],
+   [
+    "Rainbow cats purple",
+    1.2,
+    3061,
+    "off"
+   ]
   ]
  },
  "acquisition": null,
- "acquisitionNote": "Creator Hub acquisition (56 days, new players who played): Other 12, Sponsored ads 2, Friends 1. Ad visits show in 24 to 48 h.",
+ "acquisitionNote": "Creator Hub's acquisition report covers only 15 of 68 new players (Other 12, Sponsored ads 2, Friends 1), so it undercounts ads. Visits since ads began: about 325 of 424. Audience Reach: 2 of 250 highly engaged players, so the game is 16+ only for now.",
  "good": [
-  "Ads: 825 clicks for $12, and both Mythical ads lead at 2.0% and 1.9%",
-  "Half of new players serve a first customer (18 of 35), was 24% before the fix",
-  "Day 1 return about 31% (latest day about 50%), well above the genre's 8%",
-  "Phones do best: 5 of 19 reach Tier 2"
+  "First catch 62% (▲ 3) and Tier 2 20% (▲ 5) with more players",
+  "5 min survival 35% (▲ 5); phones hold best at 60 s (84%)",
+  "Ads: about 3 in 4 visits since launch at about $0.08 to $0.10 each",
+  "Home thumbnails now run the phone-first set (personalization on)"
  ],
  "bad": [
-  "Biggest leave: 2 to 5 minutes (21 to 11 players)",
-  "Tablets: 10 players, 3 catch a cat, nobody past the first rescue",
-  "First tip collected loses 1 in 3 (18 to 12), first bait waits lose 5 of 12",
-  "Desert and Ruins: no travel events yet, and catches have no area field",
-  "HUD errors still 51 each from old V408 servers"
+  "Second cat: 52 to 41, 21% leave after the first customer (#2912)",
+  "Phone catch circle: 35 start, 27 hit (77%); computer 100% (#2913)",
+  "Store: 61 opens, 3 buy presses (#2914; store_v1 live since 03:35)",
+  "Under-16 unlock 2 of 250: ads reach few age-checked players"
  ],
  "improve": [
-  ["2 to 5 minutes", "This is where the first tip and the first bait sit. Look at the tip step (18 to 12) and a shorter first bait wait."],
-  ["Tablets", "File a tablet pass: 0 of 10 get past the first rescue (layout or touch issue likely)."],
-  ["New areas", "Add an area field to cat_caught and check travel logs Desert and Ruins, so we can read the new areas."],
-  ["Ads", "Campaign 2 (6 new ads) ready for you to start at 23:00 UTC; read both by name after Learning."]
+  [
+   "Second cat",
+   "Leavers at first_customer_served quit at about 77 s: point straight at the next stray after the first customer (#2912)."
+  ],
+  [
+   "Phone circle",
+   "Widen the first circle window on phones or auto-hit the first catch (#2913)."
+  ],
+  [
+   "Under-16 unlock",
+   "Add a $3 to $5 a day Engagement campaign; watch Audience Reach daily."
+  ],
+  [
+   "Tablet 5 to 10 min",
+   "9 of 19 tablet players reach 5 min, 1 reaches 10: check tablet layout after the bait step."
+  ]
  ]
-}
-;
+};

@@ -85,6 +85,21 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
   - Videos: v1 Home video (Desert, 27.5 s, library 3a952edb); v2 (Woods Legendary catch, wheel spin, cafe close-up then zoom-out) soft (d8d18077) and **sharp 1080p `video/core-loop-v2-1080p-2026-11-09.mp4` (3e04c6dd)**. v3 with a real 2-player dodge was cut but Derek cancelled tackling; it stays only on the PC (`recordings\core-loop-v3-1080p-2026-11-09.mp4`).
   - **Roblox Home video uploaded ~18:29 UTC** on Derek's go: the sharp v2, 27,225,028 bytes, SHA-256 matched; asset ID 94859169547939, under review up to 48 h; 1 of 3 monthly uploads used (resets Dec 9). Evidence `recordings\t29-roblox-video-under-review.jpg`. Drive: v1 link https://drive.google.com/file/d/1Wt5hLaEuYMfLy9GIWhlU-8cJPQ-KSuZz/view?usp=sharing . v2 Drive link not needed (Derek, 18:35Z: video is done).
 
+## Desktop session 2026-11-10 evening (Studio results and new methods)
+- Results, each with a comment on its issue:
+  - **#3035 night catching: PASS**, except the second-session row, which needs live.
+  - **#3022 second cat nudge: FAIL on main.** The goal card never shows, because `UIController.applyState` copies a fixed list of fields and `secondCat` is missing. Fixed in PR #3086, which sends `false` once the goal ends, as `UI.update` skips nils. Verified end to end: 0/2, then 1/2, steps aside while carrying, tier goal returns.
+  - **#3052 HUD chips on PC: PASS.** Phone view still open.
+- Methods:
+  - Debug hook rows used: `flag("nightCatch", bool)`, `setPhase` (day or night only, no dusk), `teleport(nil, "alley")` (area ids are lowercase short ids), `setTier`, `telemetry(n)`.
+  - Fake pals: `ReplicatedStorage..PalsChanged:FireClient(player, {ids})` from the Server datamodel.
+  - Check-in: pivot the character to the cafe at (-18, 3.2, -85).
+  - Camera for swings: put the camera behind the character on the client, then click at (610, 300).
+  - Pure client modules required from the plugin are separate copies, so they cannot see live state. To read live state, add a temporary print to the module source in Edit (dev copy only, never saved), then Play.
+  - Layout diff: snapshot every visible HUD GuiObject's AbsolutePosition and AbsoluteSize before and after a change, and list MOVED, NEW and GONE.
+  - Tablet overlap script: scratchpad `tablet_check.luau`. It lists buttons under 44 px, under the top bar or off screen, overlapping each other, or under the TouchGui jump button or thumbstick. It needs Desktop-Control to set the Device emulator first.
+- Dev copy d861bf13 is on build V: main 7d2cbbae plus PR #3086.
+
 ## Open
 - Check the Roblox video review (asset 94859169547939) after ~48 h. If rejected, do not re-upload without Derek (2 uploads left until Dec 9).
 - Task 34 (v470 checks, dropped for now): #2788 easier first rescues, #2801 wow cat on first bait, #2805 pity timers halved, #2819 busier starting areas, #2810 first-visit card hidden, #2818 catch-focus potion chips. The live part needs a fresh account and Derek.

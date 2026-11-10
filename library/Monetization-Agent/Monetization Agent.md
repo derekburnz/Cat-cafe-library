@@ -12,6 +12,8 @@ Context file. Thread restarted 2026-11-09 (the old thread was lost) in Derek's p
 - In the repo: `docs/growth/key-stats.md`, `store-page.md`, `store-skus.md`; `games/cat-cafe/tools/opencloud/store-page.txt`.
 
 ## Open work
+- **Ads (2026-11-10):** `ads-10-2026-11-10/` is the 10-ad pack for Derek's two 18+ campaigns (Plays $17 a day, Engagement $6 a day, 7-day plan in `ads-best-7-2026-11-10/budget-7-days.md`); 07 to 10 were rendered by Animation-Engineer. Ask Research-Agent for CTR after 24 h and 72 h; turn off anything under 1.5%. The 16/17 versus 18+ split of players is not yet read.
+- **#2850** Starter Bundle boost (permanent 2x Money from `onceBought.starter_bundle`, +5 Steady Paw) and Featured picks (King Cat Pack, Second Bait Bowl). Routed to Gameplay-Engineer and UI-Engineer, no PR seen yet; price stays R$99 unless Derek says otherwise.
 - #1197 Creator Hub to-dos (genre Simulation / Tycoon, console decision, release-day on-sale rules, 6 developer products to create).
 - #1182: stale lines in store-skus.md, Golden Pond and Second Bait Bowl as specced, stacking check, regional pricing, icons.
 - Next analytics read after the first week with real players.

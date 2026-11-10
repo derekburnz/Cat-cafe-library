@@ -28,7 +28,7 @@ Crates 40 each (bundle of 5 for 180), Star Treat 150, Golden Espresso 40/80/150/
 7. **Young audience.** Fine: free, skill or time based, odds shown, no Robux continue, no countdown text.
 
 ## Decision (Derek2, 2026-11-10)
-Arcade fish milestones stay at 5/15/30: they keep players playing longer. Do not trim. Trade limit and the bot flag are still undecided.
+Arcade fish milestones stay at 5/15/30: they keep players playing longer. Do not trim. Trade limit: TradeFishPerDay goes from 400 to 250 (Derek2, 2026-11-10; Gameplay-Engineer builds it). The bot flag is still undecided.
 
 ## Suggested tuning (small, Derek's call)
 - ~~Arcade fish milestones from 5/15/30 to 5/10/20~~ (declined by Derek).

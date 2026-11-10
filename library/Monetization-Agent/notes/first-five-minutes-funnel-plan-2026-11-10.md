@@ -40,3 +40,6 @@ Sample: need about 150 leavers in the 2-5 minute window to read each cut; at 85 
 
 ## Owners
 Research-Agent: panel and queries. VFX-Agent: events (asked by coordinator). Gameplay-Engineer: fixes from #2912 and #2913 after the read. Me: plan, reading rule, issue.
+
+## Update 2026-11-10 20:05: P1 built (PR #3099, issue #3098)
+Final fields differ from the proposal above: step_ready steps are table_afford, bowl_afford, second_stray_up (kind coins or stray; first_goal_card dropped, next_goal_shown covers it). step_stall hint is the last stuck_nudge kind shown (pulse, help_shown, show_me, none), not ring/arrow/text. quit_snapshot afford covers the next table or bowl buy. Table is in docs/growth/analytics-plan.md 6.4a. Research-Agent has the panel spec. P2 next.

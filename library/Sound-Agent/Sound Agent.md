@@ -13,6 +13,7 @@ Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Dere
 - First steps: list open `sound` issues, skip any the other project `claim`ed, take the next one (add `claim`, comment), one PR per issue with "Closes #n".
 
 ## Standing rules (Derek)
+- No forced server restarts (11-10, ads running): publishes go out as new servers only; a restart needs Derek's own yes. Sound-Agent doesn't publish.
 - **Publishing (2026-11-09):** the old "game is live, publish nothing" rule is lifted. Current rule: "always go for publish once all are done, publish all at once". Gameplay-Engineer owns the publish since the Tools-Agent thread was deleted.
 - **Auto-merge:** Derek approved auto-merge for all PRs, present and future (2026-11-06). Open the PR, then `enable_pr_auto_merge` with method MERGE. If GitHub refuses (checks still queued, or the PR is already clean), retry later or use the `automerge` label.
 - Never wait for "continue": when an issue or PR is done, take the next open one in the lane. Every ask becomes a GitHub issue first (Task form, area label `sound`).

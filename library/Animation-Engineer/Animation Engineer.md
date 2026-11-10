@@ -85,3 +85,16 @@ Context file for the Animation-Engineer thread. Updated 2026-11-09 17:10 UTC. Th
     - It needs Gameplay's `park_first` tip and the `park_first_hint` allowlist entry.
   - #2806 (PlayerCharacterDestroyBehavior, Nov 11): Effects audited, nothing to fix.
   - #2913: asked Gameplay for "missed_early", "missed_late" and "missed_none" in catch_circles field 3. I'll send the `screen_short` report once it's allowlisted.
+  - #2964 (gamepad words): `CatchCircles.hintWords`, the RescueBar gamepad line and `SpinLogic.skipHint` now name the A, R2 and Space buttons.
+  - #2969 (#2913): `UI/Components/ScreenShort.bucket` sends "screen_short" once a session.
+  - #2975 (#2966 to #2968):
+    - `TackleBar.keyCap` shows Y on a gamepad.
+    - `IntroController.deviceCaption` changes "Tap" to "Press A" or "Click".
+    - GiftCard takes gamepad focus, and B closes it.
+    - The rescue's Give up is on B (`CatCafeRescueGiveUp`).
+  - #2979 (#2897 station motion): `Effects/StationMotion`.
+    - Copies tagged `CatCafeSpaSoak` (SpaPoolController, with DoneAt, Levels, StateAt and Surface) bob, and a ready one wiggles (`Logic.soakReady` follows the Spa card's rule).
+    - `CatCafeExhibit` copies with `Fresh` (MuseumGalleryController) drop onto their plinth.
+    - Numbers are in `Presets.stationMotion`.
+  - #2981 (#2871): `Presets.budget.console`. `Logic.budgetFor(device, lowPerf, console?)` keeps the "high" tier on a console (`Context.console` = IsTenFootInterface).
+  - Lane check (11-10, 12:25): no other open animation issue. #977 is on hold, #2946 waits on Gameplay's #2958, #2734 is Model and VFX, and #2632 was fixed by #2950.

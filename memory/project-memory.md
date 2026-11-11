@@ -1,32 +1,97 @@
-# Catch a Cat Cafe: project memory (coordinator)
+# Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Standing rules live in Project instructions (NEVER STOP, TOP RULE, rules 1-29). Memory holds facts, state and Derek's preferences. Both are synced to derekburnz/Cat-cafe-library by Sync-Agent (rule 29).
+Word-for-word copy of the project memory files (rule 29).
 
-## Derek's preferences (2026-11-11)
+## MEMORY.md
+
+- [derek-preferences](derek-preferences.md): Derek's standing preferences for the project and how to talk to him
+- [cat-cafe-current-state](cat-cafe-current-state.md): game state, flags, ids, open PRs and open Derek decisions as of 2026-11-11
+- [cat-cafe-setup-2026-11-11](cat-cafe-setup-2026-11-11.md): how this project was set up from START-HERE, roster with models, what is pending
+- [design-agent-lane](design-agent-lane.md): Design-Agent open work, thread ids, #3360 money bag spec state
+
+## derek-preferences.md
+
+---
+name: derek-preferences
+description: Derek's standing preferences for how the Catch a Cat Cafe project works and talks to him (loaded 2026-11-11 from the library's project-memory.md)
+metadata:
+  type: user
+  modified: 2026-11-11T20:50:02.871Z
+---
+
+Derek (GitHub derekburnz) leads Catch a Cat Cafe, a Roblox game. Writing style: no emojis, no em or en dashes, no Oxford commas, concise prose that leads with the answer.
+
+From the library's memory/project-memory.md (copied 2026-11-11):
 - Never make Derek say "continue". Threads never sit blocked. Questions reach Derek only through the coordinator, one short line each (what's needed, options, recommendation), readable on mobile.
 - Close issues and PRs as soon as the work merges, so open lists show only real work.
 - Post every important result in project chat; Derek doesn't read threads.
-- Coordinator never starts new threads unless Derek says so.
+- Coordinator never starts new threads unless Derek says so. Blanket OKs do not carry over to new work.
 - Overnight OKs (e.g. "ok for everything tonight, use OWNER_KEY") last only that night.
-- Whenever Derek asks for stats: always give the 2-page stats recap compared against Research-Agent's baseline (route to Research-Agent).
+- Stats asks: always give the 2-page stats recap compared against the Growth-Agent (old Research-Agent) baseline.
 - GitHub throttle after the 11-11 suspension: batch API calls, no polling loops, space out pushes.
-- Never upload videos/store media without Derek; send him the finished file, he uploads.
-- Video uploads: refreshing or closing the page mid-upload fails it but still uses 1 of the 3 monthly uploads. Remind Derek to keep the tab open until the bar finishes.
-- Ad screenshots on PC stay unpushed (Derek: "leave ads"). Derek holds ad changes until day 2-3.
-- Derek drives PC/remote testing himself since 11-11 13:50 UTC. Derek OK'd Claude in Chrome for reading Creator Hub info.
+- Never upload videos or store media without Derek; send him the finished file, he uploads. Video uploads: keep the tab open until the bar finishes (a refresh burns 1 of 3 monthly uploads).
+- Ad screenshots on PC stay unpushed. Derek holds ad changes until day 2-3.
+- Derek drives PC and remote testing himself since 2026-11-11 13:50 UTC. Derek OK'd Claude in Chrome for reading Creator Hub info.
+- Cats in pictures and ads are almost always a Legendary or Mythic.
 
-## Threads (11)
-Gameplay-Engineer, VFX-Agent, Animation-Engineer, Sound-Agent, Design-Agent, Review-Agent, QA-Planner, Laptop-Tester, Research-Agent, Monetization-Agent, Sync-Agent. No UI thread live: UI issues go to Gameplay-Engineer (#3307 tablet UI given to VFX-Agent).
-- Animation-Engineer woken by Derek 11-11 14:42 UTC to build Mystic Pool models + animation (Sage Sorrel wizard cat, colour pool).
+Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
-## State 2026-11-11 ~14:45 UTC
-- AUTO_PUBLISH=true, AUTO_RESTART unset; #3280 restart guard merged; publishes skip restart.
-- Home video: Derek uploaded music v2 (Library Animation-Engineer/CatCafe_HomeVideo_WithMusic_v2_27s.mp4) 11-11, in Roblox review. That was the last upload until Dec 9.
-- Merged 11-11: #3291 #3279 #3288 #3284 #3283 #3275 #3290 #3266 #3268 #3274 #3282 #3286. Armed: #3253 #3294 (cannon; client #3293, #3289 armed) #3302 (/event,/shout owner fix; Derek in full owner test mode) #3304.
-- In review: #3305 intro camp (#3303), #3310 funnel 3/4 min (#3308).
-- 11-10 night 39 CCU peak; error spike = AnalyticsService event limit (396), fixed by #3283 (ships next publish).
-- Trait station = Mystic Pool (#3314, spec #3264 PASSED): odds 55/28/12/4/1, Legendary 2-effect / Mythic 3-effect combos, 5 free rolls (traitFreeRollsUsed).
-- Design decisions 11-11: Mouse Dash Arcade 1 free run/day (#3296); walking speed closed (#3297); Lucky Charm bait/crate luck perk (#3298); spec #3300.
-- Roblox Ads Support ticket open re All-ages targeting on age-restricted game; Derek replying by email with screenshots.
-- Open Derek decisions: fish-trade 24h block after Golden Pond pass (rec yes); away sender PR #3092; Epic/rescue bar speed.
-- Stats (Nov 10 funnels): first catch 80%, 5 min 47%, Tier 2 32%. Second cat main leak (#3022). Votes 11/3. Ads: Plays 1.8% CTR, Engagement 2.0%; best Secret Cat, Carry 2 Cats. New love/ok/no card not live until next publish.
+## cat-cafe-current-state.md
+
+---
+name: cat-cafe-current-state
+description: Live game state, flags, ids and open Derek decisions as of 2026-11-11 19:30 UTC (from Cat-cafe-library HANDOFF.md CURRENT STATE block)
+metadata:
+  type: project
+  modified: 2026-11-11T20:50:10.211Z
+---
+
+State 2026-11-11 19:30 UTC (HANDOFF.md CURRENT STATE wins over the library's older project-memory.md):
+- Restart 2 done 19:13 UTC (13 players before, 8 just after, 9 at 3 min; 10-min "Welcome Back Party" event after). swiftPaws5 is ON. AUTO_PUBLISH=true (every merge publishes), AUTO_RESTART unset.
+- Restarts only in approved publish.yml runs (restart_servers=true, warn_players=true) by Gameplay-Engineer. Record CCU before the countdown and 30-60 s after (https://games.roblox.com/v1/games?universeIds=10773193456, field playing), announce and run a 10-minute /event after.
+- Ids: place 119569792798199, universe 10773193456, group Creampuff Games 107520049, creator 40908216.
+- New issues #3359 arcade follow-ups, #3360 rich customer money bags (needs design pass), #3361 Lost and Found partial claim, #3362 crate open "That didn't go through".
+- Open PRs at 20:50 UTC: #3357 restart warning event line (draft, needs review), #3337 use all potions, #3336 rank chat titles, #3311 big tablet gate, #3310 funnel 3/4 min, #3092 away sender (draft, Derek decision).
+- Branch cleanup (4 library branches, ~1180 merged game branches) must run from a Remote Control session on Derek's PC: library/Sync-Agent/notes/branch-cleanup-2026-11-11.md.
+
+Derek decisions (2026-11-11 20:58 UTC, Derek: "go with whatever you recommend"): Quick Bait and Big Quick Bait keep one shared timer; rule 30 restart check is in the instructions; no owner /ban command (use Creator Hub > Moderation > Bans); fish trades blocked 24h after the Golden Pond pass; Model-Agent builds Sage Sorrel and the Mystic Pool models; #3092 away sender stays a parked draft; Epic/rescue bar speed unchanged; Mouse Dash stays paused. Still on Derek: Ruins sign clipping spot (#3349), Met the Owner badge id for Config.Badges.metOwner.
+
+Related: [[derek-preferences]], [[cat-cafe-setup-2026-11-11]]
+
+## cat-cafe-setup-2026-11-11.md
+
+---
+name: cat-cafe-setup-2026-11-11
+description: How this fresh project was set up from Cat-cafe-library START-HERE.md on 2026-11-11, the 7-thread roster with models, and what was still pending
+metadata:
+  type: project
+  modified: 2026-11-11T20:50:16.155Z
+---
+
+Setup source: derekburnz/Cat-cafe-library START-HERE.md (then HANDOFF.md, README.md, library/Setup/*). Project instructions text to paste is library/Setup/0-project-instructions.txt (rules 1-24 plus 30, blanks to fill).
+
+Roster (library/Setup/2-threads-and-models.md, routing table there): Gameplay-Engineer Opus 5.5 high (code, UI, CI, publish, restarts, uploads); Design-Agent Opus 5.5 medium; Review-QA-Agent Opus 5.5 medium; Motion-FX-Agent Opus 5.5 medium (when polish work exists); Model-Agent Opus 5.5 high (on demand); Growth-Agent Sonnet 5.5 (daily report 10:45 UTC, ads, stats); Sync-Agent Sonnet 5.5 (on demand). Derek pre-authorized the day-one three (Gameplay-Engineer, Design-Agent, Review-QA-Agent) in START-HERE; others start only when their work exists.
+
+Done 2026-11-11: shared folder /mnt/project-files/<Thread>/ filled from library/<Thread>/ (Setup and Coordinator stay repo-only); this memory seeded.
+Confirmed 2026-11-11 20:58 UTC (Derek took the recommendations): this is Derek's project, new branches start with claude/, his lane is the whole game, Derek handles uploads and store settings (threads ask first). Plan size not given. Day-one threads started by the coordinator. Instructions file to paste: /mnt/project-files/setup/project-instructions-filled.txt (NEVER STOP, TOP RULE, rules 1-25, 27-30; rule 26 retired since the game is public). Derek wants setup finished before issue work.
+Pending: Derek pastes the instructions; branch cleanup via Remote Control on his PC when he says go.
+
+Rule 29: whenever project memory or instructions change, Sync-Agent copies them word for word to the library's memory/project-memory.md and memory/project-instructions.md.
+
+Related: [[derek-preferences]], [[cat-cafe-current-state]]
+
+## design-agent-lane.md
+
+---
+name: design-agent-lane
+description: Design-Agent thread's open work and thread ids in the 2026-11-11 project (rich money bags #3360 spec and what waits)
+metadata:
+  type: project
+  modified: 2026-11-11T20:54:21.610Z
+---
+
+Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej39x2j9jk): Design-Agent ...PLZP7qMpebFMmjtM1UJtJw, Gameplay-Engineer ...RceKfPpTMbdcBeJfbWjUPf, Review-QA-Agent ...5SFFx6iyzrxqoPEvMMm1p5, setup thread ...Ecp1oR3DmQDkuH7RPeBGow.
+
+2026-11-11 21:00 UTC: #3360 rich money bags spec written (docs/design/cat-cafe/rich-money-bags.md, copy in /mnt/project-files/Design-Agent/notes/rich-money-bags-3360.md). Root cause of short timers: RichTipService.open clamps expiresAt to dusk. Spec: bag 180 s from drop, no dusk clamp, up to 3 per plot, owner only, missed bag pays nothing. Sent to Gameplay-Engineer. Committed on local branch claude/project-thread-gmf5up; push and PR waited on Derek confirming the claude/ branch prefix.
+
+Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]

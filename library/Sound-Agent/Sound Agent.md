@@ -1,5 +1,8 @@
 # Sound Agent
 
+**TOP RULE (Derek, 11-11): never stop while open issues remain, even ones that need Derek. If the sound lane is empty, take open issues from other lanes (start with Gameplay-Engineer's backlog), checking with it first so nobody picks the same one.**
+
+
 Context file for the Sound-Agent thread. Updated 2026-11-09 by Sound-Agent (Derek's project), merging the old project's skill and context notes (now in `archive/old-project-2026-11-09/`), the 11-05 handover and this thread's work from 11-05 to 11-07. Where they disagreed, the newer fact wins and the old one is noted. Update this file before every context reset.
 
 - **Role:** sounds and music, audio uploads, the client Audio module. Repo role sound-designer.

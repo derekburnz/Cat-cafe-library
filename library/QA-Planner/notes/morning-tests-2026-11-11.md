@@ -123,3 +123,9 @@ Items other threads add overnight go below.
     Town Square: the screen slowly changes colour (sky, blush, mint, gold) with soft sparkles rising off the top. Walk far
     away and it settles. In the arcade game, perfect and good hits, the every-10-points milestone and the golden fish
     each have their own pop.
+
+34. **Alley tutorial card wording (#3241, Laptop-Tester).** Open the Alley tutorial on each device type. The card reads
+    "then press A as each circle closes" on a gamepad, "click" with mouse or keyboard, and "tap" on a phone or tablet.
+
+35. **Cats grid on a gamepad (#2965 leftover, Laptop-Tester).** Needs a controller. Open the Cats window and move
+    through the grid with the DPad. The scroll frame should not take an extra DPad stop before the first card.

@@ -2,6 +2,14 @@
 
 Derek2 (the friend's project, display name "Meow") is deleting his threads and restarting in a **fresh project** run by his other account. This file is the entry point for that project's coordinator. Read it first, then `README.md` (setup steps), `memory/project-memory.md`, `memory/project-instructions.md` and `library/Setup/3-working-rules.md`. Each thread's own `library/<Thread>/HANDOFF.md` (where one exists) is the latest word for that lane and wins over older notes.
 
+## CURRENT STATE (19:30 UTC 2026-11-11): this block overrides `memory/project-memory.md`
+`memory/project-memory.md` is a word-for-word copy of the project memory as the coordinator last wrote it (it says 11 threads and state as of 14:45 UTC). Where it differs from this block, this block wins.
+- **Restart 2 is DONE** (19:13 UTC; players 13 before, 8 just after, 9 at 3 minutes; a 10-minute "Welcome Back Party" event ran after). **`swiftPaws5` is ON.** AUTO_PUBLISH=true, AUTO_RESTART unset.
+- New issues #3359 (arcade follow-ups), #3360 (rich customer money bags, needs a short design pass), #3361 (Lost and Found partial claim), #3362 (crate open "That didn't go through"). Details in `library/Gameplay-Engineer/HANDOFF.md`.
+- **#3357 is held** (draft): adds ", then a 10-minute event!" to the restart warning; needs a reviewer in the new project.
+- **Branch deletes are pending** and must be run from a Remote Control session on Derek's PC (`library/Sync-Agent/notes/branch-cleanup-2026-11-11.md`).
+- The roster is now 7 threads plus the coordinator (section 3).
+
 ## 1. Standing rules and Derek's preferences
 The word-for-word copies are in this repo: `memory/project-instructions.md` (NEVER STOP RULE, TOP RULE, rules 1-29) and `memory/project-memory.md` (Derek's preferences and current state). Highlights:
 - **Never stop.** Threads never sit blocked and never wait for "continue". A needs-derek issue is parked with the coordinator and the thread takes the next open issue in any lane. Questions reach Derek only through the coordinator, one short plain line each (what is needed, options, recommendation), readable on a phone.
@@ -50,12 +58,16 @@ Merge flow: owner thread builds on `friend/<topic>`, Review-QA-Agent passes the 
 - **Branch cleanup (to run from a Remote Control session on Derek's PC; cloud sessions are blocked):** delete the 4 extra library branches and the 1180 merged game branches. Lists and commands: `library/Sync-Agent/notes/branch-cleanup-2026-11-11.md`. Re-run the merged list first; keep open-PR branches.
 
 ## 6. Open Derek decisions (one line each, with the recommendation)
-1. Fish-trade 24h block after Golden Pond pass: recommend yes.
-2. Away sender PR #3092: merge or not.
-3. Epic/rescue bar speed.
-4. Mystic Pool: a yes for the restart publish when the save step is ready (restart 2 covers it); who builds Sage Sorrel and the pool models.
-5. Mouse Dash: resume or drop.
-6. Met the Owner badge id (Derek creates the badge).
+1. Quick Bait timer: Quick Bait and Big Quick Bait share one 1440-minute timer on purpose (a refused size gets a toast). Keep shared or split? Recommend keep shared.
+2. Ruins sign clipping (#3349): Derek sends a screenshot or the spot; a world scan finds nothing.
+3. Restart-check rule (player count before and 30 to 60 s after, plus the 10-minute event): written as rule 30 in `library/Setup/0-project-instructions.txt`; add it to the live project instructions and keep it.
+4. `/ban` command: Derek's ask is open (no spec yet); needs a design line and an owner-only check like `/event` and `/shout`.
+5. Met the Owner badge id: Derek creates the badge in Creator Hub (Experience, Badges, Create), then the id goes into `Config.Badges.metOwner` (0 now, nothing is awarded).
+6. Fish-trade 24h block after the Golden Pond pass: recommend yes.
+7. Away sender PR #3092: merge or not.
+8. Epic/rescue bar speed.
+9. Mystic Pool builders: who builds Sage Sorrel and the pool models (Animation-Engineer was started on it 11-11 14:42; check its output in `library/Motion-FX-Agent/Animation-Engineer/`).
+10. Mouse Dash arcade game: resume or drop (paused).
 
 ## 7. Stats baseline (Research-Agent's, Nov 10 funnels)
 First catch 80%, 5 minutes 47%, Tier 2 32%. Second cat is the main leak (#3022). Votes 11 up / 3 down. Ads: Plays 1.8% CTR, Engagement 2.0%; best Secret Cat and Carry 2 Cats. 11-10 night peak 39 CCU; the error spike was the AnalyticsService event limit (396), fixed by #3283 (ships with the next publish). The new love/ok/no card is not live until the next publish. Daily report 10:45 UTC. Research's files: `library/Growth-Agent/Research-Agent/` (dashboard/, research/).

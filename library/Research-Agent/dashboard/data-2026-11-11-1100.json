@@ -1,0 +1,473 @@
+{
+ "title": "Catch a Cat Cafe stats update",
+ "asOf": "2026-11-11 11:00 UTC",
+ "window": "Funnels are the same Nov 10 UTC read as 01:30 (Roblox fills Nov 11 tomorrow; run 43006283715 re-read Nov 9 to 10 with no change). Snapshot is live. v497 and loading screen off (00:13 Nov 11) show tomorrow",
+ "sampleNote": "186 new players on Nov 10 (step_time) and 190 in first_hour_v2, against 85 and 80 in the baseline. Over 100: read as real",
+ "headline": "Visits jumped overnight: 1,021 (▲ 401 since 01:30) with 50 favorites (▲ 35) and 10 likes to 2, 9 playing. Funnels are unchanged until Nov 11 fills tomorrow: Nov 10 was the best day yet (first catch 80%, 5 min 47%, Tier 2 32%).",
+ "tiles": [
+  {
+   "label": "Visits (all time)",
+   "value": "1,021",
+   "sub": "▲ 401 since 01:30; 50 favorites (▲ 35), 10 likes to 2; 9 playing"
+  },
+  {
+   "label": "Still playing at 5 min",
+   "value": "47%",
+   "sub": "▲ 12 pts (90 of 190; was 35%)"
+  },
+  {
+   "label": "First catch",
+   "value": "80%",
+   "sub": "▲ 18 pts (149 of 186; was 62%)"
+  },
+  {
+   "label": "Tier 2",
+   "value": "32%",
+   "sub": "▲ 12 pts (59 of 186; was 20%)"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average session",
+   "unit": "min",
+   "ours": 16.6,
+   "pct": null,
+   "p50": 11.8,
+   "p90": 24.9
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": 30.77,
+   "pct": null,
+   "p50": 8.09,
+   "p90": 12.86
+  },
+  {
+   "name": "Qualified play-through",
+   "unit": "%",
+   "ours": null,
+   "pct": null,
+   "p50": 1.19,
+   "p90": 2.12
+  }
+ ],
+ "benchmarkNote": "Benchmarks not re-read tonight (Creator Hub needs Derek). Last read: session 16.6 min, D1 31%. New: 6% of new players passed 60 min on Nov 10 (11 players), baseline 1%.",
+ "funnels": [
+  {
+   "name": "Onboarding (step_time, Nov 10)",
+   "note": "▲ vs baseline: first catch 62% to 80%, second cat 48% to 56% of joined, bait resolved 65% to 77% of bowls, Tier 2 20% to 32%.",
+   "steps": [
+    [
+     "Joined",
+     186
+    ],
+    [
+     "First move",
+     165
+    ],
+    [
+     "First cannon",
+     159
+    ],
+    [
+     "Close to catch",
+     151
+    ],
+    [
+     "First catch",
+     149
+    ],
+    [
+     "Cats served customer",
+     139
+    ],
+    [
+     "Second cat",
+     105
+    ],
+    [
+     "Table upgrade",
+     93
+    ],
+    [
+     "Kibble in bowl",
+     88
+    ],
+    [
+     "Bait resolved",
+     68
+    ],
+    [
+     "Tier 2",
+     59
+    ],
+    [
+     "First park catch",
+     47
+    ]
+   ]
+  },
+  {
+   "name": "First hour (first_hour_v2, Nov 10)",
+   "note": "▲ 2 min 61% to 66%, 5 min 35% to 47%, 10 min 19% to 32%, 30 min 6% to 12%. 11 players passed 60 min.",
+   "steps": [
+    [
+     "Joined",
+     190
+    ],
+    [
+     "30 s",
+     173
+    ],
+    [
+     "60 s",
+     155
+    ],
+    [
+     "2 min",
+     125
+    ],
+    [
+     "5 min",
+     90
+    ],
+    [
+     "10 min",
+     61
+    ],
+    [
+     "20 min",
+     35
+    ],
+    [
+     "30 min",
+     22
+    ]
+   ]
+  }
+ ],
+ "ads": {
+  "campaign": "Baseline: CCC Launch Test (paused), totals to 11:00 UTC 11-10",
+  "tiles": [
+   {
+    "label": "Spent",
+    "value": "$17.71",
+    "sub": "▲ $5.71 since 15:05"
+   },
+   {
+    "label": "Impressions",
+    "value": "78,010",
+    "sub": "about $0.23 per 1,000"
+   },
+   {
+    "label": "Clicks",
+    "value": "1,306",
+    "sub": "CTR 1.7% ▲ 0.1 pt, $0.014 per click"
+   },
+   {
+    "label": "Visits since ads",
+    "value": "~325",
+    "sub": "of 424; about 3 in 4 from ads (Home and Search 0)"
+   },
+   {
+    "label": "Cost per play",
+    "value": "pending",
+    "sub": "Ads Manager plays still blank"
+   }
+  ],
+  "creatives": [
+   [
+    "1 in 5,000+ Rainbow Mythical",
+    2.0,
+    13817,
+    "on"
+   ],
+   [
+    "Mythical!",
+    1.9,
+    5655,
+    "on"
+   ],
+   [
+    "+$6,075/s",
+    1.9,
+    9815,
+    "on"
+   ],
+   [
+    "Logo orange cat",
+    1.6,
+    13437,
+    "on"
+   ],
+   [
+    "Barista and waiter",
+    1.6,
+    6012,
+    "on"
+   ],
+   [
+    "50 cats grid",
+    1.5,
+    11066,
+    "on"
+   ],
+   [
+    "Decorate your cafe",
+    1.5,
+    4814,
+    "on"
+   ],
+   [
+    "Earn while offline",
+    1.4,
+    6986,
+    "on"
+   ],
+   [
+    "Golden cats",
+    1.4,
+    3347,
+    "off"
+   ],
+   [
+    "Rainbow cats purple",
+    1.2,
+    3061,
+    "off"
+   ]
+  ],
+  "tests": [
+   {
+    "name": "CCC 18+ Plays Nov 10",
+    "setup": "Plays objective · ages 18-24 and 25+ (set by Derek) · 11 creatives (4 added 15:23 UTC, in review) · started about 13:50 UTC 11-10",
+    "day4": "Nov 14",
+    "day7": "Nov 17",
+    "creatives": [
+     [
+      "CARRY 2 CATS (IMG_5471)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "1 IN 77,777 (IMG_5443)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$67,420 (IMG_5448)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "FIND IT! silhouette (IMG_5445)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "1 IN 5,000+ Rainbow Mythical (IMG_5467)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "MYTHICAL! Park (IMG_5466)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$6,075/s cafe (IMG_5465)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "SECRET CAT! (IMG_5484, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$54,675/s cafe (IMG_5483, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "LEGENDARY! net (IMG_5482, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "CARRY 2 CATS! park (IMG_5481, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ]
+    ],
+    "note": "Per-ad numbers still need an Ads Manager screenshot (API has none). Nov 10 joins all log as organic: ad links carry no launchData tag, so ads can't be split in-game yet. Day-4 read Nov 14."
+   },
+   {
+    "name": "CCC 18+ Engagement Nov 10",
+    "setup": "Engagement objective · audience managed by Roblox (age locked; Roblox says it works toward the 250 highly engaged players) · same 11 creatives (4 added 15:23 UTC, in review) · started about 13:50 UTC 11-10",
+    "day4": "Nov 14",
+    "day7": "Nov 17",
+    "creatives": [
+     [
+      "CARRY 2 CATS (IMG_5471)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "1 IN 77,777 (IMG_5443)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$67,420 (IMG_5448)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "FIND IT! silhouette (IMG_5445)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "1 IN 5,000+ Rainbow Mythical (IMG_5467)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "MYTHICAL! Park (IMG_5466)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$6,075/s cafe (IMG_5465)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "SECRET CAT! (IMG_5484, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$54,675/s cafe (IMG_5483, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "LEGENDARY! net (IMG_5482, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "CARRY 2 CATS! park (IMG_5481, from 15:23)",
+      null,
+      null,
+      null,
+      "",
+      "on"
+     ]
+    ],
+    "note": "Per-ad numbers still need an Ads Manager screenshot (API has none). Nov 10 joins all log as organic: ad links carry no launchData tag, so ads can't be split in-game yet. Day-4 read Nov 14."
+   }
+  ]
+ },
+ "acquisition": null,
+ "acquisitionNote": "All 191 Nov 10 joins log as organic (no ad launchData tag). Visits ▲ 169 in about 11 h since 14:15 with only the 18+ tests running, so they pull. Audience Reach was 2 of 250 at the last read.",
+ "good": [
+  "First catch 80% (▲ 18): the circle stop works, 149 of 151 hit the first circle",
+  "5 min 47% (▲ 12), 10 min 32% (▲ 13), Tier 2 32% (▲ 12)",
+  "Bait cat met by 77% of bowls (▲ 12); 80 tamed, 15 let go",
+  "Night leaves 20% of leaves against 18% of the clock (was 30%)",
+  "First sale: a Starter Bundle (R$99)",
+  "Overnight: 401 visits and 35 favorites in about 10 h"
+ ],
+ "bad": [
+  "Second cat: 35 of 131 leavers quit right after the first customer (about 208 s). Trail shown 51, followed 34 (logs from 16:49 only)",
+  "26 leavers never got past the intro (tut_0 19, joined 7); 6 of 16 console leavers there",
+  "Tablet rescues: 36 of 99 cancelled (phone 24%, PC and console 0%)",
+  "Phone catch circles after the first: 37 players missed at least once, 48 saw a cat bolt",
+  "2x Money prompt closed 8 times without a buy"
+ ],
+ "improve": [
+  [
+   "Second cat",
+   "The trail logs only from 16:49 UTC Nov 10 (40 of 51 who saw it caught a second cat, 78%, vs 76% overall). Real read tomorrow: trail shown over first customers from 17:00 UTC, night split."
+  ],
+  [
+   "Intro leavers",
+   "Loading screen off from 00:13 Nov 11; compare tut_0 leavers tomorrow."
+  ],
+  [
+   "Tablet rescue",
+   "#3024: why tablets press cancel (button placement or bar size, #3180)."
+  ],
+  [
+   "Buttons vs pads",
+   "Ring 78% of station opens; buttons mostly used for Cannon (28%) and Bait (48%). Keep those two if #3143 cuts buttons."
+  ]
+ ]
+}

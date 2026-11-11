@@ -1,0 +1,209 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-11 11:00 UTC",
+ "window": "Before = baseline 14:15 (Nov 8 to 9, 85 players). After = Nov 10 UTC from step_time and first_hour_v2 (186 and 190 players), runs 42936503972 and 43006283715 (no change). v497 and the loading screen off (00:13 Nov 11) come next read",
+ "sampleNote": "186 players. One player moves a step by about 0.5 points",
+ "headline": "Every step up from the baseline. Biggest gains: first catch (62% to 80%) and Tier 2 (20% to 32%). Biggest drop is still the second cat: 139 served a customer, 105 caught a second cat.",
+ "funnels": [
+  {
+   "name": "Onboarding: the tutorial step by step",
+   "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
+   "before": "baseline, 85 players",
+   "after": "Nov 10, 186 players",
+   "steps": [
+    [
+     "Joined",
+     85,
+     186
+    ],
+    [
+     "Loaded",
+     84,
+     180
+    ],
+    [
+     "First move",
+     76,
+     165
+    ],
+    [
+     "First cannon flight",
+     70,
+     159
+    ],
+    [
+     "Near a stray",
+     65,
+     158
+    ],
+    [
+     "Close enough to catch (prompt shown)",
+     62,
+     151
+    ],
+    [
+     "First circle hit",
+     54,
+     149
+    ],
+    [
+     "First catch",
+     53,
+     149
+    ],
+    [
+     "Brought first cat home",
+     53,
+     150
+    ],
+    [
+     "Cats served the first customer (automatic)",
+     52,
+     139
+    ],
+    [
+     "Second cat",
+     41,
+     105
+    ],
+    [
+     "Tutorial 3: bought a table upgrade",
+     39,
+     93
+    ],
+    [
+     "Cats earned the first tip (automatic)",
+     35,
+     93
+    ],
+    [
+     "Tutorial 5: put Kibble in the bowl",
+     34,
+     88
+    ],
+    [
+     "First rescue started",
+     28,
+     75
+    ],
+    [
+     "First rescue (not a tutorial step)",
+     27,
+     72
+    ],
+    [
+     "Tamed or let go the bait cat",
+     22,
+     68
+    ],
+    [
+     "Five cats",
+     19,
+     61
+    ],
+    [
+     "Tier 2",
+     17,
+     59
+    ],
+    [
+     "First park catch",
+     13,
+     47
+    ]
+   ],
+   "extra": "Leavers before Tier 2 (quit_state, 131): after first customer 35 (208 s), intro tut_0 19, first role 10, first bait 10, second cat 10, first goal 8, first move 8, joined 7, near stray 7. By device: phone 73, tablet 21, PC 19, console 16. Second cat nudge (v492): trail shown 51, followed 34, second cat caught 40. Night catch (18:37 to 22:53): 17 first-session night catches.",
+   "good": [
+    "First catch 80% (▲ 18); circle hit 149 of 151 started",
+    "Tier 2 32% (▲ 12); first park catch 25% (▲ 10)",
+    "Bait: 68 of 88 met their cat (77%, ▲ 12)"
+   ],
+   "bad": [
+    "First customer to second cat: 139 to 105 (24%), still the biggest drop",
+    "35 leavers quit right after the first customer",
+    "19 left at the intro scene (tut_0)"
+   ],
+   "todo": [
+    [
+     "#3022 second cat",
+     "Trail events only start at 16:49 Nov 10; compare shown over first customers from 17:00 tomorrow."
+    ],
+    [
+     "Intro",
+     "Loading screen off since 00:13; read tut_0 leavers on Nov 11."
+    ],
+    [
+     "#3024 tablet",
+     "Tablet cancels 36% of rescues."
+    ]
+   ]
+  },
+  {
+   "name": "First hour: how long new players stay",
+   "sub": "Share of new players still in the game at each time mark (first session).",
+   "before": "baseline, 80 players",
+   "after": "Nov 10, 190 players",
+   "steps": [
+    [
+     "Joined",
+     80,
+     190
+    ],
+    [
+     "30 s",
+     71,
+     173
+    ],
+    [
+     "60 s",
+     63,
+     155
+    ],
+    [
+     "2 min",
+     49,
+     125
+    ],
+    [
+     "5 min",
+     28,
+     90
+    ],
+    [
+     "10 min",
+     15,
+     61
+    ],
+    [
+     "20 min",
+     9,
+     35
+    ],
+    [
+     "30 min",
+     5,
+     22
+    ]
+   ],
+   "extra": "By device at 5 and 10 min: Phone 44%, 31%. Tablet 52%, 40%. Computer 45%, 28%. Console 59%, 34%. 60 min: 11 players (6%). Tablet's 10 min drop is gone (5% to 40%).",
+   "good": [
+    "5 min 47% (▲ 12), 10 min 32% (▲ 13), 30 min 12% (▲ 6)",
+    "Tablet holds at 10 min: 40% (was 5%)"
+   ],
+   "bad": [
+    "2 to 5 min still loses 28%",
+    "Phone falls fastest after 10 min: 13% at 20 min"
+   ],
+   "todo": [
+    [
+     "Phone 10 to 20 min",
+     "Check what phones do after Tier 2 (goal card, next area)."
+    ],
+    [
+     "Loading screen",
+     "Compare 30 s and 60 s after 00:13 Nov 11."
+    ]
+   ]
+  }
+ ]
+}

@@ -3,6 +3,15 @@
 QA-Planner keeps this list. Other threads add items as they publish overnight. Run everything in a fresh server
 on the latest version (Settings shows the version number). Roughly 30 minutes in total.
 
+**Status at 6:30 Toronto (11:30 UTC):** the last publish was 01:07 UTC. Everything merged after that is on main but not live
+yet, because the automatic publish has skipped every run since 04:42 UTC. Live: items 2, 5, 8 to 10 (PR #3214, #3215, #3218),
+11 to 14 (#3226, #3220, #3201, #3208), 19 to 23. Not live yet: 1, 3, 6 (#3143), 15, 16 (#3194 via #3257, #3228), 17, 18, 24, 25,
+26 to 35. Item 4 (#3142) went live the night before.
+
+Standing rule from Derek (2026-11-11): close issues and PRs as soon as their work merges, so the open list shows only real work. Cleaned 11-11: 6 issues and 1 PR closed.
+
+**TOP RULE (Derek, 2026-11-11): never stop working while open issues remain. If an issue needs Derek, park the question and move to the next issue. Threads do not stop.**
+
 ## PC (keyboard and mouse)
 
 1. **No click buttons at ringed stations (#3143, #3144).** Walk up to each of these and check that no "press to

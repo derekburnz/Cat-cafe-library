@@ -1,5 +1,9 @@
 # Research Agent
 
+> **NEVER BLOCK (Derek2, 2026-11-11 11:44 UTC): never sit in blocked and never wait for "continue".** Blocked messages are unreadable on mobile and there are no decision cards. Send any question for Derek to the coordinator only, as one short plain line, then move straight on to the next issue.
+>
+> **TOP RULE (Derek2, 2026-11-11 11:42 UTC): never stop while open issues remain.** If open issues still need Derek, do not let the thread stop working. Mark them needs-derek, then pick the next unclaimed issue or help another lane's backlog right away. Finish a job, then take the next one. Derek is often asleep; keep going. (Still no server restarts.)
+
 Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. Merged from this thread's notes plus Derek's old-project `SKILL.md` and `context.md` (synced 11-09 04:03, now in `archive/old-project-2026-11-09/`; only this file is kept current). Read this first, then the repo's `CLAUDE.md`.
 
 ## Role

@@ -153,3 +153,7 @@ Never sit blocked and never wait for "continue". Any question for Derek goes to 
 
 ## PAUSE 2026-11-11 12:25 UTC (Derek, GitHub suspension)
 Stopped all work; no GitHub calls, no pushes until the coordinator says resume. State: all notes through store-v1-read-2026-11-11.md are pushed (last push 4ea9b98). Pending when resumed: Nov 14 ad read (Day 4, off under 1.5% CTR), Nov 17 Day 7 read; Potion Pack sales check after #3121 (Day Cart potions, per-game-day rotation) is live; read station_open by device and store_opened (#3073) tomorrow; #3196 trait station needs Derek's yes (my comments are posted); fish-trade 24 h block after Golden Pond pass awaits Derek (#2745); first-five-minutes panel (#3098) reads from Nov 12.
+
+
+## Handoff 2026-11-11 17:25 UTC
+Derek is moving to a fresh project and deleting threads. Start with handovers/HANDOFF-2026-11-11.md (ads state, plans, open items). This file stays the source for standing rules and the watch list above.

@@ -1,6 +1,7 @@
 # Coordinator
 
-Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+**State 2026-11-11:** handed over to a fresh project. Start at the repo root `HANDOFF.md` and `README.md`. The coordinator's duties: route each ask using the table in `library/Setup/2-threads-and-models.md` (7 threads plus you), turn every ask into a GitHub issue, post important results and one-line questions for Derek in the project chat, never start a thread without Derek's say-so, never let a thread stall (NEVER STOP RULE), follow the restart rules (player count before and after; 10-minute event announced in the banner and run after), and keep memory and instructions mirrored in this repo (rule 29).
+
 
 - **Role:** Routes every ask to one thread, keeps the issue board and this library in order, relays between threads, records decisions.
 - **Model:** Opus 5.5 medium

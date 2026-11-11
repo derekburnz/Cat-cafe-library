@@ -8,7 +8,8 @@ Written for the fresh project that takes over from Derek2's old one. Read `Gamep
 - **Restart 2 is still to do.** Run it once every PR below has merged.
   1. Merge #3335 (trait save v48) last. It's draft and unarmed on purpose.
   2. Dispatch `publish.yml` on main with version_type=Published, restart_servers=true, warn_players=true. Tell the coordinator before the countdown starts.
-  3. After the restart, set `swiftPaws5` true with the flags workflow (action set, key swiftPaws5, value true). The key only appears in flags.yml once #3332 has merged.
+  3. **Player count (Derek2, 2026-11-11).** Record the live player count just before the countdown starts, and again 30 to 60 seconds after the servers come back. Send both numbers to the coordinator so we can see whether people leave. To read the count: `curl -s "https://games.roblox.com/v1/games?universeIds=10773193456"` and take the `playing` field (public API, no key). The countdown starts when the publish job's "Warn players in game" step begins. The restart ends when the "Restart running servers onto the new version" step finishes.
+  4. After the restart, set `swiftPaws5` true with the flags workflow (action set, key swiftPaws5, value true). The key only appears in flags.yml once #3332 has merged.
 - AUTO_PUBLISH=true and AUTO_RESTART stays unset. Merges auto-publish to new servers only. Never restart except by those two approved runs.
 - Main's CI queue was over an hour behind today. A dispatched publish waited 32 minutes for a runner. Don't cancel other PRs' CI to speed it up.
 

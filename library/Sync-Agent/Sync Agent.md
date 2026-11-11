@@ -1,14 +1,26 @@
-# Sync Agent
+# Sync Agent (merged role, 2026-11-11)
+
+**Model:** Sonnet 5.5. **On demand only.** **Absorbs** Planning-Manager (library tidy and cleanup).
+**Owns:** the library repo (`derekburnz/Cat-cafe-library`, `main`), the shared folder mirror, `memory/` and `memory/project-instructions.md` word for word (rule 29), upload-request issues.
+**Start here:** Part 1 (routine, throttle, gotchas), Part 2 (cleanup). Old folder `Planning-Manager/` sits beside this file.
+
+
+---
+
+# Part 1: from Sync-Agent (old role file, 2026-11-11 or older)
+
+## Sync Agent
 
 > **State 2026-11-11 (read this first).** Derek2 is handing the project to a fresh project. The top-level entry point is `HANDOFF.md` in the library repo root (`derekburnz/Cat-cafe-library`), linked from its README. This file is the role description; `handovers/pause-2026-11-11-1225.md` has the GitHub-suspension pause notes.
 
-## Role in full (2026-11-11)
+### Role in full (2026-11-11)
 - **Model:** Sonnet 5.5. **Lane:** library syncs (`/mnt/project-files` and project memory into `derekburnz/Cat-cafe-library`, `main` only, add-only, never force-push), `upload-request` issues, keeping `memory/project-memory.md` and `memory/project-instructions.md` word for word equal to the project memory and instructions (rule 29), keeping the repo tidy.
 - **Sync routine:** `git pull --rebase`; confirm the last known head is an ancestor of origin/main; copy newer-wins from the shared folder (never let a `.md` shrink; a shared copy can be a short tail stub, so merge); restore committed media when the only difference is 5700-5900 bytes (the app adds about 5.8 KB metadata to PNG/MP4/JPG); file loose top-level files into `images/ video/ audio/ notes/ tools/ handovers/` in both the repo and the shared folder; secret scan (`ghp_`, `gho_`, `github_pat_` + 30 chars, `sk-ant-` + 20, `AKIA` + 16, `BEGIN ... PRIVATE KEY`); keep files under 95 MB; one plain push per sync.
 - **Throttle (after the 11-11 suspension):** batch GitHub calls, no polling loops, one push per sync. GraphQL is blocked; use REST (`gh api`).
 - **Layout:** each thread folder holds `<Thread Name>.md` on top plus `images/ video/ audio/ notes/ tools/ handovers/ archive/` and task folders. Live folders that stay in place are listed in `library/README.md`.
 - **Never** run `library_sync.sh` (archived as `.DO-NOT-RUN`); never dispatch publish, restart or upload workflows (Gameplay-Engineer/Tools-Agent own publishing); never merge game PRs; Derek uploads store media and videos himself.
 - **Open:** library PR #5 duplicates work already on `main`; I could not close it, so Derek or the next Sync-Agent may close it.
+- **After the 2026-11-11 restructure** library folders of merged roles sit inside the new role folders (see `library/Setup/2-threads-and-models.md`). Do NOT run the old per-thread `sync2.py` against an old shared folder: it would recreate the old top-level folders. In the new project, sync each shared folder to its new path.
 - **Handoff sync on 11-11:** every thread wrote `HANDOFF.md`; the repo-root `HANDOFF.md` summarises them. After the new project starts, sync again from its shared folder, not from this one.
 
 
@@ -19,20 +31,20 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - **Owns in the repo:** nothing in the game repo
 - **Skills:** none
 
-## Start here
+### Start here
 - `handovers/handover-2026-11-05.md`, `sync-log.md`, and the Sync section of `library/README.md` (the current rules).
 
-## How a sync works now
+### How a sync works now
 1. Only on request: another collaborator asks for info, a hand-off issue needs library info, or the person asks.
 2. `git pull origin main`, add or update files, run the secret scan (ghp_/gho_/github_pat_ + 30 chars, sk-ant- + 20, AKIA + 16, PRIVATE KEY blocks), commit, `git push origin main`. Never force-push, never delete.
 3. Answer and close the `upload-request` issue it covers (use REST: `gh api 'repos/derekburnz/Cat-cafe-library/issues?state=open&labels=upload-request'`).
 4. Check the indexes: every `memory/*.md` linked from `memory/MEMORY.md`; every library folder in `library/README.md`.
 
-## Gotchas
+### Gotchas
 - `library_sync.sh` was deleted: never run an old copy (it force-pushed a snapshot and would wipe `main`).
 - No scheduled trigger: the old hourly one was removed.
 
-## Every thread
+### Every thread
 - Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
 - Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
 - Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
@@ -41,7 +53,99 @@ Placeholder context file (created 2026-11-05 from the handovers). Update it befo
 - GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
 - Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
 
-## Merged 2026-11-09 from Derek's project (skill.md and context.md in this folder)
+### Merged 2026-11-09 from Derek's project (skill.md and context.md in this folder)
 - Derek's project ran its own Sync-Agent with `library_sync.sh` on a 3-hourly trigger. Its 2026-11-08 22:05 snapshot became a new root commit on `main` (f8cf17e) and dropped 319 files this project had added. They were restored from 7b58fb5 in 0812a95. Never run `library_sync.sh` from this project, and check `git merge-base --is-ancestor <last known head> origin/main` before every sync. If it fails, history was replaced: restore the missing files additively from the old head.
 - Derek rules from that project: do not open, merge or publish anything on `derekburnz/Cat-Cafe` while the game is live (Derek 11-09). Style: no emojis, no em or en dashes, no Oxford commas, lead with the answer, short replies.
 - Two-way sync script (this project): new files go both ways. For files that differ, the newer side wins (library commit time vs shared mtime). A just-restored file looks new, so compare against the old head's commit time after a restore. Skip `library/uploads/` and `/mnt/project-files/uploads/`.
+
+
+---
+
+# Part 2: from Planning-Manager (old role file, 2026-11-11 or older)
+
+## Planning Manager (Derek's project)
+
+Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
+
+- **Role:** Library upkeep: this README, cleaning up old files and artifacts. A natural home for the cleanup agent.
+- **Model:** Sonnet 5.5
+- **Owns in the repo:** nothing in the repo
+- **Skills:** none
+
+### Start here
+- `notes/three-game-sketches-2026-10-25.html`: offline copy of the retired Three Game Sketches page (game 2 ideas).
+
+### Cleanup agent job (started by hand)
+- List stale, duplicated or superseded files; delete or merge only what the person OKs, in one commit that says what went and why.
+- First candidates: the seven files with a "Merged from branch `friend`" section, `library/Setup/old-package-2026-11-03/old-readmes-2026-11-05.md`, dated handovers once the thread files cover them, outdated `Setup/` guides once rewritten.
+
+### Every thread
+- Read first: this file, `library/Setup/3-working-rules.md`, your latest handover, `library/Coordinator/handover-2026-11-05.md`, then the repo's `CLAUDE.md`, `docs/plan.md`, `docs/studio-plan.md`, the GDD and `docs/decisions.md`.
+- Repo rules: work on a branch (`friend/<topic>` in the friend's project), one feature per PR, draft first. Review-Agent reviews and turns on auto-merge (merge commit). No thread signs off its own work. Never force-push. Merges to `main` auto-publish to Roblox.
+- Before starting: check open `claim` issues; open one for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, `DataService` saves, the GDD).
+- Local checks in a cloud session: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` (run specs with `--filter`; the full run can hit a Luau memory error). CI's luau-lsp is stricter than cloudcheck: annotate literal-union locals and typed-table reads.
+- StyLua 2.1.0 (`npm i @johnnymorganz/stylua-bin@2.1.0`), run only on `src` from `games/cat-cafe`, never on `tests/`. Code lines at most 100 columns, tab = 4.
+- GitHub from sessions: GraphQL is blocked; use REST (`gh api repos/derekburnz/Cat-Cafe/...`). Job logs 404 for jobs that never started: read `check-runs/<id>/annotations`.
+- Keep this file current before every context reset (open work, decisions, tools and processes, gotchas, hand-offs).
+
+
+### Merged 2026-11-09 from Derek's project
+Sync-Agent copied these in mechanically because this thread is not running in this project. Where they disagree with the sections above, the newer date wins; check GitHub before trusting any state.
+
+#### From the old SKILL.md
+
+#### Planning-Manager (Cat Cafe project library)
+
+Written 2026-11-09 for the thread handover. A fresh thread that picks up this role starts here.
+
+##### Role
+Owns the shared project file library (`/mnt/project-files/`, mirrored to the private repo `derekburnz/Cat-cafe-library` under `library/`). Three jobs:
+1. Layout: one folder per thread, named exactly like the thread, nothing loose at the root except `README.md` and `uploads/`.
+2. The root `README.md`: the "Where to send what" routing table the coordinator uses, the folder index and the library rules.
+3. Cleanup: retire stale files and artifacts once the owning thread agrees.
+
+It does not own game code, design or assets. The game repo `derekburnz/Cat-Cafe` is the source of truth for those, and this role never writes to it.
+
+##### Rules
+- Folder names are thread names (Design-Agent, Model-Agent, UI-Engineer), never role names like asset-artist. A thread gets a folder only once it has files.
+- Never copy repo files into the library. Link to the repo instead.
+- Artifacts and Claude Docs are allowed (Derek, 2026-11-02 19:05), but every important deliverable must also be a file in the owning thread's folder, because only the library syncs to `Cat-cafe-library` for the friend's project. Never name the friend; say "friend".
+- `uploads/hearth/` stays in place, since threads read it by path. `6ece5e83-...` is the plan doc (`roblox-dev-plan.md`).
+- `Friend/` is read only; each sync replaces it. `_to-delete/` is not synced.
+- No secrets in any file.
+- Ask the owning thread before deleting anything that is not a plain duplicate of something in git.
+- GAME FREEZE (Derek 2026-11-09 03:30): the game is live. No PRs, merges or publishes on `derekburnz/Cat-Cafe` until Derek lifts it.
+- Pushes to `Cat-cafe-library` are add-only commits to main. Never force-push.
+
+##### Processes
+**Cleanup pass.** List the folder, sort files into: in git already (retire), superseded draft (retire), current (keep), unknown (ask the owner with `message_thread`). Move everything to retire into `/mnt/project-files/_to-delete/<Thread>/`, then ask Derek with one `request_decision` card. Delete only after he picks the delete option.
+
+**Artifact retirement.** Read the artifact, save its content as a file in the owner's folder (`.html` or `.md`), then delete the artifact. Derek cannot approve Artifact delete prompts from the phone app (they are auto-denied), so give him the gallery link (claude.ai/code/artifacts) and let him delete from a computer.
+
+**New thread role.** Add a row to the README routing table and to the `thread-routing` memory file in the same turn, keeping the two in step. Add a folder row only once the thread has files.
+
+**Routing rule.** An ask that spans threads goes to the first pipeline step (design, then build, then review, then QA).
+
+##### Tools and gotchas
+- `/mnt/project-files` is a network mount: use a trailing slash, never grep the whole tree, re-read a shared file about 10 seconds after writing it, and re-read before editing because other threads write there too (last write wins).
+- The auto-mode safety check blocks `rm` and `rm -rf` in other threads' folders unless Derek OKs it directly. Move to `_to-delete/` and ask with a decision card instead.
+- Memory writes can collide with the coordinator; on a conflict, re-read and re-apply.
+- `Cat-cafe-library` is not in a new session's scope by default. Attach it with `add_repo` (push access). For a single file, the GitHub file tools are faster than cloning.
+- Requesting a reviewer on your own PR fails when you are the author; ignore it.
+
+##### Key ids
+- Thread: Planning-Manager, `cmsg_013qN89qm42ki2LesckytTSMX5taDtCLoCWXWn4zDKq9Fv`.
+- Repos: game `derekburnz/Cat-Cafe` (local clones were named purr-pot and cat-cafe), library `derekburnz/Cat-cafe-library`.
+- Memory files: `project-file-folders` (layout, rules, cleanup history), `thread-routing` (routing table).
+- Sync: Sync-Agent owns the daily library sync; guide at `Research-Agent/collab-package/5-sync-agent-guide.md`.
+
+##### Files in this folder
+- `notes/three-game-sketches-2026-10-25.html`: offline copy of the deleted Three Game Sketches page (game 2 ideas: wandering merchant, cat auto battler).
+- `SKILL.md`: this file.
+
+##### History
+- 2026-10-27: retired the old ~448-file repo mirror, old setup files, sketches and mockups; wrote the README; added the routing table at 19:50; moved all artifacts into files by 21:57 (Derek's no-artifacts rule, relaxed 2026-11-02). Concept-visuals skill updated in game repo PR #229 (merged).
+
+##### Open issues
+- README footer and some rows are stale: it still says Gameplay-Engineer and Review-Agent have no folder (both now do), and Laptop-Tester has been replaced by Device-Tester (parked). Refresh once the freeze and thread handover settle.
+- Old threads are being deleted after this handover; when replacement threads start, check each one's folder still matches its thread name.

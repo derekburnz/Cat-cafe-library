@@ -138,3 +138,12 @@ Items other threads add overnight go below.
 
 35. **Cats grid on a gamepad (#2965 leftover, Laptop-Tester).** Needs a controller. Open the Cats window and move
     through the grid with the DPad. The scroll frame should not take an extra DPad stop before the first card.
+
+36. **Store column below chat (#3266, VFX-Agent).** PC. With the Roblox chat window open, the Store tile and menu on
+    the left sit just below the chat window, not under it. Turn chat off and the column goes back up. On a short laptop
+    window it may stay where it was if it wouldn't fit.
+    Also check the gap: the Store tile should sit just below the chat window, not a topbar height (about 36 to 58 px)
+    too high or too low. That would mean the chat window and the HUD measure from different places.
+
+37. **Wider early catch bands (#3268).** Any device. On a fresh save, catches 2 to 5 have visibly wider bands than
+    normal. From catch 6 on they are back to normal.

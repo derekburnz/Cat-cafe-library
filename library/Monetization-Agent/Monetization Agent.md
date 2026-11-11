@@ -147,3 +147,6 @@ Design-Agent: economy hooks, starter cat stand, prompt placement, Pace re-timing
 - First five minutes funnel: issue #3098, plan notes/first-five-minutes-funnel-plan-2026-11-10.md. Events P1 (#3099), P2 and quit_scene (#3101), Research-Agent builds the panel; first readable rows about Nov 11-12. Intro per-shot funnel is retired; VFX-Agent adds per-shot reporting.
 - station_open (ring vs prompt) first split readable Nov 11; station_near event proposed only if Derek wants open rates.
 - Honest 100 CCU read: notes/home-rec-100ccu-honest-read-2026-11-10.md. New 2 campaigns paid from leftover Robux; do not flag spend.
+
+## NEVER STOP RULE (Derek, 2026-11-11 11:44, standing)
+Never sit blocked and never wait for "continue". Any question for Derek goes to the coordinator only, as one short plain line: what is needed, the options, my recommendation. Then take the next open issue in any lane right away. Keep every message short and readable on a phone. Do not leave unclear "blocked" notes.

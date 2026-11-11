@@ -1,12 +1,14 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 21:48 UTC 2026-11-11.
+Word-for-word copy of the project memory files (rule 29), as of 22:07 UTC 2026-11-11.
 
 ## MEMORY.md
 
 - [derek-preferences](derek-preferences.md): Derek's standing preferences for the project and how to talk to him
 - Derek 2026-11-11: write everything in the project chat as if he is impatient: simple, brief and easy to read. Answer first, shortest plain wording, one short line per item, no long posts.
 - Derek 2026-11-11: "waiting on me" messages must be brief, simple and easy to understand so he can tell exactly what is needed. One line per item: what he must do or decide, in plain words, with the options and the recommended pick. No background, no jargon, no PR numbers unless needed.
+- Derek 2026-11-11 22:07 UTC: anything he is asked to OK or say "looks good" on must come with a picture shown to him in the project chat. Threads make the picture (render or screenshot), save it in the project Library and give the coordinator the path; the coordinator links it in the chat with the ask. Do not ask him to go look in game when a picture can show it.
+- Derek 2026-11-11 21:47 UTC: library repo PRs (derekburnz/Cat-cafe-library) are "always auto merge", do not ask him. Arcade leaderboard: reset after #3366 is live, and set up a funnel for the arcade and the new features (Gameplay-Engineer with Growth-Agent). Branch cleanup: go (Sync-Agent). Asset moderation checks: Claude checks status itself instead of asking him.
 - [cat-cafe-current-state](cat-cafe-current-state.md): game state, flags, ids, open PRs and open Derek decisions as of 2026-11-11
 - [cat-cafe-setup-2026-11-11](cat-cafe-setup-2026-11-11.md): how this project was set up from START-HERE, roster with models, what is pending
 - [design-agent-lane](design-agent-lane.md): Design-Agent open work, thread ids, #3360 money bag spec state
@@ -116,6 +118,8 @@ Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej3
 
 21:38 UTC: #3360 build made the Pace check "Tier 5 over 2 h with 4x Money" fail (median 1 h 59). Design call: raise Tier 5 cost 370M to 385M if median is then 2 h 02 or more, else 390M; never relax the floor or cut the bag. Gameplay-Engineer records it in decisions and economy-ladder section 3.
 
+21:57 UTC: #3360 build is PR #3382 (Gameplay-Engineer) with Tier 5 cost 370M to 390M (4x Money median 2 h 02, free 4 h 16). After it merges, check the spec's as-built notes.
+
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
 
@@ -167,6 +171,8 @@ Tools and gotchas learned:
 - Review-QA-Agent cannot arm auto-merge (permission check); the author thread arms it after the PASS.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
+
+Update 2026-11-11 22:00 UTC: PR #3377 (gate dressing clips, art half of #3349) passed review and has auto-merge armed. PR #3381 adds CatCafe_Prop_MoneyBag (+ _Glow) for #3360, 480/500 tris, pivot base centre, front -Z; waiting on Review-QA-Agent, then arm auto-merge (MERGE). Gameplay-Engineer told the asset name. Met the Owner badge icon sits on branch claude/met-owner-badge-icon (no PR, Gameplay-Engineer uses it). Renders in /mnt/project-files/Model-Agent/renders/.
 
 
 ## motion-fx-agent-lane.md

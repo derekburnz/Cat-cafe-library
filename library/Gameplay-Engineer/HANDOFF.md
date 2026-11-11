@@ -1,6 +1,9 @@
-# Gameplay-Engineer handoff (2026-11-11, ~19:15 UTC)
+# Gameplay-Engineer handoff (2026-11-11, ~22:00 UTC)
 
 Written for the fresh project that takes over from Derek2's old one. Read `Gameplay Engineer.md` (this folder) for the role, and `notes/publish-rules.md` for the publish rules. This file is the latest state and wins wherever they differ.
+
+## NO RESTARTS for now (Derek, 2026-11-11 21:10 UTC)
+Lots of players are on. Merges still auto-publish to new servers, but no restart, countdown or migrate step until Derek lifts it. A change that needs a restart merges only if it is safe unrestarted, otherwise hold it and tell the coordinator. The restart steps below are for when he lifts it.
 
 ## Restarts (Derek2, 2026-11-11)
 - Derek2: "do one restart after arcade is fixed and working and one after all issues". Warnings at 10 min, 2 min and 30 s (publish.yml `warn_players`).
@@ -11,24 +14,24 @@ Written for the fresh project that takes over from Derek2's old one. Read `Gamep
 - AUTO_PUBLISH=true and AUTO_RESTART stays unset. Merges auto-publish to new servers only. Never restart except by those two approved runs.
 - Main's CI queue was over an hour behind today. A dispatched publish waited 32 minutes for a runner. Don't cancel other PRs' CI to speed it up.
 
-## PRs (mine, on friend/ branches)
-Merged today: #3346 Quick Bait cap, #3339 uigate baseline, #3343 tackle shield, #3313 trait core, #3351 area barriers, #3353 Park willow clip, #3323 owners off the leaderboards, #3302 owner /shout bubble, #3341 Day Cart. Other threads' #3354 tab icons, #3355 Spa and #3327 also merged.
+## PRs (new project, claude/ branches unless noted)
+Merged: #3368 Met the Owner badge (made through badges.yml, free), #3372 arcade cabinet spot, #3373 arcade background tile.
 
-Also merged later on 11-11: #3306 decisions.md batch, #3332 Swift Paws 5 levels and the swiftPaws5 switch (closes #3317, part of #3330), #3358 arcade leaderboard (replaced #3352, now closed). All of these went live with restart 2.
+Armed after Review-QA-Agent's PASS, waiting on CI (the queue is slow): #3365 crates always answer (closes #3362), #3366 arcade feel (last part of #3359), #3367 Lost and Found (closes #3361), #3375 analytics field clean (closes #3374), #3376 Index Boards and Alley crate (part of #3349), and the adopted friend/ PRs #3357, #3337, #3311, #3310.
 
-#3335 trait save v2 merged 18:51 and went live with restart 2.
+In review, not armed yet:
+- #3382 money bags (#3360): a rich customer leaves a bag that waits 180 s, up to 3 bags, `ClaimRichTip(bagId?)`. Tier 5 cost goes 370M to 390M so Pace check 7 holds (Design-Agent agreed).
+- #3383 arcade leaderboard reset and the `arcade_v1` funnel (#3378), stacked on #3366. The reset is a store rename (`CatCafe_LB_Arcade2`, `CatCafe_Arcade2`); paid plays, legend and day counters carry over, best score starts at 0.
+- #3384 events for today's features (`title_set`, `tackle_shield`, `stray_call`), stacked on #3383.
 
-Held for the new project's reviewer: #3357 (closes #3356), draft. It adds ", then a 10-minute event!" to the restart warning. Review-Agent's thread was deleted before it could review it. Text only, safe for old servers.
+#3092 away sender stays a parked draft (Derek).
 
-## Open issues
-- **#3362 crate open "That didn't go through. Try again!"** (Derek2, ~19:00): the client waits 2.5 s for CrateResult. The server drops a rate-limited (3/s) or profile-nil OpenCrate with no answer, and a lagging server can answer late. Fix: always answer, longer wait, make a late result still reveal.
-- **#3361 Lost and Found (Sewer) partial claim** (Derek2, 18:45): a claim sometimes doesn't take everything. Check claim caps, the remote rate limit and a stale client list.
-- **#3360 rich customer money bags** (Derek2, 18:44): the rich-customer timer sometimes starts below full. Redesign so a rich customer leaves a money bag with its own full-length timer, collected by tapping it (server-checked). Bags aren't saved. Needs a short design pass first (bag length, how many at once).
-- **#3359 Cat Arcade follow-ups** (Derek2, 18:43): move the cabinet so its ring is clear of the spin wheel, a cat-themed game background, starting speed 2x with a much faster ramp, and a smoother circle (per-frame, time-based). The leaderboard part (#3358) is live since restart 2; check it in game.
-- **#3349 clipping.** The willow part is fixed in #3353. Derek's "ruins sign" part is still open: a world scan finds nothing overlapping any Ruins sign, so it needs a screenshot or the spot from Derek. There's also a minor Alley crate, 0.33 studs into the MusicShop.
-- **#3330.** Swift Paws needs a running-cat picture drawn and uploaded. The wording is done in #3332.
-- **Traits (#3196, #3314).** Still to do: the trait UI and effects, showing the trait in the trade window, and wiring MysticPool. The `traits` flag stays off until those are in and the Pace gate passes.
-- Leave #3033 alone.
+## Next
+- When #3383 is live, write the reset time on #3378 and tell Growth-Agent and the coordinator.
+- When #3366 merges, close #3359.
+- Money bags follow-up PR: tap any bag (send its bagId), HUD shows the total waiting, use Model-Agent's bag model from #3381 (`CatCafe_Prop_MoneyBag`, clone from ReplicatedStorage.Assets at RichTipAnchor, keep the placeholder as fallback) and a fade.
+- #3349: the board and crate moves need an in-game look before it closes. The Ruins sign clips at the top of the sign (Derek).
+- #3330 Swift Paws picture, traits (#3196, #3314) and Leave #3033 alone are unchanged from the old handoff.
 
 ## Gotchas
 - **Config.spec** keeps an `expected` table of every top-level Config number (around line 360) plus a `known` table. A new Config number needs a row there AND in data-model.md section 17, or the spec fails with "not in data-model section 17".
@@ -39,7 +42,13 @@ Held for the new project's reviewer: #3357 (closes #3356), draft. It adds ", the
 - **Barriers (#3351):** inner `*_Barrier` parts in area sets are removed at build. Their art piece gets CanCollide when it's solid, opaque and at least 1 stud tall. For QA (Review-Agent's note): check that newly solid art doesn't block stray spots, landing pads or walk-in rings.
 - **Tackle shield:** for 300 s after joining (`Config.TackleShieldSeconds`), nobody can tackle you. Your own tackle ends it early. The chip is in TackleBar.
 - **Quick Bait and Big Quick Bait share one timer** (the 1440-minute cap), on purpose. A refused size gets a toast saying so.
+- **CI's luau-lsp is stricter than the local analyze.** It rejects `pcall(fn, args...)` when fn returns nothing (wrap it in a closure) and `tbl[key] == nil` when the value type is Model or Vector3 (write `not tbl[key]`).
+- **UI timing changes** need their scene in `tools/cloudcheck/uigate-scenes.luau` updated or uigate fails.
+- **Intro.luau keeps its own copy of the Index Board numbers** from Layout. Change both or Intro.spec fails.
+- **decisions.md appends conflict between PRs.** Merge main in and keep both entries.
+- **Analytics custom fields** go through `Util/FieldText.clean` (#3375). A comma or slash in a field made Roblox reject the event.
+- **Review-QA-Agent cannot arm.** Arm after its PASS on the exact head, and disable auto-merge before any push to an armed PR.
 - Never put player names, user ids or model ids in repo, PR or Library text. Secrets stay in repo secrets only.
 
 ## Local worktrees (lost with this container)
-wt-cart, wt-tackle, wt-potcap, wt-walls, wt-clip, wt-tipjar, wt-board, wt-swift, wt-dec, wt-base, wt-trait, wt-tcore, wt-shout and others. Everything that matters is pushed to the friend/ branches above.
+wt-arc, wt-feel, wt-crate, wt-lf, wt-lay, wt-ana, wt-arcbg and the main checkout on claude/rich-money-bags. Everything that matters is pushed.

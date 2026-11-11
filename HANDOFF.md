@@ -48,6 +48,8 @@ Merge flow: owner thread builds on `friend/<topic>`, Review-QA-Agent passes the 
 - **Mouse Dash arcade game: PAUSED** by Derek (14:51). Only Circle Streak's free daily game was built. #3296 stays open. **#3298 Lucky Charm** perk specced, not built. **#3162 tutorial cutscene**: Research posts a tutorial read on Nov 12 about 10:45 UTC; if steps hold, unblock step 1 (IntroAutoPlay false). Review halved pity timers on 2026-11-16.
 - Garden Nursery tab icons (first tab sits under Roblox's menu on small phones); smallphone `CannonOpensSpa` topbar gate finding is on main already. `friend/vfx-doc-sync` branch has no PR yet. Leave #3033 alone. Second-cat funnel leak: #3022.
 
+- **Branch cleanup (to run from a Remote Control session on Derek's PC; cloud sessions are blocked):** delete the 4 extra library branches and the 1180 merged game branches. Lists and commands: `library/Sync-Agent/notes/branch-cleanup-2026-11-11.md`. Re-run the merged list first; keep open-PR branches.
+
 ## 6. Open Derek decisions (one line each, with the recommendation)
 1. Fish-trade 24h block after Golden Pond pass: recommend yes.
 2. Away sender PR #3092: merge or not.

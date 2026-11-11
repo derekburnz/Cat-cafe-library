@@ -1,4 +1,4 @@
-# Gameplay-Engineer handoff (2026-11-11, ~23:00 UTC)
+# Gameplay-Engineer handoff (2026-11-11, ~22:00 UTC)
 
 Written for the fresh project that takes over from Derek2's old one. Read `Gameplay Engineer.md` (this folder) for the role, and `notes/publish-rules.md` for the publish rules. This file is the latest state and wins wherever they differ.
 

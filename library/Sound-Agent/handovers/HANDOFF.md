@@ -13,7 +13,7 @@ Read `library/Sound-Agent/Sound Agent.md` first (cues, ids, processes, gotchas).
 4. Rules in force: no forced server restarts (new servers only); do not arm auto-merge during a merge freeze; throttle GitHub calls.
 
 ## Still open
-- PR #3267 (gamepad focus tick) and #3270 (station reveal fanfare) were open and conflicting with main at hand-off. Update each branch from main (`claude/sound-gamepad-focus`, `claude/sound-station-reveal`), re-run the AudioLogic spec, auto-merge. #3265 merged.
+- PR #3267 (gamepad focus tick) and #3270 (station reveal fanfare) were open at hand-off. Both branches were merged with main at 17:30 UTC (conflicts resolved, AudioLogic 101 and 100 tests pass, StyLua ok), auto-merge is armed, and they merge when CI passes. If either shows conflicts again, merge main into it (`claude/sound-gamepad-focus`, `claude/sound-station-reveal`) and re-run the spec. #3265 merged.
 - After #3270 merges: upload `CatCafe_Sfx_StationReveal`, then a PR putting its id in `uploaded.json`, README row `stationReveal` and the `stationReveal` cue (replacing the indexReward id).
 - #3232 Home video with music: `Sound-Agent/video/CatCafe_HomeVideo_WithMusic_27s.mp4` must be uploaded in Creator Hub by Derek or a PC session (no API for videos). Close #3232 after.
 - #3295 (sheetLate "no permission" on old servers) is closed; reopen only if a server started after 11-11 13:43 UTC shows it.

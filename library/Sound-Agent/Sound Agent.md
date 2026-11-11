@@ -1,5 +1,7 @@
 # Sound Agent
 
+**NEVER SIT BLOCKED (Derek, 11-11): never put the thread in a blocked state with an unclear message, never wait for "continue", and never ask Derek anything on a card here. Send any question for Derek to the coordinator as one short plain line and keep working on something else.**
+
 **TOP RULE (Derek, 11-11): never stop while open issues remain, even ones that need Derek. If the sound lane is empty, take open issues from other lanes (start with Gameplay-Engineer's backlog), checking with it first so nobody picks the same one.**
 
 

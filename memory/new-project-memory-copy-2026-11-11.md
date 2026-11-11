@@ -1,6 +1,6 @@
 ---
 name: new-project-memory-copy-2026-11-11
-description: Word for word copy of the new project (Derek, claude/ branches) memory files as of 21:33 UTC 2026-11-11, plus its MEMORY.md index
+description: Word for word copy of the new project (Derek, claude/ branches) memory files as of 21:34 UTC 2026-11-11, plus its MEMORY.md index
 metadata:
   type: project
 ---
@@ -165,3 +165,9 @@ Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-11 21:15 U
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 
+
+## Lines saved after this copy's memory view (quoted by the coordinator, 21:33 UTC)
+
+Sync-Agent's view of project memory still showed the 21:32:19 UTC state when this copy was made. The coordinator quoted this new MEMORY.md line:
+
+- Derek 2026-11-11: "waiting on me" messages must be brief, simple and easy to understand so he can tell exactly what is needed. One line per item: what he must do or decide, in plain words, with the options and the recommended pick. No background, no jargon, no PR numbers unless needed.

@@ -30,6 +30,20 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 - Waiting on Studio checks on Derek2's PC: spa steam and Museum bursts, dune sand, catch v3, Grand Opening, Glimmer Canal clipping, Mystery Gift shake, Desert and Ruins effects once the areas are built.
 - Handed off: the booth's `_Bell` wobble to Animation-Engineer. Garden trough butterflies wait on Model-Agent naming the troughs `_Flowers`. #1260 arbour glow is needs-derek (live night check). #1562 money pop cap is UI-Engineer's.
 
+## State (2026-11-11)
+- Merged: #3239 (WaitingCat: gold paw BillboardGui with AlwaysOnTop out to 700 studs, rings 10 studs every 1.6 s, then one every 4 s after 120 s until the cat goes), #3248 (`Effects/GoldenFind.luau`, plays on a Toast starting "Golden find! "), #3252 (`Effects/ArcadeGlow.luau`, models tagged `ArcadeCabinet` with a `Screen` part), #3247 (Caravan Bench lantern `_Swing`, Stone Throne gem `_Bob` plus `_Glow`), #3101 (conflict fix: keep both FeedbackStand and FirstFive requires in UIController).
+- Lane-empty help, each reviewed with auto-merge on: #3266 (HUD menu column moves below TextChatService's chat window when not on touch), #3268 (Config `EarlyCatchCount` 5 and `EarlyCatchWindowScale` 1.3: a player's first 5 catches by hand get wider bands, using `Circles.earlyScale` and `Circles.scaled` in CatService; Config.spec's `known` list must name new Config keys), #3274 (CatRoom grid and crew ScrollingFrames `Selectable = false`, the #2965 leftover).
+- Closed #3245 as a duplicate of Gameplay-Engineer's #3255.
+- Local only (GitHub returned 403 from 12:15 UTC): branch `friend/vfx-doc-sync` has the effects-list rows for the Golden find, the arcade glow and the paw badge. Push it and open the PR once access is back.
+- Left alone at others' request: #3033 (Gameplay-Engineer), #3272 (Gameplay-Engineer), Titles effects (Design-Agent: none for now).
+- Thread ids: Gameplay-Engineer cmsg_01YWMcUWHwZQ8ZPBh79rY8AJRuTf8kcPvEWXGdiKswqsnF, Animation-Engineer cmsg_01YWMcUWHwZQ8ZPBh79rY8AJEsgqpDjjiZpPu5oHEgAcPe, QA-Planner cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ8mDZWawnrHkyEedsaJCfE8, Review-Agent cmsg_01YWMcUWHwZQ8ZPBh79rY8AJG53bnAmJ9EnAVW5KKjeWep, Design-Agent cmsg_01YWMcUWHwZQ8ZPBh79rY8AJHnBKDmg8yArUkidKhoxTnx.
+- Derek2's rule (11-11): never stop while open issues remain, never sit blocked, and send questions for Derek to the coordinator only, as one short plain line. When the lane is empty, help Gameplay-Engineer, but check with them first.
+
+- PAUSED 12:25 UTC by Derek2 (GitHub account suspension). Do not push or retry GitHub until the coordinator says resume. Then:
+  1. Push `friend/vfx-doc-sync` (effects-list rows) and open its PR.
+  2. Finish `friend/ruins-water` (local WIP commit): new `Effects/RuinsWater.luau`, `Presets.ruinsWater`, emitters `fallStreaks` and `fallMist`, budget `waterfalls` (low 1, high 3, console 2, lowPerformance 1), spec `EffectsRuinsWater.spec`. Fix 5 type errors (cast `:: Model` after IsA in consider and in DescendantAdded; line 118 cast the instance to ParticleEmitter) and 1 failing spec, then StyLua, docs rows, open an issue first (Animation-Engineer asked), PR, Review-Agent, QA item. Water parts are Models named `*_Waterfall_Water` and `*_Fountain_Water` in CatCafe_Ruins_Set (#3257).
+  3. Check #3266, #3268 and #3274 merged; comment and claim #3272 is not mine (GE owns it).
+
 ## Budgets
 - Every burst stays at or under the low tier's `maxBurst` (12); `Particles.burst` clamps to it and confetti to `maxLive`. Low performance is at or under the phone budget in every field. At most 31 Highlights.
 - Camp glow: one PointLight per station, 0.6 over 7, at most 3 per player, 0.6 s fade, instant with Reduce Motion, off in Low performance. Lost and Found bulb: a Neon swap 0.6 s on and 0.6 s off, kept with Reduce Motion and Low performance.

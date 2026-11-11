@@ -3,10 +3,9 @@
 QA-Planner keeps this list. Other threads add items as they publish overnight. Run everything in a fresh server
 on the latest version (Settings shows the version number). Roughly 30 minutes in total.
 
-**Status at 6:30 Toronto (11:30 UTC):** the last publish was 01:07 UTC. Everything merged after that is on main but not live
-yet, because the automatic publish has skipped every run since 04:42 UTC. Live: items 2, 5, 8 to 10 (PR #3214, #3215, #3218),
-11 to 14 (#3226, #3220, #3201, #3208), 19 to 23. Not live yet: 1, 3, 6 (#3143), 15, 16 (#3194 via #3257, #3228), 17, 18, 24, 25,
-26 to 35. Item 4 (#3142) went live the night before.
+**Status (updated 12:10 UTC):** publish 499 went live at 11:50 UTC (main 21772be6), new servers only, so everything merged through
+#3255 is live; join a fresh server. Not live yet: #3253 (publish 500: 45 s nights, Net 2 at Tier 3), #3266 (item 36), #3268
+(item 37), #3021 (item 38).
 
 Standing rule from Derek (2026-11-11): close issues and PRs as soon as their work merges, so the open list shows only real work. Cleaned 11-11: 6 issues and 1 PR closed.
 
@@ -136,8 +135,8 @@ Items other threads add overnight go below.
 34. **Alley tutorial card wording (#3241, Laptop-Tester).** Open the Alley tutorial on each device type. The card reads
     "then press A as each circle closes" on a gamepad, "click" with mouse or keyboard, and "tap" on a phone or tablet.
 
-35. **Cats grid on a gamepad (#2965 leftover, Laptop-Tester).** Needs a controller. Open the Cats window and move
-    through the grid with the DPad. The scroll frame should not take an extra DPad stop before the first card.
+35. **Cats grid on a gamepad (#3274, fixes the #2965 leftover; Laptop-Tester).** Needs a controller. Open the Cats window and move
+    through the grid with the DPad. The first DPad press lands on a card, not the empty grid frame, and paging down still scrolls the grid.
 
 36. **Store column below chat (#3266, VFX-Agent).** PC. With the Roblox chat window open, the Store tile and menu on
     the left sit just below the chat window, not under it. Turn chat off and the column goes back up. On a short laptop
@@ -147,3 +146,18 @@ Items other threads add overnight go below.
 
 37. **Wider early catch bands (#3268).** Any device. On a fresh save, catches 2 to 5 have visibly wider bands than
     normal. From catch 6 on they are back to normal.
+
+38. **Golem carry pose (#3021, #3018).** Any device. Catch the Golem (or use a dev save that owns it) and carry it. It
+    rides in the arms at a normal cat's size, and its box body no longer pokes through the arms. Check gold and the
+    sit and work poses at the cafe too.
+
+39. **Rummage Bin and golden "Rare find" (publish 499, Gameplay-Engineer).** At the Alleyway camp, use the Rummage Bin: it
+    works with no restart. A Golden piece shows "Rare find". (Golden drops stay off until the goldenDrops switch is on.)
+
+40. **Arcade milestones and Party Guest badge (publish 499).** In the Cat Arcade, the milestones pay 5 then 8 fish once a
+    day, also across servers. Catching a cat during a Cafe Party earns the Cafe Party Guest badge.
+
+41. **Publish 500 (#3253), when it ships.** A night lasts about 45 s. At Tier 2, Net 2 shows "Needs Tier 3". A player who
+    already owns Net 2 keeps it.
+
+Decision for Derek: switch goldenDrops on once old servers are gone (Gameplay-Engineer's call to make with you).

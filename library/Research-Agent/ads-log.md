@@ -137,3 +137,12 @@ Campaign "CCC Launch Test – Nov 8": Plays objective, All players, 16 USD/day, 
 - 02:45 11-11 Correction from Gameplay (#3238): second_cat_trail_shown/followed/caught only exist from run 1988 (16:49 UTC 11-10, no restart; old servers can't fire them). The 51 of 139 'saw the trail' in the 01:30 pages is the wrong base (shown 51 > followed 34 > caught 40 caught of 51 = 78%, about the overall 76%). For the 10:45 read: divide trail_shown by first_customer_served only from 17:00 UTC 11-10 or Nov 11 only, and split players whose first customer came at night (no stray waits until sunrise; #3255, #3253 change that). The 01:30 'Only 51 of 139 saw the trail' claim and the improve line need that fix.
 - 11:00 11-11 Daily check: snapshot visits 1021 (+401 since 01:30), 9 playing, 50 favorites (+35), likes 10 to 2. Report: 1 idea (tablet: luck perk for Night/Day Market rarity, v497). Analytics run 43006283715 (days=2) unchanged: Nov 11 fills tomorrow. No Creator Hub or Ads Manager read (no PC session). Pages dashboard/funnels-2026-11-11-1100.
 - 11:48 11-11 Design-Agent asked on #3162: tutorial step hold read for players after #3175 (497, 00:03 UTC) and #3177 (00:28 UTC). Posted baseline (Nov 10) on #3162; real read on Nov 12 morning (Nov 11 fills tomorrow): completion per step, step_time, step_stall, intro leaves (quit_scene/first_scene need #3101 published). Post on #3162 and note publish version.
+- 12:10 11-11 Votes 10 up / 2 down (still 2 at 12:10). Second dislike landed between 01:06 (7/1, 620 visits) and 10:46 (10/2, 1021 visits). No exact time; Roblox shows no vote times or voters. Overnight window had 497 (00:03, restart 00:13), then later publishes.
+
+## 12:25 11-11 PAUSE from Derek (GitHub suspension)
+All work stopped. No GitHub calls, no pushes, no retries until the coordinator says resume. Overrides NEVER STOP for now.
+State at pause:
+- Issue #3272 opened (thumbs up/down card at session end, for Gameplay-Engineer).
+- PR #3263 (station_open by device row in analytics.sh): auto-merge was on, merge status unknown.
+- Dislike 2 landed between 01:06 and 10:46 UTC Nov 11; votes 10 up / 2 down at 12:10. No per-vote demographics exist.
+- Next on resume: Nov 12 reads (about 10:45 UTC), #3098 panel refresh, #2391 follow-ups, Nov 14 and 17 ad reads.

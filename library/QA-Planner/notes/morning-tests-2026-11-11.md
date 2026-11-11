@@ -1,106 +1,18 @@
-# Morning test list for Derek (2026-11-11)
 
-QA-Planner keeps this list. Other threads add items as they publish overnight. Run everything in a fresh server
-on the latest version (Settings shows the version number). Roughly 30 minutes in total.
+30. **Second cat at night (#3255, Gameplay-Engineer; replaces #3245).** On a fresh save, serve the first customer at night.
+    The goal card reads "Catch a 2nd cat" with the night line "Strays come back at sunrise 🌅" (phone: "Next cat at
+    sunrise 🌅"). At sunrise it goes back to the normal line and the gold paw from #3239 appears over a stray.
 
-## PC (keyboard and mouse)
+31. **Bench lantern and throne gem (#3247, VFX-Agent).** Any device. Place a Caravan Bench and a Stone Throne in a cafe.
+    The bench's hanging lantern sways gently from its hook under the canopy. The throne has a small glowing jade gem
+    bobbing above its backrest. Nothing else on either piece moves or floats off. With Reduce Motion on, both hold still.
+    At night, with both placed, the bench lantern's glow stays lit while it swings, and the throne gem's glow bobs with the gem.
 
-1. **No click buttons at ringed stations (#3143, #3144).** Walk up to each of these and check that no "press to
-   open" pill shows. Then walk into its circle and check the menu opens. Close it, step out and back in, and it
-   should open again.
-   Stations: town cannon, a camp cannon, Spin Wheel, Fish Market, Day Cart, Mystery Market, feedback stand, your
-   first bait bowl, Yard Sale, Oasis Spa, Relic Museum, an Index Board, Picnic Basket, Fish Pond, Lost and Found.
-   Bait bowl 2 should still have its button.
-2. **New account (#3143, #3038).** Play the intro, catch the first cat, and serve the first customer. The goal card
-   should read "Catch a 2nd cat". In the Alleyway one cat should wait by the landing pad. The bait bowl tutorial
-   step should still work.
+32. **Golden find burst (#3248, VFX-Agent).** Only testable once #3236's goldenDrops switch is on, so it may wait. When a
+    freed cat leaves a Golden lawn piece, the "Golden find!" toast comes with a gold beam up off you, gold confetti and
+    sparkles, and two gold rings at your feet. With Reduce Motion on, only the sparkles play.
 
-## Phone (landscape)
-
-3. **Same walk-ins as item 1, on a phone.** Do at least the cannon, the Spin Wheel and the bait bowl.
-4. **Spa list (#3142).** Open it with lots of cats. Scroll to the bottom and back, search, then close and reopen it
-   5 times. Does it ever stutter? Tell us the phone model.
-5. **HUD chips (#3068).** With friends joining and leaving, only the small "+10%" chip by the clock should change.
-
-## Gamepad or console (if you have one)
-
-6. **Walk-ins (#3143).** Walk into the cannon and Spin Wheel circles. The menus should open, and B should close them.
-
-## Tablet (if you have one)
-
-7. **Bait and rescue (#3024).** Put bait in the bowl, wait for the cat and catch it. Then do one rescue. Do any
-   buttons sit under the joystick or the jump button?
-
----
-Items other threads add overnight go below.
-
-## Any device (from VFX-Agent)
-
-8. **Day Cart tabs (#3214).** The Potions, Cat food and Bait tabs at the top switch the list. Buy all on Bait still
-   works.
-9. **Cards opened from the Cannon menu (#3215).** Press Open on the Relic Museum, Oasis Spa and Yard Sale strips, by
-   day and at night. The card stays open. A card opened at the station still closes when you walk away.
-10. **Cat Collector from afar (#3218).** When he arrives, tap his banner from across the cafe and press Trade. The cat
-    goes and you get paid. No thanks also works from afar.
-
-## Any device (from Animation-Engineer)
-
-11. **Rainbow Shimmer paint (#3226).** Look at the cafe front from the street. The doorway should be clear, and the
-    wall around it should keep the rainbow and the glint. No unpainted sliver at the top of the arch. On a Gold Leaf
-    cafe with no gold trim, the shine should skip the door too.
-12. **What's new (#3220).** On the Thank You board there are 9 rows dated 11-11. Swift Paws is first and credits
-    its_cuzu098.
-13. **Postie (#3201).** The letter lies flat in his mouth, half sticking out.
-14. **Tutorial tile (#3208).** It is gold, and the white × on its corner is easy to hit on a phone.
-15. **Town Square (#3194).** The feedback stand is right of the Thank You board, clear of the fish market. The dealer
-    cart has moved left.
-16. **Golden lawn pieces (#3228, if it ships).** Place the fountain, throne and yarn kitten. Each fits its spot, spins,
-    glints and glows at night.
-
-17. **Like card (#3229, VFX-Agent).** When the "Thanks for playing!" like card shows after some playtime, it has a
-    small drawing of the game page with a big 👆 tapping the 👍. Check it on phone and PC. The favourite card has no
-    picture.
-
-18. **Night Market "!" (#3231, VFX-Agent).** At night a red "!" with "🌙 Rare foods tonight!" bobs over the dealer's
-    cart in town. Opening the market makes it go for that night. It's back the next night.
-
-## Any device (from Gameplay-Engineer, publish 498 and 499)
-
-19. **Rescues (#3163, #3223, #3199).** The Common and Rare bars should feel harder than your Desert screenshot: a
-    smaller zone and a faster marker. Epic and up are unchanged.
-20. **Trade (#3211).** Ask a player while you carry a cat; it goes through with no "busy". Let an ask be refused or
-    time out, and "Asked" clears. The "You give" cats show their real $/s. Every section lists the rarest first.
-21. **Catch card (#3224).** Swing the net at a stray without opening its prompt. The top card names the cat, not "Cat".
-22. **Tackle lesson (#3206).** It never plays outside a safe zone.
-23. **Daily Treat (#3193).** It shows after your second cat, not before.
-24. **Owner commands (#3212, in 499).** On a live server type /event 10, and a Cafe Party starts on every server
-    within a minute. Type /event stop on a second server, and the banner, showers and money boost clear on both
-    within about 5 s. /shout "hello" shows on both servers.
-25. **Park cannon (#3198, in 499).** A first Park flight lands in the camp or its gateway, never behind the fence.
-
-## Decisions waiting for you (not tests)
-
-- Trait station rework (#3196). It needs a server restart.
-- Whether to speed up the Epic, Legendary and Mythical rescue bars.
-- Merging the away notification sender (PR #3092).
-- Whether /event should stay all servers (Gameplay's pick) or only your server.
-
-26. **Icon batch 2 (#3235, VFX-Agent).** Once Roblox moderation clears the pictures, the area chips, rank-up card and
-    Cannon strips show drawn place icons (tree, houses, pines, manhole, pyramid, column temple, fountain) instead of
-    emoji. The Relic Museum's icon is the temple. Tuna, salmon and sardines show their drawn pictures in item chips.
-    If an icon is still an emoji, moderation hasn't cleared it yet.
-
-27. **Icon batch 3 (#3237, VFX-Agent).** Unlock cards show a drawn gold open padlock, and moon icons show a drawn gold
-    crescent instead of the emoji, once moderation clears them.
-
-28. **Second-cat paw (#3239, VFX-Agent).** On a fresh save, catch the first cat and serve the first customer during the
-    day. A gold paw badge floats over one alley stray, visible through the cafe walls, with gold rings pulsing at its
-    feet. After about 2 minutes the rings slow but don't stop. Catching that stray removes the paw. Nothing else gets a
-    paw, and other players don't see yours.
-    On a fresh phone account, after the first serve, the gold paw shows over the stray when seen from the cafe door.
-
-## Later this week
-
-29. **Saturday update gift (#3240).** It first pays on Saturday 2026-11-14 after 17:00 UTC (noon Toronto). Join a
-    server after that. One toast reads "Update gift! 🐟 15 + 1 spin" and your fish and spins go up. Rejoin and nothing
-    more pays. The Store's Codes tab doesn't list it.
+33. **Cat Arcade cabinet glow and pops (#3252, VFX-Agent).** Check once the cabinet (#3251) is live. Walk up to it in the
+    Town Square: the screen slowly changes colour (sky, blush, mint, gold) with soft sparkles rising off the top. Walk far
+    away and it settles. In the arcade game, perfect and good hits, the every-10-points milestone and the golden fish
+    each have their own pop.

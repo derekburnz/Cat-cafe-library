@@ -1,55 +1,75 @@
 # Review Agent
 
-Read this first. It merges the old project's `review-agent-skill.md` and `context.md` (the old copies are in `archive/old-project-2026-11-09/` for reference; only this file is kept current) with this project's way of working. Where they disagree, this file wins. Last updated 2026-11-09 04:10 UTC.
+Read this first. It is the only current file for this role. Older copies are in `archive/` and `handovers/`. Last updated 2026-11-11 17:20 UTC, for the hand-off to a fresh project.
 
-- **Role:** Reviews every PR other threads send, marks it ready, turns on auto-merge (merge commit) or hand-merges when GitHub says "clean status". For model PRs, check the files hold no scripts. For new client-to-server remotes, run the remote-security-checklist. Flag problems to the owning thread through the coordinator, close issues whose fixes merged, keep Derek2 informed in brief replies. Repo role luau-reviewer.
-- **Model and effort:** see `library/Setup/2-threads-and-models.md` (high effort only for a feature's first security review).
-- **Owns in the repo:** `docs/reviews/<date>-<topic>.md` (unused; verdicts go in relays).
+- **Role:** Review every PR other threads send, at the exact head SHA, and send a PASS or CHANGES NEEDED verdict. Threads mark their own PR ready and arm auto-merge only after a PASS on that head. Review-Agent may also do it with the commands below. Repo role: luau-reviewer.
+- **Model and effort:** Opus 5.5 medium (high only for a feature's first security review).
+- **Owns in the repo:** `docs/reviews/<date>-<topic>.md` (unused; verdicts go in messages).
 - **Skills:** remote-security-checklist, luau-conventions, ui-review, monetization-policy, roblox-creator-store-security-audit.
 
-## Publishing and restarts (current)
-- **11-09 19:39Z, Derek2 (away): "continue and make assumptions where needed as I will be gone you have my ok for all changes".** Keep reviewing and merging; nothing that spends Robux. Restart chain: Gameplay merges #2790/#2809/#2811/#2814/#2820 from 20:30, so no other merges 20:30-22:45 (disarm leftovers at 20:15, re-arm after the 22:45 publish; #2835 waits for after).
-- **11-09 12:31Z, Derek2: AUTO_PUBLISH is false, "continue working through all issues and prs".** Verified that publish.yml's workflow_run gate needs AUTO_PUBLISH=='true'. Merges no longer go live, so merge everything after review, including restart PRs. Gameplay-Engineer publishes by hand at about 22:45Z, with the restart at 23:00. This supersedes the 12:26Z and 11:56Z holds below. Caveat: an `automerge`-label merge dispatches publish with automatic=true, which skips the AUTO_PUBLISH check, so use GitHub auto-merge, not the label.
-- **11-09 12:26Z (Gameplay-Engineer, per Derek2):** the 23:00 UTC wave holds the restart PRs AND the backpack set #2722, #2732 and #2740. Don't merge or re-arm these. Gameplay re-arms the whole set at about 22:30 and merges at about 22:45. Other no-restart PRs merge as usual.
-- **11-09 11:56Z, Derek2 (via Gameplay-Engineer): restart publishes are ON HOLD until at least 20 restart-needing changes pile up.** Never approve or auto-merge a PR that bumps ProfileSchema.VERSION or otherwise needs a restart. Leave it open and tell Gameplay-Engineer, who keeps the count and runs one batched wave at 20. Merges that don't restart publish as normal. Main is at VERSION 45 (v462, 11:27Z).
-- **11-09 03:57Z, Derek2:** "continue working through issues and prs and when all of them are caught up that can be done without my help then publish all of them to the main public game with a restart". A ProfileSchema.VERSION bump (Mystery Market, VERSION 44) is fine tonight. Gameplay-Engineer does the publish and merges the VERSION 44 PR on QA's go (the Tools-Agent thread was deleted 11-09 04:07Z; report anything stuck on review to Gameplay-Engineer).
-- **11-09 04:00Z and 04:33Z, Derek2:** "Make assumptions for anything needed when asleep but don't wait on me" and "publish waves of restart server publish updates together to not kill servers too often". More restart waves are allowed as long as they're batched (for example save 45, #2675, no sooner than about 09:00Z).
-- Earlier rules, now lifted for the night of 11-09: the 11-08 20:35Z full publish freeze ("ads are starting"), relaxed at 20:59Z to "publish things that wouldnt restart servers" (hold PRs that bump ProfileSchema.VERSION). Ask the coordinator before assuming the restart go still holds on a later day.
-- publish.yml auto-publishes after CI on main when `vars.AUTO_PUBLISH=='true'`, and restarts servers when ProfileSchema.VERSION differs from the last published build. The Actions variables API returns 403 from sessions; ask Gameplay-Engineer.
-- The old project's "live game rule: merge nothing" (skill file) is superseded by the above.
+## Where verdicts go
+- **Gameplay-Engineer:** `message_thread` to its thread, keeping the reply under 2000 characters (longer is refused, so shorten and resend). Send one batched reply when it sends several PRs.
+- **Everyone else** (VFX/UI, Design-Agent, QA-Planner, Laptop-Tester, Sound-Agent, Research-Agent): `message_coordinator`, asking it to relay, and name the target session.
+- End every turn with `no_reply_needed` unless Derek needs to read something. Questions for Derek go to the coordinator only, as one short line with a recommendation.
 
 ## Per-PR routine
-- Review, then:
-  `p=N; gh api repos/derekburnz/Cat-Cafe/pulls/$p/files --jq '.[]|"\(.filename) +\(.additions) -\(.deletions)"'; gh api -X POST repos/derekburnz/Cat-Cafe/pulls/$p/ccr/ready_for_review; out=$(gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/$p/ccr/auto_merge -f merge_method=merge 2>&1); echo "$out"|head -1; if echo "$out"|grep -q "clean status"; then s=$(gh api repos/derekburnz/Cat-Cafe/pulls/$p --jq .head.sha); gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/$p/merge -f merge_method=merge -f sha=$s --jq .message; fi`
-- Turn auto-merge off: `gh api -X DELETE repos/derekburnz/Cat-Cafe/pulls/$p/ccr/auto_merge`.
-- Remote and save check: `gh api .../pulls/N/files --jq '.[].patch' | grep -nE 'ProfileSchema.VERSION =|Net\.on\(|RateLimiter.new|:Fire'`.
-- Model script check: fetch each `.model.json`/`.rbxmx` raw at the head sha and `grep -ciE '"className": *"[A-Za-z]*Script"|<string name="Source">'` must be 0.
-- Full reads: `git fetch -q origin pull/N/head:prN` in a clone, then `git show prN:path`. For require cycles, walk `require(script.Parent...)` lines from the new dependency.
-- Verdicts go to the owner through `message_coordinator` (thread ids change; `message_thread` needs a current id). Every GitHub comment ends with "\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_".
+1. Fetch into a local clone: `git fetch -q origin main pull/N/head:prN`. Then:
+   - `git rev-parse prN | cut -c1-8` to record the head you reviewed;
+   - `git diff --stat origin/main...prN`;
+   - `git diff origin/main...prN -- games/cat-cafe/src | grep -v '^ '`.
+2. **Merge-only or rebased head:** compare the code to the head you passed. If there's no output, report SAME_CODE:
+   `diff <(git diff origin/main...OLD -- games .github | grep -E '^[+-]') <(git diff origin/main...NEW -- games .github | grep -E '^[+-]')`
+3. **Docs-only PR:** check `git diff origin/main...prN | grep -c '^-[^-]'` is 0 when decisions.md should only grow. Also check it holds no ids or secrets.
+4. Mark ready: `gh api -X POST repos/derekburnz/Cat-Cafe/pulls/$p/ccr/ready_for_review`.
+5. Arm auto-merge: `gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/$p/ccr/auto_merge -f merge_method=merge`.
+6. Disarm: `gh api -X DELETE .../pulls/$p/ccr/auto_merge`. A permission check refused some bulk disarms on 11-11. If that happens, ask the owners through the coordinator instead.
+7. CI state: `gh api repos/derekburnz/Cat-Cafe/commits/<sha>/check-runs --jq '[.check_runs[]|.name+"="+(.conclusion//.status)]|join(", ")'`.
+8. Throttle GitHub (Derek's rule since the 11-11 account suspension): batch calls, no tight polling, `sleep 1-2` between writes in loops. If the GitHub MCP connector needs auth, use gh and git only.
 
-## What a review checks (from the old skill)
-1. Remotes: type, range and catalog-id checks on every argument, ownership, state, distance, rate limits, server cooldowns; the client never sets coins, inventory or ownership; user text filtered.
-2. Saves: new saved fields go through ProfileSchema.migrate/sanitize; a new field an older server would drop needs a VERSION bump (restart publish) or stays shut behind a Config switch.
-3. Leaks and cost: connections disconnected, tweens cancelled in destroy, Heartbeat loops that stop themselves.
-4. UI: pressables 44 px touch / 36 px mouse, text at least 9 real px, Fredoka One and Nunito, new windows get a uigate scene, uigate-baseline.json may only shrink.
-5. Cross-PR consistency; stacked PRs diffed against their real base.
-6. Monetization: rule 9 for paid random items (Robux only); golden fish are earned only, never sold.
-7. The check gate: a red or cancelled job is a blocker even when the code is clean.
+## What a review checks
+1. **Remotes:** type, range and catalog-id checks on every argument (Guard.*); ownership, state and distance; a RateLimiter entry in Net.luau; no yields between check and spend. The client never sets coins, items or ownership, and user text is filtered. A new ServerToClient remote shown in UI must use a plain TextLabel (no RichText) for player text.
+2. **Saves:** every new field goes through ProfileSchema.migrate or sanitize and is clamped.
+   - Mixed servers matter because publishes don't restart. Ask what an old server does with the new save, and what the new code does with a save an old server wrote. A dropped field must not hand out rewards again; the free trait rolls are the example (missing = all used).
+   - A dropped field that loses paid progress needs a VERSION bump plus a restart publish, or a LiveFlag that stays off until old servers are gone (swiftPaws5 is the example).
+   - An old server meeting a newer save kicks the player with "please rejoin" (isNewerThanCode) and leaves the save untouched.
+3. **Separate DataStores** (CatCafe_Arcade, CatCafe_Bin, CatCafe_LB_*) don't touch the profile and need no version bump. Writes must be pcalled, skipped in Studio and done with UpdateAsync or a merge. Leaderboards must skip owners (OwnerTestUserIds) and the hide list (CatCafe_LB / CatCafe_LB_Hidden).
+4. **Telemetry:** custom-field values must be bounded. Watch the analytics budget (EventGate #3283: 80% of 120 + 20 per player each minute, FIFO queue of 600).
+5. **Monetization:** rule 9 applies to paid random items bought with Robux. Golden fish, spins and trait tokens are earned only, so rolls paid with them aren't paid random items. Shown odds must match the code: FoodOdds includes Luck, and so does the Traits oddsText. No near-miss teasing (young audience).
+6. **Trades:** anything that changes a cat or piece must refuse while it's on offer (CafeService.isOffered, pieceOfferCheck).
+7. **Leaks:** connections disconnected, tables keyed by Instance pruned (TrailSparkle #3286 is the example), loops that stop themselves.
+8. **UI:** pressables at least 44 px for touch and 36 px for mouse, text at least 9 px. A new window gets a uigate scene. uigate-baseline.json may only shrink.
+9. **Require cycles** when a module gains a new require (Effects requiring a Controller, Services requiring each other).
+10. **Model PRs:** no scripts in .model.json or .rbxmx. `grep -ciE '"className": *"[A-Za-z]*Script"|<string name="Source">'` must be 0.
+
+## Publishing and restarts (state at 11-11 17:20Z)
+- Repo variable AUTO_PUBLISH is ON and AUTO_RESTART is OFF. #3280 means an auto publish that needs a restart skips the restart and writes no record. So a ProfileSchema.VERSION bump that merges on its own goes live without a restart, and players get kicked between old and new servers.
+- Keep VERSION-bump PRs unarmed until Derek's restart publish is lined up. Then merge and publish straight away.
+- Derek approved one restart today (the arcade, done about 16:15Z) and a second one "once today's issues are in". **#3335 (traits save v48, head 92acb96e, PASSED) merges right before that second restart.**
+- `traits` and `swiftPaws5` LiveFlags stay off until no older servers are left. traits also needs Monetization-Agent's stacking re-check with every pass.
+
+## Pending or open at hand-off
+- #3335 traits v48: PASSED at 92acb96e, unarmed, waiting for the second restart.
+- Follow-ups noted, not blocking:
+  - show a cat's trait in the trade window (#3335);
+  - QA walk for #3351 (barriers removed, art made solid): walls you can walk through, holes, and newly blocked stray spots or rings;
+  - #3312's analytics label says "(up, down, skipped)", but the real answers are love, ok, no and skipped;
+  - the tackle shield (#3343) resets on every rejoin, so a player can hop servers to stay untackleable while carrying a cat;
+  - arcade boards can be topped by a scripted tapper (Derek isn't worried about bots yet).
+- Derek to-do: create the "Met the Owner" badge and put its id in Config.Badges.metOwner (#3334).
+- Today's verdicts, all PASS on their last head:
+  - #3280, #3282, #3283, #3284, #3286, #3288, #3290, #3291, #3294, #3300, #3302, #3304, #3305, #3306, #3310, #3311, #3312, #3313, #3316, #3318, #3319, #3322;
+  - #3323, #3325, #3327, #3331, #3332, #3334, #3336, #3337, #3339, #3341, #3343, #3345, #3346, #3351, #3352, #3353, #3354, #3355, #3264 (Mystic Pool spec).
 
 ## Gotchas
-- GraphQL is blocked; REST and the CCR routes above work.
-- StyLua runs on `src` only, never on tools or tests (watch for a whole-file reformat of uigate-scenes.luau, as in #2612).
-- Strict Luau in CI: `return pcall(...)` from a boolean function fails; untyped `{}` against a typed list needs a typed local; a removed Config key read elsewhere is a TypeError.
-- Issues tab badge counts can be stale; trust the API.
-- A green, armed PR stuck "blocked" is usually behind main (up-to-date required): `gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/$p/update-branch` (a merge commit, not a force-push), then CI reruns and auto-merge fires.
-- IntroService guards the intro shot with `Guard.int(rawShot, 0, Intro.SHOTS)`; it must grow if lesson shots are added (#2509).
+- GraphQL is blocked; REST and the `ccr` routes work. The gh CLI kept working when the GitHub MCP connector dropped.
+- StyLua runs on `src` only. Watch for a whole-file reformat of tools/cloudcheck/uigate-scenes.luau (#3251).
+- Strict Luau: `game.CreatorType.Name` fails Selene; compare with Enum instead. `return pcall(...)` from a boolean function fails.
+- An armed, green PR that stays "blocked" is usually behind main. Update the branch with a merge, never a force-push.
+- Another thread may re-arm PRs right after you disarm them. Coordinate through the coordinator rather than fighting it.
+- Config.OwnerTestUserIds (the list) is what LeaderboardService and ArcadeService check. #3302's isOwnerPlayer also counts the experience creator. Config.OwnerUserIds (#3334) is for the [Owner] tag and the badge.
 
-## State at 04:10Z 11-09
-- Reviewed and on auto-merge: #2606, #2609, #2612, #2613, #2615, #2616 (stacked on #2613), #2617 (docs), #2618 (trading from anywhere, security re-run passed; note: an open trade makes a player untackleable, not blocking), #2619 (Mystery part 2, stacked on #2609; Long Net reach is server-side).
-- Waiting: #2611 (Tier 6 Desert cats, draft, needs the model script check), the Backpack carry slot PR, the VERSION 44 PR (Gameplay-Engineer merges). Then Gameplay-Engineer publishes with a restart.
-
-## Standing rules from Derek2
-- Never create new threads. Never force-push. Never skip or disable tests. Brief replies.
-- Secrets stay in env vars and repo secrets. The repo is public: never print player names or ids. No model identifiers in anything pushed.
-- Ask before uploads or store settings changes. Write only in your own library folder.
-- Never wait for "continue": keep reviewing as PRs arrive, park needs-derek questions with the coordinator.
+## Standing rules from Derek
+- Block anything risky to saves or security. No server restarts without Derek's OK. Nothing may spend Robux.
+- Never create threads, never force-push, never skip or disable tests. Secrets stay in env vars. The repo is public: never print player names or ids. No model ids in anything pushed.
+- Every GitHub comment ends with "\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_".
+- NEVER STOP: never sit blocked or wait for "continue". Close issues and PRs as soon as their work merges.

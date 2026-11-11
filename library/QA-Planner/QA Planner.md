@@ -68,5 +68,13 @@ Read this file, `library/Setup/3-working-rules.md`, the coordinator's newest han
 - `message_coordinator` is limited to 2000 characters; split long messages.
 - Some numbers the coordinator calls issues are merged PRs; check before trying to close them.
 
+## Added 2026-11-11 (end of day)
+- Cloud runner: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs [--filter X]` (full suite 14 min, last green 4217 passed on main 40a25525). `uigate.mjs [--profile NAME] [--scene NAME] [--devices] [--tablets]` builds the real UI in wasm Luau (about 1 h per tablet size, 30 s per scene). Use `node --max-old-space-size=8192`. `worldscan.mjs` runs WorldBuilder (GC on since #2992).
+- Tablet sizes: ipadmini, ipad43, ipadpro, tab1610, fire7 (`--tablets`, checklist `docs/playtests/2026-11-10-tablet-checklist.md`). All five run; findings are #3056 and #3307.
+- The morning test list is the single file `notes/morning-tests-2026-11-11.md` (48 items, grouped by device). Other threads send items to QA-Planner; add them there, never a new top-level file.
+- Derek's rules: never stop while open issues remain, questions reach him only through the coordinator, close issues and PRs as soon as the work merges, throttle GitHub calls, no auto-merge arming during a merge freeze.
+- Publishing is manual (AUTO_PUBLISH was switched on by Derek on 11-11 with a restart guard); publish 499 went live 11:50 UTC.
+- Handoff: `handovers/HANDOFF.md`.
+
 ## Library files in this folder
 `archive/old-project-2026-11-09/` (Derek's old project skill.md and context.md, history; never recreate them at the top), `handovers/handover-2026-11-05.md`, `bug-reports.md`, `notes/fixing-phase-2026-11-01.md`, `notes/friends-alpha-tester-note.md`, `notes/live-test-camp-stations-and-luck-2026-11-06.md`, `notes/paid-items-playtest-checklist.md`, `notes/studio-test-sheets-2026-11-05.md`, `notes/carry-every-cat-sheet-1139.md`, `bigger-cafes/`, `studio-2026-11-03/`, `world-scan-2026-11-01/`, `scripts/`.

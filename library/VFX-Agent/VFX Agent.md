@@ -39,10 +39,11 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 - Thread ids: Gameplay-Engineer cmsg_01YWMcUWHwZQ8ZPBh79rY8AJRuTf8kcPvEWXGdiKswqsnF, Animation-Engineer cmsg_01YWMcUWHwZQ8ZPBh79rY8AJEsgqpDjjiZpPu5oHEgAcPe, QA-Planner cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ8mDZWawnrHkyEedsaJCfE8, Review-Agent cmsg_01YWMcUWHwZQ8ZPBh79rY8AJG53bnAmJ9EnAVW5KKjeWep, Design-Agent cmsg_01YWMcUWHwZQ8ZPBh79rY8AJHnBKDmg8yArUkidKhoxTnx.
 - Derek2's rule (11-11): never stop while open issues remain, never sit blocked, and send questions for Derek to the coordinator only, as one short plain line. When the lane is empty, help Gameplay-Engineer, but check with them first.
 
-- PAUSED 12:25 UTC by Derek2 (GitHub account suspension). Do not push or retry GitHub until the coordinator says resume. Then:
-  1. Push `friend/vfx-doc-sync` (effects-list rows) and open its PR.
-  2. Finish `friend/ruins-water` (local WIP commit): new `Effects/RuinsWater.luau`, `Presets.ruinsWater`, emitters `fallStreaks` and `fallMist`, budget `waterfalls` (low 1, high 3, console 2, lowPerformance 1), spec `EffectsRuinsWater.spec`. Fix 5 type errors (cast `:: Model` after IsA in consider and in DescendantAdded; line 118 cast the instance to ParticleEmitter) and 1 failing spec, then StyLua, docs rows, open an issue first (Animation-Engineer asked), PR, Review-Agent, QA item. Water parts are Models named `*_Waterfall_Water` and `*_Fountain_Water` in CatCafe_Ruins_Set (#3257).
-  3. Check #3266, #3268 and #3274 merged; comment and claim #3272 is not mine (GE owns it).
+- (The 12:25 pause is over. friend/ruins-water merged as #3282.)
+
+## State (2026-11-11 evening, handoff)
+- Read `HANDOFF.md` in this folder first: open PRs (#3352 arcade leaderboard, #3327 and the older armed ones), #3347 station icons (Derek2 OK'd the 7 uploads at 17:13), the arcade header picture, and today's gotchas.
+- Merged today: #3345 (arcade look + walk-in ring), #3354 (tab icons, #3350), #3355 (Spa tub icon).
 
 ## Budgets
 - Every burst stays at or under the low tier's `maxBurst` (12); `Particles.burst` clamps to it and confetti to `maxLive`. Low performance is at or under the phone budget in every field. At most 31 Highlights.
@@ -61,12 +62,19 @@ The VFX-Agent thread's skill and context file, start here. Merged 2026-11-09 fro
 - Hook new moments with `(Moments :: any).X` when present.
 - GitHub account switch (11-05): PRs from the old agent account are hidden but still hold their branch, so a new PR needs a copy of it (`<branch>-v2`).
 - `/mnt/project-files` writes can be lost when several threads write at once; re-check about 10 s after appending.
+- (11-11) StyLua only `src` and your own new spec file. Never run it on `tools/cloudcheck/uigate-scenes.luau`: it rewrites the whole file. Format new gate scenes by hand.
+- (11-11) A `Button.new` tab needs an offset Y size (`UDim2.new(0.5, -GAP/2, 0, TAB_H)`). The touch Hit pad only grows offset sides, so a scale Y fails the phone 44 px tap check.
+- (11-11) StyLua strips the `;` between statements that start with `(`. Use locals in place of back-to-back `(x :: T).Prop = ...` lines.
+- (11-11) The UI gate runs one `--scene` per run. `svgshot.cjs` needs absolute paths.
+- (11-11) A UI gate merge job failing on a finding that isn't yours means its shards are stale. Re-runs reuse the old main SHA, so update the branch from main (update-branch) instead.
+- (11-11) Station ring icons: `WalkUpCircles.Icon` = `{ emoji, art?, image? }`. `image` (rbxassetid) draws on the card over the emoji. The Arcade (`Screens/Arcade.luau`, `Effects/ArcadeFx`, `Services/ArcadeBoard`) is this lane's work since #3338.
 
 ## Old project notes (Derek's project, before 11-05)
 - Branch was `claude/project-thread-55vx3z`, restarted from main and force-pushed after each merge; merges were done by hand with `expectedHeadSha`, and Tools-Agent was told "client only, publish with the next build". The friend's project uses `friend/` branches, no force-push and auto-merge instead.
 - That project ran the full gate with local binaries (rojo sourcemap, luau-lsp analyze with the ignores, selene with robloxlite.yml; main's own 5 warnings: PalService and TradeService IsFriendsWith, ResetSaveService GetRankInGroup, CustomerController and RescueBar LocalShadow). Specs went in `docs/vfx/cat-cafe/specs` for QA to move to `tests/specs`.
 - Live before 11-03: F90 order puffs, oven glow and door (#779, #783), serve, tip sweep and till (#893); F100 camp water (#755) and collect bursts (#897); F98 crown glint (#899; `Crown` is nil until the save loads, see `Logic.crownSeen`); F101 Rally pop fix (#830); earlier F84 to F103 in effects-list.md. #1018 and #1019 are closed.
 - Memory file: `memory/cat-cafe-vfx-animation.md`.
+
 
 ## Style for Derek
 Prose, no emojis, no em or en dashes, no Oxford commas, no filler. Lead with the answer. Under 80 words when he has been away.

@@ -1,5 +1,7 @@
 # Catch a Cat Cafe: start here
 
+> **Taking over from the old project? Read [HANDOFF.md](HANDOFF.md) first** (state of 2026-11-11).
+
 This repo (`derekburnz/Cat-cafe-library`, branch `main`) is the shared library **and the memory** for every Claude project that works on **Catch a Cat Cafe**, a Roblox game led by Derek (GitHub `derekburnz`). The game itself is `derekburnz/Cat-Cafe`, the source of truth for code, design docs, assets, reviews and playtests. Updated 2026-11-09 by Sync-Agent.
 
 **For the person:** create a Claude Project, attach both repos (`derekburnz/Cat-Cafe` and `derekburnz/Cat-cafe-library`), and say: *"read the README of the cat-cafe-library repo and set everything up"*. The coordinator does every step below and asks you only what it can't work out.
@@ -26,6 +28,8 @@ This repo (`derekburnz/Cat-cafe-library`, branch `main`) is the shared library *
 7. **Report** in one short message: what is set up, which threads run on which model, and what waits on the person.
 
 ## Thread roster
+
+*As of 2026-11-11 the live threads were Gameplay-Engineer, VFX-Agent, Animation-Engineer, Sound-Agent, Design-Agent, Review-Agent, QA-Planner, Laptop-Tester, Research-Agent, Monetization-Agent and Sync-Agent; UI-Engineer, Model-Agent and Tools-Agent were not running (see HANDOFF.md). Start only the threads the owner OKs.*
 
 | Thread | Model and effort | Context file (read first) |
 |---|---|---|

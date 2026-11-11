@@ -1,41 +1,22 @@
 # Design Agent
 
-Context file for the Design-Agent thread. It merges the friend's project file (2026-11-08) with Derek's old-project `context.md` and `design-agent-skill.md` (synced 2026-11-09), and today's work. Update it before every context reset.
+Context file for the Design-Agent thread. It merges the friend's project file (2026-11-08) with Derek's old-project `context.md` and `design-agent-skill.md` (synced 2026-11-09), and today's work. Update it before every context reset. Last updated 2026-11-11 17:20 UTC for the handoff to a fresh project.
 
 - **Role:** game design, numbers, economy and rewards; pricing and policy calls; what gets built next. Repo role game-designer.
 - **Model:** Opus 5.5 medium (Fable only for a hard design call).
 - **Owns in the repo:** `docs/design/cat-cafe/`, except `ui-contract.md` (UI-Engineer's). Appends to `docs/decisions.md` (append-only; I may edit my own entry while it is unmerged). The GDD is a shared file: open a `claim` issue before editing it (CLAUDE.md rule 15).
 - **Skills:** gdd-onepager, monetization-policy.
 
-## Publishing (2026-11-09)
-Derek's old "the game is live, publish nothing" rule was lifted on 2026-11-09. The current rule (Derek): "always go for publish once all are done publish all at once". Gameplay-Engineer owns the publish now, since the Tools-Agent thread was deleted.
+## Publishing (2026-11-11)
+AUTO_PUBLISH is on: merged PRs publish without a restart. Anything that changes the save shape (like the Mystic Pool's `traitFreeRollsUsed`) needs a save version step and one restart publish, and Derek says yes to that restart first. Gameplay-Engineer owns publishing.
 
-## State on 2026-11-09 (friend's project)
-Merged today:
-- live-events.md (#2492, #2535).
-- economy-ladder §3:
-  - v5: Tier 4 at 160M plus 1 Mythical (#2519).
-  - v6: the combined Pace bands for #2557 and #2559 (#2598). One-go Tier 4 2.2 to 2.9 h, Tier 5 8.3 to 11.2 h, the x2 event run 8 to 9.2 h (no slack), and the longest first-hour wait 16 min at most.
-- golden-fish.md (#2519).
-- mystery-market.md (#2569, #2594). Seller Juniper; a shop in the Town Square's SW quarter (draft: Codes Cat (-42, -26), Day Cart (-14, -26), wagon (-24, -14), and the two SW benches removed; Model-Agent checks clearances). The Backpack is 400 fish, or 300 on sale, from Tier 1. The launch shelf is the Backpack and the Long Net, with the Backpack on sale.
-- tier6-7-areas.md (#2587, #2617):
-  - Tier 6 Sunstone Cafe (Desert, (1400, -1400)) and Tier 7 Wonder Cafe (Ruins, (1400, 1400)).
-  - The cannon aims at the landing pad for every area.
-  - Edges are at least 9 studs. The Ruins have a mist catch.
-  - The Golem is Legendary and the Jade Guardian is Mythical.
-  - The first stations are the Oasis Spa and the Relic Museum.
-  - There is no second palette (Model-Agent's hand-picked swatches are listed in §6).
-- Rescue Rally lap curve (#2608, issue comments): +10% fish a lap, capped at lap 4 (x1.3), and RallyMaxLaps 10 (Derek2). A full weekend is 788 to 830 fish.
-- Mystery gifts (#2614, cleared for tonight's publish):
-  - Tiers Common/Rare/Super at 70/25/5.
-  - The Swift Potion is out of the pool. Coins pay 3 minutes of income.
-  - Bad-luck streak of 4, in memory only. Keep time 900 s.
-  - Wraps are `CatCafe_Item_MysteryGift_<Tier>`.
-
-Open:
-- The Tier 6/7 build (epic #2580; sub-issues #2581 to #2586). Not in tonight's publish.
-- Doc updates for these builds when they land: #2237 (golden-fish.md), #2240 (data-model §10b and luck-and-rare-moments.md), #2269 (rainbow-coat §4), #2332 (catch-rework 7b), the rescue bar values for #2348 and #2327, the net swing starting a rescue (#2351), and the Alleyway band scale (#2322).
-- The cat level cap question for Derek2 is still unanswered.
+## State on 2026-11-11 (see HANDOFF.md for detail)
+- In flight, reviewed, auto-merge on: #3264 (Mystic Pool spec, `trait-station.md`), #3336 (Rank #1/#2/#3 chat titles). If one goes dirty, merge origin/main keep-both.
+- Merged 11-11: #3262 economy ladder v8, #3300 Mouse Dash and Lucky Charm specs, #3334 Owner chat tag and Met the Owner badge, #3318 Circle Streak free daily game.
+- Mystic Pool: Sage Sorrel the wizard cat drops your cat into a pool that climbs grey, green, blue, gold, mythic purple. Odds 55/28/12/4/1, Legendary 2 effects, Mythic 3 effects, caps in §2d, 5 free starter rolls. Build issue #3314 (Gameplay-Engineer), behind LiveFlag `traits`.
+- Mystic Pool model draft (Derek2 asked 11-11 "get a model draft"): UNFINISHED. A first generator is in `tools/mystic-pool/mysticpool.py` (never run; copy it to `assets/cat-cafe/blender/` in the repo). It needs fixes before it runs: import `mathutils` only inside Blender (the bpy pip module provides it after `import bpy`, so import bpy first), and check every helper it calls (`RB.cyl`, `Builder.sphere`, `props.Ctx(...).pen("face")`, `cats.dims`, `cats.scale_of`, `common.reset_scene`, `common.tri_count`, `export_asset(glb=)`, `render_preview` kwargs, `palette.TEXTURE_NAME`) against the real modules, copying `mystery.py` (hood plus cloak on a cat) and `campstations.py` (ASSETS, attachments). Concept pictures to match: `images/mystic-pool-concept.png`, `images/mystic-pool-colour-steps.png`. This belongs to the model lane; hand it over if one exists.
+- Mouse Dash is paused by Derek (spec only, #3296 open). Lucky Charm (#3298) spec only.
+- Open Derek steps: create the Met the Owner badge and put its id in `Config.Badges.metOwner` (0 now); yes for the Mystic Pool restart publish; resume or drop Mouse Dash.
 
 ## Rules held
 - Same rarity odds everywhere. Odds are always shown. No dark patterns, and nothing truly limited (free event rewards come back no sooner than 4 weeks later).
@@ -44,6 +25,8 @@ Open:
 - Economy rule v0.8: if a tier is too fast, raise its cost and never cut rewards.
 - The repo is public: never log player names or ids. Secrets stay in env vars.
 - Derek2 (2026-11-09 04:00Z): make assumptions rather than waiting on him; he tweaks later.
+- Questions to Derek go only through the coordinator, one short mobile line (need, options, recommendation). Post results to the coordinator; Derek doesn't read threads.
+- GitHub throttle since the 11-11 suspension: batch calls, no polling, space out pushes.
 
 ## Process
 - Every request is a GitHub issue (Task form) with an area label. Pick `design` issues, add `claim`, and say "Closes #n" or "Refs #n" in the PR.
@@ -56,7 +39,8 @@ Open:
   - GitHub comments end with the Generated by Claude Code footer.
   - No model ids in any of them.
 - Builders message me with readings of the spec. I agree or correct them, record the as-built result in the spec, and reply with message_thread. Thread ids are in the project memory. Review notes often read an older main, so check main first.
-- Local checks: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`. StyLua 2.1.0, only on `src`.
+- Local checks: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`. The full test run is too slow locally; CI shards it. StyLua 2.x only on `src`, never on `tools/cloudcheck/uigate-scenes.luau` (it reformats the whole file).
+- Blender in a cloud container: `python -m venv bpyenv && bpyenv/bin/pip install bpy` gives headless Blender 5.x; run generators from `assets/cat-cafe/blender/` with that python. Concept pictures can also be made with three.js in headless Chromium (Playwright).
 - Derek's questions doc: Google Doc `17lwL1aCtSkHIld7nx8xGkyqEHQAsI1i1FX5hSGEp13Y`, tab `t.7l71qlm7tbdw`. It has no open set right now. When a set is answered:
   1. Save the answers to decisions.md and `feedback/answers-<date>-set-N.md`.
   2. Clear the set from the doc.

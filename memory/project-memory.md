@@ -10,14 +10,23 @@ Standing rules live in Project instructions (NEVER STOP, TOP RULE, rules 1-29). 
 - Overnight OKs (e.g. "ok for everything tonight, use OWNER_KEY") last only that night.
 - Whenever Derek asks for stats: always give the 2-page stats recap compared against Research-Agent's baseline (route to Research-Agent).
 - GitHub throttle after the 11-11 suspension: batch API calls, no polling loops, space out pushes.
+- Never upload videos/store media without Derek; send him the finished file, he uploads.
+- Video uploads: refreshing or closing the page mid-upload fails it but still uses 1 of the 3 monthly uploads. Remind Derek to keep the tab open until the bar finishes.
+- Ad screenshots on PC stay unpushed (Derek: "leave ads"). Derek holds ad changes until day 2-3.
+- Derek drives PC/remote testing himself since 11-11 13:50 UTC. Derek OK'd Claude in Chrome for reading Creator Hub info.
 
 ## Threads (11)
-Gameplay-Engineer, VFX-Agent, Animation-Engineer, Sound-Agent, Design-Agent, Review-Agent, QA-Planner, Laptop-Tester, Research-Agent, Monetization-Agent, Sync-Agent.
+Gameplay-Engineer, VFX-Agent, Animation-Engineer, Sound-Agent, Design-Agent, Review-Agent, QA-Planner, Laptop-Tester, Research-Agent, Monetization-Agent, Sync-Agent. No UI thread live: UI issues go to Gameplay-Engineer (#3307 tablet UI given to VFX-Agent).
+- Animation-Engineer woken by Derek 11-11 14:42 UTC to build Mystic Pool models + animation (Sage Sorrel wizard cat, colour pool).
 
-## State 2026-11-11 ~12:55 UTC
-- Build 499 live. AUTO_PUBLISH=true (Derek set it); AUTO_RESTART must stay unset. Merge freeze until #3280 (restart guard) merges, then all threads re-arm.
-- Passed and waiting on #3280: #3283 (analytics events), #3284 (decor unlocked), #3288 (tutorial line + dim/arrow off after food), #3282, #3286, #3021, #3269, #3273.
-- #3272 dislike tracking: reuse the faces card on menu-open after 5+ minutes, once a day; no age data available.
-- Open Derek decisions: fish-trade 24h block after Golden Pond pass (rec yes); Trait station #3196/#3264 build as written (rec yes); away sender PR #3092 merge; /event all servers; Epic/rescue bar speed.
-- Derek to-dos: Home video upload (#3232); Golden Pond pass text; morning tests list.
-- Stats: Nov 10 first catch 80%, 5 min 47%, Tier 2 32%. Second cat is the main leak (#3022). Votes 10 up / 3 down.
+## State 2026-11-11 ~14:45 UTC
+- AUTO_PUBLISH=true, AUTO_RESTART unset; #3280 restart guard merged; publishes skip restart.
+- Home video: Derek uploaded music v2 (Library Animation-Engineer/CatCafe_HomeVideo_WithMusic_v2_27s.mp4) 11-11, in Roblox review. That was the last upload until Dec 9.
+- Merged 11-11: #3291 #3279 #3288 #3284 #3283 #3275 #3290 #3266 #3268 #3274 #3282 #3286. Armed: #3253 #3294 (cannon; client #3293, #3289 armed) #3302 (/event,/shout owner fix; Derek in full owner test mode) #3304.
+- In review: #3305 intro camp (#3303), #3310 funnel 3/4 min (#3308).
+- 11-10 night 39 CCU peak; error spike = AnalyticsService event limit (396), fixed by #3283 (ships next publish).
+- Trait station = Mystic Pool (#3314, spec #3264 PASSED): odds 55/28/12/4/1, Legendary 2-effect / Mythic 3-effect combos, 5 free rolls (traitFreeRollsUsed).
+- Design decisions 11-11: Mouse Dash Arcade 1 free run/day (#3296); walking speed closed (#3297); Lucky Charm bait/crate luck perk (#3298); spec #3300.
+- Roblox Ads Support ticket open re All-ages targeting on age-restricted game; Derek replying by email with screenshots.
+- Open Derek decisions: fish-trade 24h block after Golden Pond pass (rec yes); away sender PR #3092; Epic/rescue bar speed.
+- Stats (Nov 10 funnels): first catch 80%, 5 min 47%, Tier 2 32%. Second cat main leak (#3022). Votes 11/3. Ads: Plays 1.8% CTR, Engagement 2.0%; best Secret Cat, Carry 2 Cats. New love/ok/no card not live until next publish.

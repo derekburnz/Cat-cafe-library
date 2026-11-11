@@ -24,6 +24,14 @@ Merged 2026-11-09 by the replacement Laptop-Tester thread: the 2026-11-05 placeh
 - Walk-ups are blocked while the intro is closing after Skip. Wait before testing rings.
 - Camera tests: run with no scripts in the intro and lesson, because Studio's script tool resets the camera while it runs.
 
+## Update 2026-11-11 (final, before the project handoff; read this first)
+Full state is in `HANDOFF.md` next to this file. Short version:
+- **PC setup:** Desktop DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\catch a cat cafe`. One Remote Control (RC) session (Desktop-Tester) has Chrome (Claude in Chrome), Studio, git and files, but no screen control unless Derek grants it. Reach it with `start_remote_control` + `instructions` (needs a Derek message id from this thread); its replies arrive as cross-session messages. It refuses actions that reach it only through the coordinator (it blocked a Creator Hub save until Derek confirmed in the thread): ask Derek in the thread and relay his words.
+- **Google Doc "Claude communication"** (`1eXJ9z_W70tsK2cfj5QLhKZvK5MH16ytDsMNMHTf_ne8`): cleared 2026-11-11, now only a header, an empty JOBS list and a PC REPLIES marker. A second desktop session (Desktop-Live-Tester) read jobs there; it was archived by Derek at ~14:10 UTC. Derek said he will run live tests himself.
+- **Done 2026-11-11:** #3144 walk-in circles PASS in Studio; codes, Cat Arcade payouts, Space, Alleyway catch PASS; errors/crash sweep and the 403 spike read (V498 analytics flood, 396 "too many events"); ads read (numbers in HANDOFF.md); game description now has the controller line; #3241 and #3256 merged; #3309 (Clock spec pinning 45 s night / 345 s day / 390 s cycle) open with auto-merge.
+- **Still open:** live build 499+ checks on two fresh accounts (needs Derek or the friend); #3145 bag cat, carry banner, trade asks while carrying (owner mode skips carry); intro shot 2 shows flat orange ground (not reproduced; Gameplay-Engineer); Home video swap (Derek does it himself; only 1 of 3 uploads left until Dec 9); #2996 price change after `upgrade_bought` data (check 2026-11-13); UI gate on #3309 failed for main's "TipJar tap 134 x 34 px, needs 36" (not my diff).
+- **Rules from Derek today:** never upload or replace the Home video without him; "leave ads" (ad screenshots stay local on the PC, not pushed); send questions for him only through the coordinator, one short line.
+
 ## Update 2026-11-09 evening (read this first after a reset)
 **Channels and roles**
 - Shared Google Doc "Claude communication", documentId `1eXJ9z_W70tsK2cfj5QLhKZvK5MH16ytDsMNMHTf_ne8`: a RESUME HERE block at the top (written 14:46 UTC, stale), then a LOG. Append with `mcp__Google_Docs__update_doc` (`insertText`, `endOfSegmentLocation: {}`). `read_doc` is huge; use the saved JSON plus python to read the tail.

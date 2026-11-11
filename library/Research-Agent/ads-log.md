@@ -146,3 +146,4 @@ State at pause:
 - PR #3263 (station_open by device row in analytics.sh): auto-merge was on, merge status unknown.
 - Dislike 2 landed between 01:06 and 10:46 UTC Nov 11; votes 10 up / 2 down at 12:10. No per-vote demographics exist.
 - Next on resume: Nov 12 reads (about 10:45 UTC), #3098 panel refresh, #2391 follow-ups, Nov 14 and 17 ad reads.
+- 13:10 11-11 Derek2: first read of the 18+ ad tests, update everything against last night's pages, then make it the new baseline. Ads Manager per-ad numbers need a PC session (API has no metrics), not available yet. New baseline set for funnels and live numbers: dashboard/dashboard-2026-11-11-1300.png and funnels-2026-11-11-1300.png (Nov 10 funnel read, 1,103 visits, 56 favorites, votes 10/3). Ad baseline to be added when the Ads Manager read arrives.

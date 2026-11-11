@@ -161,3 +161,27 @@ Items other threads add overnight go below.
     already owns Net 2 keeps it.
 
 Decision for Derek: switch goldenDrops on once old servers are gone (Gameplay-Engineer's call to make with you).
+
+42. **Ruins water (#3282, VFX-Agent).** Any device. In the Ruins, the waterfall by the cat colossus and the fountain show
+    falling streaks, mist at the base and ripple rings. With Reduce Motion on, the rings are gone.
+
+43. **Sparkles on the second-cat trail (#3286, VFX-Agent).** Any device. On a fresh save, after the first customer is
+    served, the gold dotted trail to the second cat has rising sparkles along it. With Low performance on, the sparkles
+    are gone.
+
+44. **Museum room glow (#3316).** Any device. With a finished Relic Museum room, rejoin and walk to the museum. That room's
+    name glows gold within about 2 seconds.
+
+45. **Cat Collector tag face (#3322).** Any device. When the Cat Collector visits, the tag over him shows the wanted
+    cat's face in a ring of its rarity colour, not a blank white circle.
+
+46. **Owner arcade best (#3327).** On the live game, play the arcade on an owner account and beat the cabinet's best. The
+    cabinet prompt and result card keep showing the other player's best, or no best at all. The owner's own "your best"
+    still updates.
+
+47. **Cannon camera (#3331, closes #3328).** After the next publish, fire the cannon. The camera comes down at your normal
+    distance, with no zoom-in during the fall and no push-in at the landing.
+
+48. **Use all potions (#3337, closes #3326).** After the next publish, open the Bag's Potions tab with a few potions. A
+    "Use all potions" button sits under the Potions tab. Press it: the card lists what it will drink. Press Drink all:
+    one toast, every timer runs, the leftovers stay in the bag. With full timers the button is gone.

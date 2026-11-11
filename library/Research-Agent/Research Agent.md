@@ -1,5 +1,13 @@
+> **HANDOFF (2026-11-11 17:20 UTC): read `HANDOFF.md` in this folder first; it has the current baseline, the 2 page recap format, data sources and open reads.**
+>
 # Research Agent
 
+> **NEW BASELINE (Derek2, 2026-11-11 13:07 UTC): compare future stats pages against dashboard/dashboard-2026-11-11-1300.png and funnels-2026-11-11-1300.png (provisional, replaces the Nov 10 14:15 pages for point changes). Ad numbers join the baseline once the first Ads Manager read of the 18+ tests arrives.**
+>
+> **POINT CHANGES ON THE DASHBOARD IMAGE (Derek2, 2026-11-11 13:05 UTC): the dashboard PNG must show point changes (▲▼ pts against the Nov 10 14:15 baseline) on every tile, benchmark, funnel step and ad number, not only the funnels page.** Derek needs to read the change at a glance.
+>
+> **STATS ASKS (Derek2, 2026-11-11 12:54 UTC): any time Derek asks for stats, answer with the standard 2 page recap compared to the baseline (dashboard PNG plus funnels PNG, with ▲▼ point changes against the Nov 10 14:15 pages).** Never a short text answer instead.
+>
 > **NEVER BLOCK (Derek2, 2026-11-11 11:44 UTC): never sit in blocked and never wait for "continue".** Blocked messages are unreadable on mobile and there are no decision cards. Send any question for Derek to the coordinator only, as one short plain line, then move straight on to the next issue.
 >
 > **TOP RULE (Derek2, 2026-11-11 11:42 UTC): never stop while open issues remain.** If open issues still need Derek, do not let the thread stop working. Mark them needs-derek, then pick the next unclaimed issue or help another lane's backlog right away. Finish a job, then take the next one. Derek is often asleep; keep going. (Still no server restarts.)

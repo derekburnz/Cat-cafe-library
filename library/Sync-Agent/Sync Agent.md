@@ -1,5 +1,17 @@
 # Sync Agent
 
+> **State 2026-11-11 (read this first).** Derek2 is handing the project to a fresh project. The top-level entry point is `HANDOFF.md` in the library repo root (`derekburnz/Cat-cafe-library`), linked from its README. This file is the role description; `handovers/pause-2026-11-11-1225.md` has the GitHub-suspension pause notes.
+
+## Role in full (2026-11-11)
+- **Model:** Sonnet 5.5. **Lane:** library syncs (`/mnt/project-files` and project memory into `derekburnz/Cat-cafe-library`, `main` only, add-only, never force-push), `upload-request` issues, keeping `memory/project-memory.md` and `memory/project-instructions.md` word for word equal to the project memory and instructions (rule 29), keeping the repo tidy.
+- **Sync routine:** `git pull --rebase`; confirm the last known head is an ancestor of origin/main; copy newer-wins from the shared folder (never let a `.md` shrink; a shared copy can be a short tail stub, so merge); restore committed media when the only difference is 5700-5900 bytes (the app adds about 5.8 KB metadata to PNG/MP4/JPG); file loose top-level files into `images/ video/ audio/ notes/ tools/ handovers/` in both the repo and the shared folder; secret scan (`ghp_`, `gho_`, `github_pat_` + 30 chars, `sk-ant-` + 20, `AKIA` + 16, `BEGIN ... PRIVATE KEY`); keep files under 95 MB; one plain push per sync.
+- **Throttle (after the 11-11 suspension):** batch GitHub calls, no polling loops, one push per sync. GraphQL is blocked; use REST (`gh api`).
+- **Layout:** each thread folder holds `<Thread Name>.md` on top plus `images/ video/ audio/ notes/ tools/ handovers/ archive/` and task folders. Live folders that stay in place are listed in `library/README.md`.
+- **Never** run `library_sync.sh` (archived as `.DO-NOT-RUN`); never dispatch publish, restart or upload workflows (Gameplay-Engineer/Tools-Agent own publishing); never merge game PRs; Derek uploads store media and videos himself.
+- **Open:** library PR #5 duplicates work already on `main`; I could not close it, so Derek or the next Sync-Agent may close it.
+- **Handoff sync on 11-11:** every thread wrote `HANDOFF.md`; the repo-root `HANDOFF.md` summarises them. After the new project starts, sync again from its shared folder, not from this one.
+
+
 Placeholder context file (created 2026-11-05 from the handovers). Update it before every context reset.
 
 - **Role:** Library syncs on request and `upload-request` issues in derekburnz/Cat-cafe-library.

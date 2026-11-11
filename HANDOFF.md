@@ -18,10 +18,9 @@ The word-for-word copies are in this repo: `memory/project-instructions.md` (NEV
 - Game: `derekburnz/Cat-Cafe` (public, source of truth, `CLAUDE.md` holds studio rules). Library and memory: `derekburnz/Cat-cafe-library` (this repo, `main` only, add-only, never force-push). Branches from this project start with `friend/`.
 - PRs: branch, PR with test plan, Review-Agent passes the exact head, mark ready, then GitHub auto-merge (MERGE). CI takes 15 to 20 minutes, and **main's CI queue was over an hour behind on 11-11** (a dispatched publish waited 32 minutes for a runner). Do not cancel other PRs' CI to speed it up.
 - Publishing is `publish.yml` in Actions (place 119569792798199, universe 10773193456). **AUTO_PUBLISH=true** (every merge publishes to new servers). **AUTO_RESTART stays unset**: never restart servers except by the two approved restart runs below. Tools-Agent owned publish; with no Tools-Agent, Gameplay-Engineer does it. No other thread dispatches publish, restart or upload workflows.
-- **Restart plan (Derek2: "one restart after arcade is fixed and working, one after all issues"):**
-  - Restart 1 is DONE: arcade redo #3345 live 16:37, servers restarted 16:47 (run 43054696819).
-  - **Restart 2 is still to do**, after all armed PRs merge. Merge #3335 (trait save, bumps ProfileSchema.VERSION to 48, draft and unarmed on purpose) last. Dispatch `publish.yml` on main with version_type=Published, restart_servers=true, warn_players=true (warnings at 10 min, 2 min, 30 s). Tell the coordinator before the countdown starts.
-  - After the restart, set the **`swiftPaws5`** flag true with the flags workflow (action set, key swiftPaws5, value true). The key only exists in flags.yml once #3332 has merged.
+- **Restart history and plan (Derek2: "one restart after arcade is fixed and working, one after all issues"):**
+  - Restart 1 is DONE: arcade redo #3345 live 16:37, servers restarted 16:47.
+  - **Restart 2 is DONE** (19:13 UTC; #3335 trait save v48 merged 18:51, run 43083226473). Players: 13 before, 8 at 45-53 s after, 9 at about 3 min. A 10-minute "Welcome Back Party" event ran 19:15-19:25. `swiftPaws5` was set true right after. Steps for the next approved restart, the publish-queue gotcha (a dispatched publish can be cancelled by a queued main CI run) and the new issues #3359 to #3362 are in `library/Gameplay-Engineer/HANDOFF.md`, which wins over this file.
 - **Restart check (Derek, 2026-11-11):** on every restart record the live player count (CCU) just before the countdown and again 30 to 60 seconds after the servers are back, and report both to the coordinator to see whether players leave. Count: `https://games.roblox.com/v1/games?universeIds=10773193456` (field `playing`). Gameplay-Engineer's `HANDOFF.md` has the command. After every restart, run a 10-minute event (the `/event` command; see `docs/` and the event notes in `library/Growth-Agent/Research-Agent/event/`), and announce it in the restart warning banner beforehand so players stay (Derek, 2026-11-11).
 - Roblox Ads Support ticket open about All-ages targeting on an age-restricted game; Derek is replying by email with screenshots.
 
@@ -34,7 +33,7 @@ Merge flow: owner thread builds on `friend/<topic>`, Review-QA-Agent passes the 
 
 ## 4. Open PRs (state at ~17:15 UTC; verify on GitHub)
 - Armed, waiting on CI: #3341 Day Cart stuck buying, #3353 Park willow clip, #3323 owners off leaderboards, #3306 decisions batch, #3332 Swift Paws 5 + swiftPaws5 switch, #3302 owner /shout (live /shout only works once published), #3352 arcade leaderboard (stacked on #3327), #3327, #3316 #3322 #3325 #3331 #3337 (VFX), #3264 trait station spec, #3318 Circle Streak free daily game, #3336 rank chat titles.
-- Held for restart 2: **#3335** trait save v48.
+- #3335 trait save v48 merged and live since restart 2; #3357 (restart warning text, draft) waits for review. Most PRs listed above have merged since: check GitHub, not this list.
 - Earlier-armed from the memory index (check if merged): #3253 economy v8 build, #3294 cannon, #3304; in review #3305 intro camp, #3310 funnel 3/4 min.
 - Merged on 11-11: #3345 arcade redo, #3346, #3339, #3343, #3313, #3351, #3354, #3355, #3262, #3300, #3334, #3279, #3291, #3282 and the list in `memory/project-memory.md`.
 

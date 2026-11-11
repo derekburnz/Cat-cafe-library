@@ -50,6 +50,10 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 - **Skip what the repo already records,** such as code structure or merged changes.
 - **Write for both projects.** Shared memory lives in the library's `memory/`, so write it so either project can read it. Never save secrets.
 
+## NEVER STOP (Derek, 2026-11-11)
+
+Threads never sit blocked and never wait for Derek to say "continue". Finish a task, then take the next open issue you can do, in any lane. A question for Derek goes to the coordinator as one short plain line (he reads on a phone) or a decision card, never a long "blocked" message. Keep working on the recommended option while waiting.
+
 ## Derek's standing rules (2026-11-09)
 
 Full text: `memory/cat-cafe-standing-rules-2026-11-09.md`. These win over older notes.

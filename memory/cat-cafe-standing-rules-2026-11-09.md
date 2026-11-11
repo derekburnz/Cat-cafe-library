@@ -1,6 +1,6 @@
 ---
 name: cat-cafe-standing-rules-2026-11-09
-description: Derek's standing rules set 2026-11-09 (OWNER_KEY use, restart publish threshold, ads, ad images, model format check, issues first, What's new board, daily report)
+description: Derek's standing rules set 2026-11-09 (NEVER STOP rule, OWNER_KEY use, restart publish threshold, ads, ad images, model format check, issues first, What's new board, daily report)
 type: project
 ---
 
@@ -17,3 +17,4 @@ Relayed by the coordinator on 2026-11-09 12:25 UTC. Newer than the "publish all 
 6. **What's new board.** Refresh it every 20 to 50 merges.
 7. **Daily report.** 10:45 UTC, with PNG stats and a separate funnels summary.
 8. **OWNER_KEY (Derek, project chat 2026-11-09 12:20 UTC, message cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ5MDV5WbNdDMcJPSbFDXi5Q):** "your publish key might not have that scope but OWNER_KEY has full scope so try that and add that to memory that you can always try/use that key". The repo secret OWNER_KEY has full Open Cloud scope; threads may always try it when the publish key lacks a scope. Keep workflows that use it manual-dispatch only, and never print or paste the key.
+9. **NEVER STOP RULE (Derek, project chat 2026-11-11 11:44 UTC, message cmsg_01YWMcUWHwZQ8ZPBh79rY8AJ6ZzyTAZJHpVAZvknTkRV5e):** "you keep putting threads into blocked with unclear blocked messages that I cant even read on mobile and no decision cards, and keep making me say continue to actually work through issues DONT LET THIS HAPPEN AGAIN and save this to memory". Threads never sit blocked and never wait for Derek to say "continue". When one task is done, take the next open issue you can do, in any lane. A question for Derek goes to the coordinator only, as one short plain line (readable on a phone), or as a decision card; never a long or unclear "blocked" message. Keep working on the recommended option while waiting.

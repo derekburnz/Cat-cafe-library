@@ -61,7 +61,7 @@ Merge flow: owner thread builds on `friend/<topic>`, Review-QA-Agent passes the 
 1. Quick Bait timer: Quick Bait and Big Quick Bait share one 1440-minute timer on purpose (a refused size gets a toast). Keep shared or split? Recommend keep shared.
 2. Ruins sign clipping (#3349): Derek sends a screenshot or the spot; a world scan finds nothing.
 3. Restart-check rule (player count before and 30 to 60 s after, plus the 10-minute event): written as rule 30 in `library/Setup/0-project-instructions.txt`; add it to the live project instructions and keep it.
-4. `/ban` command: Derek's ask is open (no spec yet); needs a design line and an owner-only check like `/event` and `/shout`.
+4. In-game owner `/ban` command: Derek asked how to temp-ban a player; he was told to use Creator Hub > Moderation > Bans (user id from the username), and was offered an owner-only `/ban` command like `/event` and `/shout`. He never answered. Ask once; recommend yes only if he bans often.
 5. Met the Owner badge id: Derek creates the badge in Creator Hub (Experience, Badges, Create), then the id goes into `Config.Badges.metOwner` (0 now, nothing is awarded).
 6. Fish-trade 24h block after the Golden Pond pass: recommend yes.
 7. Away sender PR #3092: merge or not.

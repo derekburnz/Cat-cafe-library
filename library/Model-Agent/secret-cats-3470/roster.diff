@@ -1,0 +1,31 @@
+diff --git a/assets/cat-cafe/blender/cats.py b/assets/cat-cafe/blender/cats.py
+index 65328733..664e4154 100644
+--- a/assets/cat-cafe/blender/cats.py
++++ b/assets/cat-cafe/blender/cats.py
+@@ -45,6 +45,14 @@ from common import Builder, scale_mesh
+ # crown), both built as geometry so they hold in gold; #2739 (the Cat Makeovers): mark ((shape, colour or colours)): a
+ # forehead mark from MARKS. Themed cats wear a prop, some two (props.py).
+ ROSTER = {
++    "Nebula": dict(rarity="Mythical", fur="night_sky", second="aurora_violet", third="neon_pink", eyes="mint",
++                   pattern="patches", muzzle=None, glow_eyes=True, sparkle=True, tip="neon_pink", nose="nose_dark",
++                   mark=("heart", "sparkle"), eye_k=1.08),
++    "Glitch": dict(rarity="Mythical", fur="sign_teal", second="neon_pink", third="night_sky", eyes="neon_pink",
++                   eyes2="sparkle", pattern="solid", muzzle=None, glow_eyes=True, tiles=True, tip="neon_pink",
++                   toes=("neon_pink", "night_sky", "night_sky", "neon_pink"), nose="nose_dark"),
++    "CafeGhost": dict(rarity="Mythical", fur="fur_white", second="fur_white", eyes="pastel_sky", pattern="solid",
++                      muzzle=None, glow_eyes=True, lids=True, curl=True, short_legs=True),
+     "Tabby":   dict(rarity="Common", fur="fur_orange", second="fur_orange_dark", eyes="eye_amber", pattern="stripes", muzzle="fur_white",
+                     # the Cat Makeovers (#2739); the forehead M came off (Derek2 11-09: "random symbols ... just remove it")
+                     eye_k=1.08, curl=True, bag=("caramel_wood", "dark_wood", "fish")),
+diff --git a/assets/cat-cafe/blender/props.py b/assets/cat-cafe/blender/props.py
+index 88c6569e..65e2c51c 100644
+--- a/assets/cat-cafe/blender/props.py
++++ b/assets/cat-cafe/blender/props.py
+@@ -2244,6 +2244,7 @@ def desert_flower(ctx):
+ 
+ 
+ PROPS = {
++    "CafeGhost": ("Head", chef_hat),
+     "Calico": ("Face", eye_patch), "Tortie": ("Back", guitar), "Sphynx": ("Head", headphones),
+     "MaineCoon": ("Face", bandit_mask), "Void": ("Head", ninja_band), "Midnight": ("Head", wizard_hat),
+     "Siamese": ("Face", round_glasses), "Bengal": ("Head", safari_hat), "Ragdoll": ("Head", nightcap),

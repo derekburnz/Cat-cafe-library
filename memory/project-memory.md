@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 17:50 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 17:51 UTC.
 
 ## MEMORY.md
 
@@ -27,12 +27,14 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 17:50
 - [friday-update-2026-11-13](friday-update-2026-11-13.md): NEXT UPDATE is Friday 2026-11-13 22:00 UTC, not Saturday. Restart OK'd. Speed Shoes featured sale (#3535, #3538), Lucky Charm left alone and off, Secret cats on Friday, 3 golden crates gift, same party. Tracker #3523.
 - [derek-decisions-2026-11-12-afternoon](derek-decisions-2026-11-12-afternoon.md): Derek 13:00 to 13:08 UTC: station menus update Nov 13 16:00 UTC (#3558), Speed Shoes and Friday art final, Friday post after 23:00 UTC, tutorial and cannon fixes live as they pass, half prices (#3572), featured order (#3562), AFK bonus (#3573)
 - Corrections 2026-11-12: #3548, #3549 and the no Skip part of #3550 were caused by Review-QA's own Studio test in the window Derek was playing in, closed; threads with a PC session never drive a Studio window he might be playing in. Frame rate did not really fall (PC mix on Nov 10; phones flat at 45 to 58). Animation load errors (106) come from the intro cutscene copies and are harmless.
-- Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): delete the 101 merged branches after the launch (list at Sync-Agent/notes/merged-branches-2026-11-12.md; Sync-Agent sends one PowerShell block, he pastes it). The planned ad budget figure in a few older public repo files is left as it is.- [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md): Rummage Bin roll and list (#3608, table OK'd), Yard Sale lucky pick (#3609, OK'd 15:09 UTC), auto rejoin now wanted (#3602)
+- Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): delete the 101 merged branches after the launch (list at Sync-Agent/notes/merged-branches-2026-11-12.md; Sync-Agent sends one PowerShell block, he pastes it). The planned ad budget figure in a few older public repo files is left as it is.
+- [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md): Rummage Bin roll and list (#3608, table OK'd), Yard Sale lucky pick (#3609, OK'd 15:09 UTC), auto rejoin now wanted (#3602)
 - [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md): about 15:14 UTC: extra restart done 14:08 UTC, auto rejoin and AFK 2x OK'd, half price timing, Mystic Pool replaces the Picnic Basket, badge issues, station menus batches 2 and 3 held until after 22:10 UTC
 - Badges (Derek 2026-11-12 15:15 UTC, standing rule): "only ever make badges if its free". Only the 5 free badges a day, never pay the 100 Robux, spread new badges over days. Issues #3617 Met the Owner badge bug, #3618 badge order.
 - [derek-decisions-2026-11-12-evening](derek-decisions-2026-11-12-evening.md): Derek 17:48 UTC: Feature my name tick removed, idea givers always named in game; pet a cat (2x pay 1 hour, switch petCats); no other languages or decorate room; #3646, #3647
 - [launch-notes-2026-11-12-issues-and-answers](launch-notes-2026-11-12-issues-and-answers.md): Derek's midday issues #3548 to #3559, his 12:12 UTC numbered answers, built and merged around the launch, funnel read
 - [launch-notes-2026-11-12-icon-ads-friday](launch-notes-2026-11-12-icon-ads-friday.md): game icon and countdown icons, ads, Friday details (Speed Shoes numbers, Secret cats glow and catch numbers)
+- More files: [ci-and-actions-traps](ci-and-actions-traps.md), [design-agent-overnight-2026-11-12](design-agent-overnight-2026-11-12.md), [gameplay-engineer-lane](gameplay-engineer-lane.md), [half-price-sale-2026-11-12](half-price-sale-2026-11-12.md), [model-agent-lane](model-agent-lane.md), [model-agent-open-work-2026-11-12](model-agent-open-work-2026-11-12.md), [review-qa-agent-notes](review-qa-agent-notes.md), [secret-cats-dark-shape-rule](secret-cats-dark-shape-rule.md), [store-and-afk-2026-11-12](store-and-afk-2026-11-12.md).
 
 ## cat-cafe-current-state.md
 
@@ -542,6 +544,8 @@ metadata:
 **Yard Sale rework (#3609, parts #3614, #3615).** Derek 15:03 UTC: rework the Tier 3 station (Yard Sale, Neighbourhood) into a chance mechanic landing a crate, golden crates possible, every 2 hours. Draft: free lucky pick every 2 hours, holds 1, always wins a crate, never costs anything: Classic 38%, open area crate 50%, Golden Classic 8%, golden open area crate 4%. Switch `yardSaleRoll`. OK'd by Derek 15:09 UTC ("ok to all 3"): table, 2 hours, name stays Yard Sale; open to build. Pictures: Design-Agent/for-derek-2026-11-12/rummage-bin-3608.png and yard-sale-roll-draft.png.
 
 **Auto rejoin (#3602, PRs #3603, #3607, switch `autoRejoin`):** Derek reversed his earlier no at 14:36 UTC ("add auto rejoin", land back at the cafe in the 2x zone). Tip Jar session gifts restart on a rejoin (accepted). See [[store-and-afk-2026-11-12]].
+
+**Pet a cat (Derek 17:48 to 17:49 UTC, from a player idea; Gameplay-Engineer files the issue, switch `petCats`):** a Pet prompt on a cat in your own cafe gives that cat 2x pay for 1 hour with a heart by its money. Derek's own picks: ONE cat at a time, petting another moves the heart, online pay only. Design picks: each pet starts a fresh full hour; multiplies with money passes and potions but never above 2x together with the party or AFK slot. The crediting player's name must not be written in the public repo.
 
 ## secret-cats-dark-shape-rule.md
 

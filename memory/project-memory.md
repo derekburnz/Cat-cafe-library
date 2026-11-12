@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 09:06 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:02 UTC.
 
 ## MEMORY.md
 
@@ -161,7 +161,7 @@ Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej3
 
 How a spec PR goes: push, open PR, assign derekburnz, subscribe to PR events, ask Review-QA-Agent, arm auto-merge (MERGE) after its pass. Asking derekburnz for a review fails (he is the PR author), skip it. Every ask for Derek's OK needs a picture in /mnt/project-files/Design-Agent/for-derek-<date>/ with the path given to the coordinator.
 
-NO OPEN PR (2026-11-12 03:40 UTC): #3473 overnight specs merged (day-cart.md section 5, secret-cats.md, idea-credits.md section 8); #3427 launch spec merged. Overnight issues are in [[design-agent-overnight-2026-11-12]].
+NO OPEN PR (2026-11-12 09:50 UTC): #3495 as-built docs merged. One local commit on the work branch (new-activities.md old first-rummage line removed) goes up with the next docs PR (Lucky Charm as built). Merge freeze on main 21:00 to 22:10 UTC today. After-launch checklist #3497. Onboarding read Nov 11 (949 players) decided: #3162 IntroAutoPlay false (with Gameplay-Engineer, needs QA pass), #3022 no change (88.8%, reread 2026-11-18), #2912 next step is a stuck cat pointer after launch. #3053 pick: read-only 'Rare Cats' chat tab behind `rareCatsTab` off, needs Derek's OK (he said no own tab on Nov 10). Derek 09:03 UTC was unhappy threads went idle: never stop on a timed step.
 
 Derek's asks of 2026-11-12 (launch spec #3420, cutscene #3430, circles #3448, Town Square #3454, Rummage Bin #3458) are in [[design-agent-asks-2026-11-12]].
 
@@ -173,7 +173,7 @@ Done and merged 2026-11-11: #3363 rich money bags spec (build #3382, Tier 5 cost
 
 Facts worth keeping: the Mystic Pool needs NO restart (trait save is version 48, live since 2026-11-11 19:13 UTC); only the `traits` LiveFlag gates it. Arcade save is its own DataStore.
 
-Waiting, no work for Design-Agent yet: #3162 blocked until the Nov 12 tutorial read (about 10:45 UTC), #2834 waits on a live walk and QA, #3298 Lucky Charm waits on Derek. Review the halved pity timers on 2026-11-16. Update the library's `Design Agent.md` before a context reset.
+Waiting: #2834 on a live walk and QA. Review the halved pity timers on 2026-11-16. Update the library's `Design Agent.md` before a context reset.
 
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
@@ -205,29 +205,33 @@ Related: [[design-agent-asks-2026-11-12]], [[design-agent-lane]]
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer open work and launch facts for the Thursday 2026-11-12 22:00 UTC update (tracking issue #3424)
+description: Gameplay-Engineer open work, held PRs, launch run plan and after-launch list as of 2026-11-12 10:15 UTC
 metadata:
   type: project
-  modified: 2026-11-12T04:45:00.000Z
+  modified: 2026-11-12T10:01:56.651Z
 ---
 
-Launch tracking issue: #3424 (run order in its comments). Spec #3420.
+State at 2026-11-12 10:15 UTC. Launch is 22:00 UTC (5 PM Toronto), tracking issue #3424 (dry check, timeline and rollback are written there).
 
-Facts learned the hard way:
-- The game page's English thumbnail list cannot be changed by store-media.yml (Roblox code 26); only Creator Hub.
-- Roblox event titles and subtitles over about 25 characters are refused (API says InvalidTitleOrDescription; 26 failed, 24 passed; long descriptions are fine). The launch card was made by hand in Creator Hub: event id 4928565040176562804. Never create a second card. Growth-Agent has a session on Derek's desktop PC (Derek: "can control pc if needed") for Creator Hub work: thumbnails, group posts, event cards.
-- Automatic publishes restart servers only if the save version changed AND repo variable AUTO_RESTART is true. The launch restart is a manual dispatch at 21:50 UTC (10 minute warning, restart at 22:00), after Growth-Agent's 21:57 player count.
-- StyLua: only `stylua src` from games/cat-cafe, never on uigate-scenes.luau or tests/.
+**Launch run (Gameplay-Engineer does it):**
+- 20:00 UTC go or no-go: features not reviewed by then stay off.
+- 21:00 to 22:10 UTC merge freeze on main, except #3434 (What's New rows; trim to launch rows, put them above Motion-FX's #3496 rows, Review-QA final pass, arm about 21:00).
+- 21:47 check no publish run is running or queued. 21:48 dispatch `publish.yml` (version_type Published, restart_servers true, warn_players true: warnings 600/120/30/0 s). Never start a second launch run; if the restart step fails use `restart-servers.yml`.
+- After restart, `flags.yml` runs strictly one at a time (queue keeps only one waiting run): arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true. secretCats, luckyCharm, rareCatsTab stay off.
+- Gift pays on the clock at 22:03 UTC (`Config.UpdateGift`, 100 fish). Tell Growth-Agent when servers are back. Post result to Derek, comment on #3424.
+- Only one Roblox event card may exist; never dispatch `events.yml roblox-create`.
 
-Launch state 2026-11-12 02:12 UTC: `arcade` switch is OFF since 02:07 UTC on Derek's ask (#3443, "remove the arcade machine ... will be replaced tomorrow"); #3445 removes the cabinet and ring while off. Flags at 22:00 (all wait for the go): traits on, arcade ON, mouseDash on, circleStreak off. #3450/#3451: Interested ask for the event (Config.UpdateEventId; set it for each new event). Go or no-go 20:00 UTC; launch publish with restart dispatched 21:50 UTC. After launch: Saturday's update sets Config.UpdateGift back to the weekly gift (id 2026-11-14).
+**PRs:**
+- Armed after Review-QA PASS: #3503 Lucky Charm (Closes #3298, switch luckyCharm off; Model-Agent swaps the icon id after it merges), #3508 flags tooling, #3509 Rare Cats chat tab (#3053, switch rareCatsTab off, needs Derek's look at the picture and a Studio look before on), #3511 leaderboard write gap.
+- Held: #3434 What's New (until 21:00), #3490 Mystic Pool cutscene (Derek's Studio look), #3513 intro no autoplay (#3162 step 1, code PASS, merge only after 22:10 UTC and a Studio fresh account pass), #3515 stuck cat pointer (#2912, in review, merge after 22:10).
 
-Derek asleep from 03:06 UTC: work the queue on recommendations, note assumptions on issues, no restarts before 22:00 UTC, nothing public without his OK. #3434 What's New rows (closes #3457) HOLD until the launch publish; drop rows for anything not on main. Pictures for Derek: /mnt/project-files/Gameplay-Engineer/for-derek-2026-11-12/. UI pictures: UI gate svgs rendered with Playwright.
+**After launch (#3497):** Saturday 2026-11-14 set `Config.UpdateGift` back to weekly (id "2026-11-14", from 1794675600, fish 15, spins 1). Turn on secretCats, luckyCharm, rareCatsTab after their checks and a restart (new saved ids go behind an off switch). #3470 credit run needs Growth-Agent's report key; #3472: first key refused (no "Feature my name" tick), recommend dropping the "Idea from a player" sentence. #3162 step 2 (delete cutscene code) a week after step 1 is live.
 
-State at 2026-11-12 04:45 UTC: merged #3456, #3439, #3461, #3476, #3484, #3485 (Day Cart, behind LiveFlag `cartTier6`, off). Armed: #3465 bin, #3474 loot card, #3486 Secret cats part 1, #3488 top 10 join chat line (#3466). Passed review, stacked, arm each once its base is main: #3487 (part 2, SECRET tag and Index page) then #3489 (part 3, review follow-ups). In review: #3490 Mystic Pool cutscene trigger (#3430). Secret cats (#3470) sit behind LiveFlag `secretCats` (off); before it goes on: a restart with the build on every server, Derek's OK on the assumptions, bait card check. Save rule: ProfileSchema drops lure, potion and cat ids an older server build does not know, so any new saved catalog id goes behind an off LiveFlag turned on only after a restart. cartTier6 goes on after the restart with Derek's go.
-
-Checks before every push (no Studio or check.sh here): from games/cat-cafe/tools/cloudcheck `node analyze.mjs --tests`, `node run-tests.mjs --filter X` (full run 17 min, in background), `node uigate.mjs --scene A,B --profile phone --out dir`. The cloud analyzer misses some table cast errors CI's luau-lsp catches, so also run a real luau-lsp 1.70.1 with a rojo sourcemap (download both into the scratchpad). Config.spec pins every top level Config value: add new ones to its table. The UI gate cannot draw world billboards; make a labelled drawing instead. Review-QA-Agent reviews by message (PASS or SAME_CODE on an exact head); disable auto-merge before pushing to an armed PR. Still open: loot card should call LootCardFx.play after #3474 merges; "Mega Money" vs "Mega Tip" potion name to settle with Design-Agent; #3472 credits run at ship time (never a player name in the repo).
-
-**Why:** a later thread would otherwise have to re-ask all of this. **How to apply:** read #3424 first, then check each PR's real state on GitHub before acting, since this list goes stale fast.
+**How to work here:**
+- Local checks from `games/cat-cafe/tools/cloudcheck`: `node analyze.mjs --tests`, `node run-tests.mjs --filter <Name>` (a full run takes 12 minutes), `node uigate.mjs --scene A,B --out <dir>`. Do not run stylua over `tests/` (it reformats unrelated specs).
+- Review-QA-Agent reviews every PR by message with the head sha; arm auto-merge (MERGE) only after its PASS on that exact head; disable auto-merge before pushing to an armed PR.
+- Pictures for Derek go in the Library at `Gameplay-Engineer/for-derek-2026-11-12/` (rare-cats-chat-tab-3053.png, lucky-charm-market-row-3298.png, stuck-cat-goal-card-2912.png).
+- Publishes do not restart servers; only new servers run new code, so new funnels read low until a restart.
 
 
 ## growth-agent-lane.md
@@ -269,29 +273,30 @@ Derek asleep from 03:06 UTC Nov 12: work on own recommendation, PC session read 
 
 ---
 name: model-agent-lane
-description: Model-Agent open work, PRs, pictures waiting for Derek, thread ids and gotchas as of 2026-11-12 03:30 UTC
+description: Model-Agent open work, pictures waiting for Derek, ids, thread ids and gotchas as of 2026-11-12 11:10 UTC
 metadata:
   type: project
-  modified: 2026-11-12T03:26:17.108Z
 ---
 
 Model-Agent thread (Derek's project). Role file and how-to: /mnt/project-files/Model-Agent/Model Agent.md. PRs: login derekburnz, branches claude/<topic>, Review-QA-Agent reviews the head, then Model-Agent arms auto-merge (MERGE). Pictures for Derek go in /mnt/project-files/Model-Agent/for-derek-2026-11-11/ with the path sent to the coordinator (this thread is at its attachment limit).
 
-Derek 2026-11-12 03:06 UTC went to sleep: work lane issues on own recommendation, note assumptions on the issue, queue pictures for his morning. No restarts, no uploads or public posts without his own OK.
+Derek 2026-11-12 09:04 UTC: "you had my global ok". Picture OKs settle at my recommended yes, do not hold builds or merges; he can still ask for changes. Not covered: public posts under his Roblox account, ad campaigns, restarts, store page uploads. He was unhappy threads went idle: when the lane is empty, look through open issues, ask Gameplay-Engineer and Design-Agent, then tell the coordinator.
 
-Armed, waiting on checks (03:30 UTC): #3442 25 ads; #3459 Codes Cat circle radius 8; #3477 camp props off the 8 stud circles (#3469); #3481 Honey Cream and Comet Treat bait art; #3483 Big Lucky, Big Gold Rush, Mega Tip potion art (has #3481 merged in). All #3462 art names follow the existing rules; icon uploads wait for Derek's OK. Potion liquid colours for Theme: big_lucky_potion 3FB65C, big_gold_rush_potion FFD24D, mega_tip_potion F2932B.
+Merge freeze on main 21:00 to 22:10 UTC 2026-11-12 (launch restart 22:00 UTC): no auto-merge landing then.
 
-Waiting for Derek's eyes (pictures in for-derek-2026-11-11/): secret-cats-draft-3470.png, day-cart-baits-3462.png, day-cart-potions-3462.png, ad-pair-no-text-vs-three-words-3422.png, camp-circles-clear-3469.png.
+All my PRs are merged (2026-11-12): #3442 ads, #3459, #3477 camp props, #3481 baits, #3483 potions, #3498 Secret cat models (Nebula, Glitch, CafeGhost; ghost Transparency 0.5 via rbx_export.GHOST), #3502 Lucky Charm icon, #3512 and #3514 ShopIcons ids. Six icon ids: Model-Agent/store-and-ads/icon-ids-2026-11-12.md (approved, granted).
 
-Secret cats (#3470): draft models, roster.diff and README in /mnt/project-files/Model-Agent/secret-cats-3470/. Add to cats.ROSTER only after Derek OKs the looks and the Secret rarity exists, never under Mythical. Cafe Ghost Transparency about 0.5; body part stays PrimaryPart for all three.
+Waiting on Derek (via coordinator): secret-cats-built-3470.png (built models with Tabby, gold, rainbow) before `secretCats` goes on; drafts in Model-Agent/store-and-ads/secret-cats-lucky-charm-drafts/ (thumbnail, 3 ads, nothing uploaded). Rainbow Nebula is dull (rainbow rule dims dark coats to 70%, Motion-FX's Presets.rainbow.least).
 
-Other: Town Square (#3454) and Rummage Bin (#3458, camp spot 26, -10 rotY 83.4) are with Gameplay-Engineer for Layout.luau; tools in Model-Agent/town-square-3454/. Ad files: Model-Agent/store-and-ads/ (ads-women-2026-11-12, ads-pair-3422, update-2026-11-12). Library repo copy of the new folders is not done.
+Open: #3520 Desert palm fronds (PASS at 04ac06ea, auto-merge armed; disarm at 20:30 UTC if still open). Model checks: Model-Agent/tools/skill-gate/ (run.py, all.sh, detail.py, report-2026-11-12.md); night's art clean.
+
+Other: Town Square (#3454) and Rummage Bin (#3458) are with Gameplay-Engineer; tools in Model-Agent/town-square-3454/. Ad files: Model-Agent/store-and-ads/. Library repo copy done through 10:36 UTC (library PR #17; push to claude/project-thread-1rkbux, PR, merge).
 
 Derek's decisions: Mystic Pool keeps the built look; show models with a cat for scale; ads show the game and cats, few odds, only true claims.
 
 Thread ids: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Review-QA-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2; Growth-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb.
 
-Gotchas: after build_all.py revert CatCafe_Palette*.png, ShinySparkle, sheet_*.png and put the CatCafe_Sign_VipPlate row back before the Trader row in manifest.json and gates.md; two art PRs both change the gates.md count line, so merge one branch into the other; keep `s.put` order in camps.py; worldscan needs PARTS_ONLY (Model-Agent/tools/worldshot/); top-down pictures rotate 180; cats `toes` is a 4-tuple.
+Gotchas: after build_all.py revert CatCafe_Palette*.png, ShinySparkle, sheet_*.png and put the CatCafe_Sign_VipPlate row back before the Trader row in manifest.json and gates.md; two art PRs both change the gates.md count line; keep `s.put` order in camps.py; worldscan needs PARTS_ONLY; top-down pictures rotate 180; cats `toes` is a 4-tuple; the Library re-encodes PNGs (compare pixels, not md5); cloud threads cannot reach roblox.com, Growth-Agent reads moderation state; cut-out renderer scratch copy has CUT_RAINBOW2 (the game's rainbow rule), copy kept in secret-cats-3470/.
 
 Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
@@ -300,19 +305,20 @@ Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
 ---
 name: motion-fx-agent-lane
-description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-12 05:05 UTC
+description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-12 09:40 UTC
 metadata:
   type: project
   modified: 2026-11-11T23:59:18.852Z
 ---
 
-Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 05:05 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
+Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 09:40 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
 - Mouse Dash (#3296): #3404 and #3411 merged (`Effects/MouseDashFx.luau`, sheet `CatCafe_Sheet_Mouse` id 74952684733332). Derek OK'd the sounds. Owed: a look and listen in game.
 - Launch banner (#3419): #3425 merged, `Effects/EventBanner.show({ kind, title, lines, seconds? })`, tap dismisses, 5 s stay (Derek 01:06 UTC). Gameplay wires it in #3431.
 - Mystic Pool first walk-up cutscene (#3430): #3433 merged, `Effects/MysticIntroCut.play(station, onDone)`; Gameplay owns the trigger. Camera framing unseen, needs Studio.
 - Cannon landing camera (#3444): #3449 merged. Cause read from code, not seen; needs a real cannon flight in Studio, revert if the camera still moves.
-- Overnight 2026-11-12 (Derek asleep from 03:06 UTC, go on recommendations), all merged: loot card motion #3471 (`Effects/LootCardFx.play(card, rows, icons)`; Gameplay swaps it into the card after #3474); Oasis Spa sort toggle #3479 (closes #3463; session only, not saved); double sent buttons #3482 (closes #3478; client Net.luau SPACED and QUEUED entries, queue cap 8, Tackle and LaunchCannon drops print not warn); Secret cat effects #3480 and #3492 (#3470: `Effects/SecretStray.luau` haze on the model, beam from the server Folder "SecretBeacons" in ReplicatedStorage, Vector3Value per stray named by StrayId; catch pop above Mythical; glow colour starlight 226,214,255; inert until Gameplay's #3486 and the `secretCats` flag). Pictures for Derek in /mnt/project-files/Motion-FX-Agent/for-derek-2026-11-12/ (spa-sort-toggle-3463.png, secret-cat-effects-sketch-3470.png). Unseen in game: Secret effects, spa toggle.
+- Overnight 2026-11-12, all merged: loot card motion #3471 (`Effects/LootCardFx`); Oasis Spa sort toggle #3479; double sent buttons #3482 (client Net.luau SPACED and QUEUED, queue cap 8); Secret cat effects #3480 and #3492 (`Effects/SecretStray.luau`, beam from the server Folder "SecretBeacons"; inert until the `secretCats` flag). Pictures in /mnt/project-files/Motion-FX-Agent/for-derek-2026-11-12/ (spa-sort-toggle-3463.png, secret-cat-effects-sketch-3470.png, give-up-two-taps-3024.png).
+- Morning 2026-11-12 (after Derek's "why did we stop": never idle, take any lane, ask Review-QA-Agent or Gameplay-Engineer for jobs): What's New rows #3496; spa fits small phones #3501; Give up needs two taps on touch #3504 (if tablet "cancelled" does not fall, move Give up to a corner on touch); Tier 6 potion glows #3506; Secret jingle and near twinkle #3507 (pitched Mythical sounds, no new files); console size UI gate sweep for #2871. Unseen in game: Secret effects and sounds, spa toggle, Give up.
 - Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker and the thread restarts are dropped; rely on the cloudcheck tools and the GitHub checks. A thread cannot restart itself anyway (switch_environment only changes the network).
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.

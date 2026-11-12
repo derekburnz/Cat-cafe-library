@@ -14,7 +14,7 @@ def combo(main, out):
     f = icon("GoldenFish", 250); im.alpha_composite(f, (512 - f.width - 8, 512 - f.height - 14))
     im.save(OUTI + "CatCafe_Icon_Bin_" + out + ".png"); return im
 
-def board(title, sub, rows, landed=None, w=560, rh=74):
+def board(title, sub, rows, landed=None, w=560, rh=74, plain=None):
     """rows: (pic name or Image, name, chance, tier 1..3). Returns the hovering board as an image."""
     h = 118 + len(rows) * (rh + 8) + 20
     im = Image.new("RGBA", (w + 16, h + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -22,7 +22,7 @@ def board(title, sub, rows, landed=None, w=560, rh=74):
     text(d, (w / 2 + 8, 46), title, font(44, LUCK), sw=5); text(d, (w / 2 + 8, 90), sub, font(24), fill=(226, 212, 255))
     y = 118
     for i, (pic, name, ch, tier) in enumerate(rows):
-        edge = {1: shade(ROW, 1.25), 2: BLUE, 3: GOLD}[tier]
+        edge = {1: plain or shade(ROW, 1.25), 2: BLUE, 3: GOLD}[tier]
         if landed == i:
             d.rounded_rectangle([14, y - 6, w + 1, y + rh + 6], 22, fill=(255, 255, 255))
         d.rounded_rectangle([20, y, w - 5, y + rh], 18, fill=edge); d.rounded_rectangle([24, y + 4, w - 9, y + rh - 4], 15, fill=ROW)
@@ -97,9 +97,9 @@ if __name__ == "__main__":
              ("Crate_Neighbourhood", "Neighbourhood Crate", "16.6%", 1), ("Crate_Classic_Gold", "Golden Classic Crate", "8%", 3),
              ("Crate_Alley_Gold", "Golden Alley Crate", "1.4%", 3), ("Crate_Park_Gold", "Golden Park Crate", "1.3%", 3),
              ("Crate_Neighbourhood_Gold", "Golden Neighbourhood Crate", "1.3%", 3)]
-    yb = board("YARD SALE", "Lucky pick. Free every 2 hours.", yrows, landed=2, rh=66)
+    yb = board("YARD SALE", "Lucky pick. Free every 2 hours.", yrows, rh=66, plain=(255, 255, 255))
     scene((150, 204, 130), (170, 220, 250), "st_YardSale2.png", 520, (1110, 770), (1130, 800), 300, (255, 214, 80), yb, (70, 104),
           "Yard Sale: crates on the stall and the lucky pick list (#3615)",
           ["The stall table now shows the crates you can win: a Classic crate, a golden crate and the Neighbourhood parcel.",
-           "The list uses the real crate pictures. Example shown for a player with Alley, Park and Neighbourhood open. Gold edge: golden crates."],
+           "The list uses the real crate pictures. Example: a player with Alley, Park and Neighbourhood open. White edge: crates. Gold edge: golden crates."],
           FD + "yard-sale-stall-3615.png")

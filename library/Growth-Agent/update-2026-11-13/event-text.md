@@ -40,3 +40,8 @@ Release: Friday 2026-11-13, 5:00 PM Toronto (22:00 UTC). Derek asked for it 12:1
 - Party buff list: check against the Thursday spec before posting.
 - A restart at 22:00 UTC Friday needs Derek's go.
 - Nothing is created or posted until Derek says so in the Growth-Agent thread, with the picture.
+
+## Art (Derek 13:00 UTC Nov 12 in the Model-Agent thread: "shoes look good", "same with icon/banner")
+- Sheet: Model-Agent/for-derek-2026-11-12/friday-update-art-drafts.png. Files: Model-Agent/store-and-ads/friday-2026-11-13/.
+- Checked against this text: Speed Shoes, SALE, 375 golden fish was 500, 3 free golden crates, 2x money party, Secret cats as dark shapes with question marks. All match.
+- The look is OK'd. Creating the card, posting to the group and uploading the icon still need his own reply in the Growth-Agent thread.

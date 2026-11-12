@@ -21,7 +21,7 @@ Setup line, paste once:
 7. Camp stations: at each camp no bench, crate or plant stands inside a station circle.
 8. Oasis Spa (Desert camp): the cat list has a Sort toggle, Rarity first by default, Level on a tap.
 9. Tackle shield: a new player's shield reads 15 minutes.
-10. Day Cart top shelf: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","cartTier6",true)`. At Tier 6 the cart shows Honey Cream, Comet Treat, Big Lucky, Big Gold Rush and Mega Money in the billions. Below Tier 6 they do not show.
+10. Day Cart top shelf: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","cartTier6",true)`. At Tier 6 the cart shows Honey Cream, Comet Treat, Big Lucky, Big Gold Rush and Mega Money in the billions. Below Tier 6 they show as locked rows reading "Opens at Tier 6" and cannot be bought (as built, confirmed by Gameplay-Engineer 2026-11-12 14:30 UTC).
 11. Secret cats: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","secretCats",true)`. Nothing to see until one spawns (1 in 100 of a Mythical), so this one is only a check that nothing breaks. Looks are in Model-Agent/for-derek-2026-11-11/secret-cats-draft-3470.png. Nebula and Glitch are being redone (your note of 12:14 UTC), so judge only that nothing breaks; the switch stays off live.
 
 ## Helper lines for steps 6 to 11

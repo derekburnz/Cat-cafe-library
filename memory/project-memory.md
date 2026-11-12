@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:15 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 17:50 UTC.
 
 ## MEMORY.md
 
@@ -37,6 +37,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:15
 - Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): delete the 101 merged branches after the launch (list at Sync-Agent/notes/merged-branches-2026-11-12.md; Sync-Agent sends one PowerShell block, he pastes it). The planned ad budget figure in a few older public repo files is left as it is.- [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md): Rummage Bin roll and list (#3608, table OK'd), Yard Sale lucky pick (#3609, OK'd 15:09 UTC), auto rejoin now wanted (#3602)
 - [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md): about 15:14 UTC: extra restart done 14:08 UTC, auto rejoin and AFK 2x OK'd, half price timing, Mystic Pool replaces the Picnic Basket, badge issues, station menus batches 2 and 3 held until after 22:10 UTC
 - Badges (Derek 2026-11-12 15:15 UTC, standing rule): "only ever make badges if its free". Only the 5 free badges a day, never pay the 100 Robux, spread new badges over days. Issues #3617 Met the Owner badge bug, #3618 badge order.
+- [derek-decisions-2026-11-12-evening](derek-decisions-2026-11-12-evening.md): Derek 17:48 UTC: Feature my name tick removed, idea givers always named in game; pet a cat (2x pay 1 hour, switch petCats); no other languages or decorate room; #3646, #3647
 
 ## cat-cafe-current-state.md
 
@@ -86,6 +87,27 @@ Rule 29: whenever project memory or instructions change, Sync-Agent copies them 
 
 Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
+## ci-and-actions-traps.md
+
+---
+name: ci-and-actions-traps
+description: Traps in the Cat Cafe repo's CI, publish and flags workflows found on launch day 2026-11-12
+metadata:
+  type: reference
+  modified: 2026-11-12T15:37:57.020Z
+---
+
+- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending".
+- When runners are slow (jobs wait 5 to 25 minutes) main's check runs sit queued and the auto publish never fires. Dispatch publish.yml by hand (Published, restart_servers false, warn_players false) and dispatch early.
+- An armed PR can sit "clean" and unmerged after its checks pass; merge it by hand with the reviewed head sha.
+- GitHub returns 503 on single PR reads now and then; retry or use list_pull_requests.
+- The restart warning text lives in running servers (shared/RestartNotice.luau) and cannot be changed for them.
+- CI luau-lsp is stricter than local analyze: type intermediate values or cast.
+- Never run the whole test suite locally (12 minutes); use run-tests.mjs --filter. A new worktree needs node_modules symlinked into tools/cloudcheck.
+- Only one Roblox event card may exist; never dispatch events.yml roblox-create.
+- Each PR adding a LiveFlags OFF_BY_DEFAULT key must fix the count and lists in LiveFlags.luau, its spec, flags.sh and flags.yml; two such PRs always conflict.
+- No thread can see the live game; Review-QA sees the dev copy only, Growth-Agent's PC session is Chrome only.
+
 ## derek-decisions-2026-11-12-afternoon.md
 
 ---
@@ -108,6 +130,26 @@ Derek 2026-11-12 13:00 to 13:08 UTC decisions, as the coordinator recorded them:
 **Why:** these are his own calls made in the project chat while the launch and the Friday update were being prepared, so threads build to them without asking again.
 
 **How to apply:** build and schedule to these picks. What still needs Derek himself: his reply in the Growth-Agent thread for the station menus event card and group post, his OK of the golden fish price list,. See [[friday-update-2026-11-13]] for the Friday plan.
+
+## derek-decisions-2026-11-12-evening.md
+
+---
+name: derek-decisions-2026-11-12-evening
+description: Derek 2026-11-12 17:48 to 17:49 UTC: Feature my name tick removed (idea givers always named), pet a cat feature with Design-Agent's picks, no other languages or decorate room for now, #3646 and #3647
+metadata:
+  type: project
+---
+
+Derek's decisions of 2026-11-12 17:48 to 17:49 UTC, as the coordinator recorded them:
+
+1. 17:49 UTC, his words: "remove the feature my name tick option and we will just always do that on ideas". Remove the "Feature my name" tick from Feedback; players whose ideas get built are always named on the What's New or ideas board (names still never go in the public repo).
+2. 17:48 UTC: pet a cat feature from a player's idea: pet a cat in your own cafe, 2x pay for that cat for 1 hour, heart by its money. Design-Agent picks: max 3 hearts at once, no early refresh, stacks with passes and potions but not with launch 2x, events or AFK 2x, online pay only, switch petCats.
+3. No other languages and no decorate room for now.
+4. Also today: #3646 Buy All stuck (fix #3648), #3647 Cats menu sort by rarity and level as a fifth menus batch for Friday 11 AM Toronto.
+
+**Why:** his own calls in the project chat on launch day, so threads build to them without asking again.
+
+**How to apply:** build to these picks. Player names stay out of the repo, issues, PRs, commits and logs; they only appear in game. See [[derek-decisions-2026-11-12-afternoon]] and [[facts-2026-11-12-coordinator]].
 
 ## derek-preferences.md
 
@@ -267,34 +309,29 @@ metadata:
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer thread state on launch day 2026-11-12 (PRs, holds, launch run steps, CI and Actions traps)
+description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 17:30 UTC): what is live, what is held, what is next
 metadata:
   type: project
-  modified: 2026-11-12T14:00:36.405Z
+  modified: 2026-11-12T17:19:54.451Z
 ---
 
-State at 14:00 UTC 2026-11-12. Gameplay-Engineer leads the launch (#3424).
+State of the Gameplay-Engineer lane, 2026-11-12 17:30 UTC. Launch is 22:00 UTC (tracking issue #3424). See [[ci-and-actions-traps]].
 
-**Extra restart (Derek 13:33 UTC, #3584 old arcade on old servers):** publish run with restart started its warning 13:58:46 UTC, restart about 14:09, Quick Event `quick-1112` 14:09 to 14:39 UTC. Old servers showed the cabinet because they predate the 02:10 UTC removal; no code change needed.
+**Live on new servers (published by 17:12 UTC, no restart):** #3627 arcade hidden until switches read, #3629 tackle shield first 15 minutes of play only, #3632 rich tip collect (PR #3634; issue kept open until Derek confirms), #3633 smaller rich tip bubble, #3628 Index Board off the basket (woods BOARD_OUT 9, others 11), #3638 tips X hint with no dark screen plus spotlight edge layer (notch phone look never done, needs Derek's phone), #3640 tutorial cannon move 2 s after the claim (card closes on the move), AskCard DisplayOrder 16, LootCard 25.
 
-**Merged or armed today (tutorial, live by auto publish):** #3513, #3557, #3560, #3571, #3580 codes merged. Armed after PASS: #3581, #3583, #3589, #3590, #3586, #3588, #3591 (Mystic Pool card, #3585), #3587 AFK (switch `afkCafe` off until a Studio or phone look). In review: #3592 (Unlocked card steps aside for a window opened after it).
+**Merging or at review:** #3644 rich tip touch pad room (armed). #3626 Rummage Bin board (armed; switch binRoll stays off; before switch-on: roll ticking Studio retest, prompt pill hidden during the bar, board vs pill overlap). #3645 Yard Sale lucky pick part 1 (#3614; switch yardSaleRoll off; part 2 #3615 is the board and pad).
 
-**Held until after 22:10 UTC:** #3532, #3515, #3542 (newKindTag), #3561 Speed Shoes, #3565 gift crates (after the 22:03 gift paid), #3568 Friday party, #3575 menu kit, #3490 (Derek's look). #3434 What's New rows: arm about 21:00 UTC, merges at launch. Each of #3542, #3561, #3575, #3587 adds a 12th LiveFlags OFF_BY_DEFAULT key: later merges need the count and list fixed in LiveFlags.luau, its spec, flags.sh, flags.yml. Cancelled check runs on #3575 and #3561 need a rerun.
+**Derek asks 17:32 UTC:** #3646 Buy all stuck (cause: silent rate limit drop on the shared BuyCornerShopAll remote; fix PR #3648 passed and armed 17:40 UTC; issue stays open until Derek confirms; owe the coordinator a line when live). #3647 Cats menu sort by rarity and level (PR #3649 at review, head 4d7361ce; issue stays open for the reworked menu look as menus batch 5; aim Friday 11 AM Toronto). Growth-Agent is reading the text of a client error spike (102 at 15:00, 46 at 16:00 UTC, gone by 17:00) and sends it to me.
 
-**Launch run:** go or no-go 19:55 UTC; 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true); after restart flags one at a time: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true only if Derek saw it; secretCats and luckyCharm stay off; check the 22:03 gift.
+**Open small issues I filed:** #3642 Desert Index ring under the floor (frontFit uses model bottom; fix after launch, it touches every station ring). TipCard, GiftCard, RecapCard still DisplayOrder 11.
 
-**Traps:**
-- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending".
-- Runners are slow today (jobs wait 5 to 25 minutes): dispatch early.
-- The restart warning text lives in running servers (shared/RestartNotice.luau) and cannot be changed for them; outside the launch window it says "then a 10-minute event".
-- CI luau-lsp is stricter than local analyze: type intermediate values or cast.
-- Never run the whole test suite locally (12 minutes); use run-tests.mjs --filter.
-- Only one Roblox event card may exist; never dispatch events.yml roblox-create.
-- No thread can see the live game; Review-QA sees the dev copy only, Growth-Agent's PC session is Chrome only (it reads the public player count).
+**Menus stack** (#3575, #3601, #3604, #3606, #3619): merged up to main at 16:35 UTC; held until after 22:10 UTC; needs LiveFlags merged again once #3645 lands (resolver script idea: take main's side and add menuFamily to each list; spec count +1).
 
-**Next after launch fixes:** menus update #3558 for 16:00 UTC Nov 13 (switch menuFamily), Store #3572 and #3562 (sale badge behind a switch timed with Growth-Agent's price change), Friday update #3523.
+**Launch steps (mine):** 19:55 UTC go or no-go on #3424; nothing published after 20:30; merge freeze 21:00 to 22:10 except #3434 (arm about 21:00); 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true) after cancelling stale queued auto publishes; after the restart flags one at a time: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true only if Derek saw it; secretCats and luckyCharm stay off; tell Growth-Agent; check the 22:03 gift; codes 2000VISITS, 10LIKES, UPDATE2.
 
-**Time zone:** Toronto is UTC minus 5 in November (22:00 UTC = 5 PM). Convert every time for Derek with that.
+**After 22:10 UTC:** arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look; Store #3572 price run; auto rejoin result from Derek's test (switch afkCafe and autoRejoin off if it misbehaves).
+
+**How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that exact head; tell the coordinator one line each time a Derek fix goes live. Review-QA cannot use Studio's device emulator on Derek's PC, so notch phone looks need Derek.
 
 ## growth-agent-lane.md
 
@@ -331,6 +368,8 @@ Other open: Nov 13 launch read and Arcade panel (#3378); What's new board (#2718
 Money numbers (payer conversion, Robux per paying user, purchase counts, ad cost per play) never go in the public game repo (coordinator 2026-11-12, project rule); keep them in the Library at Growth-Agent/Research-Agent/key-stats-private/. Player counts and funnel percentages are fine in docs/growth/key-stats.md.
 
 Friday update Nov 13: see [[friday-update-2026-11-13]] (Growth-Agent section).
+
+Stats caveat (Gameplay-Engineer, 2026-11-12): afkCafe on 15:41 UTC and autoRejoin on about 15:47 UTC. Each auto rejoin is a new visit and session, so visits, sessions and average session length (cut near 18 minutes for AFK players) from Nov 12 15:47 UTC are not comparable with earlier days; say so on every stats page. Codes 2000VISITS, 10LIKES, UPDATE2: description lines held until after the 22:00 UTC Nov 12 restart and Gameplay-Engineer's word that they redeem (Growth-Agent/store-text/description-lines-2026-11-12.md).
 
 ## half-price-sale-2026-11-12.md
 
@@ -385,6 +424,27 @@ Gotchas: after build_all.py revert CatCafe_Palette*.png, ShinySparkle, sheet_*.p
 
 Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
+## model-agent-open-work-2026-11-12.md
+
+---
+name: model-agent-open-work-2026-11-12
+description: Model-Agent's open and agreed follow-up work after 15:00 UTC 2026-11-12 (basket move, Nursery drift, Rummage Bin and Yard Sale art)
+metadata:
+  type: project
+  modified: 2026-11-12T15:15:55.251Z
+---
+
+Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
+
+- Merged: #3600 (Park west bench out of the Index Board ring), #3621 (Yard Sale stall crates, bin row pictures), #3622 (Gardener hat fix), #3624 (CatCafe_Icon_Hud_Gift, not uploaded). No open PRs of mine at 15:50 UTC.
+- Derek 15:33 UTC on the Yard Sale list: plain crate rows all get a white edge, golden rows gold; the landed mark shows only during the roll (Gameplay-Engineer and Motion-FX-Agent told). Rummage Bin board fine as drawn.
+- PR #3621 (branch claude/yard-sale-crates): Yard Sale stall shows three crates on its table (#3615) and two Rummage Bin row pictures `CatCafe_Icon_Bin_TunaFish/SalmonFish.png` (#3613). With Review-QA-Agent. Do not arm auto-merge between 20:30 and 22:10 UTC (launch freeze). The two row pictures are not uploaded; Gameplay-Engineer was told to layer existing icons or ask for the upload (uploads need Derek's own OK).
+- Pictures for Derek: Model-Agent/for-derek-2026-11-12/rummage-bin-board-3613.png and yard-sale-stall-3615.png. Script: Model-Agent/rummage-yard-3613/world.py.
+- Agreed with Gameplay-Engineer, after launch: the carrier basket sits inside the Index Board ring in six camps. Option A: move it to about (-10, 21 in). They change `CAMP_BASKET` in Layout.luau and Intro.luau and send the PR number; Model-Agent changes `BASKET_X` and the basket z in camps.py and rebuilds all camp sets in the same window.
+- Nursery drift was a real bug: props.py had two `sun_hat` functions since #2739, so the Gardener Cat wore Sandy's hat. Fixed in PR #3622 (branch claude/gardener-hat-fix, Sandy's is now `sandy_sun_hat`), with Review-QA-Agent; arm only outside 20:30 to 22:10 UTC. #3621 passed review and is armed.
+- Later: small flap gaps in the big area sets, Studio test of the Speed Shoes, redraw the menus event picture from real screenshots if the built menus differ, draw the arcade gift and trophy as real icons.
+- `build_all.py --only X` is a prefix match (CatCafe_Camp_Park also rebuilds the Park stations); revert what you did not mean to change.
+
 ## motion-fx-agent-lane.md
 
 ---
@@ -407,7 +467,7 @@ Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 09:40 U
 - Never `gh run watch` long; full `run-tests.mjs` takes 14 min, use `--filter <Spec>`.
 - `effects-list.md` conflicts often (everyone appends); keep both sides.
 - The CI gate's luau-lsp is stricter than the cloud analyzer (type a table lookup of RBXScriptConnection as optional before a nil test). The library repo has no auto-merge; merge its PRs directly (Derek: library PRs always merge, do not ask).
-- 2026-11-12 later: #3559 parked (cannon reports were a Studio test; camera stands still at landing). Merged: #3567, #3578 RestChip (AFK #3574). Held to 22:10 UTC: #3563 SpotlightGuide, #3566 PawTrail (attr Paws), Friday set. #3616 BinRoll (#3608) in review.
+- 2026-11-12 later: #3559 parked. Merged: #3567, #3578 RestChip (AFK #3574). Held to 22:10 UTC: #3563 SpotlightGuide, #3566 PawTrail (attr Paws), Friday set. #3616 BinRoll merged: shared roll for bin and Yard Sale (play, win, reveal, hop); callers are Gameplay-Engineer's.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 

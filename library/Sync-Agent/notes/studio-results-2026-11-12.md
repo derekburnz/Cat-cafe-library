@@ -9,7 +9,7 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 | 3 | Arcade opens Mouse Dash; score, daily prize and leaderboard update | Part: pass so far | about 12:40 | The cabinet opens Mouse Dash. The run itself is not played yet, so score, prize row and leaderboard are unchecked. |
 | 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Not run | | |
 | 5 | Money bag from a rich customer pays once | Not run | | |
-| 5b | Rare Cats chat tab (needs main with #3539) | Not run | | |
+| 5b | Rare Cats chat tab (needs main with #3539) | Pass on behaviour | about 13:25 | Main 5fcddf7c. Channel tabs on, Rare Cats channel joined, a Nebula catch posts the line in Rare Cats and General, typing in Rare Cats is refused. No picture of the tabs possible. |
 | 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Not run | | |
 | 7 | Camp stations: nothing inside a station circle | Not run | | |
 | 8 | Oasis Spa Sort toggle | Not run | | |
@@ -28,5 +28,8 @@ Not in this sitting: pool cutscene (#3490), no opening cutscene on a first join 
 | Clean run 1 | Camera before and after the cannon | Pass | about 13:00 | Camera normal both before and after. |
 | Clean run 1 | Skip and Next on every intro shot | Pass | about 13:00 | Intro ends 32.0 s after join. |
 | Clean run 1 | Rough spots | Noted | about 13:00 | The goal card flips to "Different cats 1/5" while carrying the first cat. One warning at join: "Player:Move called, but player currently has no humanoid". |
+| 2 and 3 | Fresh join with a true new save (main 5fcddf7c) | Pass with open points | about 13:25 | Cutscene off works, cards in order, cannon flight camera fine. Open: camera in front of the character after the tutorial's automatic move to the cannon (2 of 2); stale "Follow the trail" card for 0.2 s at the first secure (fix #3581 armed); goal card while carrying (fix #3571 armed); bowl cat count (fix #3557 armed). |
 
 Derek's account starts in owner test mode in Studio, so new player runs use a Local Server test player from here on. Still not run after this round: the Mouse Dash full run (step 3), Mystic Pool (4), money bag (5) and the Rare Cats tab (5b).
+
+Update 13:27 UTC: step 5b is done. Still to run: the Mouse Dash full run (step 3), Mystic Pool (4) and money bag (5), running next, then 6 to 11.

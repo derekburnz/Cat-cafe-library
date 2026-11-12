@@ -51,3 +51,6 @@ Check trigger: trig_01F49FbVQELiM7nttGWtVQk8 (every 3 hours, prompt "Sync check"
 
 ## 2026-11-12 23:06 UTC
 Copied 25 new or changed shared files (changed since 18:15 UTC) from Design-Agent, Gameplay-Engineer, Growth-Agent, Model-Agent and Motion-FX-Agent, plus Sync-Agent pictures for #3691, #3686 and #3710. No file shrank, no secret pattern found. Next cut-off: 2026-11-12 23:06 UTC.
+
+## 2026-11-12 23:50 UTC
+Branch cleanup in the game repo: the repo's branch-cleanup job (fixed in #3745, run from that branch) deleted 180 finished branches at 23:41 UTC. Dry run before it: 259 branches, 178 to delete, 81 kept (42 with open PRs, 39 never merged). Memory copy rebuilt with the Cleanup line marked done.

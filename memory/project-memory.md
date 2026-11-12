@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 23:05 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 23:48 UTC.
 
 ## MEMORY.md
 
@@ -29,7 +29,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 23:05
     - [friday-update-2026-11-13](friday-update-2026-11-13.md): NEXT UPDATE is Friday 2026-11-13 22:00 UTC. Speed Shoes, Secret cats, 3 golden crates gift, same party. Tracker #3523.
     - [derek-decisions-2026-11-12-afternoon](derek-decisions-2026-11-12-afternoon.md)
     - Corrections 2026-11-12: threads with a PC session never drive a Studio window he might be playing in.
-    - Cleanup (Derek 2026-11-12 13:11 UTC): delete the 101 merged branches after the launch (Sync-Agent/notes/merged-branches-2026-11-12.md).
+    - Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): DONE 2026-11-12 23:41 UTC. Sync-Agent ran the repo's own branch-cleanup job (after fixing it, #3745): 180 finished branches deleted, open PR branches and never merged ones kept (39 of those, mostly friend/ and tools/). No PowerShell paste needed; a deleted branch can be restored from its PR page. Run it again the same way when the list grows (dry run first). The planned ad budget figure in a few older public repo files is left as it is.
     - [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md)
     - [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md)
     - Badges (Derek 2026-11-12 15:15 UTC, standing rule): "only ever make badges if its free". Only the 5 free badges a day, never pay the 100 Robux.
@@ -284,6 +284,8 @@ Derek 22:11 UTC: all hands on fixes for the update; 22:33 UTC: keep grinding thr
 
 **How to apply:** local checks without Studio live in games/cat-cafe/tools/cloudcheck: `node analyze.mjs --tests`, `node run-tests.mjs --filter X`, `node uigate.mjs --profile smallphone --scene Name --out dir` (writes SVGs to look at). StyLua is not installed here: StyLua sorts requires alphabetically and wraps at 100 columns; Motion-FX-Agent can run it. This thread has one branch, so wait for a PR to merge before starting the next, or put related fixes in one PR.
 
+Later that night (about 23:20 UTC): badge order settled by Design-Agent under Derek's "go with your recommendations" (#3618, `docs/design/cat-cafe/badges-order.md`): 28 badges, 6 new (Home Sweet Home, Fixing Up, Liftoff, Corner Cafe, Sunstone Cafe, Wonder Cafe), made over two days inside the free 5 a day; icons from Model-Agent, code from Gameplay. #3647 closed (Cats menu sort was already live, PR #3649). #3722 (slow start-up) claimed by Design-Agent: the Cat Index tiles build 4 a frame from 3 s after start instead of during start. CI queue ran 40 minutes or more per PR that night; one branch per thread means work piles into the next PR while one waits.
+
 ## design-agent-overnight-2026-11-12.md
 
 ---
@@ -408,37 +410,37 @@ metadata:
 
 Related: [[growth-agent-lane]]
 
+- Trait tracking (Review-QA, 22:41 UTC Nov 12): trait odds 35/30/20/10/5 from #3712 (new servers that night). From #3719 (with a 02:30 UTC Nov 13 restart) an Epic tier is added and trait_roll's value (rarity rank) shifts: Epic 4, Legendary 5 (was 4), Mythic 6 (was 5). Split trait_roll reads by rank at that restart, or read the trait id in the first field.
+- Intro scene 50/50 test (#3666): introSplit ON 23:05:33 UTC Nov 12, read from 23:07 UTC; event intro_group, custom field 3 intro_on / intro_off. Plan: Growth-Agent/tests/intro-split-2026-11-12.md. Calls Nov 15 and Nov 18 to 19.
+- Derek's standing rule (via Gameplay-Engineer, Nov 12 evening): every forced restart is followed by a 30 minute event and players are told it is coming; Growth-Agent records player counts around each restart.
+
 ## gameplay-engineer-lane.md
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 19:40 UTC): what is live, armed, held and next
+description: Gameplay-Engineer thread state after the 2026-11-12 launch (as of 23:30 UTC): restart batch, Friday holds, how to work
 metadata:
   type: project
   modified: 2026-11-12T19:33:17.709Z
 ---
 
-Gameplay-Engineer lane, 2026-11-12 19:40 UTC. Launch 22:00 UTC (tracker #3424). See [[ci-and-actions-traps]].
-
-**Live since the 19:10 UTC restart:** build b6d40759. Merged after it (everyone gets them at 22:00): #3649, #3670, #3668 crates 70/24/6, #3674 net_ping, #3676 Global tab, #3678 tackle cue, #3672 cannon ring.
-
-**Merged 19:46 to 20:16 UTC, in the launch build (main b559228a, published 20:30 UTC):** #3669, #3681 binRoll, #3684, #3685, #3689 money board cap.
+Gameplay-Engineer lane. Launch done 2026-11-12 22:00 UTC. See [[ci-and-actions-traps]].
 
 **Friday, unarmed:** #3679 start with one table (#3660; wants a Studio fresh join). #3687 pet a cat (#3651; switch petCats, shared/Pet, PetService, save field profile.pet with no version step, Moments.CatPetted for Motion-FX #3658; needs review, a check rerun and a Studio look).
 
-**Station menus (Derek 20:36 UTC):** ship Friday 2026-11-13 22:00 UTC with the restart, not 16:00 UTC; merge the four batches after 22:10 UTC today, Studio look with menuFamily on, switch on at Friday's restart (noted on #3558, #3523).
-
 **Funnel (Derek 20:41 UTC):** #3697 onboarding_v7 without returned_next_day (#3695), Review-QA PASS at b0b8f719; merge about 21:25 UTC Friday so it lands with the restart (reminder set), never earlier (mixed v6 and v7 servers drop players from the funnels). #3696 cat label inside a standing cat, later.
-
-**After 22:10 UTC:** #3689 money leaderboard cap 10M to 1e15 (#3688, Derek 19:59 UTC) if it missed the 20:30 publish cutoff. Pet a cat idea credit through the credit id route (coordinator note 20:01 UTC; nothing naming the player in the repo, issues or Actions logs). Held PRs had main merged in at 20:00 UTC and checks rerun 20:40 UTC; #3542 head 84491073 has a type fix and needs a Review-QA delta pass. New issues #3690 trampoline, #3691 rally pills, #3692 Rainbow and Gold word colours, #3693 Cat food Buying.
 
 **Later:** #3694 achievements (lower targets, 15 steps, 11 new, per line prize, play time in hours; Derek 20:39 UTC), #3683 (day clock over the bin board, bin does not restart after a win and refill while standing still), #3686, tips X hint behind the cannon window (#3639), #3661 data, #3656, #3657, #3642, badges #3617 and #3618, Yard Sale stall board. introSplit on about 23:10 UTC, send Growth-Agent the time and build.
 
-**Held PRs to merge main into (21:05 UTC, heads to Review-QA):** #3542, #3601, #3604, #3606, #3619, #3561, #3515, #3528.
-
-**Launch steps (mine):** 19:55 go or no-go on #3424; freeze 21:00 to 22:10 except #3434 (arm about 21:00); 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true) after cancelling stale queued publishes; after the restart flags one at a time, one line to the coordinator each: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, binRoll true if #3681 is in, rareCatsTab true unless Derek says hold the tab; secretCats and luckyCharm stay off; tell Growth-Agent; check the 22:03 gift; codes 2000VISITS, 10LIKES, UPDATE2. Rule 30: after any restart record player counts and run a 10 minute event (the launch has its own hour). After 22:10 arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look.
-
 **How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that head; disable auto-merge before pushing to an armed PR. When the check queue backs up, cancel queued runs on superseded main commits and my own non-urgent PR runs, never another PR's.
+
+## Night of 2026-11-12 (written 23:30 UTC)
+- Restart 02:30 UTC Nov 13 (Derek "one restart 9:30"). Batch: #3712 odds (merged), #3714 Mouse Dash, #3734 pool to Town Square (includes #3716), #3719 Epic tier (arm about 02:10 UTC only, older servers drop Epic ids), #3737 warning says 30-minute event, #3746 Park trail (switch parkGateTrail off).
+- Standing rule (Derek 22:32 UTC): every forced restart is followed by a 30 minute event, announced. How: events.yml add (id like restart-1113a, title "2x Money Party", effects {"money":2}, 30 minutes, start one minute after the restart) before the warning; RestartNotice.EVENT_LINE says it.
+- introSplit ON since 23:05:33 UTC Nov 12. Friday: menuFamily on at 15:30 UTC without restart (menu stack #3601 #3604 #3606 #3619 merged by about 14:30 UTC).
+- CI traps: a new Config number must be listed in Config.spec; a new switch must go in LiveFlags KEYS, flags.yml, flags.sh and the LiveFlags spec count, and every open PR that adds a switch then conflicts. GitHub runners queued 15 to 25 minutes this night.
+- uigate: several scenes in one state with --scene A,B,C. Scenes.close presses the ask card's buttons.
+- #3617 Met the Owner: badge on and code right; open question is which account id the owner plays on vs Config.OwnerUserIds.
 
 ## growth-agent-lane.md
 
@@ -588,11 +590,12 @@ Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
 
 - Merged: #3600 (Park west bench out of the Index Board ring), #3621 (Yard Sale stall crates, bin row pictures), #3622 (Gardener hat fix), #3624 (CatCafe_Icon_Hud_Gift, not uploaded). No open PRs of mine at 15:50 UTC.
 - Derek 15:33 UTC on the Yard Sale list: plain crate rows all get a white edge, golden rows gold; the landed mark shows only during the roll (Gameplay-Engineer and Motion-FX-Agent told). Rummage Bin board fine as drawn.
-- PR #3621 (branch claude/yard-sale-crates): Yard Sale stall shows three crates on its table (#3615) and two Rummage Bin row pictures `CatCafe_Icon_Bin_TunaFish/SalmonFish.png` (#3613). With Review-QA-Agent. Do not arm auto-merge between 20:30 and 22:10 UTC (launch freeze). The two row pictures are not uploaded; Gameplay-Engineer was told to layer existing icons or ask for the upload (uploads need Derek's own OK).
-- Pictures for Derek: Model-Agent/for-derek-2026-11-12/rummage-bin-board-3613.png and yard-sale-stall-3615.png. Script: Model-Agent/rummage-yard-3613/world.py.
 - 22:15 UTC: PR #3709 (branch claude/friday-menus-picture) adds CatCafe_Event_Draft_Friday_Menus.png (Friday art plus a station menus panel; Derek asked 22:11 UTC via Growth-Agent; waits on his OK, Growth-Agent swaps the card; script Model-Agent/store-and-ads/station-menus-update/friday2.py) and group-owned ids: Hud_Gift 95020228483506, Bin_TunaFish 126800641723638, Bin_SalmonFish 92399966043098 (upload-image run from main with owner group is the normal route for in-game icons). Derek 22:11 UTC: all hands on fixes for the update; Gameplay-Engineer builds the arcade menu (#3553), #3698 and #3696 are code, #3699 bag colours recolour CatCafe_Item_Backpack parts by Color (offered BagColor attributes).
 - Agreed with Gameplay-Engineer, after launch: the carrier basket sits inside the Index Board ring in six camps. Option A: move it to about (-10, 21 in). They change `CAMP_BASKET` in Layout.luau and Intro.luau and send the PR number; Model-Agent changes `BASKET_X` and the basket z in camps.py and rebuilds all camp sets in the same window.
-- Nursery drift was a real bug: props.py had two `sun_hat` functions since #2739, so the Gardener Cat wore Sandy's hat. Fixed in PR #3622 (branch claude/gardener-hat-fix, Sandy's is now `sandy_sun_hat`), with Review-QA-Agent; arm only outside 20:30 to 22:10 UTC. #3621 passed review and is armed.
+- 22:45 UTC: #3709 now only matters for CatCafe_Event_Draft_StationMenus.png (six chips 30/25/18/12/10/5, Epic C07CFF, Mythic FF5E7E, true only after the 02:30 UTC restart with #3719); the combined Friday_Menus picture is unused (two updates, menus card Fri 15:30 UTC). PR #3725 (claude/desert-board-ring, armed) lifts the Desert Index Board sand mound so the walk-up ring sits on the floor (#3642). #3715 pool spot sent to Gameplay-Engineer: x 26, z 28, rotY 31.76 (fallback 44, 22, 63.43), tool $S/ts/pool.py; verify with a render once their branch exists. Derek 22:36 UTC: away maybe until tomorrow, go with recommendations, no waiting on his OK. Coordinator 22:43: before building an issue add the claim label and a claim comment.
+- 22:55 UTC: PR #3728 (claude/picnic-treat-icons) adds CatCafe_Icon_Hud_PicnicSandwich/PicnicLemonade/PicnicCupcake for Design-Agent's Picnic Treats card (#3715); merged and uploaded (run 43328998969): Sandwich 132726319271125, Lemonade 81662521137810, Cupcake 70925840022035, sent to Gameplay-Engineer; ids recorded in PR #3750.
+- 23:10 UTC ring fixes (walk-up ring is laid at the model's lowest point, so nothing may dip below 0): #3732 Woods Fish Pond stones, #3740 Park Picnic Basket table legs (also renamed clashing module constants in campstations.py: MUS_TOP_Y, LF_SIGN_Z; duplicate top-level names in one builder file silently change earlier models on a fresh build, check with a part diff against main).
+- 23:50 UTC: PR #3750 (claude/badge-icons-3618) six badge pictures for #3618 (claimed there; HomeSweetHome, FixingUp, Liftoff, CornerCafe, SunstoneCafe, WonderCafe); not uploaded, badges are made free only, 5 a day, by whoever has Derek's Chrome.
 - Later: small flap gaps in the big area sets, Studio test of the Speed Shoes, redraw the menus event picture from real screenshots if the built menus differ, draw the arcade gift and trophy as real icons.
 - `build_all.py --only X` is a prefix match (CatCafe_Camp_Park also rebuilds the Park stations); revert what you did not mean to change.
 
@@ -618,7 +621,7 @@ Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 09:40 U
 - Never `gh run watch` long; full `run-tests.mjs` takes 14 min, use `--filter <Spec>`.
 - `effects-list.md` conflicts often (everyone appends); keep both sides.
 - The CI gate's luau-lsp is stricter than the cloud analyzer (type a table lookup of RBXScriptConnection as optional before a nil test). The library repo has no auto-merge; merge its PRs directly (Derek: library PRs always merge, do not ask).
-- 2026-11-12 later: #3559 parked. Merged: #3567, #3578 RestChip. Held to 22:10 UTC: #3563 SpotlightGuide, #3566 PawTrail (attr Paws), Friday set. #3616 BinRoll merged: shared roll for bin and Yard Sale (play, win, reveal, hop); callers are Gameplay-Engineer's. #3658 PetCat (#3651) PASS at bd59eaf81, arm after 22:10.
+- 2026-11-12 22:46 UTC: merged #3563, #3566, #3616 BinRoll, #3707, #3708. Armed: #3658, #3713, #3721 CoatWords, #3723. In review: #3729 TagHeight. Friday set (#3540, #3552, #3547, #3543) and #3528 held; #3559 parked. Before any issue: claim label, comment, search open PRs for its number (two duplicates tonight). uigate runs locally: node uigate.mjs --scene X.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 

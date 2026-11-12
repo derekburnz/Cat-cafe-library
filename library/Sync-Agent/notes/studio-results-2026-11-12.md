@@ -20,3 +20,13 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 Tested on main 6dcaa0be in the dev copy. Steps 4, 5, 5b and 6 to 11 are not run yet: Derek moved the session to the tutorial and first minutes loop (#3548 to #3551), so they come later today.
 
 Not in this sitting: pool cutscene (#3490), no opening cutscene on a first join (#3513), top player join line.
+
+## First minutes runs (added when Derek moved the session to the tutorial and first minutes loop, #3548 to #3551)
+
+| Run | What | Result | When (UTC) | Notes |
+|---|---|---|---|---|
+| Clean run 1 | Camera before and after the cannon | Pass | about 13:00 | Camera normal both before and after. |
+| Clean run 1 | Skip and Next on every intro shot | Pass | about 13:00 | Intro ends 32.0 s after join. |
+| Clean run 1 | Rough spots | Noted | about 13:00 | The goal card flips to "Different cats 1/5" while carrying the first cat. One warning at join: "Player:Move called, but player currently has no humanoid". |
+
+Derek's account starts in owner test mode in Studio, so new player runs use a Local Server test player from here on. Still not run after this round: the Mouse Dash full run (step 3), Mystic Pool (4), money bag (5) and the Rare Cats tab (5b).

@@ -10,11 +10,11 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 | 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Pass | about 14:05 | Free rolls pass, a paid roll takes 10 golden fish once, the trait shows, a pending choice comes back. The "Unlocked!" card over the pool window is fixed by #3592 (retested). Earlier finding: the pool circle and the Picnic Basket share a spot. |
 | 5 | Money bag from a rich customer pays once | Pass | about 13:33 | Main 7bb09582. Pays once, repeat claims refused. |
 | 5b | Rare Cats chat tab (needs main with #3539) | Pass on behaviour | about 13:25 | Main 5fcddf7c. Channel tabs on, Rare Cats channel joined, a Nebula catch posts the line in Rare Cats and General, typing in Rare Cats is refused. No picture of the tabs possible. |
-| 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Not run | | |
-| 7 | Camp stations: nothing inside a station circle | Not run | | |
-| 8 | Oasis Spa Sort toggle | Not run | | |
-| 9 | Tackle shield reads 15 minutes | Not run | | |
-| 10 | Day Cart top shelf at Tier 6 | Not run | | |
+| 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Part: pass so far | about 14:25 | Main d9173fa8. Place, marker and 5 hit bar pass. Win card not tested (the bar cannot be timed by tool). |
+| 7 | Camp stations: nothing inside a station circle | Fail | about 14:25 | Six Index Board circles have props inside, Park worst. Sent to Model-Agent. |
+| 8 | Oasis Spa Sort toggle | Pass | about 14:25 | |
+| 9 | Tackle shield reads 15 minutes | Pass | about 14:25 | |
+| 10 | Day Cart top shelf at Tier 6 | Pass | about 14:25 | Pass at Tier 6. Below Tier 6 the five items show as locked rows "Opens at Tier 6" (question with Gameplay-Engineer). |
 | 11 | Secret cats switch on, nothing breaks | Not run | | |
 
 Tested on main 6dcaa0be in the dev copy. Steps 4, 5, 5b and 6 to 11 are not run yet: Derek moved the session to the tutorial and first minutes loop (#3548 to #3551), so they come later today.
@@ -37,3 +37,5 @@ Update 13:27 UTC: step 5b is done. Still to run: the Mouse Dash full run (step 3
 Update 13:35 UTC: steps 1 to 5b all have a result, no red errors. Open from this round: the Mystic Pool paid roll, the pool circle sharing a spot with the Picnic Basket, and the Mouse Dash leaderboard check in the live game. Steps 6 to 11 are not run yet.
 
 Update 14:10 UTC: all launch steps 1 to 5 and 5b pass in Studio. Tutorial fixes retested and passing: #3557, #3571, #3581, #3583, #3589, #3590. Not checkable in Studio: the arcade leaderboard (live game only). Steps 6 to 11 are not run yet.
+
+Update 14:28 UTC (main d9173fa8): steps 8, 9 and 10 pass, step 6 passes except the win card, step 7 fails at six Index Board circles (with Model-Agent). Step 11 is not run. AFK cafe bonus (#3587) works; its welcome back toast bug is fixed in #3599, retest pending.

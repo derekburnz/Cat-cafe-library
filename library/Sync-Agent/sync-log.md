@@ -40,3 +40,4 @@ Check trigger: trig_01F49FbVQELiM7nttGWtVQk8 (every 3 hours, prompt "Sync check"
 2026-11-12 00:45 UTC last pre-restart sync: PRs #9 to #14 (role files and handoffs of all six other threads) are on main and copied to the shared folder; project-memory.md refreshed.
 2026-11-12 03:10 UTC overnight sync: 112 new files from the shared folder (launch pictures, 25 ads, thumbnails, event text, Town Square previews, tools); memory copy refreshed (Derek asleep line, new issues, Theme Park idea); Design-Agent/notes/next-area-ideas.md added.
 2026-11-12 09:15 UTC morning sync: new overnight files from the shared folder (new files only); #2 RULE and overnight lines added to project-memory.md.
+2026-11-12 10:35 UTC mid-morning sync: 13 files from the shared folder (Studio walk and launch check lists, funnels 09:50, Lucky Charm, Rare Cats tab, stuck cat and give-up pictures, icon ids).

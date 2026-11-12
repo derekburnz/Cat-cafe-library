@@ -52,3 +52,19 @@ The Studio runs above. Everything else is checked in review and by the specs.
 - The `arcade` switch is OFF since 02:06 UTC (Derek: remove the arcade machine "for now", "will be replaced tomorrow"). Plan A at the push: `arcade` on, `mouseDash` on, `circleStreak` off, `traits` on. The pictures and the event card promise Mouse Dash, so if Mouse Dash is not fit to ship, raise plan B (new pictures) with Derek well before 20:00 UTC.
 - Studio sitting steps must also set `D:Invoke("flag","arcade",true)`.
 - The switch flips need #3446 (flags tool knows mouseDash and circleStreak) on main.
+
+## Added 03:50 UTC: overnight work (Derek asleep from 03:06 UTC)
+
+- New switch `cartTier6` (#3484, Day Cart Tier 6 baits, potions to follow): OFF by default. Turn on only after the 22:00 UTC restart, with Derek's go, after he confirms names, odds and prices, and once the real icons are in (stand-ins are Moon Milk and Star Treat).
+- New switch key `secretCats` (#3470): read by nothing yet, stays off. Design points still assumed without Derek.
+- Rule found tonight: any PR that adds a new lure, potion or cat id must ship behind an off switch before a restart, because an older server's save check drops ids it does not know. Merging after the restart has the same problem.
+- Unseen in game, for the morning Studio list: bigger circles (#3456), Town Square (#3461), Rummage Bin spot, 5 hit bar and "!" (#3465), loot card (#3474), camp decor moves (#3477), spa sort (#3479), tackle shield 15 minutes (#3476).
+- Error log read (Derek's 02:53 ask): the two real errors were already fixed on main (event queue, field cleaning #3374); double tap drops fixed by #3482.
+
+## Added 09:35 UTC
+
+- New switch `luckyCharm` (#3503, Lucky Charm perk): OFF by default, same rule as `cartTier6`: on only after the 22:00 UTC restart and Derek's go (an older server drops the perk id from a save).
+- Gameplay-Engineer's launch picks: `cartTier6` on after the restart, `secretCats` off until after launch.
+- #3407 (check.yml change) held until after 22:00 UTC so a workflow slip cannot block launch PRs.
+- The Studio list for Derek: Review-QA-Agent/studio-list-2026-11-12.md (steps 1 to 5 must pass before 20:00 UTC).
+- Tablet rescue fix #3504 (Give up takes two taps on touch); read `rescue_attempt` cancelled by platform after it ships.

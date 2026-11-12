@@ -1,207 +1,329 @@
 window.FDATA={
  "title": "Catch a Cat Cafe funnels in detail",
- "asOf": "2026-11-10 11:00 UTC",
- "window": "Before = 22:10 read (Creator Hub, 7 days to Nov 9 20:00 UTC, 68 players). Now = Open Cloud, Nov 8 and 9 UTC (85 players). v482 (03:35 Nov 10) is not in either",
- "sampleNote": "85 players. Under 100, one player moves a step by about 1.2 points",
- "headline": "The catch and Tier 2 got better (62% first catch, 20% Tier 2). The biggest single drop is now the second cat: 21% leave right after the first customer, at about 77 s. On phones the first catch circle loses 23% of players.",
+ "asOf": "2026-11-12 09:50 UTC",
+ "window": "Before = Nov 10 UTC (186 and 190 players). After = Nov 11 UTC (949 and 861 players), the biggest day so far, about five times Nov 10. Nov 11 ran v497 to v511: loading screen off, second cat trail, cheaper early upgrades, shorter nights.",
+ "sampleNote": "949 players. One player moves a step by about 0.1 points, so these are solid numbers",
+ "headline": "Five times the players, and more of them get further. Second cat after the first customer rose from 76% to 89%. First table 64% (was 50%), bait 61% (was 47%), 10 minutes played 38% (was 32%). The biggest loss left comes right after the bait cat: 24% never start their first rescue.",
  "funnels": [
   {
    "name": "Onboarding: the tutorial step by step",
    "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
-   "before": "22:10, 68 players",
-   "after": "now, 85 players",
+   "before": "Nov 10, 186 players",
+   "after": "Nov 11, 949 players",
    "steps": [
     [
      "Joined",
-     68,
-     85
+     186,
+     949
     ],
     [
      "Loaded",
-     67,
-     84
+     180,
+     923
     ],
     [
      "First move",
-     61,
-     76
+     165,
+     839
     ],
     [
      "First cannon flight",
-     55,
-     70
+     159,
+     814
     ],
     [
      "Near a stray",
-     50,
-     65
+     158,
+     798
     ],
     [
      "Close enough to catch (prompt shown)",
-     47,
-     62
+     151,
+     769
     ],
     [
      "First circle hit",
-     41,
-     54
+     149,
+     757
     ],
     [
      "First catch",
-     40,
-     53
+     149,
+     757
     ],
     [
      "Brought first cat home",
-     40,
-     53
+     150,
+     748
     ],
     [
      "Cats served the first customer (automatic)",
-     39,
-     52
+     139,
+     713
     ],
     [
      "Second cat",
-     32,
-     41
+     105,
+     633
     ],
     [
      "Tutorial 3: bought a table upgrade",
-     30,
-     39
+     93,
+     607
     ],
     [
      "Cats earned the first tip (automatic)",
-     26,
-     35
+     93,
+     606
     ],
     [
      "Tutorial 5: put Kibble in the bowl",
-     25,
-     34
+     88,
+     582
     ],
     [
      "First rescue started",
-     20,
-     28
+     75,
+     442
     ],
     [
      "First rescue (not a tutorial step)",
-     19,
-     27
+     72,
+     408
     ],
     [
      "Tamed or let go the bait cat",
-     15,
-     22
+     68,
+     404
     ],
     [
      "Five cats",
-     12,
-     19
+     61,
+     353
     ],
     [
      "Tier 2",
-     10,
-     17
+     59,
+     320
     ],
     [
      "First park catch",
-     7,
-     13
+     47,
+     259
     ]
    ],
-   "extra": "By device (joined, first catch, second cat, Tier 2): Phone 47, 27 (57%), 22, 8. Tablet 20, 12 (60%), 8, 2. Computer 12, 9 (75%), 7, 4. Console 2, 2, 1, 1. Leavers (quit_state, 12): after first customer 3 (about 77 s), first bait 2 (332 s), catch started 2 (85 s), tutorial start 2.",
+   "extra": "Leavers before Tier 2 (quit_state, 534): after the bait cat 127 (220 s played), intro tut_0 84 (45 s), after first customer 70 (115 s), first goal 45, near stray 30, first move 25, joined 30. By device: phone 257, PC 123, tablet 85, console 60. Second cat trail: served at 75 s, trail shown 87 s, second cat 106 s on average. Rescues by device (Nov 9 to 11): cancelled with Give up on phone 24% and tablet 22%, PC 4%, console 1% (fix is PR #3504). Night: 192 of 881 leavers left at night (22%; night is 18% of the clock).",
    "good": [
-    "First catch 62%, ▲ 3 pts; Tier 2 20%, ▲ 5 pts",
-    "First park catch 15%, ▲ 5 pts",
-    "Everyone who catches brings the cat home and gets a customer served"
+    "First customer to second cat: 713 to 633 (89%, was 76%; target 90%)",
+    "First table 64% (▲ 14), bait 61% (▲ 14), Tier 2 34% (▲ 2)",
+    "Tablets now match phones at every step"
    ],
    "bad": [
-    "First customer to second cat: 52 to 41 (21%), the biggest single drop",
-    "Phone first circle: 35 start, 27 hit; computer 9 of 9",
-    "Kibble in bowl to bait resolved: 34 to 22"
+    "Bait cat to first rescue: 582 to 442, 24% never start a rescue",
+    "83 players (9%) leave between loading and the first move (the intro)",
+    "Touch players hit Give up on 1 rescue in 4"
    ],
    "todo": [
     [
-     "#2912 second cat",
-     "After the first customer, point at the next stray right away (leavers quit about 77 s after it)."
+     "First rescue",
+     "Bait itself is quick (cat arrives in 5 s). Players then do not find or start a rescue. Sent to Design-Agent."
     ],
     [
-     "#2913 phone circle",
-     "Wider first circle on phones, or auto-hit the first catch."
+     "#3162 intro",
+     "27 s from loaded to first move, 9% lost: the case for dropping the opening cutscene."
     ],
     [
-     "Read v482 tomorrow",
-     "First flight now lands by the stray: near_stray and first_catch should rise."
+     "#3504 Give up",
+     "Read the cancelled share on the first full day after it ships; target under 10%."
     ]
    ]
   },
   {
    "name": "First hour: how long new players stay",
    "sub": "Share of new players still in the game at each time mark (first session).",
-   "before": "22:10, 64 players",
-   "after": "now, 80 players",
+   "before": "Nov 10, 190 players",
+   "after": "Nov 11, 861 players",
    "steps": [
     [
      "Joined",
-     64,
-     80
+     190,
+     861
     ],
     [
      "30 s",
-     56,
-     71
+     173,
+     757
     ],
     [
      "60 s",
-     50,
-     63
+     155,
+     671
     ],
     [
      "2 min",
-     39,
-     49
+     125,
+     549
+    ],
+    [
+     "3 min (first_hour_v3 logged nothing on Nov 11)",
+     null,
+     null
+    ],
+    [
+     "4 min (first_hour_v3 logged nothing on Nov 11)",
+     null,
+     null
     ],
     [
      "5 min",
-     19,
-     28
+     90,
+     427
     ],
     [
      "10 min",
-     10,
-     15
+     61,
+     326
     ],
     [
      "20 min",
-     5,
-     9
+     35,
+     233
     ],
     [
      "30 min",
-     3,
-     5
+     22,
+     159
     ]
    ],
-   "extra": "By device at 5 min and 10 min: Phone 29%, 20%. Tablet 47%, 5%. Computer 27%, 18%. 1 player reached 60 min (console).",
+   "extra": "45 min: 97 players (11%). 60 min: 63 players (7%). The 3 and 4 minute marks (first_hour_v3) logged no steps on Nov 11; asked Gameplay-Engineer to check why.",
    "good": [
-    "5 min 35% (▲ 5 pts), 20 min 11% (▲ 3 pts)",
-    "Phones hold 84% at 60 s"
+    "10 min 38% (▲ 6), 20 min 27% (▲ 9), 30 min 18% (▲ 7)",
+    "2 to 5 min loses 22% (was 28%)",
+    "63 players stayed a full hour"
    ],
    "bad": [
-    "2 to 5 min still loses 42%",
-    "Tablet falls from 47% at 5 min to 5% at 10 min"
+    "First 60 s loses 22% (was 18%): 30 s 88%, 60 s 78%",
+    "2 to 5 min is still the steepest stretch after the first minute"
    ],
    "todo": [
     [
-     "Tablet",
-     "Check the tablet layout after the bait step (Laptop-Tester's tablet pass)."
+     "3 and 4 min marks",
+     "No first_hour_v3 steps arrived; needs a look before the launch day read."
     ],
     [
-     "Restart cost",
-     "3 restarts last night; check left_after_restart."
+     "First minute",
+     "More players leave in the first 60 s than on Nov 10. Check by join source once Nov 11 sessions fill."
+    ]
+   ]
+  },
+  {
+   "name": "Cat Arcade: from seeing the cabinet to playing again (new, arcade_v1)",
+   "sub": "arcade_v1 went live 22:43 UTC Nov 11 and logged no steps in the last 77 minutes of that day. Game ends were counted all day: 51 games by 27 players, 1 win. The arcade was switched off at 02:07 UTC Nov 12 and comes back as Mouse Dash at the launch, so the first real read is the Nov 13 day.",
+   "before": "no funnel steps yet",
+   "after": null,
+   "steps": [
+    [
+     "Came near the cabinet in Town Square",
+     null,
+     null
+    ],
+    [
+     "Opened the Arcade window",
+     null,
+     null
+    ],
+    [
+     "Started a game (free daily game or golden fish)",
+     null,
+     null
+    ],
+    [
+     "Hit the first circle",
+     null,
+     null
+    ],
+    [
+     "Finished the game",
+     null,
+     null
+    ],
+    [
+     "Played again the same day",
+     null,
+     null
+    ]
+   ],
+   "extra": "Also counted from today: games left early, Start refused by reason (no fish, closed, busy), new bests on the leaderboard, and games by result, device, circles and prizes. Split by device on every step; free against paid from the quit and leaderboard counts.",
+   "good": [
+    "Tracking is in before the first full day, so nothing is lost",
+    "First game each day is free, so step 3 should not be blocked by fish"
+   ],
+   "bad": [
+    "51 games, 1 win: Circle Streak was too hard",
+    "No funnel steps yet"
+   ],
+   "todo": [
+    [
+     "First read",
+     "Mouse Dash day one (Nov 12 from 22:00 UTC), read on Nov 13 and Nov 14."
+    ]
+   ]
+  },
+  {
+   "name": "First five minutes: is the player ready for each step (new)",
+   "sub": "For accounts below Tier 2 on Nov 11: when a player can afford or reach the next step.",
+   "before": "Nov 11, first read",
+   "after": "Nov 11, players",
+   "steps": [
+    [
+     "Joined (below Tier 2)",
+     null,
+     829
+    ],
+    [
+     "Could afford the table upgrade",
+     null,
+     460
+    ],
+    [
+     "Could afford the bait bowl",
+     null,
+     514
+    ],
+    [
+     "Second stray was waiting",
+     null,
+     576
+    ],
+    [
+     "Stalled 30 s waiting to start the first rescue",
+     null,
+     310
+    ],
+    [
+     "Stalled 60 s waiting to start the first rescue",
+     null,
+     240
+    ],
+    [
+     "Stalled 120 s waiting to start the first rescue",
+     null,
+     160
+    ]
+   ],
+   "extra": "Average account seconds when ready: second stray waiting 73 s, table affordable 90 s, bowl affordable 105 s. Players reach each buy on time, so money is not what stops them. Session feedback thumbs: 8 answers (2 ok, 1 no, 5 skipped), too few to read. In-game feedback ask: shown 268 times, a face picked 102 times (38%). Other 30 s stalls: first move 159, five cats 147, second cat 145, rank up card 143, first window 79.",
+   "good": [
+    "Second stray is up at 73 s and both first buys are affordable by 105 s",
+    "576 of 829 new accounts had a second stray waiting"
+   ],
+   "bad": [
+    "First rescue is the step players stall on most: 160 waited over 2 minutes",
+    "Session thumbs: only 8 answers"
+   ],
+   "todo": [
+    [
+     "First rescue",
+     "Is a trapped cat up and pointed out right after the bait cat? Design-Agent is on it."
     ]
    ]
   }

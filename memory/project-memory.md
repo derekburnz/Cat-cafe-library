@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:32 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 03:07 UTC.
 
 ## MEMORY.md
 
@@ -13,6 +13,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:32
 - [cat-cafe-current-state](cat-cafe-current-state.md): game state, flags, ids, open PRs and open Derek decisions as of 2026-11-11
 - [cat-cafe-setup-2026-11-11](cat-cafe-setup-2026-11-11.md): how this project was set up from START-HERE, roster with models, what is pending
 - [design-agent-lane](design-agent-lane.md): Design-Agent open work, thread ids, #3360 money bag spec state
+- [design-agent-asks-2026-11-12](design-agent-asks-2026-11-12.md): Derek's design asks of 2026-11-12 for the Thursday launch, each with its issue and state
 - Derek 2026-11-11 (project chat): "OWNER_KEY from public repo for anything". Read as: threads may use the OWNER_KEY secret of the public game repo (through Actions, never printed or copied) for uploads and similar owner-only steps. Also: Ruins sign (#3349) clips at the top of the sign; Met the Owner badge is to be created by Claude using Claude in Chrome (routed to Gameplay-Engineer).
 - Project instructions were applied by the coordinator on 2026-11-11 from setup/project-instructions-filled.txt (NEVER STOP, TOP RULE, rules 1 to 25 and 27 to 30). All 7 role threads exist; no new threads without Derek saying so.
 - Derek 2026-11-11 21:10 UTC: NO server restarts on publish for now (lots of players on), until he says otherwise. Threads keep working through the issues and PRs they can do without his input. Only exception: the one restart at the update push on 2026-11-12 22:00 UTC (see the update line below).
@@ -32,6 +33,8 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:32
 - Countdown icon (#3453, PR #3455): the tile hourglass is the game icon swapped by hand, no built in Roblox feature, each swap is moderated. Derek OK'd the sheet (Model-Agent/for-derek-2026-11-11/update-countdown-icons-3453.png, "that works") and said in the Growth-Agent thread 02:30 UTC "swap icons when its time". Growth-Agent does four swaps on his desktop PC Thursday Toronto time: 5 HOURS at noon, 3 HOURS 2 PM, 1 HOUR 4 PM, NOW! 5 PM. PC must stay on and signed in to Roblox in Chrome.
 - Studio sitting: Review-QA-Agent posts the steps when main has all launch PRs (at 02:30 UTC still out: #3436, #3413, #3439, #3445, #3446, #3449, #3451, #3452; slow check queue, nothing red).
 - Derek 2026-11-12 02:32 UTC: "I moved everything that was in documents to the cat cafe folder in downloads so only use that one going forward". On his desktop PC (DESKTOP-DFOGFG7) use only C:\Users\Derek\Downloads\catch a cat cafe\. Old Documents paths (Documents\cat-cafe, Documents\cat-cafe-usage, Documents\cat-cafe-dev-*.rbxl) are gone; the exact new subfolder names are not checked yet, and the hourly "CatCafe Usage Check" task may still point at the old path.
+- Derek 2026-11-12 03:06 UTC: "I am going to sleep continue working through all issues/pr's possible don't wait for my decisions or to say continue go with your recommendations and make assumptions where needed. I hope to wake up to almost all issues done. (no on device testing will be able to be done during this time)". Threads keep working, go with their recommendations and note assumptions. Limits that stay: no restarts before the launch restart, nothing public under his account without his own OK, 20:00 UTC cutoff for launch features, no new threads.
+- New issues, night of 2026-11-12: What's New board #3457 (PR #3434 merges at the launch publish); Rummage Bin #3458 (spot OK'd at camp 26, -10, 5 hits, 25% faster, about half the area); rewards #3460 (OK'd); loot card #3464; Day Cart #3462 (five new items, billions, Tier 6+); Oasis Spa sort #3463; Town Square full rework OK'd with four tweaks (#3454, PR #3461, needs a Studio walk before 20:00 UTC); bigger circles PR #3456; the usage check task on his PC is broken by the folder move until he pastes the PowerShell line in the Growth-Agent thread.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
 - [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open work, asset ids, upload OK and next work as of 2026-11-11
 
@@ -113,6 +116,34 @@ From the library's memory/project-memory.md (copied 2026-11-11):
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
 
+## design-agent-asks-2026-11-12.md
+
+---
+name: design-agent-asks-2026-11-12
+description: Derek's design asks of 2026-11-12 for the Thursday 22:00 UTC launch, each with its issue, decision and state
+metadata:
+  type: project
+---
+
+LAUNCH (Derek 2026-11-12 00:50 UTC): update releases Thu 2026-11-12 22:00 UTC (5 PM Toronto) with one restart, a 1 hour party and 100 golden fish at 22:03. Spec is issue #3420, file docs/design/cat-cafe/update-launch-2026-11-12.md (copy /mnt/project-files/Design-Agent/notes/update-launch-2026-11-12-3420.md). Party = Cafe Event record update-1112 (money 2, luck 0.5, three days, 4 showers, big false); gift = Config.UpdateGift id 2026-11-12 from 1794520980. Sent to Gameplay-Engineer (leads), Motion-FX-Agent (banner #3419) and the coordinator. Build tracking issue is #3424. Derek 01:06 UTC also asked for a quick first-visit cutscene at the Mystic Pool: issue #3430 holds the spec (once per account, 6 to 8 s, skippable, seen mark in tipsSeen, no restart), sent to Motion-FX-Agent and Gameplay-Engineer, not a launch blocker.
+
+Derek 2026-11-12 02:06 UTC: bigger station circles, issue #3448 (rings radius 6 to 8, ranges +4, auto claim free things only), with Gameplay-Engineer after launch; picture /mnt/project-files/Design-Agent/for-derek-2026-11-12/station-circles-before-after.png.
+
+Town Square rework #3454 (Derek 02:19 UTC): he OK'd the FULL rework at 02:44 with tweaks ("push feedback stand, day cart, spin wheel a little bit back and rallyboard a little forward the rest are good", then "use full also"). Final spots are in my 02:47 comment on #3454 (Spin -26,54; Day Cart 24,56; Feedback 28,-54; Rally board -44,53; rest as the issue table). Back was read as away from the cannon; the Feedback stand is the one that could go the other way. Model-Agent reruns the fit and redraws the picture; Gameplay-Engineer builds; must pass by 20:00 UTC or the five-move fallback ships. Bigger circles #3448 (radius 8) OK'd 02:09 UTC.
+
+Rummage Bin #3458 (Derek 02:48 UTC): move it out of the Alleyway camp entrance (camp space 10.5,-8 to 26,-14), ReadyBang "!" when ready, 5 hits (new BinHits), BinBarSpeed 0.64 to 0.80, BinZoneWidth 0.42 to 0.22, first 3 rummages keep BinFirstEase. With Gameplay-Engineer; Model-Agent checks the spot and draws the picture. Thursday only if it passes by 20:00 UTC.
+
+Rummage Bin prizes #3460 (Derek 02:50 UTC, "a bit better so people get a good starting boost"): first three wins fixed (2 Tuna + 10 fish; Alley Crate + Lucky Potion; Salmon + 10 fish), table Tuna 34% x2, fish 25% x8, Salmon 15%, potion 12%, crate 12%, golden crate 2%. Build with #3458. Derek OK'd the numbers 02:51 UTC ("that works"); he also saw the Town Square v2 pictures and the #3458 numbers and asked for no change.
+
+Related: [[design-agent-lane]]
+
+Day Cart better items (#3462, with Gameplay-Engineer, Thursday only if reviewed by 20:00 UTC). Derek 02:56 UTC: "move all of those items to be in the billions" and "and tier 6+". Final: all Tier 6 gate, flat coin prices: Caviar 1B, Moon Milk 3B (dealer foods), Big Lucky +75% Luck 30 min 5B, Big Gold Rush +50% gold luck 30 min 8B, Mega Tip +100% money 30 min 20B. Star Treat stays dealer only. Update day-cart.md after the build.
+
+Oasis Spa sort (#3463, with Gameplay-Engineer, not a launch item): Sort toggle on the spa cat list, Rarity (default) or Level. Rummage Bin spot is now camp (26, -10) rotY 83.4 after Model-Agent's fit, Derek OK'd 02:59 UTC (noted on #3458).
+
+Rummage loot card (#3464, with Gameplay-Engineer, built with #3458 and #3460): "You found:" card, one row per item (icon, name, amount), 4 s or tap, gold frame for golden crate; server sends the win as a list.
+
+
 ## design-agent-lane.md
 
 ---
@@ -129,11 +160,7 @@ How a spec PR goes: push, open PR, assign derekburnz, subscribe to PR events, as
 
 NO OPEN PR (2026-11-12 01:23 UTC): #3427 launch spec merged 01:22 UTC (closes #3420); #3415 merged.
 
-LAUNCH (Derek 2026-11-12 00:50 UTC): update releases Thu 2026-11-12 22:00 UTC (5 PM Toronto) with one restart, a 1 hour party and 100 golden fish at 22:03. Spec is issue #3420, file docs/design/cat-cafe/update-launch-2026-11-12.md (copy /mnt/project-files/Design-Agent/notes/update-launch-2026-11-12-3420.md). Party = Cafe Event record update-1112 (money 2, luck 0.5, three days, 4 showers, big false); gift = Config.UpdateGift id 2026-11-12 from 1794520980. Sent to Gameplay-Engineer (leads), Motion-FX-Agent (banner #3419) and the coordinator. Build tracking issue is #3424. Derek 01:06 UTC also asked for a quick first-visit cutscene at the Mystic Pool: issue #3430 holds the spec (once per account, 6 to 8 s, skippable, seen mark in tipsSeen, no restart), sent to Motion-FX-Agent and Gameplay-Engineer, not a launch blocker.
-
-Derek 2026-11-12 02:06 UTC: bigger station circles, issue #3448 (rings radius 6 to 8, ranges +4, auto claim free things only), with Gameplay-Engineer after launch; picture /mnt/project-files/Design-Agent/for-derek-2026-11-12/station-circles-before-after.png.
-
-Derek 02:19 UTC: Town Square layout rework for the update, issue #3454 (needs-derek; draft spots in the issue, four mirrored corners; Model-Agent draws before/after and runs the fit; full rework only if Derek OKs by about 09:00 UTC, fallback moves only Spin Wheel to -24,50 and Feedback stand to 26,-50). Derek said "ok" in the thread at 02:30 UTC to the plan (read as a go for the plan; he still gets the picture before it ships; Model-Agent and Gameplay-Engineer told to start). Derek OK'd the radius 8 circles at 02:09 UTC (noted on #3448).
+Derek's asks of 2026-11-12 (launch spec #3420, cutscene #3430, circles #3448, Town Square #3454, Rummage Bin #3458) are in [[design-agent-asks-2026-11-12]].
 
 NO RESTART: Derek 2026-11-12 00:44 UTC "leave it out" dropped the local code checker plan, so no thread restart and no check.sh run; rely on the GitHub checks.
 
@@ -231,31 +258,30 @@ Derek 2026-11-12 02:32 UTC: on his PC use only C:\Users\Derek\Downloads\catch a 
 
 ---
 name: model-agent-lane
-description: Model-Agent open work, PRs, tools, thread ids and gotchas in Derek's project as of 2026-11-11 23:50 UTC
+description: Model-Agent open work, PRs, tools, thread ids and gotchas in Derek's project as of 2026-11-12 02:50 UTC
 metadata:
   type: project
-  modified: 2026-11-11T23:49:11.379Z
+  modified: 2026-11-12T02:44:33.367Z
 ---
 
-Model-Agent thread (Derek's project, started 2026-11-11, on Fable 5.2 medium by Derek's temporary ask). Role file: /mnt/project-files/Model-Agent/Model Agent.md (has a "Hand-off 2026-11-11" section with the build, QA and worldshot how-to). PRs: login derekburnz, "Requested by **Derek**", branches claude/<topic>, Review-QA-Agent reviews, then Model-Agent arms auto-merge (MERGE).
+Model-Agent thread (Derek's project, started 2026-11-11, on Fable 5.2 medium by Derek's temporary ask). Role file: /mnt/project-files/Model-Agent/Model Agent.md (hand-off section with the build, QA and worldshot how-to). PRs: login derekburnz, "Requested by **Derek**", branches claude/<topic>, Review-QA-Agent reviews the head, then Model-Agent arms auto-merge (MERGE).
 
-Merged 2026-11-11: #3371 Mystic Pool polish, #3377 gate dressing clips (art half of #3349; Gameplay's #3376 moved the boards, crate and Park tree), #3381 CatCafe_Prop_MoneyBag (+ _Glow) for #3360 (Gameplay's #3385 clones it).
+Merged 2026-11-11 and 11-12: #3371 Mystic Pool polish, #3377 clip fixes, #3381 money bag, #3400 Mouse Dash art, #3410 Swift Paws icon, #3429 update art, #3438 update icon C (Derek sets the icon himself).
 
-Merged 2026-11-12 00:14 UTC: #3400 Mouse Dash art (#3296): 16 CatCafe_Icon_Arcade_* pictures from assets/cat-cafe/blender/arcade_icons.py (rendered by icons.py, objects tagged fit_only only frame the camera) plus CatCafe_Sheet_Arcade_MouseDash.png/.json (pack_arcade_sheet.py, system python3 with Pillow). Derek 23:45 UTC: looks good, but keep floor decoration away from holes and centre every sprite; fixed in the second commit. Derek OK'd the upload of the v2 art at 23:50 UTC; Gameplay-Engineer uploads the sheet and Backdrop and swaps the stand-ins. Derek 23:51 UTC: Mouse Dash replaces Circle Streak (vaulted, code kept) and rewards and leaderboards must keep working; that is Gameplay-Engineer's and Design-Agent's. Merged 00:40 UTC: #3410 Swift Paws perk icon (CatCafe_Icon_Perk_SwiftPaws, icon_art.swift_paws) for #3330; Derek OK'd upload and swap 00:24 UTC, Gameplay-Engineer does both. No open Model-Agent PR. Hand-off for the restart is in Model Agent.md (library PR 9 merged); this thread cannot restart itself.
+Open as of 2026-11-12 02:50 UTC:
+- #3442, 25 ads for the women 18+ campaigns (issue #3441): Growth-Agent and Review-QA PASS, NOT armed, waits for Derek's OK of the set. Files: /mnt/project-files/Model-Agent/store-and-ads/ads-women-2026-11-12/ (zip, all-25-ads.png, README with claims, src/cut.py + ads.py). F14 to F22 are update content, run only after the update is live.
+- #3452 Park bench off the Picnic Basket circle: merged. Left for a later issue once Design-Agent fixes the circle radius: Woods tent and campfire, Desert canopy, Park tree, Ruins pillars sit in camp station circles.
+- #3455, update countdown icons (issue #3453, hourglass on icon H; 6, 5, 4, 3, 2, 1 hours, 30 min, NOW!): PASS, armed. Sheet for-derek-2026-11-11/update-countdown-icons-3453.png. No icon is changed before Derek OKs; fewer steps is safer (5 hours, 1 hour, Now).
+- Town Square rework (#3454): Derek OK'd the full rework 02:44 UTC with tweaks; final spots are Design-Agent's (Spin -26, 54; Day Cart 24, 56; Feedback 28, -54; Rally board -44, 53), fit passes, v2 pictures in for-derek-2026-11-11/town-square-*-v2.png. Gameplay-Engineer edits Layout.luau; ring radius 8 is their #3456. My #3459 (Codes Cat floor circle at radius 8) is PASS and armed. Tools: /mnt/project-files/Model-Agent/town-square-3454/ (state.py, geom.py, plan.py). No event board model for Thursday.
+- Rummage Bin move (#3458): recommended camp spot (26, -10) rotY 83.4 (bench hid Design's 26, -14). Picture for-derek-2026-11-11/rummage-bin-move-3458.png, waits for Derek's OK; Gameplay-Engineer edits Layout. Alley camp space to world: (-1400 - x, -1274.5 - z).
 
-Derek's decisions: Mystic Pool keeps the built look (purple pool, moon arch, cream stones), 23:29 UTC. Anything he must OK needs a picture in project chat (22:07 UTC): pictures live in /mnt/project-files/Model-Agent/for-derek-2026-11-11/ (rare-decor-2734, thumbnails-2917-contact-sheet, clip-fixes-3349, money-bag-3381, mystic-pool-model-3314, mouse-dash-art-3296-v2). Show models with a cat for scale.
+Derek's decisions: Mystic Pool keeps the built look. Anything he must OK needs a picture in /mnt/project-files/Model-Agent/for-derek-2026-11-11/ with the path given to the coordinator. Show models with a cat for scale. Ads: show the game and cats, few odds, only true claims.
 
-Derek 00:51 UTC: ok to rare decor (#2734 closed), thumbnails #2917 (upload passed to Growth-Agent and Gameplay), clip fixes (#3349 closed), money bag size.
+Thursday update 2026-11-12 22:00 UTC (tracking #3424, Gameplay-Engineer leads). Files: /mnt/project-files/Model-Agent/store-and-ads/update-2026-11-12/ (countdown/ has the icons).
 
-Thursday update 2026-11-12 22:00 UTC (tracking #3424, Gameplay-Engineer leads). Update art merged (#3429) and icon C in #3438 (auto-merge armed). Derek adds thumbnails himself (key refused, error 26). Files: /mnt/project-files/Model-Agent/store-and-ads/update-2026-11-12/.
+Thread ids: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Review-QA-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2; Growth-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb.
 
-25 ads for the women 18+ campaigns (issue #3441, Derek 01:33 UTC 11-12): drawn, zip + all-25-ads.png in /mnt/project-files/Model-Agent/store-and-ads/ads-women-2026-11-12/ (README has claims; src/cut.py + ads.py). Waiting on Growth-Agent's check and Derek's OK; then commit to docs/growth/store-art/2026-11-12-ads-women/ in one PR. Growth read: show the game and cats, few odds. F14 to F22 run only after the update is live.
-
-Other: Met the Owner badge icon is on branch claude/met-owner-badge-icon (no PR, Gameplay-Engineer uses it).
-
-Thread ids: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Review-QA-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2.
-
-Gotchas: after build_all.py revert the timestamp-only files (exports/CatCafe_Palette*.png, CatCafe_VFX_ShinySparkle.png, docs/concepts/cat-cafe/sheet_*.png); add toolkit_qa rows by hand; worldscan runs out of memory, use PARTS_ONLY and /mnt/project-files/Model-Agent/tools/worldshot/ (README there); a cat built with cats.build_cat may carry a _Glass piece that renders opaque, drop it for pictures.
+Gotchas: after build_all.py revert the timestamp-only files (exports/CatCafe_Palette*.png, ShinySparkle, sheet_*.png, manifest drift); keep `s.put` calls in their loop order in camps.py or piece names renumber; worldscan runs out of memory, use PARTS_ONLY and /mnt/project-files/Model-Agent/tools/worldshot/ (README; worldshot.py now takes "ortho" per camera and WS_SUN, WS_SAMPLES); top-down pictures: rotate 180 so the spawn is at the bottom; Pillow MaxFilter(1) crashes; a cat built with cats.build_cat may carry a _Glass piece that renders opaque.
 
 Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
@@ -272,17 +298,16 @@ metadata:
 
 Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 00:30 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
-- Arcade background tile: rbxassetid://103715872453589 (transparent, 512 px seamless). Id 113459447086139 is an unused opaque version.
 - Mouse Dash (#3296, Derek 2026-11-11 23:30 UTC: build it, good enough to replace the current arcade game). Spec v2: /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md (section 5b is this lane's). #3404 merged: `Effects/MouseDashFx.luau`, `Presets.mouseDash`, Audio handlers for MouseDash* moments, sheet `CatCafe_Sheet_Mouse` id 74952684733332 (123049114889142 is an unused first upload). Derek heard the sounds 00:06 UTC: "sounds, sound fine". #3411 merged (tuning against the window: no doubled words, heart pad pulse, fanfare on a closed run with a new best). Gameplay's window is #3405 and #3412. Still owed: a look and listen in game once the mouseDash switch is on.
 - Launch banner (#3419, for the Thursday 2026-11-12 22:00 UTC launch, tracking #3424, spec #3420 section 5): #3425 merged: `Effects/EventBanner.luau`, `EventBanner.show({ kind = "party" | "giftSoon" | "gift", title, lines, seconds? })`, sounds are existing cues through `EventBanner.onShown` (no uploads). Gameplay-Engineer wires it (event start in UI/init.luau, remote UpdateGiftNotice). Picture for Derek: /mnt/project-files/Motion-FX-Agent/VFX-Agent/launch-banner-3419/launch-banner-mock.png Derek 01:06 UTC: "the banners look good ok make it click to dismiss or after 3-5 seconds" (done: tap dismisses, 5 s stay). Gameplay wires it in #3431.
 - Mystic Pool first walk-up cutscene (#3430, not a launch blocker): #3433 merged 01:54 UTC: `Effects/MysticIntroCut.play(station, onDone)`; Gameplay-Engineer owns the trigger, seen mark and menu. Camera framing unseen, needs a Studio look.
+- Cannon landing camera (#3444, Derek 02:05 UTC "landing still moves your camera on landing so remove that"): #3449 merged 02:41 UTC. CannonGlide hands the camera back to the game's own before the drop (Logic.cannonHandBackAt). Cause was read from code, not seen; needs a real cannon flight in Derek's Studio sitting, revert if the camera still moves.
 - Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker and the thread restarts are dropped; rely on the cloudcheck tools and the GitHub checks. A thread cannot restart itself anyway (switch_environment only changes the network).
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.
 - Actions runners can queue 10+ minutes; never `gh run watch` in the foreground for long. The full `node run-tests.mjs` takes about 14 minutes; use `--filter <Spec>` and let CI run the rest.
-- After a merge with conflicts, check the result before `git add -A`. `docs/vfx/cat-cafe/effects-list.md` conflicts often (everyone appends); keep both sides.
+- `effects-list.md` conflicts often (everyone appends); keep both sides. CI's Selene and luau-lsp catch unused imports and literal union types passed through task.spawn that the cloud analyzer misses.
 - The CI gate's luau-lsp is stricter than the cloud analyzer (type a table lookup of RBXScriptConnection as optional before a nil test). The library repo has no auto-merge; merge its PRs directly (Derek: library PRs always merge, do not ask).
-- Review-QA-Agent cannot arm auto-merge; the PR's own thread arms it after the PASS, and sends a new head for SAME_CODE after merging main in.
 - Leftovers: Garden Nursery tab icons (first tab sits under the Roblox menu on small phones; needs a layout fix), Mystic Pool rarity check in Studio, Arcade win plays the borrowed `indexReward` jingle.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]

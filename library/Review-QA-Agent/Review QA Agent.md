@@ -6,6 +6,32 @@
 **Start here:** Part 1 (Review), then `QA-Planner/handovers/HANDOFF.md` and the morning tests list (`QA-Planner/notes/morning-tests-2026-11-11.md`), then `Laptop-Tester/HANDOFF.md`. Old folders sit beside this file: `Review-Agent/`, `QA-Planner/`, `Laptop-Tester/` (tools such as `studio_mcp.py`, test runs, videos). Derek drives PC testing himself since 11-11 13:50 UTC, so PC runs only when he asks.
 
 
+## Current state, 2026-11-12 00:30 UTC (read this first after a restart)
+
+**First thing after a restart:** run `which luau-lsp rojo selene stylua`, then `cd games/cat-cafe && ./check.sh`, and tell the coordinator in one or two plain lines whether the real gate works. Derek set up a cloud environment with a setup script for these tools at 00:19 UTC; nobody has tested it yet. Threads started before that have no tools, and running a downloaded tool or installer is refused there.
+
+**How reviews flow now**
+- Owner threads ask directly with `message_thread` and get the verdict directly (PASS, CHANGES NEEDED or SAME_CODE at the exact head). The coordinator gets a one-line verdict.
+- This thread cannot arm auto-merge on a PR it reviewed (refused as "Merge Without Review"). Owners arm their own PRs after a PASS. The old `ccr/auto_merge` commands below do not work from here.
+- Derek, 11-11 21:10 UTC: no server restarts on publish for now. Every verdict says whether the PR needs a restart; hold any that only works after one.
+- Derek, 11-12 00:24 UTC: no new threads unless he says so; a blanket go-ahead does not count.
+- New routine step since 11-11: for every UI file a PR touches, run `node uigate.mjs --scene <Name>` with main merged in before a PASS (#3337 passed review and then failed PotionsUseAll in CI).
+- Test tooling: one `npm ci` in the main clone's `games/cat-cafe/tools/cloudcheck`, symlink `node_modules` into each git worktree. `node analyze.mjs --tests`, `node run-tests.mjs --filter <Spec>`. Never more than one full suite at a time (about 15 minutes and 2 GB alone). `get_job_logs` with `failed_only` and a small `tail_lines` reads CI failures.
+
+**Passed so far (48 PRs, none needs a restart):** #3310, #3311, #3336, #3337, #3357, #3363 to #3373, #3375 to #3377, #3379 to #3388, #3390 to #3393, #3395, #3397 to #3407, #3409 to #3412. Last heads of the open ones: #3401 dd15a69e, #3403 b11c2935, #3405 5c7dc8e0, #3407 5cf2bbde, #3409 d58f13ac, #3411 c85f0f9d5, #3412 bc0ba50b. If a head moved, redo SAME_CODE.
+
+**Mouse Dash (#3296), the open feature**
+- Derek, 11-11 23:51 UTC: Mouse Dash replaces Circle Streak outright, Circle Streak is vaulted (kept, hidden), and "make sure the rewards/leaderboard stuff still works".
+- Built in steps by Gameplay-Engineer: rules #3401, server #3403, window and switches #3405, art and close fixes #3412. Art #3400 (Model-Agent), effects and sound #3404 and #3411 (Motion-FX-Agent), spec #3402 and #3406 (Design-Agent).
+- Switches: `mouseDash` (off by default) and `circleStreak` (on by default). The swap is mouseDash on and circleStreak off. Ids: sheet 106053188764774, cellar floor 116753136904678, sound sheet 74952684733332. Stores: `CatCafe_MouseDash`, board `CatCafe_LB_MouseDash1`; daily prizes and Arcade Legend stay in `CatCafe_Arcade`.
+- Owed before the switch goes on: step 4b (Circle Streak Hall of Fame page, board readers repointed, specs for prizes across both games and Legend), AssetCheck results for the two images, and one Studio run of spec section 9 (forged taps, prizes across both games, leave mid game, the true look). MouseDashService has no spec of its own.
+- With no restarts, old servers keep offering Circle Streak until they empty. Prizes cannot pay twice (shared save).
+
+**Why PR checks keep failing (Derek's ask, 11-11 23:54 UTC; issue #3408)**
+- 200 check runs on 11-11: 63 passed, 60 cancelled, 8 failed. 50 cancels were the same commit restarted when auto-merge was armed (fix: #3407). 5 failures were main's Layout.spec growing too big to type check (fixed by #3388, guard: #3409). 1 was CI's luau-lsp being stricter than analyze.mjs. 3 were UI gate scenes not updated.
+- Still open: fix 3 (local gate equal to CI; depends on the new environment's tools), and append-only docs (`docs/decisions.md`, `docs/vfx/cat-cafe/effects-list.md`) conflicting between open PRs. `merge=union` is untested on GitHub's own merge.
+- ProfileSchema.spec is 87,729 bytes, close to the 100,000 byte guard. Ask for a split.
+
 ---
 
 # Part 1: from Review-Agent (old role file, 2026-11-11 or older)

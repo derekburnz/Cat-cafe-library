@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:56 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 13:08 UTC.
 
 ## MEMORY.md
 
@@ -32,6 +32,9 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:56
 - Derek 2026-11-12 03:07 UTC: a Theme Park is the next area after Desert and Ruins (#2834). Idea only, no issue or build. Noted at Design-Agent/notes/next-area-ideas.md.
 - [friday-update-2026-11-13](friday-update-2026-11-13.md): NEXT UPDATE is Friday 2026-11-13 22:00 UTC, not Saturday. Restart OK'd. Speed Shoes featured sale (#3535, #3538), Lucky Charm left alone and off, Secret cats on Friday, 3 golden crates gift, same party. Tracker #3523.
 - Friday details (Derek 2026-11-12): Speed Shoes +3 while carrying, 500 golden fish, 375 on sale, switch speedShoes; stacks with everything, no flat cap, but a carrier is capped at their own no-cat speed minus 1 ("limit on carrying speeds"); model PR #3546 waits on his OK of the look (Model-Agent/for-derek-2026-11-12/speed-shoes-draft-3538.png). Secret cats: special glow in cafes and the world (#3544, PR #3547, look OK'd); catch one step harder than Mythical (8 circles, 8 rescue hits, 72 studs), roam 3x faster over 3x ground, spawn announced once per server in the area only, "A Secret cat is roaming the Park!" (#3545, look PR #3552 OK'd "ok as is"). Friday banner PR #3540 with horn fix OK'd. Friday picture, icon and banner drafts await his OK (Model-Agent/for-derek-2026-11-12/friday-update-art-drafts.png).
+- [derek-decisions-2026-11-12-afternoon](derek-decisions-2026-11-12-afternoon.md): Derek 13:00 to 13:08 UTC: station menus update Nov 13 16:00 UTC (#3558), Speed Shoes and Friday art final, Friday post after 23:00 UTC, tutorial and cannon fixes live as they pass, half prices (#3572), featured order (#3562), AFK bonus (#3573)
+- Corrections 2026-11-12: #3548, #3549 and the no Skip part of #3550 were caused by Review-QA's own Studio test in the window Derek was playing in, closed; threads with a PC session never drive a Studio window he might be playing in. Frame rate did not really fall (PC mix on Nov 10; phones flat at 45 to 58). Animation load errors (106) come from the intro cutscene copies and are harmless.
+- Parked for after launch: delete 101 merged branches (list at Sync-Agent/notes/merged-branches-2026-11-12.md, needs Derek's PowerShell), recommended yes. Planned ad budget figure sits in a few older public repo files; recommended leave, Derek has not answered.
 
 ## cat-cafe-current-state.md
 
@@ -81,6 +84,30 @@ Confirmed 2026-11-11 20:58 UTC (Derek took the recommendations): this is Derek's
 Rule 29: whenever project memory or instructions change, Sync-Agent copies them word for word to the library's memory/project-memory.md and memory/project-instructions.md.
 
 Related: [[derek-preferences]], [[cat-cafe-current-state]]
+
+
+## derek-decisions-2026-11-12-afternoon.md
+
+---
+name: derek-decisions-2026-11-12-afternoon
+description: Derek's decisions of 2026-11-12 13:00 to 13:08 UTC: station menus update, Speed Shoes and Friday art final, Friday post, tutorial fixes live, half prices, AFK bonus
+metadata:
+  type: project
+  modified: 2026-11-12T13:08:44.278Z
+---
+
+Derek 2026-11-12 13:00 to 13:08 UTC decisions, as the coordinator recorded them:
+
+1. Menus update: all station menus (#3558, five batches of mocks in Model-Agent/for-derek-2026-11-12/station-menus-batch1 to 5-3558.png) get built ("finish up those station updates and also do the stations in each area"); release tomorrow 11 AM Toronto (16:00 UTC Nov 13), own switch, no restart; event card, description line and @everyone group post drafted at Growth-Agent/update-stations/event-text.md and need his own reply in the Growth-Agent thread; in game notify prompt 3 to 5 minutes in.
+2. "shoes look good" and "same with icon/banner": Speed Shoes look and Friday icon and banner are final; Trait roll (option 1) stays the game icon.
+3. "post friday": Friday card "Speed Shoes + Secrets" and group post go up tonight just after 23:00 UTC.
+4. "fix eve with the cannon and tutorial and tutorial steps and push to live": tutorial and cannon fixes publish as they pass, no restart (#3557, #3560, #3571 goal card, #3513).
+5. Half prices (#3572, picture Design-Agent/for-derek-2026-11-12/halved-prices.png): Derek said halve anything not bought yet, add a sale badge and rework the Store with Model-Agent; he OK'd columns A and B (8 unbought passes, 7 small Robux items, Potion Pack L to 49) with the badge going on at the same time and managed pricing left on; golden fish items that nobody buys also drop but that list still needs his OK; Speed Shoes and Lucky Charm unchanged. Sales so far 28 (2x Money best seller); detail in Growth-Agent/Research-Agent/key-stats-private/store-sales-2026-11-12.md. Featured order #3562: Starter Bundle big card, then 2x Money, Royal Cat, King Cat Pack; potion packs only when nothing else is left.
+6. AFK (#3573): 2x cafe earnings while idle in the cafe or on its doorstep plus a gentle line, switch afkBonus, publish when ready with no restart; Roblox's 20 minute idle kick cannot be turned off; auto rejoin is an open question to Derek, recommended no.
+
+**Why:** these are his own calls made in the project chat while the launch and the Friday update were being prepared, so threads build to them without asking again.
+
+**How to apply:** build and schedule to these picks. What still needs Derek himself: his reply in the Growth-Agent thread for the station menus event card and group post, his OK of the golden fish price list, and the auto rejoin answer. See [[friday-update-2026-11-13]] for the Friday plan.
 
 
 ## derek-preferences.md
@@ -172,6 +199,7 @@ Waiting: #2834 on a live walk and QA. Review the halved pity timers on 2026-11-1
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
 Station menu family (Derek 2026-11-12 12:46 UTC): he OK'd the Cat Arcade mock (#3553) and wants every station menu in that style and working on phone. Tracker #3558 (shared rules, four batches, Model-Agent mocks each batch for Derek first). Design-Agent ticks its boxes. Also filed from the Nov 11 funnel: #3554 Park gate trail, #3555 rank up spotlight (first rank up only, safe zone only), #3556 touch catch reach. Secret cats: glow #3544, roaming 9 and spawn call #3545.
+Next docs PR (after #3533 merges) must fix update-2026-11-13.md section 2 stacking line: Swift Paws adds to walk and carry both (walk 20 + paws, carry 16 + paws), so with Speed Shoes carry is always 1 under the player's own walk and the limit never trims. Also fix #3523 comment wording if repeated. Add Featured order (#3562) to store-layout-v2.md when built.
 
 
 ## design-agent-overnight-2026-11-12.md
@@ -222,6 +250,7 @@ metadata:
 - **Opening cutscene skip (#3162, PR #3513):** yes, after Thursday's launch. Stuck cat pointer #3515 and call-out #3528 also after 22:10 UTC Thursday.
 - **Golden Pond guard (#2745):** option A, to build.
 - **Money numbers never go in the public repo.** They live in Growth-Agent/Research-Agent/key-stats-private/.
+- **Growth-Agent, 2026-11-12 13:02 UTC:** Derek replied "post friday" in the Growth-Agent thread (message cmsg_01MCxxGJfsqHYWej39x2j9jkQwqirj9Tv9XojLzaqQXHbd; pass it to start_remote_control). Card "Speed Shoes + Secrets" / "3 free golden crates!" and the @everyone group post go up after 23:00 UTC Nov 12 (one event card at a time), reminder set. Art look OK'd 13:00 UTC; files Model-Agent/store-and-ads/friday-2026-11-13/, must reach the PC through a repo PR. Friday icon swap not yet asked. Also drafted: station menus update text, Growth-Agent/update-stations/event-text.md (#3558), time and picture open.
 
 
 ## gameplay-engineer-lane.md
@@ -280,7 +309,7 @@ Thursday update 2026-11-12 22:00 UTC (tracking #3424):
 - Event card live: https://www.roblox.com/events/4928565040176562804. Group announcement posted with notify. Issue #3421 open only for after-launch lines (update line, store description).
 - Icon swaps (#3453): Derek said "swap icons when its time" (message cmsg_01MCxxGJfsqHYWej39x2j9jkFYEgoVjQE5AhyuuKvHc25g, pass it to start_remote_control). Reminders 16:45, 18:45, 20:45, 21:50 UTC for 5 HOURS, 3 HOURS, 1 HOUR, NOW!. Derek picked the Trait roll icon 12:27 UTC: files in docs/growth/store-art/2026-11-12-update/countdown-trait-roll/ (PR #3541); he replied "use trait roll icons" in thread 12:51 UTC (message cmsg_01MCxxGJfsqHYWej39x2j9jk6GGESSNhkcsZhJzeASHB7S, pass it to start_remote_control). PC gets files by git pull of main. Afterwards ask about returning to the normal icon.
 - Player counts (#3423) at 21:47, 21:57, 22:02, 22:05, 22:30, 23:01 UTC into Growth-Agent/launch-2026-11-12/player-counts.md, table to Derek after 23:01.
-- Telemetry: event_join, event_money, event_reward, update_gift (gift id 2026-11-12), event_shower (field 3 kind_outcome after #3437; reword the "by kind" row label). arcade_run field 1 is circles for Circle Streak and seconds for Mouse Dash.
+- Telemetry: event_join, event_money, event_reward, update_gift, event_shower; arcade_run field 1 is seconds for Mouse Dash.
 
 Ads: Derek ended the CCC Nov 8/9 campaigns; two "18+ Nov 10" run on; two new female 18+ campaigns start Nov 12. 25 drafts in Model-Agent/store-and-ads/ads-women-2026-11-12/ (#3441, #3422). Reads Nov 14, 17, 20 (reminders set).
 
@@ -288,7 +317,7 @@ Other open: Nov 13 launch read and Arcade panel (#3378); What's new board (#2718
 
 Money numbers (payer conversion, Robux per paying user, purchase counts, ad cost per play) never go in the public game repo (coordinator 2026-11-12, project rule); keep them in the Library at Growth-Agent/Research-Agent/key-stats-private/. Player counts and funnel percentages are fine in docs/growth/key-stats.md.
 
-Friday update Nov 13 22:00 UTC: Lucky Charm is out (Derek 12:21 UTC Nov 12); featured item is Speed Shoes (faster while carrying a cat, base 500, on sale; Design-Agent sets sale price and boost on #3523). Drafts: Growth-Agent/update-2026-11-13/event-text.md. Card and group post only on Derek's own reply in the Growth-Agent thread.
+Friday update Nov 13: see [[friday-update-2026-11-13]] (Growth-Agent section).
 
 
 ## model-agent-lane.md

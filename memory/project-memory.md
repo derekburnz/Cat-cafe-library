@@ -35,6 +35,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:14
 - [derek-decisions-2026-11-12-afternoon](derek-decisions-2026-11-12-afternoon.md): Derek 13:00 to 13:08 UTC: station menus update Nov 13 16:00 UTC (#3558), Speed Shoes and Friday art final, Friday post after 23:00 UTC, tutorial and cannon fixes live as they pass, half prices (#3572), featured order (#3562), AFK bonus (#3573)
 - Corrections 2026-11-12: #3548, #3549 and the no Skip part of #3550 were caused by Review-QA's own Studio test in the window Derek was playing in, closed; threads with a PC session never drive a Studio window he might be playing in. Frame rate did not really fall (PC mix on Nov 10; phones flat at 45 to 58). Animation load errors (106) come from the intro cutscene copies and are harmless.
 - Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): delete the 101 merged branches after the launch (list at Sync-Agent/notes/merged-branches-2026-11-12.md; Sync-Agent sends one PowerShell block, he pastes it). The planned ad budget figure in a few older public repo files is left as it is.- [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md): Rummage Bin roll and list (#3608, table OK'd), Yard Sale lucky pick (#3609, OK'd 15:09 UTC), auto rejoin now wanted (#3602)
+- [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md): about 15:14 UTC: extra restart done 14:08 UTC, auto rejoin and AFK 2x OK'd, half price timing, Mystic Pool replaces the Picnic Basket, badge issues, station menus batches 2 and 3 held until after 22:10 UTC
 
 ## cat-cafe-current-state.md
 
@@ -219,6 +220,21 @@ Derek's answers 2026-11-12 12:12 to 12:14 UTC: Secret cats go on after launch (y
 Filed from the Nov 11 read: #3529 NEW tag and pointer for five different cats (switch `newKindTag`), #3530 telemetry (built as PR #3532). After-launch list #3497.
 
 Related: [[design-agent-asks-2026-11-12]], [[design-agent-lane]]
+
+## facts-2026-11-12-coordinator.md
+
+---
+name: facts-2026-11-12-coordinator
+description: Coordinator's facts of 2026-11-12 about 15:14 UTC: extra restart 14:08 UTC, auto rejoin and AFK 2x OK'd, half price timing, Mystic Pool replaces the Picnic Basket, badge issues, station menus stack held
+metadata:
+  type: project
+---
+
+- Facts 2026-11-12 (coordinator): Toronto is UTC minus 5. Extra restart Derek asked for at 13:33 UTC is done: restart 14:08:47 UTC with a 10 minute warning, 30 minute Quick Event 14:09 to 14:39 UTC, players 18 before, 11 at 70 seconds, 19 at 3.5 minutes, 17 at 14:25 UTC; old arcade (#3584) cleared; no further restarts before 22:00 UTC. Auto rejoin and AFK 2x OK'd by Derek ("add auto rejoin" 14:36 UTC, rejoin lands at own cafe in the 2x area, "yes ok to afk 2x and auto rejoin" 15:01 UTC): #3603 and #3607 may merge, switches afkCafe and autoRejoin go on once published, Derek tests live himself and wants one line the moment it is live. No golden fish prices change with the half prices (Fresh Catch shelf left the game Nov 10); the 15 Robux half prices change once the Sale badge (#3594, #3597) is live, before 20:30 UTC, unless Derek says "hold prices". Mystic Pool replaces the Picnic Basket in the Park. Tier 3 station is the Yard Sale (Neighbourhood camp). Welcome back earnings card never shows in Studio (no data stores there), works live. Derek 15:12 UTC asked for issues: Met the Owner badge does not work; badges reordered (tutorial step badges first, then Tier 1 to 7 in order), with Gameplay-Engineer. Station menus stack (#3601, #3604, #3606) conflicts with main in five files; batches 2 and 3 held until after 22:10 UTC.
+
+**Why:** the coordinator's own record of the afternoon, sent as one line and kept word for word; it is in its own file because the index is near its size limit.
+
+**How to apply:** treat as current state for the launch evening. See [[store-and-afk-2026-11-12]], [[rummage-bin-and-yard-sale-2026-11-12]] and [[derek-decisions-2026-11-12-afternoon]].
 
 ## friday-update-2026-11-13.md
 

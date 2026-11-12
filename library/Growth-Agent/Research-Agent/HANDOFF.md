@@ -29,3 +29,17 @@ Visits 1,161, 60 favorites, votes 11 up / 3 down (3rd dislike landed 12:10 to 12
 
 ## Update 17:25 UTC
 TipJar UI gate fixed on main. Merged main into PR #3312 (update branch, CI re-running). Auto-merge is on, so it lands when green. If it is red again, check the gate output and comment once; the change itself is six analytics.sh rows only.
+
+## Update 23:55 UTC Nov 11 (Growth-Agent)
+- NEW BASELINE (Derek, 23:52 UTC Nov 11): `dashboard/dashboard-2026-11-11-2350.png` and `dashboard/funnels-2026-11-11-2350.png` (JSON copies in `dashboard/baseline/`). Replaces the 13:00 pages. Live numbers at 23:47 UTC: visits 1,670, favorites 87, votes 14 up / 3 down, 10 playing. Funnels on it are still the Nov 10 read; ads still the 13:45 Ads Manager read.
+- The funnels page now carries three new blocks, empty until their first day fills: 3 and 4 minute marks (first_hour_v3, #3308), Cat Arcade funnel arcade_v1 (#3378, live 22:43 UTC Nov 11 with the leaderboard reset; first full day Nov 12, read Nov 13) and the first five minutes panel (#3098). Fill them from the Nov 12 read on.
+- games.roblox.com is blocked from the cloud container's shell; read the public snapshot with WebFetch instead.
+- analytics.sh rows added today: #3379 (arcade_run, upgrade_bought) and #3386 (arcade_v1 labels and by-device table, arcade_quit, arcade_blocked, arcade_board_top, title_set, tackle_shield, stray_call).
+
+## Update 00:20 UTC Nov 12 (Growth-Agent)
+- STANDING ORDER (Derek, 00:10 UTC Nov 12): every stats update carries a six-item benchmark breakdown in the Creator Hub order: average playtime, day 1 retention, day 7 retention, payer conversion rate, average revenue per paying user, qualified play-through rate. Each tile shows our value, its percentile, the change since the last read and the genre 50th and 90th. His example (another game's page) is `dashboard/reference/benchmarks-six-items-example-2026-11-12.png`; never use its numbers as ours.
+- `dashboard/template.html` now takes six `benchmarks` entries with optional `change` (start with ▲ or ▼), `sub`, `pct`, and `p50`/`p90` as null when the genre lines are not read. Unit "R$" is supported. Optional `benchmarkTitle`.
+- Baseline is now `dashboard/dashboard-2026-11-12-0015.png` (same numbers as the 23:50 page plus the six tiles) with `funnels-2026-11-11-2350.png`.
+- Values come only from this game's Creator Hub > Analytics > Benchmarks page (a screenshot from Derek or a PC session). Day 7 has no real value before about Nov 17.
+- TO SET UP LATER (Derek, 00:19 UTC Nov 12): Creator Hub "Cohort analysis" (tabs New user retention and New user funnel; his screenshot shows All users, 336 users with plays; `dashboard/reference/cohort-analysis-new-user-funnel-2026-11-12.png`). Add a cohort block to the stats pages once Claude in Chrome reads of Creator Hub are set up: retention by cohort and the new user funnel (impressions to plays). It was not the benchmarks page he was looking for; that screenshot is still owed.
+- 00:25 UTC Nov 12: Derek's Creator Hub Overview screenshot (`dashboard/reference/creator-hub-overview-7day-2026-11-12-0020.png`), 7-day moving averages: D1 retention 3.31% (down 80.1%), new users 18, average playtime 17.3 min (down 27.9%), DAU 12, daily revenue 2. D1 chart to Nov 9: Total about 3%, Other about 33%, Sponsored Ads about 2%. Baseline dashboard page is now `dashboard-2026-11-12-0025.png`. The "Most recent benchmarks" six-tile block was not on the part of Overview he sent; D7, payer conversion, revenue per payer and qualified play-through are still unread.

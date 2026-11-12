@@ -1,0 +1,336 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-11 23:50 UTC",
+ "window": "Unchanged from the 14:10 page: Before = baseline (Nov 8 to 9, 85 players), After = Nov 10 UTC (186 and 190 players). Roblox fills Nov 11 at about 10:45 UTC Nov 12, so v497, the loading screen off (00:13 Nov 11) and today's changes show in the next read. Arcade funnel (arcade_v1) started 22:43 UTC; first full day is Nov 12",
+ "sampleNote": "186 players. One player moves a step by about 0.5 points",
+ "headline": "No new funnel day since the 14:10 page, so the two old funnels show the same numbers. New on this page: the 3 and 4 minute marks, the Cat Arcade funnel and the first five minutes panel, all empty until their first day fills. This page is the new baseline.",
+ "funnels": [
+  {
+   "name": "Onboarding: the tutorial step by step",
+   "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
+   "before": "baseline, 85 players",
+   "after": "Nov 10, 186 players",
+   "steps": [
+    [
+     "Joined",
+     85,
+     186
+    ],
+    [
+     "Loaded",
+     84,
+     180
+    ],
+    [
+     "First move",
+     76,
+     165
+    ],
+    [
+     "First cannon flight",
+     70,
+     159
+    ],
+    [
+     "Near a stray",
+     65,
+     158
+    ],
+    [
+     "Close enough to catch (prompt shown)",
+     62,
+     151
+    ],
+    [
+     "First circle hit",
+     54,
+     149
+    ],
+    [
+     "First catch",
+     53,
+     149
+    ],
+    [
+     "Brought first cat home",
+     53,
+     150
+    ],
+    [
+     "Cats served the first customer (automatic)",
+     52,
+     139
+    ],
+    [
+     "Second cat",
+     41,
+     105
+    ],
+    [
+     "Tutorial 3: bought a table upgrade",
+     39,
+     93
+    ],
+    [
+     "Cats earned the first tip (automatic)",
+     35,
+     93
+    ],
+    [
+     "Tutorial 5: put Kibble in the bowl",
+     34,
+     88
+    ],
+    [
+     "First rescue started",
+     28,
+     75
+    ],
+    [
+     "First rescue (not a tutorial step)",
+     27,
+     72
+    ],
+    [
+     "Tamed or let go the bait cat",
+     22,
+     68
+    ],
+    [
+     "Five cats",
+     19,
+     61
+    ],
+    [
+     "Tier 2",
+     17,
+     59
+    ],
+    [
+     "First park catch",
+     13,
+     47
+    ]
+   ],
+   "extra": "Leavers before Tier 2 (quit_state, 131): after first customer 35 (208 s), intro tut_0 19, first role 10, first bait 10, second cat 10, first goal 8, first move 8, joined 7, near stray 7. By device: phone 73, tablet 21, PC 19, console 16. Second cat nudge (v492): trail shown 51, followed 34, second cat caught 40. Night catch (18:37 to 22:53): 17 first-session night catches. Station opens by device (Nov 9 to 10, ring or button prompt): phone 597 ring, 125 prompt (17% prompt); PC 204 and 59 (22%); tablet 164 and 44 (21%); console 160 and 83 (34%).",
+   "good": [
+    "First catch 80% (\u25b2 18); circle hit 149 of 151 started",
+    "Tier 2 32% (\u25b2 12); first park catch 25% (\u25b2 10)",
+    "Bait: 68 of 88 met their cat (77%, \u25b2 12)"
+   ],
+   "bad": [
+    "First customer to second cat: 139 to 105 (24%), still the biggest drop",
+    "35 leavers quit right after the first customer",
+    "19 left at the intro scene (tut_0)"
+   ],
+   "todo": [
+    [
+     "#3022 second cat",
+     "Trail events only start at 16:49 Nov 10; compare shown over first customers from 17:00 tomorrow."
+    ],
+    [
+     "Intro",
+     "Loading screen off since 00:13; read tut_0 leavers on Nov 11."
+    ],
+    [
+     "#3024 tablet",
+     "Tablet cancels 36% of rescues."
+    ]
+   ]
+  },
+  {
+   "name": "First hour: how long new players stay",
+   "sub": "Share of new players still in the game at each time mark (first session).",
+   "before": "baseline, 80 players",
+   "after": "Nov 10, 190 players",
+   "steps": [
+    [
+     "Joined",
+     80,
+     190
+    ],
+    [
+     "30 s",
+     71,
+     173
+    ],
+    [
+     "60 s",
+     63,
+     155
+    ],
+    [
+     "2 min",
+     49,
+     125
+    ],
+    [
+     "3 min (new mark, first data Nov 12)",
+     null,
+     null
+    ],
+    [
+     "4 min (new mark, first data Nov 12)",
+     null,
+     null
+    ],
+    [
+     "5 min",
+     28,
+     90
+    ],
+    [
+     "10 min",
+     15,
+     61
+    ],
+    [
+     "20 min",
+     9,
+     35
+    ],
+    [
+     "30 min",
+     5,
+     22
+    ]
+   ],
+   "extra": "By device at 5 and 10 min: Phone 44%, 31%. Tablet 52%, 40%. Computer 45%, 28%. Console 59%, 34%. 60 min: 11 players (6%). Tablet's 10 min drop is gone (5% to 40%).",
+   "good": [
+    "5 min 47% (\u25b2 12), 10 min 32% (\u25b2 13), 30 min 12% (\u25b2 6)",
+    "Tablet holds at 10 min: 40% (was 5%)"
+   ],
+   "bad": [
+    "2 to 5 min still loses 28%",
+    "Phone falls fastest after 10 min: 13% at 20 min"
+   ],
+   "todo": [
+    [
+     "3 and 4 min marks",
+     "first_hour_v3 is live (#3308). These two rows fill from the Nov 12 day and show where inside 2 to 5 min the 28% is lost."
+    ],
+    [
+     "Phone 10 to 20 min",
+     "Check what phones do after Tier 2 (goal card, next area)."
+    ],
+    [
+     "Loading screen",
+     "Compare 30 s and 60 s after 00:13 Nov 11."
+    ]
+   ]
+  },
+  {
+   "name": "Cat Arcade: from seeing the cabinet to playing again (new, arcade_v1)",
+   "sub": "One run per player per day. Live since 22:43 UTC Nov 11 with the leaderboard reset, so there is no full day yet. This empty table is the baseline: the first numbers are the Nov 12 day, read on Nov 13.",
+   "before": "no data yet (starts Nov 12)",
+   "after": null,
+   "steps": [
+    [
+     "Came near the cabinet in Town Square",
+     null,
+     null
+    ],
+    [
+     "Opened the Arcade window",
+     null,
+     null
+    ],
+    [
+     "Started a game (free daily game or golden fish)",
+     null,
+     null
+    ],
+    [
+     "Hit the first circle",
+     null,
+     null
+    ],
+    [
+     "Finished the game",
+     null,
+     null
+    ],
+    [
+     "Played again the same day",
+     null,
+     null
+    ]
+   ],
+   "extra": "Also counted from today: games left early, Start refused by reason (no fish, closed, busy), new bests on the leaderboard, and games by result, device, circles and prizes. Split by device on every step; free against paid from the quit and leaderboard counts.",
+   "good": [
+    "Tracking is in before the first full day, so nothing is lost",
+    "First game each day is free, so step 3 should not be blocked by fish"
+   ],
+   "bad": [
+    "No numbers yet",
+    "Before today only game ends were counted, so there is no older Arcade data to compare"
+   ],
+   "todo": [
+    [
+     "First read Nov 13",
+     "Look for the biggest loss between seeing, opening and starting, then at how many play again."
+    ],
+    [
+     "Leaderboard",
+     "Reset at 22:43 UTC Nov 11. Owner accounts stay off the board."
+    ]
+   ]
+  },
+  {
+   "name": "First five minutes: is the player ready for each step (new)",
+   "sub": "For accounts below Tier 2: when a player can afford or reach the next step, how long they stall on it, and what was on screen when they quit. Events are live; the first full read is the Nov 11 day, which fills at about 10:45 UTC Nov 12.",
+   "before": "no data yet (first read Nov 12)",
+   "after": null,
+   "steps": [
+    [
+     "Joined (below Tier 2)",
+     null,
+     null
+    ],
+    [
+     "Could afford the table upgrade",
+     null,
+     null
+    ],
+    [
+     "Could afford the bait bowl",
+     null,
+     null
+    ],
+    [
+     "Second stray was waiting",
+     null,
+     null
+    ],
+    [
+     "Stalled 30 s on a step",
+     null,
+     null
+    ],
+    [
+     "Stalled 60 s on a step",
+     null,
+     null
+    ],
+    [
+     "Stalled 120 s on a step",
+     null,
+     null
+    ]
+   ],
+   "extra": "Other new counts that start with the same read: session feedback thumbs (love, ok, no, skipped) by device and session length, titles picked in the Bag, tackles stopped by the new-player shield, and whether a stray's call is followed by a catch within 10 s.",
+   "good": [
+    "Shows whether players leave because they cannot afford a step or because they do not see it"
+   ],
+   "bad": [
+    "No numbers yet"
+   ],
+   "todo": [
+    [
+     "Read on Nov 12",
+     "Share of players with a 30 s stall per step is the slow signal; pair it with the quit screen."
+    ]
+   ]
+  }
+ ]
+}

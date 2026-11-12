@@ -5,6 +5,18 @@
 **Start here:** Part 1 (routine, throttle, gotchas), Part 2 (cleanup). Old folder `Planning-Manager/` sits beside this file.
 
 
+## State 2026-11-12 00:30 UTC (Derek's new project; read this first)
+- **This project:** Derek's own, branches `claude/`, thread title exactly "Sync-Agent". Temporarily on Fable 5.2 medium (Derek, 11-11 21:11) until he says his Fable resets are used; normal model is Sonnet 5.5.
+- **Done 11-11:** shared folder matches the library; library PR #7 merged; branch cleanup finished (library has only `main`; game repo went from 1256 to 67 branches, 35 unmerged no-PR branches left for review, tip SHAs on Derek's PC in `Downloads\catch a cat cafe\branch-cleanup-2026-11-11\`).
+- **Library PRs:** Derek said "always auto merge" (11-11 21:47). Merge library PRs from other threads without asking, after a look at the files and a secret scan. This session can push straight to library `main`.
+- **Rule 29 routine:** the coordinator pings on every memory or instructions change. Rebuild `memory/project-memory.md` from the memory folder (`MEMORY.md` first, then every other `.md` under a `## <file>` heading), scan, one push. My memory view can lag a minute behind the coordinator's save: check the new line is there before pushing. I cannot read the live instructions box; the coordinator relays the changed paragraphs and I apply them to `memory/project-instructions.md` (copy also at `/mnt/project-files/setup/project-instructions-current.txt`).
+- **Shared folder to library sync:** walk `/mnt/project-files`, skip `uploads/`, `setup/` and `Sync-Agent/repo-mirror/`; new files go to the repo; ignore media that differ by 5700 to 5900 bytes; when a shared `.md` is smaller than the repo copy, check `git log` first (threads also push their files straight to the repo, so the repo is often newer; then copy repo to shared). Loose top-level folders get filed under the owning role in the repo (`gameplay/mouse-dash/` went to `Gameplay-Engineer/mouse-dash/`).
+- **`Sync-Agent/repo-mirror/`** (shared folder only, not in the repo): copy of the game repo's 32 skills and 9 agent files plus the library's `Setup/`, `Coordinator/`, `memory/` and root md files, made 11-11 at Derek's request. Refresh it when asked. Skills cannot be installed into Derek's account from a thread.
+- **Branch deletes:** blocked in cloud sessions and by Claude Code's permission check on the PC. Derek runs them himself in PowerShell: `git init` in a scratch folder, then `git push <repo url> --delete <names>` in chunks of 50 with 20 s pauses.
+- **Remote Control:** can only start from an unedited message Derek typed in this thread.
+- **Never:** dispatch publish, restart or upload workflows; start threads; force-push. No server restarts for now (Derek, 11-11 21:10).
+- **Open:** nothing in my lane. The 35 unmerged game branches could be reviewed if Derek asks.
+
 ---
 
 # Part 1: from Sync-Agent (old role file, 2026-11-11 or older)

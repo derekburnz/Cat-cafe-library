@@ -33,14 +33,16 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 let h=`<div><h1>${esc(D.title)}</h1><div class="meta">${esc(D.asOf)} · ${esc(D.window)}</div>${D.sampleNote?`<div class="chip">&#9888; ${esc(D.sampleNote)}</div>`:''}</div>
 <div class="headline">${esc(D.headline)}</div>`;
 h+=`<div class="row r4">${D.tiles.map(t=>`<div class="card tile"><div class="l">${esc(t.label)}</div><div class="v">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>`;
-// benchmarks
-h+=`<div class="card" style="margin-bottom:16px"><h2>Genre benchmarks (simulation)</h2><div class="row r3" style="margin:0">`+D.benchmarks.map(b=>{
- const max=b.p90*1.25, pos=v=>Math.min(100,v/max*100);
- const ours=b.ours==null?'<span style="color:var(--muted)">not read yet</span>':`${b.ours}${b.unit==='%'?'%':' '+b.unit}`;
+// benchmarks (six items since 2026-11-12: playtime, D1, D7, payer conversion, revenue per payer, qualified play-through)
+h+=`<div class="card" style="margin-bottom:16px"><h2>${esc(D.benchmarkTitle||'Genre benchmarks (simulation)')}</h2><div class="row r3" style="margin:0;row-gap:22px">`+D.benchmarks.map(b=>{
+ const has=b.p50!=null&&b.p90!=null, max=has?b.p90*1.25:1, pos=v=>Math.min(100,v/max*100);
+ const u=v=>b.unit==='%'?`${v}%`:b.unit==='R$'?`R$ ${v}`:`${v} ${b.unit}`;
+ const ours=b.ours==null?'<span style="color:var(--muted)">not read yet</span>':u(b.ours);
  const pct=b.pct==null?'':` <span class="pill">${b.pct}th percentile</span>`;
- return `<div class="bench"><div class="l" style="color:var(--ink2)">${esc(b.name)}</div><div class="v">${ours}${pct}</div>
- <div class="track"><div class="mk" style="left:${pos(b.p50)}%"><span>50th ${b.p50}</span></div><div class="mk" style="left:${pos(b.p90)}%"><span>90th ${b.p90}</span></div>
- ${b.ours==null?'':`<div class="dot" style="left:${pos(b.ours)}%"></div>`}</div></div>`}).join('')+`</div>${D.benchmarkNote?`<div class="note">${esc(D.benchmarkNote)}</div>`:''}</div>`;
+ const ch=b.change==null?'':` <span style="font-size:13px;font-weight:600;color:${String(b.change).trim().startsWith('\u25bc')?'var(--crit)':'var(--good)'}">${esc(b.change)}</span>`;
+ return `<div class="bench"><div class="l" style="color:var(--ink2)">${esc(b.name)}</div><div class="v">${ours}${pct}${ch}</div>
+ <div class="track">${has?`<div class="mk" style="left:${pos(b.p50)}%"><span>50th ${b.p50}</span></div><div class="mk" style="left:${pos(b.p90)}%"><span>90th ${b.p90}</span></div>`:`<div class="mk" style="left:50%"><span style="white-space:nowrap">genre 50th and 90th not read yet</span></div>`}
+ ${b.ours==null||!has?'':`<div class="dot" style="left:${pos(b.ours)}%"></div>`}</div>${b.sub?`<div class="note" style="margin-top:-4px">${esc(b.sub)}</div>`:''}</div>`}).join('')+`</div>${D.benchmarkNote?`<div class="note">${esc(D.benchmarkNote)}</div>`:''}</div>`;
 // funnels
 const funnel=f=>{const top=f.steps[0][1];let worst=-1,wi=-1;f.steps.forEach((s,i)=>{if(i){const l=f.steps[i-1][1]-s[1];if(l>worst){worst=l;wi=i}}});
  return `<div class="card"><h2>${esc(f.name)}</h2>`+f.steps.map((s,i)=>`<div class="bar"><div>${esc(s[0])}${i===wi?` <span class="drop">&#9660; biggest drop</span>`:''}</div><div class="t"><div class="f" style="width:${s[1]/top*100}%"></div></div><div class="n">${s[1]} · ${Math.round(s[1]/top*100)}%${(i>0&&s[2]!=null&&f.baseTop)?(()=>{const d=Math.round(s[1]/top*100)-Math.round(s[2]/f.baseTop*100);return ` <span style="color:var(${d>=0?'--good':'--crit'})">${d>=0?'\u25b2':'\u25bc'} ${Math.abs(d)} pts</span>`})():''}</div></div>`).join('')+`<div class="note">${esc(f.note)}</div></div>`};

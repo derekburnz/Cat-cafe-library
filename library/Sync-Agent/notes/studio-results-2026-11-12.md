@@ -46,3 +46,5 @@ Update 14:28 UTC (main d9173fa8): steps 8, 9 and 10 pass, step 6 passes except t
 Update 15:55 UTC: Rummage Bin roll and board with the binRoll switch on (PR #3626 build): board, floor ring, three fixed prizes, kept prize after a miss, skip, walk away and refill timer pass. Roll ticking not yet seen (needs the effects build). Rejoin keeping the prize cannot be tested without data stores.
 
 Update 16:14 UTC: rich tip money bag fix #3634 at 481b62a5, Studio dev copy: Pass. Three bags paid within 0.12 s, one bag at once, a record with no bag is cleared, expiry clean, no errors. Not covered: a real click on the floating button.
+
+Update 16:28 UTC: Index Board off the drop off box, #3635 at 12c9da69, Studio dev copy: Pass in all 7 areas. The box is outside the ring everywhere (smallest gap Woods, 0.6 studs), no prompt at the box, the intro shot still shows the board. Side finding: the Desert Index ring sits 0.21 studs under the floor, not visible. Not covered: a returning player. This also bears on step 7 (props inside Index Board circles).

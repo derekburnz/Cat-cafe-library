@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 20:37 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 22:38 UTC.
 
 ## MEMORY.md
 
@@ -38,6 +38,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 20:37
 - [facts-2026-11-12-evening](facts-2026-11-12-evening.md): about 18:12 UTC: extra restart 19:10 UTC (Derek 17:54 UTC), intro scene split test #3666, golden crate odds #3665, new issues #3651 to #3662, idea credits, playtester names left in the repo, live reports only Derek can read
 - [derek-ok-2026-11-12-1903](derek-ok-2026-11-12-1903.md): Derek 19:03 UTC "go with recommended for everything waiting on me": crates 70/24/6, playtester names stay, idea credit line and hide row kept, half prices go ahead; binRoll held until after 22:00 UTC
 - [facts-2026-11-12-before-launch](facts-2026-11-12-before-launch.md): 20:36 UTC: station menus moved to Friday 22:00 UTC (11 AM plan dropped), launch go given, leaderboard cap fix #3688, pet a cat author agreed to be named, half prices live except Potion Pack L, #3690 to #3693
+- [funnel-tracking-changes](funnel-tracking-changes.md): onboarding_v7 from Friday Nov 13, next day return becomes a custom event (#3695)
 
 ## cat-cafe-current-state.md
 
@@ -165,6 +166,8 @@ Derek, 2026-11-12 19:03 UTC, his words: "go with recommended for everything wait
 Settled at the recommended pick, as the coordinator recorded it: golden crates 70/24/6, the three playtester usernames stay in the repo (option A), idea form keeps the credit line and the Settings hide row, old unticked ideas stay "A player's idea", cannon move stays 2 seconds, intro scene stays off until the split test, half prices and Sale badge go ahead, pet a cat effects as sketched.
 
 Also: binRoll is now held until after the 22:00 UTC restart with Derek's #3680 changes (roll always plays, no scripted first 3 prizes, roll waits for the circle); new issues #3671 cannon circle 30% wider, #3673 and PR #3676 own "Global" chat tab (switch off until a Studio look), #3677 no Tackle prompt near an immune carrier (22:00 UTC), #3660 is Tables level 1 from the start and tutorial step 3 removed (Friday). The 19:10 UTC restart countdown started at 19:00 UTC.
+
+Derek away, 2026-11-12 22:33 to 22:36 UTC, his words: "continue grinding through issues and prs as much as possible ... continue to update everything that is not directly part of the events", "I have to be back for a while maybe until tommorow continue working with issues and prs until you run out of usage make assumptions where needed don't wait for my ok on anything just go with your recommendations", "can test in studio if needed and open chrome for anything needed".
 
 **Why:** his own blanket answer to the open list at that time, so none of these is asked again.
 
@@ -369,7 +372,20 @@ metadata:
 - **Opening cutscene skip (#3162, PR #3513):** yes, after Thursday's launch. Stuck cat pointer #3515 and call-out #3528 also after 22:10 UTC Thursday.
 - **Golden Pond guard (#2745):** option A, to build.
 - **Money numbers never go in the public repo.** They live in Growth-Agent/Research-Agent/key-stats-private/.
-- **Growth-Agent, 2026-11-12 13:02 UTC:** Derek replied "post friday" in the Growth-Agent thread (message cmsg_01MCxxGJfsqHYWej39x2j9jkQwqirj9Tv9XojLzaqQXHbd; pass it to start_remote_control). Card "Speed Shoes + Secrets" / "3 free golden crates!" and the @everyone group post go up after 23:00 UTC Nov 12 (one event card at a time), reminder set. Art look OK'd 13:00 UTC; files Model-Agent/store-and-ads/friday-2026-11-13/, must reach the PC through a repo PR. Friday icon swap not yet asked. Station menus update (#3558): Derek replied "post menus looks good" 13:11 UTC (message cmsg_01MCxxGJfsqHYWej39x2j9jk8mppKsuRAUvMfvB687dQx7); card "New Station Menus" now Fri Nov 13 22:00 UTC with the restart (Derek 20:36 UTC Nov 12; was 16:00 to 17:00 UTC; group post Friday), text Growth-Agent/update-stations/event-text.md, picture repo PR #3579 (docs/growth/store-art/2026-11-13-update/CatCafe_Event_Draft_StationMenus.png). Card, description line and ONE group post for both Friday updates go up after 23:00 UTC Nov 12. Review-QA condition: the picture is only right if the live menus match it at the card's start (Mystic Pool with token and Re-roll buttons, Spin Wheel, Cannon); if Gameplay-Engineer's build slips or differs, tell Model-Agent to redraw from real screenshots before 16:00 UTC.
+- **Growth-Agent, 2026-11-12 13:02 UTC:** Derek replied "post friday" in the Growth-Agent thread (message cmsg_01MCxxGJfsqHYWej39x2j9jkQwqirj9Tv9XojLzaqQXHbd; pass it to start_remote_control). Card "Speed Shoes + Secrets" / "3 free golden crates!" and the @everyone group post go up after 23:00 UTC Nov 12 (one event card at a time), reminder set. Art look OK'd 13:00 UTC; files Model-Agent/store-and-ads/friday-2026-11-13/, must reach the PC through a repo PR. Friday icon swap not yet asked. Station menus (#3558): Derek 20:36 UTC Nov 12 moved them to this Friday 22:00 UTC update ("do 5 pm tommorow and put that event in the description and planning we will do the group announcement tommorow"). ONE event card (title "Speed Shoes + Secrets", menus paragraph added to its description), LIVE since 22:08 UTC Nov 12: https://www.roblox.com/events/5904084271926215257 (id 5904084271926215257, sent to Gameplay-Engineer). No separate menus card. Group post is Friday, on his word, not Nov 12. Description line "NEXT UPDATE Friday 5 PM ET: new station menus, Speed Shoes, Secret Cats and 3 free golden crates!". Text: Growth-Agent/update-2026-11-13/event-text.md section "Plan change". Trim station names not in the redo.
+
+## funnel-tracking-changes.md
+
+---
+name: funnel-tracking-changes
+description: Changes to the game's funnels and tracking events that affect how stats are read (onboarding_v7, returned_next_day event)
+metadata:
+  type: project
+---
+
+- Funnel change (#3695, PR #3697, Derek 20:41 UTC Nov 12): from about Friday Nov 13 22:00 UTC the onboarding funnel is onboarding_v7 (v6 steps without returned_next_day, 48 steps). Next day return is then a custom event returned_next_day (value 1, field tier) that counts returns, not players once; read it beside Creator Hub day 1 retention. v6 keeps its data.
+
+Related: [[growth-agent-lane]]
 
 ## gameplay-engineer-lane.md
 
@@ -391,9 +407,11 @@ Gameplay-Engineer lane, 2026-11-12 19:40 UTC. Launch 22:00 UTC (tracker #3424). 
 
 **Station menus (Derek 20:36 UTC):** ship Friday 2026-11-13 22:00 UTC with the restart, not 16:00 UTC; merge the four batches after 22:10 UTC today, Studio look with menuFamily on, switch on at Friday's restart (noted on #3558, #3523).
 
+**Funnel (Derek 20:41 UTC):** #3697 onboarding_v7 without returned_next_day (#3695), Review-QA PASS at b0b8f719; merge about 21:25 UTC Friday so it lands with the restart (reminder set), never earlier (mixed v6 and v7 servers drop players from the funnels). #3696 cat label inside a standing cat, later.
+
 **After 22:10 UTC:** #3689 money leaderboard cap 10M to 1e15 (#3688, Derek 19:59 UTC) if it missed the 20:30 publish cutoff. Pet a cat idea credit through the credit id route (coordinator note 20:01 UTC; nothing naming the player in the repo, issues or Actions logs). Held PRs had main merged in at 20:00 UTC and checks rerun 20:40 UTC; #3542 head 84491073 has a type fix and needs a Review-QA delta pass. New issues #3690 trampoline, #3691 rally pills, #3692 Rainbow and Gold word colours, #3693 Cat food Buying.
 
-**Later:** #3683 (day clock over the bin board, bin does not restart after a win and refill while standing still), #3686, tips X hint behind the cannon window (#3639), #3661 data, #3656, #3657, #3642, badges #3617 and #3618, Yard Sale stall board. introSplit on about 23:10 UTC, send Growth-Agent the time and build.
+**Later:** #3694 achievements (lower targets, 15 steps, 11 new, per line prize, play time in hours; Derek 20:39 UTC), #3683 (day clock over the bin board, bin does not restart after a win and refill while standing still), #3686, tips X hint behind the cannon window (#3639), #3661 data, #3656, #3657, #3642, badges #3617 and #3618, Yard Sale stall board. introSplit on about 23:10 UTC, send Growth-Agent the time and build.
 
 **Held PRs to merge main into (21:05 UTC, heads to Review-QA):** #3542, #3601, #3604, #3606, #3619, #3561, #3515, #3528.
 
@@ -551,6 +569,7 @@ Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
 - Derek 15:33 UTC on the Yard Sale list: plain crate rows all get a white edge, golden rows gold; the landed mark shows only during the roll (Gameplay-Engineer and Motion-FX-Agent told). Rummage Bin board fine as drawn.
 - PR #3621 (branch claude/yard-sale-crates): Yard Sale stall shows three crates on its table (#3615) and two Rummage Bin row pictures `CatCafe_Icon_Bin_TunaFish/SalmonFish.png` (#3613). With Review-QA-Agent. Do not arm auto-merge between 20:30 and 22:10 UTC (launch freeze). The two row pictures are not uploaded; Gameplay-Engineer was told to layer existing icons or ask for the upload (uploads need Derek's own OK).
 - Pictures for Derek: Model-Agent/for-derek-2026-11-12/rummage-bin-board-3613.png and yard-sale-stall-3615.png. Script: Model-Agent/rummage-yard-3613/world.py.
+- 22:15 UTC: PR #3709 (branch claude/friday-menus-picture) adds CatCafe_Event_Draft_Friday_Menus.png (Friday art plus a station menus panel; Derek asked 22:11 UTC via Growth-Agent; waits on his OK, Growth-Agent swaps the card; script Model-Agent/store-and-ads/station-menus-update/friday2.py) and group-owned ids: Hud_Gift 95020228483506, Bin_TunaFish 126800641723638, Bin_SalmonFish 92399966043098 (upload-image run from main with owner group is the normal route for in-game icons). Derek 22:11 UTC: all hands on fixes for the update; Gameplay-Engineer builds the arcade menu (#3553), #3698 and #3696 are code, #3699 bag colours recolour CatCafe_Item_Backpack parts by Color (offered BagColor attributes).
 - Agreed with Gameplay-Engineer, after launch: the carrier basket sits inside the Index Board ring in six camps. Option A: move it to about (-10, 21 in). They change `CAMP_BASKET` in Layout.luau and Intro.luau and send the PR number; Model-Agent changes `BASKET_X` and the basket z in camps.py and rebuilds all camp sets in the same window.
 - Nursery drift was a real bug: props.py had two `sun_hat` functions since #2739, so the Gardener Cat wore Sandy's hat. Fixed in PR #3622 (branch claude/gardener-hat-fix, Sandy's is now `sandy_sun_hat`), with Review-QA-Agent; arm only outside 20:30 to 22:10 UTC. #3621 passed review and is armed.
 - Later: small flap gaps in the big area sets, Studio test of the Speed Shoes, redraw the menus event picture from real screenshots if the built menus differ, draw the arcade gift and trophy as real icons.
@@ -624,6 +643,10 @@ metadata:
 
 To fix in the next docs PR after #3623 merges (Review-QA 18:23 UTC): camp-stations.md 3a must name `Config.YardSaleRollHours = 2` (YardSaleClaimHours stays 4 for the old crate), and the "not built yet" notes on binRoll and yardSaleRoll are out of date (server parts and the bin's board merged, switches off; Yard Sale table in #3645). Golden crate odds are 70 / 24 / 6 since #3668 (lucky 20th open keeps 80 / 17.5 / 2.5).
 Next docs pass (after #3675): camp-stations.md 3a must say the Yard Sale pick is pressed on its card only, the ring never spends a pick (#3669); binRoll goes on after the 19:10 UTC restart (Derek 17:51 UTC). #3660 picks: new saves start with a table, $850 stays, roadmap row "Your first table is open", no table funnel steps logged for new saves.
+
+**Achievements (#3694, Derek 20:39 UTC, after launch, Gameplay-Engineer):** lower ten big targets (same ids), 15 in-between steps, 11 new ones for today's features (70 total), item reward by line with money and pass XP by size unchanged, titles for XL as a second step; nothing claimed is lost; play time must read hours. Spec to be written into the design docs when built.
+
+Cafe rest banner (#3701, Derek 22:07 UTC): banner shows on every cafe entry, short line, never cut off. Three states: "Stand still for 2x money", "2x money in 1:20" / "Almost resting", green "2x money ON". Party wording has no number. Rides afkCafe. Handed to Gameplay-Engineer behind Mouse Dash fixes. Picture Design-Agent/for-derek-2026-11-12/cafe-rest-banner.png. afk-cafe.md section 6 to write when built.
 
 ## secret-cats-dark-shape-rule.md
 

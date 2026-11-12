@@ -11,6 +11,45 @@ Latest hand-off: `handovers/handover-2026-11-10.md` (PRs #2900 and #2918 merged,
 - **Owns in the repo:** `assets/cat-cafe/blender/`, `exports/`, `rbx/`, `docs/concepts/cat-cafe/`, `docs/art/style-guide.md`
 - **Skills:** asset-pipeline, blender-to-roblox, EL4CTEO/blender-skills on every asset (blender-core, blender-asset-qa roblox profile, blender-game-optimization, blender-export-pipelines, blender-retopology-uv; memory `blender-skills-usage`)
 
+## Hand-off 2026-11-12 00:30 UTC, before the restart onto the new cloud environment (read this first)
+After the restart: run `cd games/cat-cafe && ./check.sh` first and tell the coordinator whether the tools work, then carry on from here. bpy lives in `/home/user/.venv-bpy` (reinstall if the new machine lacks it, about 2 minutes).
+
+Merged since the section below: #3371 Mystic Pool polish, #3377 gate dressing clips (art half of #3349), #3381 `CatCafe_Prop_MoneyBag` (+ `_Glow`, `moneybag.py`; Gameplay's #3385 clones it), #3400 Mouse Dash art for #3296 (`arcade_icons.py`, 16 `CatCafe_Icon_Arcade_*` pictures, `pack_arcade_sheet.py` packs `CatCafe_Sheet_Arcade_MouseDash.png/.json`; objects tagged `fit_only` only frame the icon camera).
+
+Open now:
+1. **PR #3410** Swift Paws perk icon for #3330 (`icon_art.swift_paws`, `CatCafe_Icon_Perk_SwiftPaws.png`): Review-QA-Agent PASS, auto-merge armed 00:17 UTC, checks were running. If it is still open after the restart, subscribe again and see it through. Derek OK'd upload and swap at 00:24 UTC; Gameplay-Engineer uploads and puts the id in `ShopIcons.Perk_SwiftPaws` (#3330's claim is the friend's).
+2. Mouse Dash: Derek OK'd the v2 art for upload (23:50 UTC) and said Mouse Dash replaces Circle Streak, which is vaulted, with rewards and leaderboards kept working (23:51 UTC). Gameplay-Engineer uploads and swaps, Design-Agent updates the spec. Be ready for extra frames or sizes.
+3. Waiting only on Derek's look (pictures sent): #2734 rare decor, #2917 thumbnails (upload folder holds file 1 of 5, Growth-Agent fills it), #3349 clip fixes, money bag size (2.4 studs).
+4. No other unclaimed model or art issue at 00:15 UTC. Next scan: open issues with `model`, `store-art` or a missing picture (a stand-in id in `ShopIcons.luau` is a good lead).
+
+Derek's decisions: Mystic Pool keeps the built look (23:29 UTC). Anything he must OK needs a picture in the project chat; mine live in `for-derek-2026-11-11/` (Library only, not in the repo). Show models with a cat for scale; cats in pictures are a Legendary or Mythic. Keep floor decoration away from play spots and centre every sprite (23:45 UTC).
+
+Thread ids: Gameplay-Engineer `cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf`, Review-QA-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5`, Design-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw`, Motion-FX-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2`.
+
+Gotchas added: icon renders also touch `exports/CatCafe_Palette*.png` (revert them); a cat built with `cats.build_cat` may carry a `_Glass` piece that renders opaque and a `bag` in its spec, drop both for pictures (pass a spec without `bag`); `pack_arcade_sheet.py` needs system python3 with Pillow.
+
+## Hand-off 2026-11-11 22:00 UTC, Derek's project (older; items 1 and 2 of its open work are done)
+This thread now runs in **Derek's project** (the friend's project ended 2026-11-11). Differences from the notes below: branches start with `claude/`; PR bodies open with `<!-- claude-projects-attribution: {"github_login":"derekburnz"} -->` and "Requested by **Derek**" plus the project thread link; Review-QA-Agent reviews, then the author thread turns on auto-merge itself (the reviewer's thread cannot); Tools-Agent's work is Gameplay-Engineer's. Model is Opus 5.5 high by the roster; Derek set every thread to Fable 5.2 medium for now (2026-11-11 21:11 UTC). No server restarts until Derek lifts it (art-only PRs need none).
+
+Done 2026-11-11:
+- Sage Sorrel and the Mystic Pool were already merged by the friend's Animation-Engineer (#3329). Polish pass in **PR #3371** (moon arch, `_Runes_Glow`, `_Lantern_Bulb`, crystals, kerb, spell books; 6,156 of 9,000 tris; reviewed PASS, auto-merge on). Names the effect uses are unchanged. Sheet: `props-and-decor/mystic-pool/mystic-pool-polish-2026-11-11.png`.
+- Met the Owner badge icon (#3324): badge 22 `MetOwner` in `badge_icons.py`, branch `claude/met-owner-badge-icon` (Gameplay-Engineer creates the badge from it). Copy in `icons-and-badges/`.
+- #3349 clipping: the "Ruins sign" was the Index Board standing in the gate dressing in all six gated areas. Gameplay-Engineer's PR #3376 moves the boards to camp z -7 (Alleyway stays -4), the Alley crate to AO - 3.5 and the Park rescue tree to (-46, 22) (the #3353 spot was inside a poplar). My art half is **PR #3377** (Woods gate mushroom off the camp lantern post, Ruins gate brazier out of the Relic Museum base, Ruins rubble and tablet QA fixes).
+- New tool: `tools/worldshot/` renders the world as the game builds it, with real colours, and tests overlaps with true turned boxes (README there). `worldscan.mjs` alone runs out of memory in its checks with seven areas.
+
+Open work, in order:
+1. Watch #3371 and #3377 through CI and merge; tick the world re-check box in #3377.
+2. The model lane has no other open issue (2026-11-11): #2834's model boxes are all ticked, #2734 and #2917 wait on Derek's look, #3347 station ring icons are Motion-FX-Agent's. Tell the coordinator the lane is empty and take what it points at.
+3. Still parked from the older notes below, only if Derek asks: detail-props pass for the other five areas, Glyph glow, Bag HUD icon colour, the Ruins gate pylon symmetry.
+4. Minor leftovers from the audit, not worth a PR alone: the Woods camp cannon's back step under a palisade post, an Alley crate stack 0.45 into a Warehouse door step (Layout, Gameplay's).
+
+Gotchas added:
+- Cloud bpy install is about 2 minutes now (bpy 5.3.0 wheel).
+- After any build, `git checkout --` the files that only change by timestamp: `exports/CatCafe_Palette*.png`, `exports/CatCafe_VFX_ShinySparkle.png`, `docs/concepts/cat-cafe/sheet_*.png`.
+- `tools/merge_qa.py` is not in the game repo: put the asset's row into `exports/toolkit_qa.md` by hand from the `--out` file.
+- Rubble or props that stand loose on the ground inside one asset count as floating in toolkit_qa: rest each against a footing or neighbour.
+- A box that shares its end faces with trim bands shows as a visible overlap: end it inside the bands.
+
 ## Start here
 - `handovers/handover-2026-11-05.md` (contracts other threads rely on, the door sign trim plan, the full Blender pipeline notes), `README.md`, `areas/bigger-cafes/gameplay-handoff-44x34.md`.
 

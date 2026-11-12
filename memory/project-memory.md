@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:24 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:56 UTC.
 
 ## MEMORY.md
 
@@ -19,16 +19,19 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 12:24
 - Stats (Derek 2026-11-12 00:10 UTC): every stats update includes six benchmark tiles (average playtime, day 1 retention, day 7 retention, payer conversion, revenue per paying user, qualified play-through) with our value, percentile, change and genre 50th and 90th, plus the new funnels. Baseline: Growth-Agent/Research-Agent/dashboard/dashboard-2026-11-12-0015.png. Real values need his screenshot of Creator Hub > Analytics > Benchmarks.
 - Derek 2026-11-12 00:44 UTC: the local code checker is dropped ("leave it out"). Threads rely on GitHub checks. Do not raise it again.
 - UPDATE LAUNCH: Thursday 2026-11-12 5:00 PM Toronto (22:00 UTC). Contents: cat traits wizard, pool station, Mouse Dash and other big changes. At the push: restart servers (his go-ahead for that one restart; workflow started 21:50 UTC gives a 10 minute warning), a 1 hour event with boosts, global 2x money for the hour, 100 golden fish to everyone at 22:03 UTC on the clock (a slipped push needs the time changed first) with a banner. Tracking issue #3424 (Gameplay-Engineer leads). Derek OK'd the event picture, event text (card uses "Card version B"), banner, thumbnails and ads. Event card live: https://www.roblox.com/events/4928565040176562804, "Mystic Pool + Mouse Dash", "100 free golden fish!", 22:00 to 23:00 UTC; group announcement posted. Cat Traits and Mouse Dash thumbnails go up at launch. Growth-Agent records the player count 21:47 to 23:01 UTC and sends the table after 6 PM Toronto.
-- LAUNCH DAY PLAN: go or no-go 19:55 to 20:00 UTC (Gameplay-Engineer); features not through review by 20:00 UTC stay off; merge freeze on main 21:00 to 22:10 UTC except #3434 (What's New rows, merges at the launch publish); launch run starts 21:48 UTC. Switches: cartTier6 (Day Cart top shelf) ON right after the restart; secretCats OFF until Friday's update; luckyCharm OFF (left alone); rareCatsTab ON at launch (#3539). Held until after 22:10 UTC and a Studio look: #3490 pool cutscene, #3513 opening cutscene off (#3162), #3515 stuck cat pointer, #3528 first rescue call-out. #3526 Saturday weekly gift stays unmerged until Saturday (it replaces the launch gift). #3407 CI change gets review after launch. #3092 is the friend's draft, left alone. Derek's Studio sitting: Review-QA-Agent/studio-list-2026-11-12.md, steps 1 to 5 before 3 PM Toronto (Town Square, bigger circles, Mouse Dash, Mystic Pool traits, money bag).
+- LAUNCH DAY PLAN: go or no-go 19:55 to 20:00 UTC (Gameplay-Engineer); features not through review by 20:00 UTC stay off; merge freeze on main 21:00 to 22:10 UTC except #3434 (What's New rows, merges at the launch publish); no fix publish started after 20:30 UTC; launch run starts 21:48 UTC. Switches: cartTier6 (Day Cart top shelf) ON right after the restart; secretCats OFF until Friday's update; luckyCharm OFF (left alone); rareCatsTab ON at launch (#3539) only if Derek sees the tab in Studio (step 5b) before 3 PM Toronto, otherwise on later with no restart. Held until after 22:10 UTC and a Studio look: #3490 pool cutscene, #3513 opening cutscene off (#3162, needs Derek's yes), #3515 stuck cat pointer, #3528 first rescue call-out, #3532, #3540, #3542, #3543, #3547, #3552. #3526 Saturday weekly gift stays unmerged until Saturday (it replaces the launch gift). #3407 CI change gets review after launch. #3092 is the friend's draft, left alone. Derek's Studio sitting: Review-QA-Agent/studio-list-2026-11-12.md, steps 1 to 5 before 3 PM Toronto (Town Square, bigger circles, Mouse Dash, Mystic Pool traits, money bag).
+- PUBLISHING FACT: main publishes itself after every passing merge (new servers only, no restart, about 20 minutes). Launch features on main sit behind switches that are off. Derek 2026-11-12: "fixes for tutorial/anytinh in first 5 min should go to live asap". Scope: each such fix is published as it passes review and a Studio check, no restart before 22:00 UTC, no launch switch on early. Tell Derek one line each time a fix goes live.
+- Review-QA-Agent has a Remote Control session on Derek's PC (DESKTOP-DFOGFG7, folder Downloads\catch a cat cafe, Studio dev copy window cat-cafe-dev-6dcaa0beb.rbxl, pictures in qa-2026-11-12). Derek leaves Studio open. Its main job (Derek: "reset and run tutorial/first 3-5minutes in game ... a couple times until perfect"): reset save, run fresh join, starting steps and tutorial until clean, then step 5b and the rest. Growth-Agent's PC session is Chrome only.
+- Issues from Derek 2026-11-12 midday: #3548 cannon step camera too far out, #3549 facing down on cannon landing, #3550 tutorial over unloaded world with no Skip (PR #3560), #3551 2nd cat goal shows 0/2 (fix PR #3557), #3553 Cat Arcade menu redo with prize pictures (mock OK'd), #3554 paw trail to Park gate after Tier 2, #3555 first rank up darkens the screen and points the player through, once, only in the safe zone, after launch, #3556 bigger catch reach on touch, #3558 every station menu redone like the arcade mock and working on phone, four batches (batch 1 and 2 pictures await his OK: Model-Agent/for-derek-2026-11-12/station-menus-batch1-3558.png and batch2), #3559 camera guard on hold. #3548 to #3550 may have been seen inside Review-QA's test window; Derek was asked and has not answered. Featured bundles (Derek in Growth-Agent thread): cat bundles and cheap 2x money first, potion bundles only when nothing else is left (Design-Agent files the issue).
 - Derek 2026-11-12 12:12 UTC, answers to the numbered list (Model-Agent/for-derek-2026-11-12/waiting-on-derek.png): 1 Secret cats on, yes (now Friday's update). 2 Secret cats in ads only as a dark shape. 5 "yes create" the away notification text in Creator Hub ("Your cats earned {amount} while you were away!", #3092; he must still reply "create the notification" in the Growth-Agent thread with his PC on). 6 yes to Saturday update contents and picture draft (#3523: Day Cart top shelf, Lucky Charm, Secret cats, pool cutscene, stuck cat pointer, cutscene off, weekly gift). 7 Golden Pond (#2745) option A: fish trading allowed, 250 fish a day cap, no fish trades for 24 hours after buying the pass. 8 yes to the first rescue pointer and call-out after launch. Later the same day: 3 Rare Cats tab ON with thresholds, 4 cutscene skip yes; see [[friday-update-2026-11-13]].
 - Derek's PC (2026-11-12 01:44 UTC, "can control pc if needed"): Growth-Agent has a session on his desktop PC (DESKTOP-DFOGFG7), also how Ads Manager is read, view only. Used with OK'd content only: event card, thumbnails, group announcement, icon swaps. Never touches ad campaigns or budgets. The PC session will not publish, delete or change anything on his Roblox account on a relayed approval: Derek must reply in the Growth-Agent thread himself. Roblox refuses thumbnail adds from our key and the events script has never created a card. The PC must be on with Claude running and Chrome signed in to Roblox. Use only C:\Users\Derek\Downloads\catch a cat cafe\ (old Documents paths are gone); the hourly "CatCafe Usage Check" task is broken until he pastes the PowerShell line in the Growth-Agent thread.
-- Icon: new game icon is option C (Model-Agent/store-and-ads/update-2026-11-12/out/CatCafe_Icon_I_MysticPoolUpdate.png), set by Derek. Countdown icons (#3453): the hourglass is the icon swapped by hand, each swap moderated; he said "swap icons when its time". Growth-Agent swaps on his PC Thursday Toronto time: 5 HOURS noon, 3 HOURS 2 PM, 1 HOUR 4 PM, NOW! 5 PM. Model-Agent suggests the rainbow icon again after the update week (his call).
+- Icon: new game icon is option C (Model-Agent/store-and-ads/update-2026-11-12/out/CatCafe_Icon_I_MysticPoolUpdate.png), set by Derek. Countdown icons (#3453): Derek picked the Trait roll set ("use trait roll icons", Model-Agent/store-and-ads/update-2026-11-12/out/countdown-trait-roll/); each swap is moderated; he said "swap icons when its time". Growth-Agent swaps on his PC Thursday Toronto time: 5 HOURS noon, 3 HOURS 2 PM, 1 HOUR 4 PM, NOW! 5 PM. Model-Agent suggests the rainbow icon again after the update week (his call).
 - Ads (Derek 2026-11-12 01:31 UTC): CCC Nov 8/9 campaigns dropped; two "CCC 18+ Nov 10" campaigns run a few more days; he starts 2 new campaigns for females 18+ (plays and engagement). 25 new ad drafts delivered: Model-Agent/store-and-ads/ads-women-2026-11-12/all-25-ads.png and catch-a-cat-cafe-25-ads.zip (#3441, #3422). Ad reads Nov 14, 17 and 20. "What the game is" ads cost $0.10 to $0.13 a play, rarity and big number ads $0.27 to $0.57.
 - Built and merged around the launch: camera move on landing removed (#3444); bigger station circles radius 8 (#3448); park bench (#3447); Interested prompt once per session (#3450); Town Square full rework (#3454); What's New board (#3457); Rummage Bin at camp 26, -10, 5 hits, 25% faster (#3458); rewards (#3460); loot card (#3464); Day Cart five new items, Tier 6+ (#3462); Oasis Spa sort (#3463); Secret cats Nebula, Glitch, Cafe Ghost (#3470, switch off); top 10 join chat line (#3488); Lucky Charm (switch off); Rare Cats chat tab (#3509, switch off); tablet and small phone fixes (#3517, #3519, #3524); rainbow on dark cats (#3521); loose palm leaves (#3520, #3525).
-- Funnel read 2026-11-12: 140 of 582 players get a bait cat but never start the first rescue (covered by #3515 and #3528); 147 stall at the five different cats step and 33.7% reach Tier 2 (#3529 NEW tag and pointer); telemetry gaps #3530.
-- Derek 2026-11-12 03:07 UTC: a Theme Park is the next area after Desert and Ruins (#2834). Idea only, no issue or build. Noted at Design-Agent/notes/next-area-ideas.md.- [friday-update-2026-11-13](friday-update-2026-11-13.md): next update is Friday 2026-11-13 22:00 UTC, not Saturday; Speed Shoes sale (Lucky Charm left alone), Secret cats, 3 golden crates gift; restart OK'd
+- Funnel read 2026-11-12: 140 of 582 players get a bait cat but never start the first rescue (covered by #3515 and #3528); 147 stall at the five different cats step and 33.7% reach Tier 2 (#3529 NEW tag and pointer); telemetry gaps #3530. Midday read: the drop is small and only in the first 30 seconds (12% vs 9%), not proven to be from bugs; frame rate fell 63 to 50 and animation load errors rose 7 to 106 (Gameplay-Engineer).
+- Derek 2026-11-12 03:07 UTC: a Theme Park is the next area after Desert and Ruins (#2834). Idea only, no issue or build. Noted at Design-Agent/notes/next-area-ideas.md.
 - [friday-update-2026-11-13](friday-update-2026-11-13.md): NEXT UPDATE is Friday 2026-11-13 22:00 UTC, not Saturday. Restart OK'd. Speed Shoes featured sale (#3535, #3538), Lucky Charm left alone and off, Secret cats on Friday, 3 golden crates gift, same party. Tracker #3523.
-
+- Friday details (Derek 2026-11-12): Speed Shoes +3 while carrying, 500 golden fish, 375 on sale, switch speedShoes; stacks with everything, no flat cap, but a carrier is capped at their own no-cat speed minus 1 ("limit on carrying speeds"); model PR #3546 waits on his OK of the look (Model-Agent/for-derek-2026-11-12/speed-shoes-draft-3538.png). Secret cats: special glow in cafes and the world (#3544, PR #3547, look OK'd); catch one step harder than Mythical (8 circles, 8 rescue hits, 72 studs), roam 3x faster over 3x ground, spawn announced once per server in the area only, "A Secret cat is roaming the Park!" (#3545, look PR #3552 OK'd "ok as is"). Friday banner PR #3540 with horn fix OK'd. Friday picture, icon and banner drafts await his OK (Model-Agent/for-derek-2026-11-12/friday-update-art-drafts.png).
 
 ## cat-cafe-current-state.md
 
@@ -168,6 +171,8 @@ Waiting: #2834 on a live walk and QA. Review the halved pity timers on 2026-11-1
 
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
+Station menu family (Derek 2026-11-12 12:46 UTC): he OK'd the Cat Arcade mock (#3553) and wants every station menu in that style and working on phone. Tracker #3558 (shared rules, four batches, Model-Agent mocks each batch for Derek first). Design-Agent ticks its boxes. Also filed from the Nov 11 funnel: #3554 Park gate trail, #3555 rank up spotlight (first rank up only, safe zone only), #3556 touch catch reach. Secret cats: glow #3544, roaming 9 and spawn call #3545.
+
 
 ## design-agent-overnight-2026-11-12.md
 
@@ -206,7 +211,7 @@ metadata:
 **Friday update, 2026-11-13 22:00 UTC (5 PM Toronto).** Asked by Derek 2026-11-12 12:17 to 12:23 UTC. It replaces the Saturday 2026-11-14 update this week. Spec in the body of #3523, tick list of owners in its tracker comment (Design-Agent keeps it ticked). Design doc: docs/design/cat-cafe/update-2026-11-13.md.
 
 - **Restart:** OK'd by Derek 12:20 UTC ("go with recommended"), 22:00 UTC Friday with the 10 minute warning. This is the second allowed restart after Thursday's; no others.
-- **Featured item: Speed Shoes** (new, `speed_shoes`, Juniper's Mystery Market). +3 speed while carrying a cat (16 to 19, free runner is 20), adds with Swift Potion and Swift Paws, 500 golden fish, 375 on sale from 1794607200 to 1795212000. Derek OK'd the picks 12:23 UTC. Code #3535 (Gameplay-Engineer). Model #3538 (Model-Agent): a detailed draft is shown to Derek first, then model and test. Public text says "carry cats faster", no number.
+- **Featured item: Speed Shoes** (new, `speed_shoes`, Juniper's Mystery Market). +3 speed while carrying a cat (16 to 19, free runner is 20), stacks with Swift Potion and Swift Paws with no flat cap, but Derek 12:31 UTC wants a limit: a carrier stops at their own no-cat speed minus 1, 500 golden fish, 375 on sale from 1794607200 to 1795212000. Derek OK'd the picks 12:23 UTC. Code #3535 (Gameplay-Engineer). Model #3538 (Model-Agent): a detailed draft is shown to Derek first, then model and test. Public text says "carry cats faster", no number.
 - **Backpack** back to 400 at the update, stays in the shop. Long Net is featured the week after.
 - **Lucky Charm (#3298):** left alone, no sale, `luckyCharm` stays off until Derek says.
 - **Secret cats (#3470):** `secretCats` goes on Friday, not Thursday, with the redesigned Nebula and Glitch (Derek OK'd the new looks 12:23 UTC). Blacked out in the banner and all art outside the game. A cat whose redesign is late is skipped.
@@ -223,37 +228,30 @@ metadata:
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer open work, held PRs, Thursday launch run, Friday update and after-launch list as of 2026-11-12 12:30 UTC
+description: Gameplay-Engineer open work, held PRs, Thursday launch run, tutorial fixes and Friday update as of 2026-11-12 13:00 UTC
 metadata:
   type: project
-  modified: 2026-11-12T12:23:06.570Z
+  modified: 2026-11-12T12:52:58.783Z
 ---
 
-State at 2026-11-12 12:30 UTC. Thursday launch is 22:00 UTC (5 PM Toronto), tracking issue #3424.
+State at 2026-11-12 13:00 UTC. Thursday launch 22:00 UTC (5 PM Toronto), tracking issue #3424.
 
-**Launch run (Gameplay-Engineer does it):**
-- 19:55 to 20:00 UTC go or no-go: features not reviewed by then stay off. Merge freeze on main 21:00 to 22:10 UTC, except #3434 (What's New rows, PASS at f641ea41; take out rows of features staying off, Review-QA confirms the new head, arm about 21:00).
-- 21:47 check no publish run is running or queued. 21:48 dispatch `publish.yml` (version_type Published, restart_servers true, warn_players true). Never start a second launch run; if the restart step fails use `restart-servers.yml`.
-- After restart, `flags.yml` one at a time: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true (Derek 12:19 UTC "3 on", needs PR #3539 merged first). secretCats and luckyCharm stay OFF tonight.
-- Gift pays on the clock at 22:03 UTC (`Config.UpdateGift`, 100 fish). Tell Growth-Agent when servers are back. Post result to Derek, comment on #3424.
-- Only one Roblox event card may exist; never dispatch `events.yml roblox-create`.
+**Main job now (Derek 12:35 to 12:42 UTC):** tutorial and first 5 minutes fixes, live asap. main publishes itself after every merge (publish.yml on each passing check run, no restart, new servers only), so a merged fix is live in about 20 minutes. Review-QA-Agent runs fresh account loops in Studio on Derek's PC and sends findings.
+- #3551 2nd cat goal 0/2: PR #3557 armed (first bowl cat counts as one, a hand catch must end it).
+- #3550 tutorial over unloaded world: PR #3560 armed (intro waits up to 2.5 s for the cafe). Missing Skip not found in code yet.
+- #3548 overhead camera, #3549 face down on landing: probably caused by Review-QA's Studio session moving the camera in Derek's window (unconfirmed). Motion-FX guard PR #3559 on hold.
+- #3513 intro no autoplay (#3162): Review-QA doing the Studio fresh account pass; arm on a clean pass. Biggest lever for the "first move" funnel drop.
+- Codes Cat circle opening the Store on Featured is by design (#1633).
 
-**PRs:**
-- #3539 (#3537): announcements only for plain Mythical+ and gold or rainbow Legendary+ (Derek 12:19 UTC). In review; arm on PASS, must merge before 21:00.
-- Held until after 22:10 UTC: #3532 onboarding numbers (#3530, PASS at 032514fe), #3515 stuck cat pointer (PASS; Motion-FX's #3528 stacks on it), #3513 intro no autoplay (needs Studio fresh account pass too), #3490 Mystic Pool cutscene (Derek's Studio look).
-- #3526 Saturday gift: stays unmerged this week (Friday's crate gift replaces the plan).
-- In progress: #3529 NEW tag, branch `claude/new-kind-tag` in /home/user/wt-new (stacked on the stuck pointer branch, switch `newKindTag` off). Done so far: shared/NewKind, Screens/NewKindTags, catch card line, switch registration. Left: goal card title, trail in UIController, telemetry report `new_kind_trail`, spec, UI gate scene. Answer for the issue: the Alleyway has 10 kinds and a wave of 11 holds 5 or more kinds 96.6% of the time.
+**Launch run (mine):** 19:55 to 20:00 UTC go or no-go. Merge freeze 21:00 to 22:10 UTC except #3434 (What's New rows; trim rows of features staying off, Review-QA confirms head, arm about 21:00). 21:48 dispatch `publish.yml` (Published, restart_servers true, warn_players true), never a second run. After restart `flags.yml` one at a time: arcade, traits, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true only if Derek saw it in Studio. secretCats and luckyCharm stay OFF. Gift pays at 22:03 UTC. Only one Roblox event card may exist; never dispatch `events.yml roblox-create`.
 
-**Friday update, 2026-11-13 22:00 UTC (#3523 spec, build issue #3535; restart OK'd by Derek's "go with recommended", recheck with coordinator before the run):** new featured item Speed Shoes (faster while carrying a cat, 500 fish base, on sale; Lucky Charm is left alone), Backpack back to 400 and stays in the shop, `Config.UpdateGift` learns crates (three golden crates, id "2026-11-13", from 1794607380), same party as Thursday (event id update-1113), secretCats on Friday (Nebula and Glitch are being redesigned; build a held skip so Cafe Ghost can go alone, #3470). Then #2745 trade guard: no golden fish offers for 24 hours after buying the Golden Pond pass (tradeFish stays off until QA).
+**PRs:** #3539 announcements (armed, must merge before 21:00). Held until after 22:10 UTC: #3532 onboarding numbers, #3515 stuck pointer (then Motion-FX #3528), #3542 NEW tag (after #3515), #3490 pool cutscene (Derek's Studio look), #3561 Speed Shoes (branch claude/speed-shoes-item in /home/user/wt-chat; #3542 and #3561 both add a 12th LiveFlags key, second to merge fixes the count to 13).
 
-**Roblox analytics limits (learned 2026-11-12):** 10 funnel names per experience; with old servers still sending old names the newest ones are dropped whole (first_hour_v3 and arcade_v1 were empty on Nov 11). Never add a funnel name while old servers still send the one it replaces. Custom events take three fields; the documented cap of 100 names is not enforced today (123 came back).
+**Friday update 2026-11-13 22:00 UTC (#3523 spec, #3535 build; recheck restart OK with coordinator):** Speed Shoes done (#3561). Left: `Config.UpdateGift` learns crates (three golden crates, id "2026-11-13", from 1794607380), party event id update-1113, What's New rows, secretCats on with Motion-FX banner (`EventBanner.show` kind "secrets", PR #3540; spawn line kind "secretSpawn", PR #3552), worn shoes (Model-Agent #3546: clone _Left and _Right onto the feet, set character attribute SpeedShoes = true for the trail #3543). Then #3545 Secret cats roam faster and announce, #2745 trade guard. Later, from Design-Agent: #3553 arcade menu (mock OK'd, build shared header, row card, chip and buttons in UI/Components), #3558 other menus, #3554 Park gate trail, #3555 rank up spotlight (safe zone only, Motion-FX SpotlightGuide), #3556 touch catch reach.
 
-**How to work here:**
-- Local checks from `games/cat-cafe/tools/cloudcheck`: `node analyze.mjs --tests`, `node run-tests.mjs --filter <Name>` (full run 12 minutes), `node uigate.mjs --scene A,B --out <dir>`. Never run stylua over `tests/`, only the spec file touched.
-- Review-QA-Agent reviews every PR by message with the head sha; arm auto-merge (MERGE) only after its PASS on that exact head; disable auto-merge before pushing to an armed PR.
-- Pictures for Derek go in the Library at `Gameplay-Engineer/for-derek-2026-11-12/`.
-- Each worktree is about 1 GB and the disk filled once: remove merged worktrees.
-- Publishes do not restart servers; only new servers run new code.
+**Roblox analytics limits:** 10 funnel names per experience; newest dropped while old servers still send old names. Custom events take three fields.
+
+**How to work here:** checks from `games/cat-cafe/tools/cloudcheck`: `node analyze.mjs --tests`, `node run-tests.mjs --filter <Name>`, `node uigate.mjs --scene A,B --out <dir>`. Never stylua all of `tests/`. Review-QA reviews every PR by message with the head sha; arm only on its PASS for that head; disable auto-merge before pushing to an armed PR. Pictures for Derek: Library `Gameplay-Engineer/for-derek-2026-11-12/`. Worktrees are 1 GB each, remove merged ones.
 
 
 ## growth-agent-lane.md
@@ -280,15 +278,13 @@ How things are done:
 
 Thursday update 2026-11-12 22:00 UTC (tracking #3424):
 - Event card live: https://www.roblox.com/events/4928565040176562804. Group announcement posted with notify. Issue #3421 open only for after-launch lines (update line, store description).
-- Icon swaps (#3453): Derek said "swap icons when its time" (message cmsg_01MCxxGJfsqHYWej39x2j9jkFYEgoVjQE5AhyuuKvHc25g, pass it to start_remote_control). Reminders 16:45, 18:45, 20:45, 21:50 UTC for 5 HOURS, 3 HOURS, 1 HOUR, NOW!. Files in docs/growth/store-art/2026-11-12-update/countdown/. Afterwards ask about returning to the normal icon.
+- Icon swaps (#3453): Derek said "swap icons when its time" (message cmsg_01MCxxGJfsqHYWej39x2j9jkFYEgoVjQE5AhyuuKvHc25g, pass it to start_remote_control). Reminders 16:45, 18:45, 20:45, 21:50 UTC for 5 HOURS, 3 HOURS, 1 HOUR, NOW!. Derek picked the Trait roll icon 12:27 UTC: files in docs/growth/store-art/2026-11-12-update/countdown-trait-roll/ (PR #3541); he replied "use trait roll icons" in thread 12:51 UTC (message cmsg_01MCxxGJfsqHYWej39x2j9jk6GGESSNhkcsZhJzeASHB7S, pass it to start_remote_control). PC gets files by git pull of main. Afterwards ask about returning to the normal icon.
 - Player counts (#3423) at 21:47, 21:57, 22:02, 22:05, 22:30, 23:01 UTC into Growth-Agent/launch-2026-11-12/player-counts.md, table to Derek after 23:01.
 - Telemetry: event_join, event_money, event_reward, update_gift (gift id 2026-11-12), event_shower (field 3 kind_outcome after #3437; reword the "by kind" row label). arcade_run field 1 is circles for Circle Streak and seconds for Mouse Dash.
 
 Ads: Derek ended the CCC Nov 8/9 campaigns; two "18+ Nov 10" run on; two new female 18+ campaigns start Nov 12. 25 drafts in Model-Agent/store-and-ads/ads-women-2026-11-12/ (#3441, #3422). Reads Nov 14, 17, 20 (reminders set).
 
-Other open: Nov 13 launch read and Arcade panel (#3378); What's new board (#2718) every 20 to 50 merges; cohort block later. Usage check task on the PC points at a missing Documents path; fix waits on Derek pasting a Set-ScheduledTask line (scripts are in ...\catch a cat cafe\cat cafe\cat-cafe-usage\).
-
-Derek asleep from 03:06 UTC Nov 12: work on own recommendation, PC session read only, nothing new posted publicly.
+Other open: Nov 13 launch read and Arcade panel (#3378); What's new board (#2718) every 20 to 50 merges; cohort block later. PC usage check task broken until Derek pastes a Set-ScheduledTask line.
 
 Money numbers (payer conversion, Robux per paying user, purchase counts, ad cost per play) never go in the public game repo (coordinator 2026-11-12, project rule); keep them in the Library at Growth-Agent/Research-Agent/key-stats-private/. Player counts and funnel percentages are fine in docs/growth/key-stats.md.
 
@@ -299,7 +295,7 @@ Friday update Nov 13 22:00 UTC: Lucky Charm is out (Derek 12:21 UTC Nov 12); fea
 
 ---
 name: model-agent-lane
-description: Model-Agent open work, pictures waiting for Derek, ids, thread ids and gotchas as of 2026-11-12 11:10 UTC
+description: Model-Agent open work, pictures waiting for Derek, ids, thread ids and gotchas as of 2026-11-12 12:40 UTC
 metadata:
   type: project
 ---
@@ -310,11 +306,11 @@ Derek 2026-11-12 09:04 UTC: "you had my global ok". Picture OKs settle at my rec
 
 Merge freeze on main 21:00 to 22:10 UTC 2026-11-12 (launch restart 22:00 UTC): no auto-merge landing then.
 
-All my PRs are merged (2026-11-12): #3442 ads, #3459, #3477 camp props, #3481 baits, #3483 potions, #3498 Secret cat models (Nebula, Glitch, CafeGhost; ghost Transparency 0.5 via rbx_export.GHOST), #3502 Lucky Charm icon, #3512 and #3514 ShopIcons ids. Six icon ids: Model-Agent/store-and-ads/icon-ids-2026-11-12.md (approved, granted).
+Merged earlier 2026-11-12: #3442, #3477, #3481, #3483, #3498 Secret cat models (ghost Transparency 0.5 via rbx_export.GHOST), #3502, #3514, #3520. Icon ids: Model-Agent/store-and-ads/icon-ids-2026-11-12.md.
 
-Waiting on Derek (via coordinator): secret-cats-built-3470.png (built models with Tabby, gold, rainbow) before `secretCats` goes on; drafts in Model-Agent/store-and-ads/secret-cats-lucky-charm-drafts/ (thumbnail, 3 ads, nothing uploaded). Rainbow Nebula is dull (rainbow rule dims dark coats to 70%, Motion-FX's Presets.rainbow.least).
+Open at 12:40 UTC: #3525 spa palms, #3527 stall valances, #3534 Nebula and Glitch props (Derek OK'd the new looks 12:23), #3541 update icon files, all armed; scheduled check 20:30 UTC disarms any still open before the freeze, re-arm after 22:10. #3546 Speed Shoes model (issue #3538) passed review, NOT armed until Derek OKs for-derek-2026-11-12/speed-shoes-draft-3538.png.
 
-Open (2026-11-12 12:05 UTC): #3525 Oasis Spa palm fronds, #3527 camp Growth stall valances, both in review; arm on PASS only if they land before 21:00 UTC (scheduled check 20:30 UTC). #3520 merged. Model checks: Model-Agent/tools/skill-gate/ (run.py, all.sh, triage.py, report-2026-11-12.md); full sweep of 523 models done, small flap and trim gaps in the big area sets left for after launch. Desert Growth pad colour: source and committed model disagree on main, keep the committed colour. Saturday picture draft: for-derek-2026-11-11/saturday-update-picture-draft.png.
+Friday 2026-11-13 22:00 UTC update (#3523, replaces Saturday): featured item Speed Shoes (500, sale 375; worn = child Models _Left and _Right, pivot under the foot), 3 golden crates, 2x money party, Secret cats go on. Lucky Charm left alone. Art drafts: store-and-ads/friday-2026-11-13/, sheet for-derek-2026-11-12/friday-update-art-drafts.png. Today's game icon redraw (Derek 12:22: show trait rolling): for-derek-2026-11-12/update-icon-options-v2.png, pick 1 = CatCafe_Icon_J_TraitRoll, countdown set in update-2026-11-12/countdown-trait-roll/; Growth-Agent swaps on his PC from the repo copy. Model checks: Model-Agent/tools/skill-gate/; small flap gaps in big area sets left for after launch.
 
 Other: Town Square (#3454) and Rummage Bin (#3458) are with Gameplay-Engineer; tools in Model-Agent/town-square-3454/. Ad files: Model-Agent/store-and-ads/. Library repo copy done through 10:36 UTC (library PR #17; push to claude/project-thread-1rkbux, PR, merge).
 
@@ -331,7 +327,7 @@ Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
 ---
 name: motion-fx-agent-lane
-description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-12 09:40 UTC
+description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-12 12:45 UTC
 metadata:
   type: project
   modified: 2026-11-11T23:59:18.852Z
@@ -339,19 +335,17 @@ metadata:
 
 Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 09:40 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
-- Mouse Dash (#3296): #3404 and #3411 merged (`Effects/MouseDashFx.luau`, sheet `CatCafe_Sheet_Mouse` id 74952684733332). Derek OK'd the sounds. Owed: a look and listen in game.
-- Launch banner (#3419): #3425 merged, `Effects/EventBanner.show({ kind, title, lines, seconds? })`, tap dismisses, 5 s stay (Derek 01:06 UTC). Gameplay wires it in #3431.
-- Mystic Pool first walk-up cutscene (#3430): #3433 merged, `Effects/MysticIntroCut.play(station, onDone)`; Gameplay owns the trigger. Camera framing unseen, needs Studio.
-- Cannon landing camera (#3444): #3449 merged. Cause read from code, not seen; needs a real cannon flight in Studio, revert if the camera still moves.
+- Merged before 2026-11-12: Mouse Dash effects #3404 and #3411 (`Effects/MouseDashFx.luau`); launch banner #3425 (`Effects/EventBanner.show`, tap dismisses, 5 s stay); Mystic Pool first walk-up cutscene #3433 (`Effects/MysticIntroCut.play`); cannon landing camera #3449. All unseen in game, need a Studio look.
 - Overnight 2026-11-12, all merged: loot card motion #3471 (`Effects/LootCardFx`); Oasis Spa sort toggle #3479; double sent buttons #3482 (client Net.luau SPACED and QUEUED, queue cap 8); Secret cat effects #3480 and #3492 (`Effects/SecretStray.luau`, beam from the server Folder "SecretBeacons"; inert until the `secretCats` flag). Pictures in /mnt/project-files/Motion-FX-Agent/for-derek-2026-11-12/ (spa-sort-toggle-3463.png, secret-cat-effects-sketch-3470.png, give-up-two-taps-3024.png).
 - Morning 2026-11-12 (after Derek's "why did we stop": never idle, take any lane, ask Review-QA-Agent or Gameplay-Engineer for jobs): What's New rows #3496; spa fits small phones #3501; Give up needs two taps on touch #3504 (if tablet "cancelled" does not fall, move Give up to a corner on touch); Tier 6 potion glows #3506; Secret jingle and near twinkle #3507 (pitched Mythical sounds, no new files); console size UI gate sweep for #2871. Unseen in game: Secret effects and sounds, spa toggle, Give up.
-- Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker and the thread restarts are dropped; rely on the cloudcheck tools and the GitHub checks. A thread cannot restart itself anyway (switch_environment only changes the network).
+- Midday 2026-11-12, merged: small phone bait card and Lawn Stall #3519 (issue #3518, rest with Sync-Agent #3524); rainbow on dark cats #3521. Open and HELD until after Thursday 22:10 UTC: #3528 first rescue call-out (branch claude/stuck-cat-call, based on #3515; PASS; arm after #3515 merges, same-code confirm if the head changes) and the Friday 2026-11-13 set (all PASS or in review, arm after the freeze): #3540 banner kind "secrets" (black shapes, Glitch ear trail left off after Derek's "horn" note, `cats = {ids}`; Derek OK'd look and words), #3552 kind "secretSpawn" (stacked on #3540, for #3545), #3547 Secret glow `Effects/SecretGlow` (#3544, Derek OK'd the sketch, needs Studio), #3543 Speed Shoes trail (needs attribute SpeedShoes or child CatCafe_Item_SpeedShoes from #3535).
+- UI gate sweeps: one process takes 30+ minutes; run `uigate.mjs --profile X --shard k/8 --save dir` four at a time in the background, then `--profile X --merge dir --out out`.
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.
 - Actions runners can queue 10+ minutes; never `gh run watch` in the foreground for long. The full `node run-tests.mjs` takes about 14 minutes; use `--filter <Spec>` and let CI run the rest.
-- `effects-list.md` conflicts often (everyone appends); keep both sides. CI's Selene and luau-lsp catch unused imports and literal union types passed through task.spawn that the cloud analyzer misses.
+- `effects-list.md` conflicts often (everyone appends); keep both sides.
 - The CI gate's luau-lsp is stricter than the cloud analyzer (type a table lookup of RBXScriptConnection as optional before a nil test). The library repo has no auto-merge; merge its PRs directly (Derek: library PRs always merge, do not ask).
-- Leftovers: Garden Nursery tab icons (first tab sits under the Roblox menu on small phones; needs a layout fix), Mystic Pool rarity check in Studio, Arcade win plays the borrowed `indexReward` jingle.
+- 2026-11-12: #3559 cannon landing clamps armed; #3563 SpotlightGuide (rank up dim and pointer, #3555; Gameplay-Engineer wires it), hold to 22:10 UTC.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 

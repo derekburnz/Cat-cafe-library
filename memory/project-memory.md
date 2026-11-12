@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 00:52 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 01:15 UTC.
 
 ## MEMORY.md
 
@@ -23,8 +23,10 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 00:52
 - Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker is dropped: no thread restarts, no replacement threads, no check.sh run needed. Threads rely on the GitHub checks. Do not raise it again unless he does.
 - Derek 2026-11-12 00:50 UTC, UPDATE LAUNCH: release "tomorrow at 5 pm" = Thursday 2026-11-12 5:00 PM Toronto (22:00 UTC). Contents: cat traits wizard, pool station, Mouse Dash and any other big change he is missing. Wanted: tracking issues; a drafted picture and description; a scheduled Roblox event that shows the hourglass countdown on the tile ("5h", "1h", "Now"); a group announcement with the same picture and text; at the push, restart servers (his go-ahead for that one restart), then a 1 hour event with our boosts, a global 2x money booster for the hour, and 100 gold fish to everyone 3 minutes after the restart with an announcement banner. Also draft new thumbnails and game images to add to the page list, and draft new ads left with Growth-Agent as an issue. Lanes: Gameplay-Engineer leads and holds the tracking issue; Design-Agent spec; Model-Agent pictures; Growth-Agent description, event and announcement setup, ads issue; Motion-FX-Agent banner; Review-QA-Agent launch checks. Derek sees the picture and text in the project chat before anything is scheduled or posted.
 - Derek 2026-11-12 00:51 UTC: "ok to 1,2,3,4" = rare decor (#2734) ok, phone thumbnails (#2917) ok to upload, clip fixes (#3349) ok, money bag (#3381) ok at current size. Routed to Model-Agent. Still open with him: Studio test for money bags ("test" or "skip", answer goes to Review-QA-Agent).
+- UPDATE LAUNCH state (2026-11-12): tracking issue #3424 (Gameplay-Engineer); #3416 picture, #3417 thumbnails, #3418 ad drafts, #3419 banner, #3420 spec, #3421 event text and scheduling, #3422 new ads, #3423 measure launch hour, #3430 Mystic Pool first visit cutscene (Derek asked for it; PR #3433, after launch). Derek OK'd: event picture (Model-Agent/for-derek-2026-11-11/update-event-picture-3416.png), event text (Growth-Agent/launch-2026-11-12/event-text.md), banner ("click to dismiss or after 3-5 seconds"), thumbnails and ads (Model-Agent/store-and-ads/update-2026-11-12/out/). Derek also asked: record the player count a couple of minutes before the restart (Growth-Agent, readings 21:47 to 23:01 UTC, table to him after 6 PM Toronto), and make sure publishes are not force restarting servers (they are not: restart is hand-started only; auto restart needs a save version change plus repo variable AUTO_RESTART 'true', which no thread can read). Launch restart: workflow started 21:50 UTC gives a 10 minute warning, restart at 22:00 UTC. Features not through review by 20:00 UTC stay off.
+- Needs Derek's hands (no thread has Chrome tools; Roblox refuses thumbnail adds from our key): add thumbnails in Creator Hub (phone set 2 to 5 now from Growth-Agent/Research-Agent/thumbnails/2026-11-10-phone-set/upload/, Cat Traits and Mouse Dash at launch; he said "you can add the thumbnails" but we cannot); post the group announcement after the event is scheduled. Derek adds the 3 new ads to all campaigns himself ("ads I will add to all campaigns now and see how they do"). The Roblox event card is created with the owner key by Gameplay-Engineer; Growth-Agent checks it and sends link and screenshot; coordinator posts proof to Derek.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
-- [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open PRs, asset ids, upload OK and next work as of 2026-11-11
+- [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open work, asset ids, upload OK and next work as of 2026-11-11
 
 ## cat-cafe-current-state.md
 
@@ -111,20 +113,22 @@ name: design-agent-lane
 description: Design-Agent thread's open work, thread ids and Mouse Dash swap state as of 2026-11-12 00:05 UTC
 metadata:
   type: project
-  modified: 2026-11-12T00:29:05.796Z
+  modified: 2026-11-12T01:07:37.677Z
 ---
 
 Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej39x2j9jk): Design-Agent ...PLZP7qMpebFMmjtM1UJtJw, Gameplay-Engineer ...RceKfPpTMbdcBeJfbWjUPf, Review-QA-Agent ...5SFFx6iyzrxqoPEvMMm1p5, setup thread ...Ecp1oR3DmQDkuH7RPeBGow. Branch for this thread is claude/project-thread-gmf5up; restart it from origin/main after each merged PR.
 
 How a spec PR goes: push, open PR, assign derekburnz, subscribe to PR events, ask Review-QA-Agent, arm auto-merge (MERGE) after its pass. Asking derekburnz for a review fails (he is the PR author), skip it. Every ask for Derek's OK needs a picture in /mnt/project-files/Design-Agent/for-derek-<date>/ with the path given to the coordinator.
 
-OPEN NOW (2026-11-12 00:52 UTC): PR #3415 (one line, mouse-dash.md section 5 HUD strip as built in #3405), head 976fd3a73, passed review and armed 00:49 UTC; merges itself after CI. #3406 (swap spec) merged 00:32 UTC.
+OPEN NOW (2026-11-12 01:05 UTC): PR #3427 (launch spec, Closes #3420), head 1766e47a1, passed review and armed 01:03 UTC; merges itself after CI. #3415 merged.
+
+LAUNCH (Derek 2026-11-12 00:50 UTC): update releases Thu 2026-11-12 22:00 UTC (5 PM Toronto) with one restart, a 1 hour party and 100 golden fish at 22:03. Spec is issue #3420, file docs/design/cat-cafe/update-launch-2026-11-12.md (copy /mnt/project-files/Design-Agent/notes/update-launch-2026-11-12-3420.md). Party = Cafe Event record update-1112 (money 2, luck 0.5, three days, 4 showers, big false); gift = Config.UpdateGift id 2026-11-12 from 1794520980. Sent to Gameplay-Engineer (leads), Motion-FX-Agent (banner #3419) and the coordinator. Build tracking issue is #3424. Derek 01:06 UTC also asked for a quick first-visit cutscene at the Mystic Pool: issue #3430 holds the spec (once per account, 6 to 8 s, skippable, seen mark in tipsSeen, no restart), sent to Motion-FX-Agent and Gameplay-Engineer, not a launch blocker.
 
 NO RESTART: Derek 2026-11-12 00:44 UTC "leave it out" dropped the local code checker plan, so no thread restart and no check.sh run; rely on the GitHub checks.
 
 Mouse Dash (#3296), spec docs/design/cat-cafe/mouse-dash.md (copy /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md): nine holes, 3 hearts, golden mouse +3, napping kitten, 100 wins. Own store CatCafe_MouseDash, milestones and Arcade Legend shared through the existing CatCafe_Arcade save, no profile version step, no restart. Derek 23:55 UTC 2026-11-11: swap it in for Circle Streak outright and vault Circle Streak, rewards and leaderboard must keep working. Plan in section 8: one step, flag `mouseDash` on and new flag `circleStreak` off (LiveFlags are boolean only), Circle Streak kept but out of play, its board frozen as a Hall of Fame page. Derek's art rules (section 5): backdrop shapes at least half a hole's width from any hole, everything centred. Build is #3401 (Gameplay-Engineer), art #3400 (Model-Agent, Derek OK'd v2 for upload). To do later: record as-built readings in 4a, tune speed (section 6) if numbers drop after the swap.
 
-Done and merged 2026-11-11: #3363 rich money bags spec (#3360; bag 180 s from drop, no dusk clamp, up to 3 per plot, owner only, missed bag pays nothing; build is #3382 with Tier 5 cost 370M to 390M to hold the 2 h Pace floor, rule: raise cost, never cut the reward). #3391 Circle Streak spec as built. #3398 Mystic Pool approved look (built purple pool model). #3402 Mouse Dash v2 spec. #3336 rank chat titles.
+Done and merged 2026-11-11: #3363 rich money bags spec (build #3382, Tier 5 cost 390M), #3391, #3398 Mystic Pool look, #3402 and #3406 Mouse Dash specs, #3336.
 
 Facts worth keeping: the Mystic Pool needs NO restart (trait save is version 48, live since 2026-11-11 19:13 UTC); only the `traits` LiveFlag gates it. Arcade save is its own DataStore.
 
@@ -186,6 +190,10 @@ Cohort analysis (Creator Hub: New user retention, New user funnel) is a later ad
 
 Update 2026-11-12 00:45 UTC: full current state (open work, queue, decisions, numbers, tool notes) is now the "Current state" section at the top of Growth Agent.md, pushed to the library repo (PR #14 merged). Open: game PR #3414 (analytics.sh benchmark items table) waiting on Review-QA-Agent. Reminders exist for the Nov 12 10:50 UTC daily read and the Nov 14 and Nov 17 ad reads; a restarted session must create them again. Female-only campaign answer to Derek: not worth it yet, re-read when Nov 10 day 1 by gender fills. Audience averages in the analytics report are unweighted; read per-day rows before quoting a split.
 
+Update 2026-11-12 01:10 UTC, Thursday update (release 2026-11-12 22:00 UTC, 5 PM Toronto; Gameplay-Engineer leads): Growth-Agent issues #3421 (event card text, group announcement, scheduling), #3422 (new ads to try; Model-Agent drafts art), #3423 (measure the launch hour). Draft text: Growth-Agent/launch-2026-11-12/event-text.md. Card is made with events.yml roblox-create (owner key, Gameplay-Engineer dispatches) after Derek OKs picture and text; the group announcement has no workflow and needs Derek or Claude in Chrome. Local branch launch-rows (commit eda5ca41, not pushed) adds event_join, event_money, event_reward rows to analytics.sh; cherry-pick onto the designated branch after PR #3414 merges. Derek OK'd the #2917 phone thumbnails for upload (00:51 UTC); asked Gameplay-Engineer to run store-media.
+
+Update 01:20 UTC Nov 12: Derek wants the player count a couple of minutes before the 22:00 UTC restart. Six one-shot reminders are set for Nov 12 (21:47, 21:57, 22:02, 22:05, 22:30, 23:01 UTC); readings go in Growth-Agent/launch-2026-11-12/player-counts.md and get reported after 23:01. Event is update-1112 Update Party (spec #3420, tracking #3424), gift launch_gift at 22:03.
+
 
 ## model-agent-lane.md
 
@@ -205,7 +213,9 @@ Merged 2026-11-12 00:14 UTC: #3400 Mouse Dash art (#3296): 16 CatCafe_Icon_Arcad
 
 Derek's decisions: Mystic Pool keeps the built look (purple pool, moon arch, cream stones), 23:29 UTC. Anything he must OK needs a picture in project chat (22:07 UTC): pictures live in /mnt/project-files/Model-Agent/for-derek-2026-11-11/ (rare-decor-2734, thumbnails-2917-contact-sheet, clip-fixes-3349, money-bag-3381, mystic-pool-model-3314, mouse-dash-art-3296-v2). Show models with a cat for scale.
 
-Still waiting on Derek's look: #2734 rare decor, #2917 thumbnails (upload folder holds only file 1 of 5, Growth-Agent to fill), #3349 clip fixes, money bag size (2.4 studs, taller than a sitting cat).
+Derek 00:51 UTC: ok to rare decor (#2734 closed), thumbnails #2917 (upload passed to Growth-Agent and Gameplay), clip fixes (#3349 closed), money bag size.
+
+Thursday update 2026-11-12 22:00 UTC (tracking #3424, Gameplay-Engineer leads). Mine: #3416 event picture (Derek 'ok picture' 01:05 UTC; PR #3429 docs/growth/store-art/2026-11-12-update/CatCafe_Event_Update_MysticPool.png, needs review then auto-merge; Gameplay uploads), #3417 two thumbnails (Thumb_6_CatTraits, Thumb_7_MouseDash) and #3418 three ads (Ad_08..10) wait on Derek's look, sent 01:15 UTC. Files, scripts, fonts and README: /mnt/project-files/Model-Agent/store-and-ads/update-2026-11-12/ (not yet in the library repo).
 
 Other: Met the Owner badge icon is on branch claude/met-owner-badge-icon (no PR, Gameplay-Engineer uses it). Minor audit leftovers not worth a PR: Woods cannon step under a palisade post, Alley crate stack 0.45 into a Warehouse step (Layout, Gameplay's).
 
@@ -228,9 +238,10 @@ metadata:
 
 Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 00:30 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
-- Merged on 2026-11-11: #3364 station ring icons, #3370 station reveal fanfare (119242621398873), #3380 AssetCheck tool, #3392 Mystic Pool sounds (sheet 86210298933711), #3387 money bag effect, #3395 AssetCheck ids input, #3397 shared `Shared/StationIcons.luau` (station icon ids in one table).
 - Arcade background tile: rbxassetid://103715872453589 (transparent, 512 px seamless). Id 113459447086139 is an unused opaque version.
 - Mouse Dash (#3296, Derek 2026-11-11 23:30 UTC: build it, good enough to replace the current arcade game). Spec v2: /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md (section 5b is this lane's). #3404 merged: `Effects/MouseDashFx.luau`, `Presets.mouseDash`, Audio handlers for MouseDash* moments, sheet `CatCafe_Sheet_Mouse` id 74952684733332 (123049114889142 is an unused first upload). Derek heard the sounds 00:06 UTC: "sounds, sound fine". #3411 merged (tuning against the window: no doubled words, heart pad pulse, fanfare on a closed run with a new best). Gameplay's window is #3405 and #3412. Still owed: a look and listen in game once the mouseDash switch is on.
+- Launch banner (#3419, for the Thursday 2026-11-12 22:00 UTC launch, tracking #3424, spec #3420 section 5): PR #3425 `Effects/EventBanner.luau`, `EventBanner.show({ kind = "party" | "giftSoon" | "gift", title, lines, seconds? })`, sounds are existing cues through `EventBanner.onShown` (no uploads). Gameplay-Engineer wires it (event start in UI/init.luau, remote UpdateGiftNotice). Picture for Derek: /mnt/project-files/Motion-FX-Agent/VFX-Agent/launch-banner-3419/launch-banner-mock.png Derek 01:06 UTC: "the banners look good ok make it click to dismiss or after 3-5 seconds" (done: tap dismisses, 5 s stay). Gameplay wires it in #3431.
+- Mystic Pool first walk-up cutscene (#3430, not a launch blocker): PR #3433 `Effects/MysticIntroCut.play(station, onDone)`, stacked on #3425; Gameplay-Engineer owns the trigger, seen mark and menu. Camera framing unseen, needs a Studio look.
 - Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker and the thread restarts are dropped; rely on the cloudcheck tools and the GitHub checks. A thread cannot restart itself anyway (switch_environment only changes the network).
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.
@@ -250,7 +261,7 @@ name: review-qa-agent-notes
 description: Review-QA-Agent working notes (verdict flow, what the thread cannot do, test tooling, where the full state lives), as of 2026-11-12 00:35 UTC
 metadata:
   type: project
-  modified: 2026-11-12T00:48:17.319Z
+  modified: 2026-11-12T00:57:02.273Z
 ---
 
 Full current state (passed PRs with heads, Mouse Dash open items, CI failure study) is in the library role file `library/Review-QA-Agent/Review QA Agent.md`, section "Current state, 2026-11-12 00:30 UTC" (library PR #13, merged to main 2026-11-12 00:31 UTC).
@@ -261,6 +272,7 @@ Full current state (passed PRs with heads, Mouse Dash open items, CI failure stu
 - Review routine additions: run `node uigate.mjs --scene <Name>` for every UI file a PR touches, with main merged in. Count Telemetry.custom fields: only three are sent (FIELD_KEYS), a fourth is dropped silently (#3413 and mouse_dash_run from #3403 had four).
 - cloudcheck: full `run-tests.mjs` takes about 15 minutes and 2 GB; never more than one at a time. Use `--filter <Spec>`. One `npm ci` in the main clone, symlink `node_modules` into each worktree. `get_job_logs` with `failed_only` and small `tail_lines` reads CI failures.
 - Open at 00:35 UTC: #3413 (Mouse Dash telemetry) is CHANGES NEEDED, waiting on a new head from Gameplay-Engineer. Mouse Dash (#3296) still owes step 4b, AssetCheck for images 106053188764774 and 116753136904678, and a Studio run before `mouseDash` goes on and `circleStreak` goes off.
+- Launch: update goes live Thursday 2026-11-12 22:00 UTC (5 PM Toronto) with one restart at the push, a 1 hour boost event, global 2x money and a 100 golden fish gift at +3 minutes (Derek, 00:50 UTC). Tracking issue #3424. Pre-push checklist: `/mnt/project-files/Review-QA-Agent/launch-checks-2026-11-12.md`. Launch PRs go first in the review queue.
 
 **Why:** a fresh thread would otherwise retry arming, parallel test runs and tool installs.
 **How to apply:** read with [[cat-cafe-current-state]] and the role file.

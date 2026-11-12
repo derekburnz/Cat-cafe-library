@@ -26,6 +26,10 @@ for part in SPEC.split(";"):
     got = rbx_preview.build(os.path.join(RBX, name + ".model.json"), name + str(len(objs)))
     M = (Matrix.Translation(Vector(v[0:3])) @ Matrix.Rotation(math.radians(v[3]), 4, "Z")
          @ Matrix.Rotation(math.radians(v[5]), 4, "X") @ Matrix.Rotation(math.radians(v[6]), 4, "Y") @ Matrix.Scale(v[4], 4))
+    import json as _j
+    _p = []; rbx_preview._walk(_j.load(open(os.path.join(RBX, name + ".model.json"))), _p)
+    for ob, pp in zip(got, _p):
+        ob["pname"] = pp[0] or ""
     for ob in got:
         ob.matrix_world = M @ ob.matrix_world
     objs += got
@@ -74,6 +78,31 @@ if os.environ.get("CUT_RAINBOW"):                    # the rainbow coat's six ba
         r, g, b = colorsys.hsv_to_rgb((0.0, 0.08, 0.15, 0.36, 0.58, 0.78)[band], 0.62, 1.0)
         m = ob.data.materials[0].copy(); ob.data.materials[0] = m
         m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (r ** 2.2, g ** 2.2, b ** 2.2, 1)
+if os.environ.get("CUT_RAINBOW2"):                   # the game's own rule (Effects/Rainbow.luau bind + Logic.rainbow*), still bands at t = 0
+    import re
+    HUES = [(255, 72, 88), (255, 150, 48), (255, 222, 60), (84, 214, 112), (72, 182, 255), (168, 108, 255)]
+    PIECES = ("Body", "Head", "EarL", "EarR", "Tail", "LegF1", "LegF2", "LegB1", "LegB2")
+    by = {}
+    for ob in objs:
+        t = ob.get("pname", "").rsplit("_", 1)[-1]
+        if t in PIECES:
+            by.setdefault(t, []).append(ob)
+    print("PIECES", {k: len(v) for k, v in by.items()})
+    coats = []
+    lum = lambda ob: (lambda c: 0.299 * c[0] ** (1 / 2.2) + 0.587 * c[1] ** (1 / 2.2) + 0.114 * c[2] ** (1 / 2.2))(ob.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value)
+    for t, lst in by.items():
+        big = max(max(o.dimensions) for o in lst)
+        coats += [o for o in lst if not max(o.dimensions) < big * 0.2]
+    cy = lambda ob: sum(((ob.matrix_world @ Vector(c)).y for c in ob.bound_box)) / 8
+    f, b = min(cy(o) for o in coats), max(cy(o) for o in coats)
+    lightest = max(lum(o) for o in coats)
+    for ob in coats:
+        u = ((cy(ob) - f) / (b - f)) % 1 * 6
+        i = int(u); a, c2 = HUES[i % 6], HUES[(i + 1) % 6]
+        sh = 0.7 + 0.3 * min(1, lum(ob) / lightest)
+        col = [((a[k] + (c2[k] - a[k]) * (u - i)) / 255 * sh) ** 2.2 for k in range(3)]
+        m = ob.data.materials[0].copy(); ob.data.materials[0] = m
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*col, 1)
 lo = Vector((1e9, 1e9, 1e9)); hi = -lo
 for ob in objs:
     if ob.hide_render:

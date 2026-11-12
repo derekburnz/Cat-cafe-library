@@ -29,3 +29,10 @@ EV_LOOK=1.6,0.5,3.9 EV_SHIFT=0.0 EV_CATK=2.0 EV_CATYAW=-14`.
 an UPDATE! tag); each 512 px with a `_1024` copy. Sheet with the current icon beside them:
 `../../for-derek-2026-11-11/update-icon-options-3424.png`. Made by `compose_icon.py`; A's raw is `render.py i_sage.png 1080 64`
 with `EV_SQUARE=1 EV_CAM=2.0,-3.6,3.7 EV_LOOK=3.25,2.9,3.2 EV_SHIFT=0 EV_CATX=-30 EV_KEY=1300 EV_SUN=2.4`. Waiting on Derek's pick.
+
+## Icon redraw (Derek 2026-11-12 12:22 UTC: the icon "doesn't show much right now about the trait rolling")
+`out/CatCafe_Icon_J_TraitRoll.png` (1, recommended: a Mythical cat popping out of the pool under the five colour steps
+with a Mythic trait card), `CatCafe_Icon_K_RollATrait.png` (2, with Sage Sorrel), `CatCafe_Icon_L_TraitCards.png` (3,
+three trait cards); each 512 px with a `_1024` copy. Countdown versions of J in `countdown-trait-roll/`. Sheet:
+`../../for-derek-2026-11-12/update-icon-options-v2.png`. Made by `src-icon2/icon2.py` (needs the ad kit, `ads.py`).
+Nothing is uploaded without Derek's pick.

@@ -18,12 +18,18 @@ def night(centre):
     return img
 
 
+def trio(img, base, hs):
+    """The three Secret cats as dark shapes with a starlight rim and a question mark each (Derek 2026-11-12:
+    never the real looks in ads)."""
+    for (n, x, f), h in zip((("sec_Glitch", 400, False), ("sec_CafeGhost", 1530, True), ("sec_Nebula", 960, False)), hs):
+        hero(img, sil(cut(n, h, flip=f)), x, base, rim=12, rim_rgb=(226, 214, 255), glow=(226, 214, 255))
+        words(img, "?", int(h * 0.5), x, base - int(h * 0.42), STAR, 0)
+
+
 def thumb():
     img = night((0.5, 0.62))
     ground(img, 960, 1030, 1050, 130, (58, 40, 120))
-    hero(img, cut("sec_Glitch", 600), 400, 1030, rim=12, glow=(226, 214, 255))
-    hero(img, cut("sec_CafeGhost", 660, flip=True), 1530, 1030, rim=12, glow=(226, 214, 255))
-    hero(img, cut("sec_Nebula", 700), 960, 1050, rim=14, glow=(226, 214, 255))
+    trio(img, 1040, (600, 660, 700))
     words(img, "SECRET CATS!", 230, 960, 170, GOLD, 0)
     sparkles(img, [(170, 330, 60, WHT), (1750, 340, 66, YEL), (680, 420, 44, YEL), (1260, 430, 44, WHT)])
     logo(img, 1680, 1030, 44)
@@ -46,8 +52,7 @@ def mystery():
 def three():
     img = night((0.5, 0.7))
     ground(img, 960, 1030, 1050, 130, (58, 40, 120))
-    for n, x, h, f in (("sec_Glitch", 380, 560, False), ("sec_Nebula", 960, 620, False), ("sec_CafeGhost", 1540, 620, True)):
-        hero(img, cut(n, h, flip=f), x, 1040, rim=12, glow=(226, 214, 255))
+    trio(img, 1040, (560, 620, 620))
     words(img, "CAN YOU FIND", 170, 960, 130, WHITE, 0)
     words(img, "A SECRET CAT?", 200, 960, 320, GOLD, 0)
     logo(img, 1680, 60, 44)
@@ -65,5 +70,6 @@ def charm():
     save(img, "Ad_Draft_L1_LuckyCharm")
 
 
-for f in (thumb, mystery, three, charm):
-    f()
+if __name__ == "__main__":
+    for f in (thumb, mystery, three, charm):
+        f()

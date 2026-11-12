@@ -13,6 +13,7 @@ Setup line, paste once:
 3. Arcade: the cabinet is there and opens Mouse Dash, not Circle Streak. Play one run. The score, the daily prize row and the leaderboard all update.
 4. Mystic Pool: walk to the pool station, open it, roll a trait on a cat. The golden fish price is taken once and the cat shows the trait.
 5. Money bag: paste `game.ServerStorage.CatCafeDebug:Invoke("richTip", nil, 60)`. A rich customer comes and leaves a bag, picking it up pays once.
+5b. Rare Cats chat tab (added 12:45 UTC, you turned it on for launch; needs main with #3539): paste `game.ServerStorage.CatCafeDebug:Invoke("flag","rareCatsTab",true)`, wait 5 seconds, open the chat. There are two tabs, General and Rare Cats. Then paste `game.ServerStorage.CatCafeDebug:Invoke("spawnStray", "nebula", "park")` and catch it: the line shows in both tabs. Typing in Rare Cats sends nothing. This tab has never been seen in Studio, so it is the one new launch item that needs your eyes.
 
 ## Built overnight (nice to see, not launch blockers)
 
@@ -21,7 +22,7 @@ Setup line, paste once:
 8. Oasis Spa (Desert camp): the cat list has a Sort toggle, Rarity first by default, Level on a tap.
 9. Tackle shield: a new player's shield reads 15 minutes.
 10. Day Cart top shelf: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","cartTier6",true)`. At Tier 6 the cart shows Honey Cream, Comet Treat, Big Lucky, Big Gold Rush and Mega Money in the billions. Below Tier 6 they do not show.
-11. Secret cats: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","secretCats",true)`. Nothing to see until one spawns (1 in 100 of a Mythical), so this one is only a check that nothing breaks. Looks are in Model-Agent/for-derek-2026-11-11/secret-cats-draft-3470.png.
+11. Secret cats: paste `game.ServerStorage.CatCafeDebug:Invoke("flag","secretCats",true)`. Nothing to see until one spawns (1 in 100 of a Mythical), so this one is only a check that nothing breaks. Looks are in Model-Agent/for-derek-2026-11-11/secret-cats-draft-3470.png. Nebula and Glitch are being redone (your note of 12:14 UTC), so judge only that nothing breaks; the switch stays off live.
 
 ## Helper lines for steps 6 to 11
 

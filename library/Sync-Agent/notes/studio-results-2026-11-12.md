@@ -10,7 +10,7 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 | 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Pass | about 14:05 | Free rolls pass, a paid roll takes 10 golden fish once, the trait shows, a pending choice comes back. The "Unlocked!" card over the pool window is fixed by #3592 (retested). Earlier finding: the pool circle and the Picnic Basket share a spot. |
 | 5 | Money bag from a rich customer pays once | Pass | about 13:33 | Main 7bb09582. Pays once, repeat claims refused. |
 | 5b | Rare Cats chat tab (needs main with #3539) | Pass on behaviour | about 13:25 | Main 5fcddf7c. Channel tabs on, Rare Cats channel joined, a Nebula catch posts the line in Rare Cats and General, typing in Rare Cats is refused. No picture of the tabs possible. |
-| 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Part: pass so far | about 14:25 | Main d9173fa8. Place, marker and 5 hit bar pass. Win card not tested (the bar cannot be timed by tool). |
+| 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Fail on the win card | about 14:25, win card about 15:50 | Place, marker and 5 hit bar pass (main d9173fa8). Win card fails: the "You found:" card is covered by the Safe timer and the TACKLE bar. This is live today, with Gameplay-Engineer. |
 | 7 | Camp stations: nothing inside a station circle | Fail | about 14:25 | Six Index Board circles have props inside, Park worst. Sent to Model-Agent. Retest about 15:10 on main 3ddde3fa: the Park west bench is out of the circle (#3600); the camp basket is still inside, planned for after launch. |
 | 8 | Oasis Spa Sort toggle | Pass | about 14:25 | |
 | 9 | Tackle shield reads 15 minutes | Pass | about 14:25 | |
@@ -42,3 +42,5 @@ Update 13:35 UTC: steps 1 to 5b all have a result, no red errors. Open from this
 Update 14:10 UTC: all launch steps 1 to 5 and 5b pass in Studio. Tutorial fixes retested and passing: #3557, #3571, #3581, #3583, #3589, #3590. Not checkable in Studio: the arcade leaderboard (live game only). Steps 6 to 11 are not run yet.
 
 Update 14:28 UTC (main d9173fa8): steps 8, 9 and 10 pass, step 6 passes except the win card, step 7 fails at six Index Board circles (with Model-Agent). Step 11 is not run. AFK cafe bonus (#3587) works; its welcome back toast bug is fixed in #3599, retest pending.
+
+Update 15:55 UTC: Rummage Bin roll and board with the binRoll switch on (PR #3626 build): board, floor ring, three fixed prizes, kept prize after a miss, skip, walk away and refill timer pass. Roll ticking not yet seen (needs the effects build). Rejoin keeping the prize cannot be tested without data stores.

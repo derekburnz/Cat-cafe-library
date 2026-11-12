@@ -1,0 +1,30 @@
+  ring arcade    centre ( -35.2,  17.6) r 8.0 front 1.8
+  ring spin      centre ( -21.2,  44.1) r 8.0 front 3.0
+  ring fish      centre (  37.9,  43.8) r 8.0 front 2.8
+  ring daycart   centre (  20.1,  47.0) r 8.0 front 1.8
+  ring codes     centre ( -35.6, -17.8) r 8.0 front 1.4
+  ring mystery   centre ( -37.6, -44.2) r 8.0 front 3.5
+  ring night     centre (  35.1, -17.5) r 8.0 front 2.0
+  ring feedback  centre (  23.4, -45.2) r 8.0 front 1.9
+ring Arcade                    3.6 cross lane;   9.6 Bellhop Cat;  14.0 Spin Wheel ring
+ring Spin Wheel                5.2 street lane;  13.9 Rally board;  14.0 Arcade ring
+ring Golden Fish Market        2.1 Day Cart shop ring;   6.4 Day Cart shop;  11.2 Bench
+ring Day Cart shop             2.1 Golden Fish Market ring;   4.1 street lane;  13.4 Golden Fish Market
+ring Codes Cat                 3.8 cross lane;   9.5 Bellhop Cat;  10.5 Mystery Market ring
+ring Mystery Market            7.4 Lucky cat sign;  10.5 Codes Cat ring;  11.6 Bench
+ring Night Market cart         3.5 cross lane;   7.3 Leaderboards;  14.0 Feedback stand ring
+ring Feedback stand            7.4 street lane;  14.0 Night Market cart ring;  14.7 Thank You board
+Lucky cat sign                10.3 street lane;  10.5 SignArch;  11.3 Lamp
+Spin Wheel                     7.1 Rally board;   9.5 SignArch;   9.6 Lamp
+Golden Fish Market             8.9 Lamp;   9.5 Bench;  10.1 Bench
+Mystery Market                 9.0 Bench;   9.1 Lamp;  11.3 Lamp
+Codes Cat                     12.8 cross lane;  13.2 Lamp;  15.7 Lamp
+Bellhop Cat                   -1.0 cross lane;   8.6 Lamp;   8.6 Lamp
+Leaderboards                  -1.0 cross lane;   7.4 Lamp;   7.4 Lamp
+Day Cart shop                  9.2 SignArch;   9.5 Lamp;  11.3 street lane
+Thank You board                7.4 Bench;   7.9 Lamp;   8.1 Lamp
+Feedback stand                11.7 Thank You board;  11.9 Lamp;  13.4 SignArch
+Arcade                        13.5 cross lane;  14.0 Lamp;  16.6 Bellhop Cat
+Rally board                    7.1 Spin Wheel;   9.8 Lamp;  10.7 Bench
+Night Market cart              7.9 Leaderboards;  12.0 cross lane;  13.7 Lamp
+Counter({'Plots': 60, 'CatCafe_Square_Lamp': 24, 'CatCafe_Square_Bench': 12, 'CatCafe_Square_SignArch': 4, 'CatCafe_Town_Backdrop': 2, 'TownCannon': 1})

@@ -1,0 +1,210 @@
+{
+ "arcade": {
+  "label": "Arcade",
+  "folder": "ArcadeCabinet",
+  "frm": [
+   -43,
+   18,
+   -67.28558764683277
+  ],
+  "to": [
+   -44,
+   22,
+   -63.43494882292201
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "spin": {
+  "label": "Spin Wheel",
+  "folder": "SpinWheel",
+  "frm": [
+   -35,
+   35,
+   -45.0
+  ],
+  "to": [
+   -26,
+   54,
+   -25.709953780811265
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "rally": {
+  "label": "Rally board",
+  "folder": "+CatCafe_Square_RallyBoard",
+  "frm": [
+   -26,
+   54,
+   -20.92
+  ],
+  "to": [
+   -44,
+   53,
+   -39.699073483474315
+  ],
+  "ring": false,
+  "moved": true
+ },
+ "fish": {
+  "label": "Golden Fish Market",
+  "folder": "FishMarket",
+  "frm": [
+   42,
+   44.5,
+   43.344513460880705
+  ],
+  "to": [
+   45,
+   52,
+   40.87240829748828
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "daycart": {
+  "label": "Day Cart shop",
+  "folder": "CornerShop",
+  "frm": [
+   -21,
+   -56,
+   -159.44395478041653
+  ],
+  "to": [
+   24,
+   56,
+   23.19859051364819
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "codes": {
+  "label": "Codes Cat",
+  "folder": "CodesCat",
+  "frm": [
+   -45,
+   -25.5,
+   -119.5387822595581
+  ],
+  "to": [
+   -44,
+   -22,
+   -116.56505117707799
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "mystery": {
+  "label": "Mystery Market",
+  "folder": "MysteryMarket",
+  "frm": [
+   -45,
+   -49.6,
+   -137.78385996964485
+  ],
+  "to": [
+   -45,
+   -53,
+   -139.666858371439
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "pity": {
+  "label": "Lucky cat sign",
+  "folder": "TownSquare.CatCafe_Square_PitySign",
+  "frm": [
+   19,
+   -53.5,
+   154.31
+  ],
+  "to": [
+   -22,
+   -56,
+   -152.35402463626133
+  ],
+  "ring": false,
+  "moved": true
+ },
+ "night": {
+  "label": "Night Market cart",
+  "folder": "+CatCafe_Street_DealerCart",
+  "frm": [
+   33,
+   -31,
+   133.21008939175394
+  ],
+  "to": [
+   44,
+   -22,
+   116.56505117707799
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "feedback": {
+  "label": "Feedback stand",
+  "folder": "FeedbackStand",
+  "frm": [
+   50,
+   -25,
+   116.56505117707799
+  ],
+  "to": [
+   28,
+   -54,
+   152.5924245621816
+  ],
+  "ring": true,
+  "moved": true
+ },
+ "thanks": {
+  "label": "Thank You board",
+  "folder": "ThanksBoard",
+  "frm": [
+   43,
+   -47.8,
+   138.02603508302545
+  ],
+  "to": [
+   46,
+   -56,
+   140.5993393365206
+  ],
+  "ring": false,
+  "moved": true
+ },
+ "bellhop": {
+  "label": "Bellhop Cat",
+  "folder": "BellhopStand",
+  "frm": [
+   -48,
+   0,
+   -90.0
+  ],
+  "to": [
+   -48,
+   0,
+   -90.0
+  ],
+  "ring": false,
+  "moved": false
+ },
+ "leaders": {
+  "label": "Leaderboards",
+  "folder": "Leaderboards",
+  "frm": [
+   50,
+   0,
+   90.0
+  ],
+  "to": [
+   50,
+   0,
+   90.0
+  ],
+  "ring": false,
+  "moved": false
+ }
+}

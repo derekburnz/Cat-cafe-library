@@ -1,0 +1,22 @@
+ring Arcade                    0.2 cross lane;   7.7 Bellhop Cat;  13.8 Spin Wheel ring
+ring Spin Wheel                3.2 street lane;  13.8 Arcade ring;  20.4 SignArch
+ring Golden Fish Market       14.2 Bench;  16.7 Lamp;  17.4 side edge
+ring Day Cart shop             1.6 street lane;   4.5 Mystery Market ring;  13.6 SignArch
+ring Codes Cat                 4.2 Mystery Market ring;   6.9 cross lane;  11.6 Bellhop Cat
+ring Mystery Market            4.2 Codes Cat ring;   4.5 Day Cart shop ring;   6.5 Codes Cat
+ring Night Market cart         1.6 Feedback stand ring;   9.7 street lane;  10.1 cross lane
+ring Feedback stand            1.6 Night Market cart ring;   4.6 Night Market cart;   5.4 street lane
+Lucky cat sign                 1.0 street lane;   8.7 Feedback stand;  11.0 SignArch
+Spin Wheel                     8.7 street lane;  13.5 SignArch;  14.1 Lamp
+Golden Fish Market            10.8 Bench;  12.7 Lamp;  15.9 Lamp
+Mystery Market                 8.8 Lamp;  10.2 Bench;  11.4 Bench
+Codes Cat                     10.7 Lamp;  13.9 Bench;  15.7 Mystery Market
+Bellhop Cat                   -1.0 cross lane;   8.6 Lamp;   8.6 Lamp
+Leaderboards                  -1.0 cross lane;   7.4 Lamp;   7.4 Lamp
+Day Cart shop                  8.3 street lane;   9.4 SignArch;  10.6 Lamp
+Thank You board                9.6 Feedback stand;   9.8 Bench;  11.2 Lamp
+Feedback stand                 8.7 Lucky cat sign;   9.6 Thank You board;  14.7 Night Market cart
+Arcade                         9.6 cross lane;  13.0 Bellhop Cat;  15.3 Lamp
+Rally board                    6.5 Bench;   7.5 Lamp;   8.4 Bench
+Night Market cart             14.7 Feedback stand;  16.8 Thank You board;  21.3 cross lane
+Counter({'Plots': 60, 'CatCafe_Square_Lamp': 24, 'CatCafe_Square_Bench': 12, 'CatCafe_Square_SignArch': 4, 'CatCafe_Town_Backdrop': 2, 'TownCannon': 1})

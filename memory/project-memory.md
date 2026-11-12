@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 03:07 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 03:08 UTC.
 
 ## MEMORY.md
 
@@ -35,6 +35,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 03:07
 - Derek 2026-11-12 02:32 UTC: "I moved everything that was in documents to the cat cafe folder in downloads so only use that one going forward". On his desktop PC (DESKTOP-DFOGFG7) use only C:\Users\Derek\Downloads\catch a cat cafe\. Old Documents paths (Documents\cat-cafe, Documents\cat-cafe-usage, Documents\cat-cafe-dev-*.rbxl) are gone; the exact new subfolder names are not checked yet, and the hourly "CatCafe Usage Check" task may still point at the old path.
 - Derek 2026-11-12 03:06 UTC: "I am going to sleep continue working through all issues/pr's possible don't wait for my decisions or to say continue go with your recommendations and make assumptions where needed. I hope to wake up to almost all issues done. (no on device testing will be able to be done during this time)". Threads keep working, go with their recommendations and note assumptions. Limits that stay: no restarts before the launch restart, nothing public under his account without his own OK, 20:00 UTC cutoff for launch features, no new threads.
 - New issues, night of 2026-11-12: What's New board #3457 (PR #3434 merges at the launch publish); Rummage Bin #3458 (spot OK'd at camp 26, -10, 5 hits, 25% faster, about half the area); rewards #3460 (OK'd); loot card #3464; Day Cart #3462 (five new items, billions, Tier 6+); Oasis Spa sort #3463; Town Square full rework OK'd with four tweaks (#3454, PR #3461, needs a Studio walk before 20:00 UTC); bigger circles PR #3456; the usage check task on his PC is broken by the folder move until he pastes the PowerShell line in the Growth-Agent thread.
+- Derek 2026-11-12 03:07 UTC: "note down an area theme park for the next area when we need it". Idea only: a Theme Park is the next area after Desert and Ruins (#2834). No issue and no build now. Noted for Design-Agent at Design-Agent/notes/next-area-ideas.md.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
 - [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open work, asset ids, upload OK and next work as of 2026-11-11
 

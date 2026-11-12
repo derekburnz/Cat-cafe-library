@@ -8,6 +8,43 @@
 
 ---
 
+# CURRENT STATE (2026-11-12 00:30 UTC): this block wins over everything below
+
+Written before a restart of the thread onto the new default cloud environment (Derek, 2026-11-12 00:27 UTC: "restart all after they are done task"). After the restart: run `cd games/cat-cafe && ./check.sh`, tell the coordinator whether the tools work, then carry on from here. The thread title stays exactly "Design-Agent". Branch in both repos: `claude/project-thread-gmf5up` (restart it from `origin/main` after each merged PR).
+
+## Open work
+- **PR #3406** (game repo, docs only, head `acbe744c1`): Mouse Dash swaps in for Circle Streak, plus Derek's art rules. Passed review 00:11 UTC, auto-merge is on, CI was still running at 00:30. If it conflicts in `docs/decisions.md` (PR #3407 from Gameplay-Engineer also appends there), merge `origin/main` in, keep both with main first, push, ask Review-QA-Agent for a re-pass and arm again.
+- **Next spec edit, new PR after #3406 merges:** `mouse-dash.md` section 5 says the hearts, score and best sit "in their own band above the board". As built in #3405 the strip is on the left on a wide board and on top on a tall one, always 24 px clear of the holes. Word it that way. Also record any further as-built readings from Gameplay-Engineer in section 4a.
+- After the swap is live: read the arcade funnel with Growth-Agent and tune speed (spec section 6) if numbers drop.
+
+## Queue (nothing to do yet)
+- #3162 tutorial: blocked until the Nov 12 tutorial read (about 10:45 UTC). Unblock `IntroAutoPlay` false if the steps hold.
+- #2834 waits on a live walk and QA. #3298 Lucky Charm waits on Derek.
+- Review the halved pity timers on 2026-11-16.
+- Mystic Pool build (#3314) is behind LiveFlag `traits`; design is done.
+
+## Decisions made 2026-11-11 (all in `docs/decisions.md`)
+- **Rich money bags (#3360, spec `rich-money-bags.md`, PR #3363 merged):** the short timers came from `RichTipService.open` clamping to dusk. Now a bag drops on table 1, lasts 180 s from the drop, no dusk clamp, up to 3 per plot, owner only, a missed bag pays nothing. Build is PR #3382 (Gameplay-Engineer); it raised Tier 5 cost 370M to 390M to hold the 2 h Pace floor with 4x Money.
+- **Circle Streak part 4 numbers (#3359):** start shrink 0.60, step every 5, MAX_STEP 20, shrink step 0.96, window step 0.97, floor 0.30 s. Spec matches the build (#3391 merged).
+- **Mystic Pool look:** Derek approved the built model (purple pool, moon arch, cream stones) over the pink concept (#3398 merged). **The Mystic Pool needs NO restart:** the trait save is version 48, live since the 2026-11-11 19:13 UTC restart. The "Mystic Pool restart publish" item further down this file is stale.
+- **Mouse Dash (#3296, spec `mouse-dash.md`, #3402 merged):** Derek unpaused it ("build mouse dash if making it high enough quality it honestly should replace the current game"), then said "Swap this in for the current arcade game and vault the other one" and "make sure the rewards/leaderboard stuff still works". Design: nine holes, 3 hearts, golden mouse +3, napping kitten, 100 wins. Own store `CatCafe_MouseDash` and board `CatCafe_LB_MouseDash1`; daily milestones and Arcade Legend are shared through the existing `CatCafe_Arcade` save, so nothing pays twice and no restart is needed. Swap is one step: flag `mouseDash` on, new flag `circleStreak` off (LiveFlags are boolean only). Circle Streak is kept but out of play, its board frozen as a Hall of Fame page. Derek's art rules: backdrop shapes at least half a hole's width from any hole, everything centred on its hole. Build #3401, #3403, #3405 (Gameplay-Engineer); art #3400 (Model-Agent, merged); effects #3404 (Motion-FX-Agent, merged).
+
+## Derek's standing rules learned in this project
+- No server restarts on publish until he says otherwise (2026-11-11 21:10 UTC).
+- Anything he is asked to OK needs a picture: save it in `/mnt/project-files/Design-Agent/for-derek-<date>/` and give the coordinator the path.
+- Write to him as if he is impatient: answer first, one short line per item.
+- Library repo PRs always auto-merge, do not ask him.
+- All threads are temporarily on Fable 5.2 medium; the normal model for this thread is Opus 5.5 medium.
+
+## How a spec PR goes here
+Push, open the PR (body starts with the two attribution lines, ends with the Claude Code line and session URL), assign `derekburnz`, subscribe to its PR events, ask Review-QA-Agent to review the exact head, enable auto-merge (MERGE) after the pass. Asking `derekburnz` for a review fails because he is the PR author; skip it. Spec copies for other threads go in `/mnt/project-files/Design-Agent/notes/`.
+
+## Key ids
+- Project `chan_01MCxxGJfsqHYWej39x2j9jk`. Thread ids share the prefix `cmsg_01MCxxGJfsqHYWej39x2j9jk`: Design-Agent `...PLZP7qMpebFMmjtM1UJtJw`, Gameplay-Engineer `...RceKfPpTMbdcBeJfbWjUPf`, Review-QA-Agent `...5SFFx6iyzrxqoPEvMMm1p5`, Model-Agent `...C3guhHVcovdE2EGHQNyHQL`, Motion-FX-Agent `...Nrad4YEGJyBhNwtniFXoh2`, Growth-Agent `...3utQiHH2TzPj7jiwhsYeNb`, Sync-Agent `...JocHG8Y6NCpk1FtmdLP47E`.
+- Project memory file for this lane: `design-agent-lane`.
+
+---
+
 # Part 1: from Design-Agent (old role file, 2026-11-11 or older)
 
 ## Design Agent

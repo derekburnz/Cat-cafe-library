@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 01:15 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 01:45 UTC.
 
 ## MEMORY.md
 
@@ -22,9 +22,11 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 01:15
 - Derek 2026-11-12 00:19 UTC: he changed the project default cloud environment (code checker setup script, for new sessions only). Running threads stay on the old one; testing it needs a session started after the change.
 - Derek 2026-11-12 00:44 UTC: "leave it out". The local code checker is dropped: no thread restarts, no replacement threads, no check.sh run needed. Threads rely on the GitHub checks. Do not raise it again unless he does.
 - Derek 2026-11-12 00:50 UTC, UPDATE LAUNCH: release "tomorrow at 5 pm" = Thursday 2026-11-12 5:00 PM Toronto (22:00 UTC). Contents: cat traits wizard, pool station, Mouse Dash and any other big change he is missing. Wanted: tracking issues; a drafted picture and description; a scheduled Roblox event that shows the hourglass countdown on the tile ("5h", "1h", "Now"); a group announcement with the same picture and text; at the push, restart servers (his go-ahead for that one restart), then a 1 hour event with our boosts, a global 2x money booster for the hour, and 100 gold fish to everyone 3 minutes after the restart with an announcement banner. Also draft new thumbnails and game images to add to the page list, and draft new ads left with Growth-Agent as an issue. Lanes: Gameplay-Engineer leads and holds the tracking issue; Design-Agent spec; Model-Agent pictures; Growth-Agent description, event and announcement setup, ads issue; Motion-FX-Agent banner; Review-QA-Agent launch checks. Derek sees the picture and text in the project chat before anything is scheduled or posted.
-- Derek 2026-11-12 00:51 UTC: "ok to 1,2,3,4" = rare decor (#2734) ok, phone thumbnails (#2917) ok to upload, clip fixes (#3349) ok, money bag (#3381) ok at current size. Routed to Model-Agent. Still open with him: Studio test for money bags ("test" or "skip", answer goes to Review-QA-Agent).
-- UPDATE LAUNCH state (2026-11-12): tracking issue #3424 (Gameplay-Engineer); #3416 picture, #3417 thumbnails, #3418 ad drafts, #3419 banner, #3420 spec, #3421 event text and scheduling, #3422 new ads, #3423 measure launch hour, #3430 Mystic Pool first visit cutscene (Derek asked for it; PR #3433, after launch). Derek OK'd: event picture (Model-Agent/for-derek-2026-11-11/update-event-picture-3416.png), event text (Growth-Agent/launch-2026-11-12/event-text.md), banner ("click to dismiss or after 3-5 seconds"), thumbnails and ads (Model-Agent/store-and-ads/update-2026-11-12/out/). Derek also asked: record the player count a couple of minutes before the restart (Growth-Agent, readings 21:47 to 23:01 UTC, table to him after 6 PM Toronto), and make sure publishes are not force restarting servers (they are not: restart is hand-started only; auto restart needs a save version change plus repo variable AUTO_RESTART 'true', which no thread can read). Launch restart: workflow started 21:50 UTC gives a 10 minute warning, restart at 22:00 UTC. Features not through review by 20:00 UTC stay off.
-- Needs Derek's hands (no thread has Chrome tools; Roblox refuses thumbnail adds from our key): add thumbnails in Creator Hub (phone set 2 to 5 now from Growth-Agent/Research-Agent/thumbnails/2026-11-10-phone-set/upload/, Cat Traits and Mouse Dash at launch; he said "you can add the thumbnails" but we cannot); post the group announcement after the event is scheduled. Derek adds the 3 new ads to all campaigns himself ("ads I will add to all campaigns now and see how they do"). The Roblox event card is created with the owner key by Gameplay-Engineer; Growth-Agent checks it and sends link and screenshot; coordinator posts proof to Derek.
+- Derek 2026-11-12 00:51 UTC: "ok to 1,2,3,4" = rare decor (#2734) ok, phone thumbnails (#2917) ok to upload, clip fixes (#3349) ok, money bag (#3381) ok at current size. Routed to Model-Agent. Studio test: he said "yes to all" in the Review-QA-Agent thread, read as one Studio sitting for pool, Mouse Dash and money bags once main is ready (Review-QA-Agent posts the steps).
+- UPDATE LAUNCH state (2026-11-12): tracking issue #3424 (Gameplay-Engineer); #3416 picture, #3417 thumbnails, #3418 ad drafts, #3419 banner, #3420 spec, #3421 event text and scheduling, #3422 new ads, #3423 measure launch hour, #3430 Mystic Pool first visit cutscene (Derek asked for it; PR #3433, after launch). Derek OK'd: event picture (Model-Agent/for-derek-2026-11-11/update-event-picture-3416.png), event text (Growth-Agent/launch-2026-11-12/event-text.md; Roblox refused the long text, so the card uses "Card version B", cuts only, shown to Derek 01:34 UTC), banner ("click to dismiss or after 3-5 seconds"), thumbnails and ads (Model-Agent/store-and-ads/update-2026-11-12/out/). Derek also asked: record the player count a couple of minutes before the restart (Growth-Agent, readings 21:47 to 23:01 UTC, table to him after 6 PM Toronto), and make sure publishes are not force restarting servers (they are not: restart is hand-started only; auto restart needs a save version change plus repo variable AUTO_RESTART 'true', which no thread can read). Launch restart: workflow started 21:50 UTC gives a 10 minute warning, restart at 22:00 UTC. Features not through review by 20:00 UTC stay off. The launch gift runs on the clock (22:03 UTC), so a slipped push needs the time changed first.
+- Derek 2026-11-12 01:44 UTC: "can control pc if needed". Growth-Agent has a session on his desktop PC (also how Ads Manager numbers are read, view only). Used for, with OK'd content only: creating the launch event card by hand if the script create keeps failing (exactly one card, coordinate with Gameplay-Engineer), adding phone thumbnails 2 to 5 now (Growth-Agent/Research-Agent/thumbnails/2026-11-10-phone-set/upload/, keep picture 1, leave the Home Page tab alone) and Cat Traits plus Mouse Dash thumbnails at launch, and posting the group announcement after the event exists. Not to touch ad campaigns or budgets. Coordinator posts screenshots of each result to Derek. Roblox refuses thumbnail adds from our key, and the events script has never created a card (Nov 9 card was by hand).
+- Derek 2026-11-12 01:22 UTC: new game icon = option C (Model-Agent/store-and-ads/update-2026-11-12/out/CatCafe_Icon_I_MysticPoolUpdate.png, PR #3438). He sets it himself now ("I will add it now"); we do not touch the icon. Model-Agent suggests going back to the rainbow icon after the update week (his call).
+- Derek 2026-11-12 01:31 UTC, ads: he dropped the CCC Nov 8/9 campaigns (CTR fell off); the two "CCC 18+ Nov 10" campaigns run a couple more days with many ads off; tomorrow he starts 2 new campaigns targeting females 18+, one for plays and one for engagement. He asked for 25 new ad drafts, easy to see on mobile, aimed at a female audience, Thursday update content allowed, delivered as ONE zip with all 25 plus ONE big PNG showing them all (Model-Agent draws, brief at Growth-Agent/ads-female-25/brief.md, tracked on #3422). Growth-Agent does the final read of the old campaigns from the PC session; ad reads Nov 14, 17 and 20.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
 - [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open work, asset ids, upload OK and next work as of 2026-11-11
 
@@ -120,7 +122,7 @@ Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej3
 
 How a spec PR goes: push, open PR, assign derekburnz, subscribe to PR events, ask Review-QA-Agent, arm auto-merge (MERGE) after its pass. Asking derekburnz for a review fails (he is the PR author), skip it. Every ask for Derek's OK needs a picture in /mnt/project-files/Design-Agent/for-derek-<date>/ with the path given to the coordinator.
 
-OPEN NOW (2026-11-12 01:05 UTC): PR #3427 (launch spec, Closes #3420), head 1766e47a1, passed review and armed 01:03 UTC; merges itself after CI. #3415 merged.
+NO OPEN PR (2026-11-12 01:23 UTC): #3427 launch spec merged 01:22 UTC (closes #3420); #3415 merged.
 
 LAUNCH (Derek 2026-11-12 00:50 UTC): update releases Thu 2026-11-12 22:00 UTC (5 PM Toronto) with one restart, a 1 hour party and 100 golden fish at 22:03. Spec is issue #3420, file docs/design/cat-cafe/update-launch-2026-11-12.md (copy /mnt/project-files/Design-Agent/notes/update-launch-2026-11-12-3420.md). Party = Cafe Event record update-1112 (money 2, luck 0.5, three days, 4 showers, big false); gift = Config.UpdateGift id 2026-11-12 from 1794520980. Sent to Gameplay-Engineer (leads), Motion-FX-Agent (banner #3419) and the coordinator. Build tracking issue is #3424. Derek 01:06 UTC also asked for a quick first-visit cutscene at the Mystic Pool: issue #3430 holds the spec (once per account, 6 to 8 s, skippable, seen mark in tipsSeen, no restart), sent to Motion-FX-Agent and Gameplay-Engineer, not a launch blocker.
 
@@ -141,23 +143,27 @@ Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer open PRs, what waits on what, and CI gotchas as of 2026-11-11 22:30 UTC
+description: Gameplay-Engineer open work and launch facts for the Thursday 2026-11-12 22:00 UTC update (tracking issue #3424)
 metadata:
   type: project
+  modified: 2026-11-12T01:23:37.584Z
 ---
 
-State 2026-11-11 22:30 UTC. Full notes: Cat-cafe-library library/Gameplay-Engineer/HANDOFF.md (updated 22:00 UTC).
+State at 2026-11-12 01:25 UTC. Launch tracking issue: #3424 (run order in its comments). Spec #3420.
 
-Merged today: #3368 Met the Owner badge, #3372 arcade cabinet spot, #3373 arcade background.
-Armed after Review-QA-Agent PASS, waiting on slow CI: #3365 crates (closes #3362), #3366 arcade feel (then close #3359), #3367 Lost and Found, #3375 analytics field clean, #3376 Index Boards (part of #3349), #3382 money bags, #3383 arcade reset and arcade_v1 funnel, adopted friend/ PRs #3357 #3337 #3311 #3310.
-Waiting: #3384 new feature events (PASS at 57d6a6d8, arm only after #3383 merges and its head has main with green CI). #3385 money bags follow-up (collect any bag, total line, bag model, fade), in review, stacked on #3382.
-After #3383 is live: write the reset time on issue #3378 and tell Growth-Agent and the coordinator.
+Open PRs (Gameplay-Engineer): #3431 launch gift + banners + restart words (PASS, armed, stacked on Motion-FX #3425); #3434 What's New rows (HOLD until the ~21:45 UTC launch publish, do not arm earlier); #3436 Mystic Pool station in the world (stacked on #3399, needs review and a Studio pass with Debug.flag("traits", true)); #3399 Mystic Pool screen (armed); #3428 UI gate scene order fix (armed); #3432 Swift Paws icon (PASS, unarmed until the picture is seen approved); #3437 event_shower fields; Mouse Dash #3412 (armed) then #3413 (arm after #3412 merges).
 
-Arcade reset is a board store rename plus `epoch` on the arcade save (Arcade.BOARD_EPOCH 2). Never rename a save store while old servers run: daily prizes would pay twice (Review-QA-Agent finding).
+Facts learned the hard way:
+- The game page's English thumbnail list cannot be changed by store-media.yml (Roblox code 26); only Creator Hub. Page holds 10 at most.
+- No thread has Claude in Chrome tools, so the group announcement and the Met the Owner badge need Derek or a Chrome session.
+- Roblox event create (events.yml roblox-create) refused the long all-caps text with InvalidTitleOrDescription; a short one-paragraph version B was dispatched. Event picture asset is uploaded (see #3424 / Growth-Agent's launch folder).
+- Automatic publishes restart servers only if the save version changed AND repo variable AUTO_RESTART is true. The launch restart is a manual dispatch at 21:50 UTC (10 minute warning, restart at 22:00), after Growth-Agent's 21:57 player count.
+- UI gate scenes are order dependent inside a shard; `node uigate.mjs --scene A,B,C` (in #3428) reproduces order problems.
+- Do not run StyLua on tools/cloudcheck/uigate-scenes.luau or tests/ (not formatted by the gate); only `stylua src` from games/cat-cafe.
 
-CI gotchas: CI luau-lsp is stricter than local analyze (no `pcall(fn, args)` on a function returning nothing, no `tbl[key] == nil` on Model or Vector3 values). UI timing changes need the uigate scene updated. Intro.luau copies Layout's Index Board numbers. decisions.md appends conflict between PRs, merge main and keep both. Library repo has no GitHub auto-merge: merge library PRs directly (Derek: always merge, do not ask). Full local uigate takes over 10 minutes; run single scenes.
+Still to do for launch: in-game Update Party record via events.yml add by 19:00 UTC (id update-1112, effects in #3420 section 3); go or no-go 20:00 UTC; flags at 22:00: traits on, mouseDash on, circleStreak off; after launch Saturday's update must set Config.UpdateGift back to the weekly gift (id 2026-11-14). Later, not a blocker: #3430 first walk-up cutscene trigger (Motion-FX's MysticIntroCut in #3433).
 
-Related: [[cat-cafe-current-state]], [[derek-preferences]]
+**Why:** a later thread would otherwise have to re-ask all of this. **How to apply:** read #3424 first, then check each PR's real state on GitHub before acting, since this list goes stale fast.
 
 
 ## growth-agent-lane.md
@@ -194,6 +200,10 @@ Update 2026-11-12 01:10 UTC, Thursday update (release 2026-11-12 22:00 UTC, 5 PM
 
 Update 01:20 UTC Nov 12: Derek wants the player count a couple of minutes before the 22:00 UTC restart. Six one-shot reminders are set for Nov 12 (21:47, 21:57, 22:02, 22:05, 22:30, 23:01 UTC); readings go in Growth-Agent/launch-2026-11-12/player-counts.md and get reported after 23:01. Event is update-1112 Update Party (spec #3420, tracking #3424), gift launch_gift at 22:03.
 
+Update 01:25 UTC Nov 12: PRs #3414 and #3426 merged; #3435 (update_gift, event_shower rows) reviewed with auto-merge on. Event card: Roblox refused text version A (InvalidTitleOrDescription); version B (title 'Mystic Pool and Mouse Dash', one-paragraph description, in event-text.md) dispatched by Gameplay-Engineer, image asset 74634481289999, category newContent to be set by roblox-update. Group announcement: no thread has Claude in Chrome, Derek posts it after the card exists. Derek added 3 new ads (Ad_08 v2 with '1 IN 100', Ad_09, Ad_10) to all campaigns about 01:10 UTC Nov 12; split their read at 22:00 UTC Nov 12 when the features go live. Thumbnails: only Creator Hub can change the English game page; Derek adds 2 to 5 now and 6, 7 at launch (upload folder has all 7 and steps). After Gameplay PR #3437, event_shower field 3 is kind_outcome (split on the last underscore).
+
+Update 01:35 UTC Nov 12: Derek is ending the CCC Nov 8/9 ad campaigns and starting 2 new ones on Nov 12, both females 18+ (Plays and Engagement). His decision, do not re-argue. Ad reads: Nov 14 (final old read, first look), Nov 17 (day 4 to 5, cut under 1.5% CTR), Nov 20 (day 7, keep at 2.5% and under $0.008 per play). Details in Research-Agent/ads-log.md and issue #3422.
+
 
 ## model-agent-lane.md
 
@@ -215,9 +225,9 @@ Derek's decisions: Mystic Pool keeps the built look (purple pool, moon arch, cre
 
 Derek 00:51 UTC: ok to rare decor (#2734 closed), thumbnails #2917 (upload passed to Growth-Agent and Gameplay), clip fixes (#3349 closed), money bag size.
 
-Thursday update 2026-11-12 22:00 UTC (tracking #3424, Gameplay-Engineer leads). Mine: #3416 event picture (Derek 'ok picture' 01:05 UTC; PR #3429 docs/growth/store-art/2026-11-12-update/CatCafe_Event_Update_MysticPool.png, needs review then auto-merge; Gameplay uploads), #3417 two thumbnails (Thumb_6_CatTraits, Thumb_7_MouseDash) and #3418 three ads (Ad_08..10) wait on Derek's look, sent 01:15 UTC. Files, scripts, fonts and README: /mnt/project-files/Model-Agent/store-and-ads/update-2026-11-12/ (not yet in the library repo).
+Thursday update 2026-11-12 22:00 UTC (tracking #3424, Gameplay-Engineer leads). Derek OK'd all my art 01:05 to 01:22 UTC: PR #3429 (event picture, Thumb_6_CatTraits, Thumb_7_MouseDash, ads Ad_08_MythicTrait_v2 with '1 IN 100', Ad_09, Ad_10; reviewed, auto-merge armed) and PR #3438 (game icon C, CatCafe_Icon_I_MysticPoolUpdate, for the update week then back to the rainbow icon; needs review then arm). Roblox refuses thumbnail adds from the key (error 26): Derek adds thumbnails in Creator Hub. Ads carry odds when they advertise a random roll (Growth-Agent). Files, scripts, fonts, README: /mnt/project-files/Model-Agent/store-and-ads/update-2026-11-12/ (render.py + compose*.py; not in the library repo yet).
 
-Other: Met the Owner badge icon is on branch claude/met-owner-badge-icon (no PR, Gameplay-Engineer uses it). Minor audit leftovers not worth a PR: Woods cannon step under a palisade post, Alley crate stack 0.45 into a Warehouse step (Layout, Gameplay's).
+Other: Met the Owner badge icon is on branch claude/met-owner-badge-icon (no PR, Gameplay-Engineer uses it).
 
 Thread ids: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Review-QA-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2.
 

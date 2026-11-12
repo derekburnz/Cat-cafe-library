@@ -50,7 +50,7 @@ def passes():
         elif st == "later": label(img, (x + 80, 302), "R$25", 18, SOFT)
         if j < 2: label(img, (x + 128, 282), ">", 30, SOFT)
     label(img, (1010, 186), "Next step: 3x Money", 22, anchor="mm"); price(img, (850, 220, 1244, 310), 15, None, 42)
-    rows = (("Pass_VIP", "VIP", "+10% money and a VIP tag", 25, None, False), ("Pass_GoldenPond", "Golden Pond", "Your pond makes 2x fish", 49, 99, False), ("Pass_Uniforms", "Uniform Styles", "New uniforms, +15% money", 75, 149, False), ("Pass_SignStylePack", "Sign Style Pack", "New looks for your sign", 79, None, True))
+    rows = (("Pass_VIP", "VIP", "+10% money and a VIP tag", 25, None, False), ("Pass_GoldenPond", "Golden Pond", "Collect it from anywhere", 49, 99, False), ("Pass_Uniforms", "Uniform Styles", "New uniforms, +15% money", 75, 149, False), ("Pass_SignStylePack", "Sign Style Pack", "New looks for your sign", 79, None, True))
     for i, r in enumerate(rows): small(img, 300 + (i % 2) * 486, 346 + (i // 2) * 186, 478, 174, *r)
     return img
 def potions():

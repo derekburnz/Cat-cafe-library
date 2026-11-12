@@ -54,3 +54,5 @@ Update 16:35 UTC: rich tip bubble made smaller, #3636 at 0670f684 on main 0233f7
 Update 16:38 UTC: loot card over the Tackle bar, #3637 at 251a68fb on main 6be4f121, Studio dev copy: Pass. The card is in front, rows are readable, the Tackle bar works after. New finding: the "Need a hand?" ask card opens under the Tackle bar and the Safe chip (in the live game today). Not covered: tap to dismiss, phone size.
 
 Update 16:46 UTC: cannon move after the first bowl cat, #3641 at 9ab469c1 on main 6be4f121, Studio dev copy: Pass on function. The move comes 0.95 s after the claim, camera behind, the window is never over the cat card, no errors. Note: the cat card shows only about 1 s, 2 s advised. Studio work on the PC is paused while someone is using it.
+
+Update 19:07 UTC, Studio dev copy, 19:00 to 19:05 UTC: Rummage Bin roll with binRoll on (main e9e82878): Pass. Town cannon bigger ring, #3672 at a7d61756: Pass. Running next: Buy all at the Day Cart, the Cats menu Sort button, the Global chat tab (#3676) and one clean fresh join.

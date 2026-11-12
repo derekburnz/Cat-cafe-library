@@ -11,7 +11,7 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 | 5 | Money bag from a rich customer pays once | Pass | about 13:33 | Main 7bb09582. Pays once, repeat claims refused. |
 | 5b | Rare Cats chat tab (needs main with #3539) | Pass on behaviour | about 13:25 | Main 5fcddf7c. Channel tabs on, Rare Cats channel joined, a Nebula catch posts the line in Rare Cats and General, typing in Rare Cats is refused. No picture of the tabs possible. |
 | 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Part: pass so far | about 14:25 | Main d9173fa8. Place, marker and 5 hit bar pass. Win card not tested (the bar cannot be timed by tool). |
-| 7 | Camp stations: nothing inside a station circle | Fail | about 14:25 | Six Index Board circles have props inside, Park worst. Sent to Model-Agent. |
+| 7 | Camp stations: nothing inside a station circle | Fail | about 14:25 | Six Index Board circles have props inside, Park worst. Sent to Model-Agent. Retest about 15:10 on main 3ddde3fa: the Park west bench is out of the circle (#3600); the camp basket is still inside, planned for after launch. |
 | 8 | Oasis Spa Sort toggle | Pass | about 14:25 | |
 | 9 | Tackle shield reads 15 minutes | Pass | about 14:25 | |
 | 10 | Day Cart top shelf at Tier 6 | Pass | about 14:25 | Pass at Tier 6. Below Tier 6 the five items show as locked rows "Opens at Tier 6" (question with Gameplay-Engineer). |
@@ -30,6 +30,8 @@ Not in this sitting: pool cutscene (#3490), no opening cutscene on a first join 
 | Clean run 1 | Rough spots | Noted | about 13:00 | The goal card flips to "Different cats 1/5" while carrying the first cat. One warning at join: "Player:Move called, but player currently has no humanoid". |
 | 2 and 3 | Fresh join with a true new save (main 5fcddf7c) | Pass with open points | about 13:25 | Cutscene off works, cards in order, cannon flight camera fine. Open: camera in front of the character after the tutorial's automatic move to the cannon (2 of 2); stale "Follow the trail" card for 0.2 s at the first secure (fix #3581 armed); goal card while carrying (fix #3571 armed); bowl cat count (fix #3557 armed). |
 | 4 | Fresh join and tutorial round (main ad2e0ed1) | Pass | about 14:35 | Clean run, cards in order, goal counts right, camera right at the cannon step and after each move, no errors. Rerun planned once #3581, #3589 and #3592 are on main. |
+| 5 | Fresh join and tutorial round (main 3ddde3fa; Review-QA calls it round 3) | Pass | about 15:10 | Cards in order, goal counts right, camera right after every move, no errors. |
+| 5 | Retests on main 3ddde3fa | Pass | about 15:10 | Rich customer card waits for the cannon hint (#3589). Park perk card waits for an open window (#3592). Park west bench is out of the Index Board circle (#3600); the camp basket is still inside it, planned for after launch. Two small findings open with Gameplay-Engineer: the rich customer card shows over the perk card, and under the Daily Treat window. |
 
 Derek's account starts in owner test mode in Studio, so new player runs use a Local Server test player from here on. Still not run after this round: the Mouse Dash full run (step 3), Mystic Pool (4), money bag (5) and the Rare Cats tab (5b).
 

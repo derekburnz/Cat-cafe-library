@@ -6,6 +6,50 @@
 **Start here:** `Research-Agent/HANDOFF.md` (stats baseline, dashboard) and `Monetization-Agent/handovers/HANDOFF-2026-11-11.md` (ads state), then the parts below. Old folders sit beside this file: `Research-Agent/` (dashboard, thumbnails, ads-campaign-2, event) and `Monetization-Agent/` (ads). Stats asks always get the 2-page recap compared with the baseline. Ads and store media: Derek uploads, never the thread.
 
 
+## Current state (2026-11-12 01:00 UTC, written for a restart; read this before the parts below)
+
+### Open work
+- **PR #3414** (game repo, branch `claude/project-thread-0d9g59`): `analytics.sh` section 2b, a per-day table of playtime per player, day 7 retention, paying users, payer conversion (paying users over new plus returning) and Robux per paying user. Waiting on Review-QA-Agent. After PASS at the head sha, arm auto-merge (merge commit), report the merge to the coordinator, then restart the branch from `origin/main`.
+- **Issue #3378** (arcade funnel, opened by this thread): Gameplay-Engineer's parts merged (#3383, #3384); report rows merged (#3379, #3386). Close it when the stats recap carries an Arcade panel with a full day of `arcade_v1`.
+- **What's new board (#2718, standing):** last refresh PR #3369 at 21:20 UTC Nov 11. Refresh after 20 to 50 more merges. Rows go at the top of `games/cat-cafe/src/shared/WhatsNew.luau`, text 28 characters or fewer.
+
+### Queue, in order
+1. **Daily read, about 10:50 UTC every day.** The Analytics workflow runs at 10:17 UTC. Read its report (see Tools), build the 2-page recap with up and down marks against the baseline, include the six benchmark tiles, update `docs/growth/key-stats.md` by PR, save pages in `Research-Agent/dashboard/`, report to the coordinator. The reminder is a one-shot scheduled message in the thread's session; re-arm it after each read. A restarted session must create it again.
+2. **Nov 12 read extras:** Nov 11 funnels split at 00:13 UTC, 3 and 4 minute marks (first_hour_v3), first five minutes panel (step_ready, step_stall, quit_snapshot), second-cat trail, night split, session feedback, store_v1, and day 1 return by gender and by source for Nov 10 joiners (answers the female campaign question).
+3. **Nov 13:** Arcade panel. `arcade_v1` and the reset leaderboard went live 22:43 UTC Nov 11, so Nov 12 is the first full day and Roblox fills it on Nov 13.
+4. **Nov 14 ad read:** recommend cutting any ad under 1.5% CTR at day 4. **Nov 17 ad read:** keep at 2.5% CTR and under $0.008 per play at day 7. Recommend only; Derek owns the toggles. Both need reminders created.
+5. **Later (Derek, 00:19 UTC Nov 12):** a cohort block (Creator Hub: New user retention, New user funnel) once Claude in Chrome reads of Creator Hub are set up.
+6. Potion Pack sales read when sales exist.
+
+### Decisions and standing orders (Derek)
+- Every stats update carries six benchmark tiles: average playtime, day 1 retention, day 7 retention, payer conversion, revenue per paying user, qualified play-through; each with our value, percentile, change and genre 50th and 90th (2026-11-12 00:10 UTC). Stats updates also include the new funnels, and the pages sent become the new baseline.
+- Female-only ad campaign: not worth it yet (answer given 00:39 UTC Nov 12). Re-read when day 1 by gender fills for Nov 10. If girls still lead, the cheap test is a copy of the Plays campaign set to female, not new art.
+- No server restarts on publish until Derek says so (2026-11-11 21:10 UTC). This thread never dispatches publish, restart or upload workflows.
+- Never touch spend, Ads Manager, prices, passes or store settings. Derek uploads thumbnails and store media. The upload folder `Research-Agent/thumbnails/2026-11-10-phone-set/upload/` holds all 5 files plus HOW-TO-UPLOAD.md.
+- Still owed by Derek: Creator Hub benchmark screenshots (Retention, Economy, Acquisition pages) for the genre lines of day 7, payer conversion, revenue per paying user and qualified play-through. The six-tile block is not unlocked on this game's Overview page yet.
+- Library repo PRs always auto-merge; do not ask (2026-11-11 21:47 UTC).
+
+### Baseline and latest numbers
+- Baseline pages: `Research-Agent/dashboard/dashboard-2026-11-12-0025.png` and `funnels-2026-11-11-2350.png`; their JSON in `dashboard/baseline/`.
+- Live, 23:47 UTC Nov 11: visits 1,670, favorites 87, votes 14 up and 3 down, 10 playing.
+- Creator Hub Overview, 00:20 UTC Nov 12, 7-day averages: day 1 retention 3.31%, new users 18, playtime 17.3 min, daily players 12. Genre lines (Nov 9 read): playtime 11.8 and 24.9, day 1 8.09 and 12.86, qualified play-through 1.19 and 2.12.
+- Owner-key read (run 43126077718): Nov 9 143 new, 6 returning, session 9.5 min, day 1 1%. Nov 10 187 new, 8 returning, session 11.2 min, playtime per player 14.8 min, 1 paying user (70 Robux), conversion 0.5%. Day 7 has no data yet.
+- Gender, new players: Nov 9 female 59, male 66, unknown 18; Nov 10 female 89, male 76, unknown 22. Day 1 for Nov 9 joiners: female 3%, male 0%. Sessions Nov 10 by device: phone 9.2 min, computer 12.4, tablet 13.1, console 16.5.
+- Store: 1 pass_money_2 and 1 starter bundle sold; cancels pass_money_2 34, cafe pass 11, second bowl 10. Every session_start reads "organic" because ad links carry no launch tag.
+
+### Key ids
+Place 119569792798199, universe 10773193456, group 107520049. Analytics workflow: `.github/workflows/analytics.yml` (inputs `days`, `funnel`; uses the OWNER_KEY repo secret, never printed).
+
+### Tools and gotchas
+- Dashboard: copy `Research-Agent/dashboard/` to a folder outside `/mnt/project-files`, run `node render.js data-<stamp>.json` and `node render-funnels.js funnels-<stamp>.json`, copy the PNG and JSON back. `template.html` supports six tiles (`benchmarkTitle`, per-tile `change`, `sub`, `pct`, null `p50` and `p90`).
+- Report rows in `analytics.sh` use `"event|fields|metric|label"`. The Query API accepts `AveragePlayTimeMinutesPerDAU`, `ForwardD7Retention`, `PayingUsers`, `AverageRevenuePerPayingUser`; it rejects `PayerConversionRate`, `QualifiedPlayThroughRate` and `Revenue`.
+- Audience averages in the report are not weighted by players. Read the per-day rows before quoting a split; one-player tester days skew them.
+- Actions logs: read with the GitHub job-logs tool (`return_content` true, long tail) and parse the saved file; direct log downloads are blocked, and a running job returns 404.
+- The public Roblox API (`games.roblox.com/v1/games?universeIds=...`, `/v1/games/votes`) is blocked from the shell; a web fetch works.
+- Review-QA passes arrive as notes through the coordinator, not as GitHub reviews. Check the sha in the note against the branch head before arming auto-merge. Assign `derekburnz`; a review request fails because he is the PR author.
+- Under about 100 players, say the numbers are direction only.
+
+
 ---
 
 # Part 1: from Research-Agent (old role file, 2026-11-11 or older)

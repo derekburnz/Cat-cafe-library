@@ -48,3 +48,5 @@ Update 15:55 UTC: Rummage Bin roll and board with the binRoll switch on (PR #362
 Update 16:14 UTC: rich tip money bag fix #3634 at 481b62a5, Studio dev copy: Pass. Three bags paid within 0.12 s, one bag at once, a record with no bag is cleared, expiry clean, no errors. Not covered: a real click on the floating button.
 
 Update 16:28 UTC: Index Board off the drop off box, #3635 at 12c9da69, Studio dev copy: Pass in all 7 areas. The box is outside the ring everywhere (smallest gap Woods, 0.6 studs), no prompt at the box, the intro shot still shows the board. Side finding: the Desert Index ring sits 0.21 studs under the floor, not visible. Not covered: a returning player. This also bears on step 7 (props inside Index Board circles).
+
+Update 16:35 UTC: rich tip bubble made smaller, #3636 at 0670f684 on main 0233f7a0, Studio dev copy: Pass at 1218 x 841 with a mouse. Text fits, walk-in paid 5 of 5, intro shot fine, no new errors. Not covered: phone sizes and touch (the device emulator cannot be set on that PC).

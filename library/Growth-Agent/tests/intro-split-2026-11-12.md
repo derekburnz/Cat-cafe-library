@@ -27,3 +27,9 @@ Rule set before looking: no call before 3 full days; first read after day 1 is o
 
 ## Things that would spoil it
 Tonight's launch, the Friday updates and restarts change the game for both groups alike, which is fine, but each read must compare A and B over the same days only. #3513 is already live for everyone; while introSplit is on, the switch decides and nothing else may force the scene on or off for new players. The days before the test are not a clean baseline for either group: before this morning everyone saw the scene with older tutorial bugs, and since this morning nobody did. Only A against B on the same days counts.
+
+## Tags as built (Gameplay-Engineer, #3666, PR #3667, 2026-11-12 18:21 UTC)
+Switch introSplit, off until after the launch hour (about 23:10 UTC Nov 12; exact time and build to come). Custom event intro_group, value 1, field 1 = group, once when a new save joins the test. Every onboarding and first_hour step of a save in the test carries the group in custom field 3: intro_on (scene plays, even account numbers) or intro_off. Fields 1 and 2 read "-" on those saves when empty. Only new saves join; the group stays in the save. #3513 (scene off) merged 13:11 UTC Nov 12 and reached new servers with the publish after it.
+
+## Funnel version note (2026-11-12 20:50 UTC)
+The split still starts tonight about 23:10 UTC. From Friday Nov 13 22:00 UTC the onboarding funnel is onboarding_v7 (#3697: v6 steps in the same order without returned_next_day). Compare the two intro groups inside one funnel version at a time: night one on v6, everything after on v7 (the v7 baseline starts Friday 22:00 UTC). The intro_group event, the first hour marks and day 1 return do not depend on the funnel version and carry the day 3 and day 6 to 7 calls.

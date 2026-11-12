@@ -45,3 +45,30 @@ Release: Friday 2026-11-13, 5:00 PM Toronto (22:00 UTC). Derek asked for it 12:1
 - Sheet: Model-Agent/for-derek-2026-11-12/friday-update-art-drafts.png. Files: Model-Agent/store-and-ads/friday-2026-11-13/.
 - Checked against this text: Speed Shoes, SALE, 375 golden fish was 500, 3 free golden crates, 2x money party, Secret cats as dark shapes with question marks. All match.
 - The look is OK'd. Creating the card, posting to the group and uploading the icon still need his own reply in the Growth-Agent thread.
+
+## Plan change (Derek 20:36 UTC Nov 12: "do 5 pm tommorow and put that event in the description and planning we will do the group announcement tommorow")
+The station menus update ships with this update, Friday 5 PM Toronto (22:00 UTC), not at 11 AM. One event card, not two. The group post is tomorrow (Friday), on Derek's word, not tonight. update-stations/event-text.md is replaced by this section.
+
+### Event card (created tonight after 23:00 UTC)
+Title "Speed Shoes + Secrets", subtitle "3 free golden crates!", New content, Fri Nov 13 22:00 to 23:00 UTC, picture CatCafe_Event_Draft_Friday.png. Description:
+
+New update Friday at 5 PM ET!
+
+SPEED SHOES: the new featured item in the Golden Fish Market. Carry cats faster! On sale this week: 375 golden fish (normally 500).
+
+SECRET CATS: something is hiding in every area. A new tier above Mythical. Can you find one?
+
+NEW STATION MENUS: the Market, Spin Wheel, Dealer, Corner Shop, Mystery Market and the stations out in the areas have a fresh new look. Bigger buttons, clearer prices and easier to use on phones.
+
+UPDATE PARTY, first hour only: 2x money, extra luck, a Lucky, Golden and Rainbow day all at once and cat showers. Plus 3 free golden crates for everyone in the game: Classic, Alley and one from your best area.
+
+Tap Notify Me for a reminder!
+
+(Trim station names that are not in the redo; confirm with Gameplay-Engineer or #3558.)
+
+### Game description line (set Nov 12 about 20:45 UTC, above the CODES line)
+"NEXT UPDATE Friday 5 PM ET: new station menus, Speed Shoes, Secret Cats and 3 free golden crates!"
+
+### Group post draft for Friday (NOT posted; needs Derek's word tomorrow; notify all members ticked)
+- Title: NEW UPDATE today 5 PM ET
+- Text: New update today at 5 PM ET! Speed Shoes are the new featured item in the Golden Fish Market: carry cats faster, on sale this week for 375 golden fish (normally 500). Secret Cats are hiding in every area, a new tier above Mythical. Every station menu has a fresh new look with bigger buttons and clearer prices. Update Party for the first hour: 2x money, extra luck, Lucky + Golden + Rainbow day, cat showers and 3 free golden crates for everyone in the game. Tap Notify Me on the game page for a reminder!

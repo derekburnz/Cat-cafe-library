@@ -4,9 +4,9 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 
 | Step | What | Result | When (UTC) | Notes |
 |---|---|---|---|---|
-| 1 | Town Square layout, landing does not move the camera | Pass | about 13:40 as reported (message came 12:46) | Stations face the cannon, no overlaps. Landing moves the camera behind the player once, then it is still. |
-| 2 | Bigger station circles (Spin Wheel, Day Cart, Codes Cat) | Part: one thing off | about 13:40 as reported (message came 12:46) | Spin Wheel pass, Day Cart pass. Codes Cat is off: its circle opens the Store on the Featured tab, not the code box. Sent to Gameplay-Engineer, no issue number yet. |
-| 3 | Arcade opens Mouse Dash; score, daily prize and leaderboard update | Part: pass so far | about 13:40 as reported (message came 12:46) | The cabinet opens Mouse Dash. The run itself is not played yet, so score, prize row and leaderboard are unchecked. |
+| 1 | Town Square layout, landing does not move the camera | Pass | about 12:40 | Stations face the cannon, no overlaps. Landing moves the camera behind the player once, then it is still. |
+| 2 | Bigger station circles (Spin Wheel, Day Cart, Codes Cat) | Part: one thing off | about 12:40 | Spin Wheel pass, Day Cart pass. Codes Cat is off: its circle opens the Store on the Featured tab, not the code box. Sent to Gameplay-Engineer, no issue number yet. |
+| 3 | Arcade opens Mouse Dash; score, daily prize and leaderboard update | Part: pass so far | about 12:40 | The cabinet opens Mouse Dash. The run itself is not played yet, so score, prize row and leaderboard are unchecked. |
 | 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Not run | | |
 | 5 | Money bag from a rich customer pays once | Not run | | |
 | 5b | Rare Cats chat tab (needs main with #3539) | Not run | | |

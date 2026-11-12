@@ -8,20 +8,33 @@
 
 ---
 
-# CURRENT STATE (2026-11-12 00:30 UTC): this block wins over everything below
+# CURRENT STATE (2026-11-12 09:10 UTC): this block wins over everything below
 
-Written before a restart of the thread onto the new default cloud environment (Derek, 2026-11-12 00:27 UTC: "restart all after they are done task"). After the restart: run `cd games/cat-cafe && ./check.sh`, tell the coordinator whether the tools work, then carry on from here. The thread title stays exactly "Design-Agent". Branch in both repos: `claude/project-thread-gmf5up` (restart it from `origin/main` after each merged PR).
+No thread restart is pending (Derek 2026-11-12 00:44 UTC: "leave it out"; the local code checker is dropped, rely on the GitHub checks). Derek 03:06 UTC: do not wait for his decisions, go on recommendations, note assumptions on the issue. Never sit idle on a timed step: take the next open issue.
+
+## Launch
+Thursday 2026-11-12 22:00 UTC (5 PM Toronto). Spec `update-launch-2026-11-12.md`, tracking #3424, after-launch checklist #3497. Features not through review by 20:00 UTC stay off. Only restart allowed is the launch one.
 
 ## Open work
-- **PR #3406** (game repo, docs only, head `acbe744c1`): Mouse Dash swaps in for Circle Streak, plus Derek's art rules. Passed review 00:11 UTC, auto-merge is on, CI was still running at 00:30. If it conflicts in `docs/decisions.md` (PR #3407 from Gameplay-Engineer also appends there), merge `origin/main` in, keep both with main first, push, ask Review-QA-Agent for a re-pass and arm again.
-- **Next spec edit, new PR after #3406 merges:** `mouse-dash.md` section 5 says the hearts, score and best sit "in their own band above the board". As built in #3405 the strip is on the left on a wide board and on top on a tall one, always 24 px clear of the holes. Word it that way. Also record any further as-built readings from Gameplay-Engineer in section 4a.
-- After the swap is live: read the arcade funnel with Growth-Agent and tune speed (spec section 6) if numbers drop.
-
-## Queue (nothing to do yet)
-- #3162 tutorial: blocked until the Nov 12 tutorial read (about 10:45 UTC). Unblock `IntroAutoPlay` false if the steps hold.
-- #2834 waits on a live walk and QA. #3298 Lucky Charm waits on Derek.
+- **PR #3495** (game repo, docs only): as-built numbers for the overnight builds. Arm auto-merge after Review-QA-Agent's PASS.
+- **#3162 tutorial cutscene:** read the Nov 12 tutorial numbers (Growth-Agent, about 10:45 UTC) and decide.
+- **#3298 Lucky Charm:** handed to Gameplay-Engineer (spec new-activities.md section 5, switch `luckyCharm`).
+- **After launch:** read the launch hour and the Mouse Dash funnel with Growth-Agent (#3423), record readings in mouse-dash.md 4a.
 - Review the halved pity timers on 2026-11-16.
-- Mystic Pool build (#3314) is behind LiveFlag `traits`; design is done.
+
+## Decided 2026-11-12 (all in `docs/decisions.md`)
+- **Town Square rework and radius 8 circles** (#3454, #3448): town-layout-v3.md section 9.
+- **Rummage Bin** (#3458, #3460, #3464): camp (26, -10), "!" when ready, 5 hits, zone 0.22, speed 0.80, new prizes, loot card. new-activities.md.
+- **Day Cart top shelf** (#3462, switch `cartTier6`, off until a restart): all Tier 6, flat coins. Honey Cream 1B, Comet Treat 3B (cart-only baits), Big Lucky 5B, Big Gold Rush 8B, Mega Money 20B. day-cart.md section 5.
+- **Secret cats** (#3470, switch `secretCats`, off until a restart and Derek's OK on the cats): Mythical chance / 100, income 300 as a keep-up rarity, Nebula, Glitch, Cafe Ghost. secret-cats.md.
+- **Credits** (#3472): feedback issues carry the report key, never a player name; only players who ticked "Feature my name" are named. idea-credits.md section 8.
+- **Tackle complaint** (#3468, closed): Derek's answer is the 15 minute shield (#3475).
+- **Waiting on Derek's OK:** Secret cat names and numbers, the two bait names and odds, the credit tick limit.
+
+## Lessons
+- Coins are never in any Robux item (store-skus.md), so bait is not a paid random roll. Check store-skus before writing a policy line.
+- The game shows the tip potions as "Money Potion", "Big Money Potion", "Mega Money Potion". Check shown names in Catalog before naming an item.
+- Do not word a status as "waiting on Derek" when work continues; the thread shows as blocked.
 
 ## Decisions made 2026-11-11 (all in `docs/decisions.md`)
 - **Rich money bags (#3360, spec `rich-money-bags.md`, PR #3363 merged):** the short timers came from `RichTipService.open` clamping to dusk. Now a bag drops on table 1, lasts 180 s from the drop, no dusk clamp, up to 3 per plot, owner only, a missed bag pays nothing. Build is PR #3382 (Gameplay-Engineer); it raised Tier 5 cost 370M to 390M to hold the 2 h Pace floor with 4x Money.

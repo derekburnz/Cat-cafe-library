@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 18:21 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 19:04 UTC.
 
 ## MEMORY.md
 
@@ -36,6 +36,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 18:21
 - [launch-notes-2026-11-12-icon-ads-friday](launch-notes-2026-11-12-icon-ads-friday.md): game icon and countdown icons, ads, Friday details (Speed Shoes numbers, Secret cats glow and catch numbers)
 - More files: [ci-and-actions-traps](ci-and-actions-traps.md), [design-agent-overnight-2026-11-12](design-agent-overnight-2026-11-12.md), [gameplay-engineer-lane](gameplay-engineer-lane.md), [half-price-sale-2026-11-12](half-price-sale-2026-11-12.md), [model-agent-lane](model-agent-lane.md), [model-agent-open-work-2026-11-12](model-agent-open-work-2026-11-12.md), [review-qa-agent-notes](review-qa-agent-notes.md), [secret-cats-dark-shape-rule](secret-cats-dark-shape-rule.md), [store-and-afk-2026-11-12](store-and-afk-2026-11-12.md).
 - [facts-2026-11-12-evening](facts-2026-11-12-evening.md): about 18:12 UTC: extra restart 19:10 UTC (Derek 17:54 UTC), intro scene split test #3666, golden crate odds #3665, new issues #3651 to #3662, idea credits, playtester names left in the repo, live reports only Derek can read
+- [derek-ok-2026-11-12-1903](derek-ok-2026-11-12-1903.md): Derek 19:03 UTC "go with recommended for everything waiting on me": crates 70/24/6, playtester names stay, idea credit line and hide row kept, half prices go ahead; binRoll held until after 22:00 UTC
 
 ## cat-cafe-current-state.md
 
@@ -148,6 +149,25 @@ Derek's decisions of 2026-11-12 17:48 to 17:49 UTC, as the coordinator recorded 
 **Why:** his own calls in the project chat on launch day, so threads build to them without asking again.
 
 **How to apply:** build to these picks. Player names stay out of the repo, issues, PRs, commits and logs; they only appear in game. See [[derek-decisions-2026-11-12-afternoon]] and [[facts-2026-11-12-coordinator]].
+
+## derek-ok-2026-11-12-1903.md
+
+---
+name: derek-ok-2026-11-12-1903
+description: Derek 2026-11-12 19:03 UTC "go with recommended for everything waiting on me": what that settled, plus binRoll held until after 22:00 UTC and issues #3671, #3673, #3677, #3660
+metadata:
+  type: project
+---
+
+Derek, 2026-11-12 19:03 UTC, his words: "go with recommended for everything waiting on me".
+
+Settled at the recommended pick, as the coordinator recorded it: golden crates 70/24/6, the three playtester usernames stay in the repo (option A), idea form keeps the credit line and the Settings hide row, old unticked ideas stay "A player's idea", cannon move stays 2 seconds, intro scene stays off until the split test, half prices and Sale badge go ahead, pet a cat effects as sketched.
+
+Also: binRoll is now held until after the 22:00 UTC restart with Derek's #3680 changes (roll always plays, no scripted first 3 prizes, roll waits for the circle); new issues #3671 cannon circle 30% wider, #3673 and PR #3676 own "Global" chat tab (switch off until a Studio look), #3677 no Tackle prompt near an immune carrier (22:00 UTC), #3660 is Tables level 1 from the start and tutorial step 3 removed (Friday). The 19:10 UTC restart countdown started at 19:00 UTC.
+
+**Why:** his own blanket answer to the open list at that time, so none of these is asked again.
+
+**How to apply:** it covers what was waiting at 19:03 UTC, not later questions. It does not cover new threads (#1 rule), posts under his Roblox account, ad budgets or further restarts. This replaces point 1's "binRoll switched on right after" in [[facts-2026-11-12-evening]].
 
 ## derek-preferences.md
 
@@ -288,7 +308,7 @@ metadata:
 
 Facts of 2026-11-12 as the coordinator sent them at 18:12 UTC:
 
-1. Derek ordered at 17:54 UTC a restart of all live servers once restart worthy fixes are in, with banner warnings: banner 19:00 UTC, restart 19:10 UTC, rule 30 applies, Rummage Bin roll (binRoll) switched on right after, arcade stays off until 22:00 UTC; the 22:00 UTC launch restart stays.
+1. Derek ordered at 17:54 UTC a restart of all live servers once restart worthy fixes are in, with banner warnings: banner 19:00 UTC, restart 19:10 UTC, rule 30 applies, Rummage Bin roll (binRoll) switched on right after (changed 19:03 UTC: binRoll is held until after the 22:00 UTC restart, see [[derek-ok-2026-11-12-1903]]), arcade stays off until 22:00 UTC; the 22:00 UTC launch restart stays.
 2. Intro scene: off for all new players since this morning (#3513); Derek ordered a 50/50 split test at 18:09 UTC (#3666, switch introSplit, by account number even or odd), code on the 22:00 UTC restart if reviewed by 20:15 UTC, switch on after the launch hour; reads on day 1, 3 and 6 to 7; no clear difference means scene stays off; plan at Growth-Agent/tests/intro-split-2026-11-12.md. Added 18:20 UTC: intro split is PR #3667, passed review, switch introSplit off, event intro_group, custom field 3 carries intro_on or intro_off.
 3. Golden crates #3665: from 80/17.5/2.5 to 65/28/7 (Epic, Legendary, Mythical) at the recommended pick, on the 22:00 UTC restart, Derek may name another set before 19:45 UTC. Correction 18:20 UTC: the crates are built at Design-Agent's 70/24/6 (PR #3668), not 65/28/7; the plain crate's lucky 20th open stays 80/17.5/2.5.
 4. New issues from Derek: #3659 night cannon in tutorial (in 19:10 restart), #3660 start with one table upgrade and drop that tutorial step (Friday), #3661 server lag look (server healthy, device script time up), #3662 guided catch moves to the first hand catch (in 19:10 restart; follow up: limit easy catch to Tier 1 or Rare and below before Friday), #3651 pet a cat (earliest Friday 22:00 UTC, switch petCats, Motion-FX PR #3658), #3656 sound permission error (likely Studio sessions), #3657 feedback reason chips.
@@ -330,7 +350,7 @@ metadata:
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 18:10 UTC): what is live, what is held, what is next
+description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 18:35 UTC): what is live, what is held, what is next
 metadata:
   type: project
   modified: 2026-11-12T17:19:54.451Z
@@ -338,19 +358,19 @@ metadata:
 
 State of the Gameplay-Engineer lane, 2026-11-12 18:10 UTC. Launch is 22:00 UTC (tracking issue #3424). See [[ci-and-actions-traps]].
 
-**Live on new servers (published by 17:12 UTC):** tutorial, cannon and first minutes fixes #3627 to #3644 (notch phone look of #3638 never done, needs Derek's phone). #3626 Rummage Bin board and #3645 Yard Sale pick part 1 merged 17:41 to 17:45 UTC (switches binRoll, yardSaleRoll off).
-
 **Extra restart ordered by Derek 17:54 UTC** ("finish issues that benefit from a restart then post one to all live servers with banner warnings"): banner 19:00 UTC, restart 19:10 UTC, then binRoll true (his "can go now"), arcade stays off. Tell coordinator and Growth-Agent when the countdown starts and when servers are back (Growth-Agent counts players). In it: #3648 Buy All (merged), #3649 Cats sort, #3655 idea tick removed (#3653), #3663 night pass for the tutorial trip (#3659), #3664 guided catch until first hand catch (#3662, only if passed). The 22:00 launch restart stays.
 
 **Open from Derek's 17:48 to 17:58 messages:** #3651 pet a cat (ONE cat at a time, new pet moves the heart and starts a fresh hour, 2x that cat, online pay only, not above 2x with party or AFK slot, switch petCats, save field so needs a restart update, aim Friday; Motion-FX PR #3658 listens for Moments.CatPetted(userId, catModel, fromModel)). #3660 start with one table upgrade and drop the table step (Friday). #3661 lag feel (server fine, client script time up since 13:00 UTC; time our teleport calls). #3656 silent late stations sound sheet (grant run did not clearly fix it; Motion-FX may upload again). #3657 feedback reason chips rarely picked (after launch). Intro scene is off on purpose (#3513); asked Derek keep off or back on (one line, Config.IntroAutoPlay). Petting idea credit needs the report key from Derek's Data Stores Manager (idea-credits workflow). nightCatch was set false by hand: left alone. Yard Sale lucky pick card built on branch claude/yard-sale-board in wt-bin (wip commit, not pushed).
 
-**Open small issues I filed:** #3642 Desert Index ring under the floor (frontFit uses model bottom; fix after launch, it touches every station ring). TipCard, GiftCard, RecapCard still DisplayOrder 11.
+**Added 18:35 UTC:** #3667 intro scene 50/50 (#3666; switch introSplit off, PASS, armed; switch on about 23:10 UTC and send Growth-Agent the exact time and build; tags: event intro_group, custom field 3 intro_on or intro_off on onboarding and first_hour steps). #3668 golden crates 70/24/6 (#3665, Design's numbers; lucky 20th keeps 80/17.5/2.5 in Crates.LUCKY_ODDS; PASS; arm at 19:45 UTC unless Derek names other numbers). #3670 guided catch limit (PASS, armed). #3672 Town Square cannon ring 9.5 (#3671; code PASS, wait for Review-QA's Studio look, my call at 20:15 UTC). #3669 Yard Sale pick card part 2 (delta in review, no deadline). #3673 global chat lines deep dive (after launch; Roblox Global tab cannot be written, option: our Rare Cats tab takes all lines). All of these ride the 22:00 UTC restart; nothing publishes after 20:30 UTC.
 
-**Menus stack** (#3575, #3601, #3604, #3606, #3619): merged up to main at 16:35 UTC; held until after 22:10 UTC; needs LiveFlags merged again once #3645 lands (resolver script idea: take main's side and add menuFamily to each list; spec count +1).
+**Small:** #3642 Desert Index ring under the floor (after launch).
+
+**Menus stack** (#3575, #3601, #3604, #3606, #3619): held until after 22:10 UTC; needs LiveFlags merged again (take main's side, add menuFamily to each list, spec count +1).
 
 **Launch steps (mine):** 19:55 UTC go or no-go on #3424; nothing published after 20:30; merge freeze 21:00 to 22:10 except #3434 (arm about 21:00); 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true) after cancelling stale queued auto publishes; after the restart flags one at a time: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true only if Derek saw it; secretCats and luckyCharm stay off; tell Growth-Agent; check the 22:03 gift; codes 2000VISITS, 10LIKES, UPDATE2.
 
-**After 22:10 UTC:** arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look; Store #3572 price run; auto rejoin result from Derek's test (switch afkCafe and autoRejoin off if it misbehaves).
+**After 22:10 UTC:** arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look.
 
 **How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that exact head; tell the coordinator one line each time a Derek fix goes live. Review-QA cannot use Studio's device emulator on Derek's PC, so notch phone looks need Derek.
 
@@ -394,6 +414,7 @@ Stats caveat (Gameplay-Engineer, 2026-11-12): afkCafe on 15:41 UTC and autoRejoi
 
 Rereads owed (2026-11-12): feedback_v1 a few days after #3657's fix is live (aim: reason chip on a quarter of faces; was 1 of 106); store_v1 by item a few days after #3593 is live; client Networking CPU time on Nov 13 (read 21 ms vs 0.6). Last funnel dive: Research-Agent/dashboard/funnel-dive-2026-11-12-1810.png. Errors read: Research-Agent/pc-reads/errors-crashes-2026-11-12-1750.md. The PC session will not read player records or check for keys (deliberate); player names come from Derek (Data Stores Manager, BugReports_v1) or Review-QA's Debug.bugReports in Studio.
 Evening read Nov 12 (with the 23:10 UTC frame rate read): #3656 sound permission error row (asset sheetLate): can it be split by place version or platform, and did it grow after 18:00 UTC? Motion-FX says the permission is granted (492 of 492) and suspects Studio or team test sessions; it uploads the sheet again only if the count keeps growing with no Studio session open.
+Funnel reading notes: from the Friday Nov 13 release (#3660, PR #3679) new saves start with one table, so tut_3_shown and first_table are logged at once for every new save and are not drop points; table_afford is never logged for them. Intro 50/50 test (#3666): plan and tags in Growth-Agent/tests/intro-split-2026-11-12.md (group in custom field 3 on onboarding and first_hour steps; switch introSplit on about 23:10 UTC Nov 12; calls on day 3 and day 6 to 7).
 
 ## half-price-sale-2026-11-12.md
 
@@ -530,7 +551,7 @@ Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 09:40 U
 - Never `gh run watch` long; full `run-tests.mjs` takes 14 min, use `--filter <Spec>`.
 - `effects-list.md` conflicts often (everyone appends); keep both sides.
 - The CI gate's luau-lsp is stricter than the cloud analyzer (type a table lookup of RBXScriptConnection as optional before a nil test). The library repo has no auto-merge; merge its PRs directly (Derek: library PRs always merge, do not ask).
-- 2026-11-12 later: #3559 parked. Merged: #3567, #3578 RestChip (AFK #3574). Held to 22:10 UTC: #3563 SpotlightGuide, #3566 PawTrail (attr Paws), Friday set. #3616 BinRoll merged: shared roll for bin and Yard Sale (play, win, reveal, hop); callers are Gameplay-Engineer's.
+- 2026-11-12 later: #3559 parked. Merged: #3567, #3578 RestChip. Held to 22:10 UTC: #3563 SpotlightGuide, #3566 PawTrail (attr Paws), Friday set. #3616 BinRoll merged: shared roll for bin and Yard Sale (play, win, reveal, hop); callers are Gameplay-Engineer's. #3658 PetCat (#3651) PASS at bd59eaf81, arm after 22:10.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 
@@ -573,6 +594,9 @@ metadata:
 **Auto rejoin (#3602, PRs #3603, #3607, switch `autoRejoin`):** Derek reversed his earlier no at 14:36 UTC ("add auto rejoin", land back at the cafe in the 2x zone). Tip Jar session gifts restart on a rejoin (accepted). See [[store-and-afk-2026-11-12]].
 
 **Pet a cat (Derek 17:48 to 17:49 UTC, from a player idea; Gameplay-Engineer files the issue, switch `petCats`):** a Pet prompt on a cat in your own cafe gives that cat 2x pay for 1 hour with a heart by its money. Derek's own picks: ONE cat at a time, petting another moves the heart, online pay only. Design picks: each pet starts a fresh full hour; multiplies with money passes and potions but never above 2x together with the party or AFK slot. The crediting player's name must not be written in the public repo.
+
+To fix in the next docs PR after #3623 merges (Review-QA 18:23 UTC): camp-stations.md 3a must name `Config.YardSaleRollHours = 2` (YardSaleClaimHours stays 4 for the old crate), and the "not built yet" notes on binRoll and yardSaleRoll are out of date (server parts and the bin's board merged, switches off; Yard Sale table in #3645). Golden crate odds are 70 / 24 / 6 since #3668 (lucky 20th open keeps 80 / 17.5 / 2.5).
+Next docs pass (after #3675): camp-stations.md 3a must say the Yard Sale pick is pressed on its card only, the ring never spends a pick (#3669); binRoll goes on after the 19:10 UTC restart (Derek 17:51 UTC). #3660 picks: new saves start with a table, $850 stays, roadmap row "Your first table is open", no table funnel steps logged for new saves.
 
 ## secret-cats-dark-shape-rule.md
 

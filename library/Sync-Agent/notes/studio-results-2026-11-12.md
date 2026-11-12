@@ -7,7 +7,7 @@ Rows are the steps of `Review-QA-Agent/studio-list-2026-11-12.md`. Kept by Sync-
 | 1 | Town Square layout, landing does not move the camera | Pass | about 12:40 | Stations face the cannon, no overlaps. Landing moves the camera behind the player once, then it is still. |
 | 2 | Bigger station circles (Spin Wheel, Day Cart, Codes Cat) | Pass | about 12:40, corrected 12:52 | All three circles pass. Codes Cat's circle opens the Store on the Featured tab with Codes on the rail, which is by design (#1633, asked on Nov 5), so it is not a fault. |
 | 3 | Arcade opens Mouse Dash; score, daily prize and leaderboard update | Pass | about 13:33 | Main 7bb09582. Run played, score shown, daily prize row paid once. The leaderboard cannot show in a dev copy, so check it in the live game. |
-| 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Part: pass so far | about 13:33 | Main 7bb09582. Open and roll pass. The paid roll is not reached yet (5 free rolls come first). Finding: the pool circle and the Picnic Basket share a spot, so two windows open at once. |
+| 4 | Mystic Pool: roll a trait, fish taken once, cat shows the trait | Pass | about 14:05 | Free rolls pass, a paid roll takes 10 golden fish once, the trait shows, a pending choice comes back. The "Unlocked!" card over the pool window is fixed by #3592 (retested). Earlier finding: the pool circle and the Picnic Basket share a spot. |
 | 5 | Money bag from a rich customer pays once | Pass | about 13:33 | Main 7bb09582. Pays once, repeat claims refused. |
 | 5b | Rare Cats chat tab (needs main with #3539) | Pass on behaviour | about 13:25 | Main 5fcddf7c. Channel tabs on, Rare Cats channel joined, a Nebula catch posts the line in Rare Cats and General, typing in Rare Cats is refused. No picture of the tabs possible. |
 | 6 | Rummage Bin at the Alleyway camp, 5 hits, loot card | Not run | | |
@@ -35,3 +35,5 @@ Derek's account starts in owner test mode in Studio, so new player runs use a Lo
 Update 13:27 UTC: step 5b is done. Still to run: the Mouse Dash full run (step 3), Mystic Pool (4) and money bag (5), running next, then 6 to 11.
 
 Update 13:35 UTC: steps 1 to 5b all have a result, no red errors. Open from this round: the Mystic Pool paid roll, the pool circle sharing a spot with the Picnic Basket, and the Mouse Dash leaderboard check in the live game. Steps 6 to 11 are not run yet.
+
+Update 14:10 UTC: all launch steps 1 to 5 and 5b pass in Studio. Tutorial fixes retested and passing: #3557, #3571, #3581, #3583, #3589, #3590. Not checkable in Studio: the arcade leaderboard (live game only). Steps 6 to 11 are not run yet.

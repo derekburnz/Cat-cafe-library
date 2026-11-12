@@ -1,0 +1,510 @@
+{
+ "title": "Catch a Cat Cafe stats update",
+ "asOf": "2026-11-12 12:40 UTC",
+ "window": "Fresh read from Chrome on Derek's PC, 12:25 to 12:32 UTC Nov 12 (Ads Manager and Creator Hub, view only), on top of the Nov 11 funnel day. Creator Hub's engagement, retention and money charts stop at Nov 10; funnels, joins by source, performance and errors run to Nov 11 or 12. Changes are against the 12:20 UTC page",
+ "sampleNote": "949 new players on Nov 11 in the onboarding funnel and 861 in the first hour funnel, against 186 and 190 on Nov 10. Solid numbers",
+ "headline": "Nov 11 brought 333,880 people an ad view and 803 players, and Nov 12 is holding: 14 playing at 12:28 UTC with tablets averaging 37 minutes a session. Money moved for the first time: 210 Robux from 3 sales in 28 days and 7 store purchases completed in the last day. Weak spots: 15 of about 970 players came back the next day, the two new women 18+ campaigns and both 18+ tests still show no plays, and frame rate fell from 63 to 50.",
+ "tiles": [
+  {
+   "label": "Playing now",
+   "value": "14",
+   "sub": "12:28 UTC in 3 servers: phone 5, PC 4, tablet 3, console 2. Peak Nov 11 was 35.5 (Nov 10 11.4); Nov 12 so far 27.3"
+  },
+  {
+   "label": "Players, Nov 11",
+   "value": "803",
+   "sub": "▲ 584 vs Nov 10 (219), Creator Hub unique players. 271 came straight from an ad; 28 from friends (Nov 10: 3)"
+  },
+  {
+   "label": "Saw the game, Nov 11",
+   "value": "333,880",
+   "sub": "▲ 259,195 vs Nov 10 (74,685). All but about 1,100 from sponsored ads. Home recommendations 2"
+  },
+  {
+   "label": "Session length, Nov 12",
+   "value": "17.5 min",
+   "sub": "▲ 2.0 vs Nov 11 (15.5), ▲ 4.7 vs Nov 10 (12.8). Tablet 36.9, phone 11.5, console 10.8, PC 8.5"
+  },
+  {
+   "label": "Store purchases, last day",
+   "value": "7",
+   "sub": "▲ 3 vs the Nov 11 day (4). Store opened 402, Buy pressed 13. 28 days: 210 Robux from 3 product sales"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average playtime",
+   "unit": "min",
+   "ours": 17.5,
+   "pct": null,
+   "p50": 12.2,
+   "p90": 30.9,
+   "change": "no change",
+   "sub": "28-day average. Latest full day Nov 10: 14.8 min (Nov 9 12.9). Between the genre 50th and 90th. Sessions on Nov 12 so far run 17.5 min."
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": 3.8,
+   "pct": null,
+   "p50": 6.41,
+   "p90": 12.85,
+   "change": "no change",
+   "sub": "56-day average. Only the Nov 9 cohort has filled: 1.40% of 143 (genre band that day 7.86 to 15.13). Nov 10 (185 players) not ready. The funnel shows 15 returned next day."
+  },
+  {
+   "name": "Day 7 retention",
+   "unit": "%",
+   "ours": 0.0,
+   "pct": null,
+   "p50": 0.57,
+   "p90": 2.17,
+   "change": null,
+   "sub": "No cohort has reached day 7 with players yet. First real value about Nov 17."
+  },
+  {
+   "name": "Payer conversion rate",
+   "unit": "%",
+   "ours": 0.54,
+   "pct": null,
+   "p50": 0.51,
+   "p90": 2.12,
+   "change": "no change",
+   "sub": "28-day average. Nov 10 alone: 0.51%, exactly the genre 50th. 1 paying user that day."
+  },
+  {
+   "name": "Average revenue per paying user",
+   "unit": "R$",
+   "ours": 36.5,
+   "pct": null,
+   "p50": 69.0,
+   "p90": 310.33,
+   "change": "no change",
+   "sub": "Robux, 28-day average. Nov 10 alone: 70, just over the genre 50th (65.06). 28 days: Starter Bundle 2 sales, Potion Pack L 1 sale, 210 Robux."
+  },
+  {
+   "name": "Qualified play-through rate",
+   "unit": "%",
+   "ours": 0.0,
+   "pct": null,
+   "p50": 2.0,
+   "p90": 4.7,
+   "change": null,
+   "sub": "0% on 1 to 2 Home impressions a day (Nov 9 to 11): Roblox is not showing the game on Home yet. Genre 2.06 to 4.71."
+  }
+ ],
+ "benchmarkNote": "Roblox has no single benchmarks page and shows no percentile for our own value, only the genre 50th to 90th band on each chart (Simulation). Tile values are the 28 and 56-day averages read at 03:15 UTC; the notes give the newest single day from the 12:30 UTC read. The money and retention charts lag about 2 days.",
+ "funnels": [
+  {
+   "name": "Onboarding (onboarding_v6, Nov 11 vs Nov 10)",
+   "note": "▲ vs Nov 10: second cat 56% to 67% of joined, table 50% to 64%, bait bowl 47% to 61%, Tier 2 32% to 34%. First catch flat at 80%.",
+   "steps": [
+    [
+     "Joined",
+     949,
+     186
+    ],
+    [
+     "First move",
+     839,
+     165
+    ],
+    [
+     "First cannon",
+     814,
+     159
+    ],
+    [
+     "Close to catch",
+     769,
+     151
+    ],
+    [
+     "First catch",
+     757,
+     149
+    ],
+    [
+     "Cats served customer",
+     713,
+     139
+    ],
+    [
+     "Second cat",
+     633,
+     105
+    ],
+    [
+     "Table upgrade",
+     607,
+     93
+    ],
+    [
+     "Kibble in bowl",
+     582,
+     88
+    ],
+    [
+     "Bait resolved",
+     404,
+     68
+    ],
+    [
+     "Tier 2",
+     320,
+     59
+    ],
+    [
+     "First park catch",
+     259,
+     47
+    ]
+   ],
+   "baseTop": 186
+  },
+  {
+   "name": "First hour (first_hour_v2, Nov 11 vs Nov 10)",
+   "note": "▲ 5 min 47% to 50%, 10 min 32% to 38%, 20 min 18% to 27%, 30 min 12% to 18%. ▼ 60 s 82% to 78%. 63 players passed 60 min.",
+   "steps": [
+    [
+     "Joined",
+     861,
+     190
+    ],
+    [
+     "30 s",
+     757,
+     173
+    ],
+    [
+     "60 s",
+     671,
+     155
+    ],
+    [
+     "2 min",
+     549,
+     125
+    ],
+    [
+     "5 min",
+     427,
+     90
+    ],
+    [
+     "10 min",
+     326,
+     61
+    ],
+    [
+     "20 min",
+     233,
+     35
+    ],
+    [
+     "30 min",
+     159,
+     22
+    ]
+   ],
+   "baseTop": 190
+  }
+ ],
+ "ads": {
+  "campaign": "Ads Manager read at 12:30 UTC Nov 12 (last 90 days). Six campaigns: two old ones paused, two 18+ tests and two new women 18+ campaigns running. Plays and cost per play are still blank for everything started Nov 10 or later",
+  "tiles": [
+   {
+    "label": "Card spend, all time",
+    "value": "$79.42",
+    "sub": "▲ $11.36 since 01:42 UTC; plus 67.21 ad credit (▲ 16.73); 684.3k impressions (▲ 91.7k), 330 plays counted, 52.1 hours"
+   },
+   {
+    "label": "Old campaigns, final",
+    "value": "$0.185",
+    "sub": "per play, Launch Test Nov 8 ($47.08, 255 plays). CCC Nov 9: $0.281 ($21.04, 75 plays). Both paused"
+   },
+   {
+    "label": "18+ Plays test",
+    "value": "1.8%",
+    "sub": "CTR, no change; 32.66 credit (▲ 7.45), 143,827 impr, 2,521 clicks; plays pending after 2 days"
+   },
+   {
+    "label": "18+ Engagement test",
+    "value": "1.6%",
+    "sub": "CTR ▼ 0.1 pt; 34.55 credit (▲ 9.27), 71,247 impr, 1,113 clicks; plays pending"
+   },
+   {
+    "label": "New women 18+ (2 campaigns)",
+    "value": "2.1%",
+    "sub": "CTR on Plays ($5.43, 25,644 impr, 549 clicks). Engagement 1.5% ($5.89, 14,683 impr, 216 clicks). 14 hours in, Learning"
+   }
+  ],
+  "creatives": [
+   [
+    "20 New Cats ($0.098 a play)",
+    1.5,
+    4531,
+    "off"
+   ],
+   [
+    "Carry 2 Cats house ($0.099)",
+    1.6,
+    8406,
+    "off"
+   ],
+   [
+    "Logo on orange ($0.106)",
+    1.5,
+    20465,
+    "off"
+   ],
+   [
+    "50 Cats grid ($0.126)",
+    1.4,
+    17814,
+    "off"
+   ],
+   [
+    "Earn while offline ($0.139)",
+    1.4,
+    11597,
+    "off"
+   ],
+   [
+    "Mythical! pink cat ($0.164)",
+    1.8,
+    17118,
+    "off"
+   ],
+   [
+    "+16,075/s cafe ($0.203)",
+    1.7,
+    55179,
+    "off"
+   ],
+   [
+    "1 in 5,000+ Rainbow ($0.274)",
+    1.6,
+    135793,
+    "off"
+   ],
+   [
+    "+$67,420 green cat ($0.292)",
+    1.6,
+    37164,
+    "off"
+   ],
+   [
+    "Find it! silhouette ($0.385)",
+    1.6,
+    79980,
+    "off"
+   ],
+   [
+    "1 in 77,777 ($0.570)",
+    1.7,
+    13436,
+    "off"
+   ]
+  ],
+  "tests": [
+   {
+    "name": "CCC 18+ Plays Nov 10",
+    "setup": "Plays objective · read 12:30 UTC Nov 12 · 4 ads on, 7 paused · plays lag past 48 h",
+    "day4": "Nov 14",
+    "day7": "Nov 17",
+    "creatives": [
+     [
+      "SECRET CAT!",
+      1.8,
+      977,
+      null,
+      "most spend (12.58)",
+      "on"
+     ],
+     [
+      "+$54,675/s cafe",
+      1.8,
+      163,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$67,420",
+      1.8,
+      77,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "LEGENDARY! net",
+      2.1,
+      53,
+      null,
+      "few clicks",
+      "on"
+     ],
+     [
+      "CARRY 2 CATS! characters",
+      1.7,
+      487,
+      null,
+      "paused since 01:40",
+      "off"
+     ],
+     [
+      "+16,075/s cafe",
+      1.7,
+      342,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "1 IN 5,000+ Rainbow Mythical",
+      1.6,
+      197,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "CARRY 2 CATS house",
+      1.5,
+      101,
+      null,
+      "",
+      "off"
+     ]
+    ],
+    "note": "Judge on cost per play once plays fill: keep under $0.15, cut over $0.25 at 15 or more plays. SECRET CAT! takes 39% of this campaign's spend; check its picture against the dark shape rule. Next read Nov 14."
+   },
+   {
+    "name": "CCC 18+ Engagement Nov 10",
+    "setup": "Engagement objective · read 12:30 UTC Nov 12 · status Learning · 3 ads on, 8 paused · plays lag past 48 h",
+    "day4": "Nov 14",
+    "day7": "Nov 17",
+    "creatives": [
+     [
+      "+$54,675/s cafe",
+      1.5,
+      353,
+      null,
+      "spend 11.30",
+      "on"
+     ],
+     [
+      "CARRY 2 CATS! characters",
+      1.6,
+      359,
+      null,
+      "spend 11.14",
+      "on"
+     ],
+     [
+      "+16,075/s cafe",
+      1.8,
+      89,
+      null,
+      "",
+      "on"
+     ],
+     [
+      "+$67,420",
+      1.7,
+      95,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "1 IN 5,000+",
+      1.4,
+      61,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "FIND IT! silhouette",
+      1.7,
+      59,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "1 IN 77,777",
+      1.7,
+      47,
+      null,
+      "",
+      "off"
+     ],
+     [
+      "MYTHICAL! Park",
+      1.5,
+      18,
+      null,
+      "",
+      "off"
+     ]
+    ],
+    "note": "Women 18+ campaigns, best so far by clicks: ad 59f1 2.7% (192 clicks) and ad 204b 2.5% (132) on Plays; 204b leads Engagement too (74 clicks). 12 of the 25 ads have under 170 impressions each. Two ads are still In review."
+   }
+  ]
+ },
+ "acquisition": {
+  "Sponsored Ads": 1027,
+  "Friends": 112,
+  "Other": 32
+ },
+ "acquisitionNote": "New users with plays by source, Creator Hub, last 7 days (1,171 players). Friends convert at 56% of those who see the game. Home, Search and Charts bring almost nobody: 2 Home impressions on Nov 11. Every campaign shows \"Audience: All players\" on the list page; the 18+ and women settings are only visible on the Edit screen, which was not opened. Players by age (345, to Nov 10): 21+ 50%, 18 to 20 35%, 16 to 17 15%. Gender: male 45%, female 44%. Top countries: US 26%, Philippines 17%, Thailand 8%, Indonesia 7%, Canada 7%.",
+ "good": [
+  "803 players on Nov 11 (▲ 584), 333,880 people saw the game",
+  "Friends brought 28 players on Nov 11 (3 the day before) and convert at 56%",
+  "Session length up three days running: 12.8, 15.5, 17.5 min",
+  "7 store purchases completed in the last day (4 the day before); Starter Bundle sold twice",
+  "Nov 10 alone: payer conversion and Robux per paying user both at the genre middle",
+  "No crashes on Nov 12 so far; the \"too many events\" errors (396 on Nov 10) are gone",
+  "Second cat after the first customer still 89%"
+ ],
+ "bad": [
+  "Only 15 of about 970 players came back the next day (funnel); Nov 9 cohort day 1 is 1.4%",
+  "No plays counted yet on any campaign started Nov 10 or later, so about $78 of spend cannot be judged yet",
+  "Frame rate fell: 63 fps Nov 10, 51.5 Nov 11, 50.3 Nov 12 (phone 46, tablet 48)",
+  "\"Animation failed to load\" errors jumped from 7 to 106 in a day",
+  "Tablet crash rate 5.3% on Nov 11; 3 out of memory exits (2 tablet, 1 phone)",
+  "25% still never start a rescue after their bait cat (577 to 433)",
+  "Roblox Home shows the game to almost nobody (2 impressions a day)"
+ ],
+ "improve": [
+  [
+   "Next day return",
+   "15 of 970 is the number to move. The gift, the Update Party tonight and the away notification all aim at it; read the Nov 11 cohort on Nov 13."
+  ],
+  [
+   "Frame rate",
+   "Down 13 fps in two days as servers filled. Sent to Gameplay-Engineer with the device split."
+  ],
+  [
+   "Animation errors",
+   "106 failed loads in a day, new since Nov 11. Sent to Gameplay-Engineer to find the animation id."
+  ],
+  [
+   "First rescue",
+   "Pointer and call-out are built and wait for after launch (#3515, #3528)."
+  ],
+  [
+   "Ads",
+   "Nothing to cut yet: plays are blank. If plays are still blank on Nov 14, the campaigns cannot be judged on cost per play and click rate is all there is."
+  ],
+  [
+   "SECRET CAT! ad",
+   "Biggest spender in 18+ Plays. Confirm the picture is a dark shape only."
+  ]
+ ],
+ "benchmarkTitle": "Benchmarks against the genre (simulation): six items"
+}

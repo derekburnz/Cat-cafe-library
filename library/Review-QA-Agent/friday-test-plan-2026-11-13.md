@@ -14,9 +14,9 @@ Written by Review-QA-Agent 2026-11-12 12:40 UTC from Derek's asks of 12:21 UTC. 
 
 1. Speed Shoes
    - The item id is new and saved, so it ships behind a switch that is OFF by default and goes on only after the restart. A buy on a new server followed by a join on an old one must not lose the shoes or the fish.
-   - Price: base 500, sale price from the spec, the sale ends when the featured week ends, the price the server charges is the price shown, golden fish only, bought once, never for Robux.
+   - Price: base 500, sale 375 from Friday 22:00 UTC for one week (spec: docs/design/cat-cafe/update-2026-11-13.md), switch `speedShoes`, the sale ends when the featured week ends, the price the server charges is the price shown, golden fish only, bought once, never for Robux.
    - Speed: the bonus applies only while carrying a cat. Not while walking empty, not on the rush, not while a catch or rescue holds the player still (speed 0 stays 0).
-   - Stacking: carry 16 + shoes + Swift Paws + Swift Potion. The spec must name a cap. My recommendation: carrying never beats empty walking in the same state, so the total while carrying stops at 20 plus the potion (the rush is 24). Without a cap a carrier outruns every tackler and the tackle game is gone.
+   - Stacking and limit (Derek 2026-11-12: 12:27 UTC "dont put a flat cap let it stac", then 12:31 UTC "limit on carrying speeds"; Design-Agent's rule on #3523): boosts stack, no flat cap of 20, but with shoes a carrier stops at their own no-cat walk speed minus 1. Checks: plain carry 19 (walk 20); with a Swift Potion 23 (walk 24); with Swift Paws carry never reaches the walk speed; shoes never make a carrier slower than the same player without them; the rush (24) is unchanged.
    - Speed is set on the server only. No remote takes a speed. A second buy is refused. A buy with too few fish is refused and takes nothing.
    - Backpack carrying two cats: the bonus is the same for one or two cats.
    - Drop, tackle, check in, death and rejoin all put the speed back to the right value (no speed left over after the cat is gone).
@@ -36,6 +36,9 @@ Written by Review-QA-Agent 2026-11-12 12:40 UTC from Derek's asks of 12:21 UTC. 
    - 1 in 100 of a Mythical. Catch game is the harder one from the spec. The catch saves, shows in the collection, trades and sells like any cat.
    - No rollback before the restart: an old server would drop a Secret cat id on save, so the switch goes on only after every server is new.
    - In ads and store pictures a Secret cat is a dark shape only.
+   - Glow (#3544, Motion-FX-Agent): a wild Secret cat glows the whole time it is out; an owned one glows in a cafe (walking, perched, carried, in the Backpack); other players see it; gold and rainbow Secrets still read as gold and rainbow; nothing shows through walls; phone frame cost inside the VFX budget; with `secretCats` off nothing changes.
+   - Difficulty, roaming and spawn call (#3545): the catch uses 8 circles, 0.50 shrink, 0.64 window, trust 26, flee 72, 8 rescue hits, tries unlimited; a wild Secret roams at 9 studs a second over a 15 stud radius and never leaves its area or goes through walls; the banner and chat line "A Secret cat is roaming the [area]!" show once to players in other areas of the same server, also in the Rare Cats tab, and are never dropped by the #3539 thresholds; bait and rescue Secrets make no server announcement; with `secretCats` off nothing changes. Review also: the announce cannot be fired by a client, and it is rate limited per spawn.
+   - Banner (#3540) and Speed Shoes trail (#3543): Studio look for the black shapes and the tap; the trail shows only while carrying and moving with the shoes on.
 6. Restart run: same sheet as Thursday (#3424). Merge freeze from 21:00 UTC, player count at 21:47, publish with the 10 minute warning at 21:48, restart about 22:00, switches on after the restart in the written order, gift at 22:03.
 
 ## Cloud checks I run on every Friday PR

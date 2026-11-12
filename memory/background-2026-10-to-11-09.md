@@ -4,6 +4,9 @@ description: Old memory index of Derek's first project (Oct 26 to Nov 9): freeze
 type: project
 ---
 
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
+
+
 History only. Where this disagrees with HANDOFF.md, project-memory.md or project-instructions.md, those win.
 
 # Roblox Dev project memory

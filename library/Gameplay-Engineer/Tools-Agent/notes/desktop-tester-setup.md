@@ -1,5 +1,8 @@
 # Desktop tester setup (moving Studio testing from the laptop)
 
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
+
+
 Derek, Set 5 Q12 (Google Doc, read 2026-11-01 22:23 UTC): "Switch to desktop for now as that will be my main development device". Q13: "Will do just ask the tester agent" (the carry pose check).
 
 The desktop is DESKTOP-DFOGFG7. On 2026-11-01 it serves Remote Control only in `C:\Users\Derek\Downloads` and `Downloads\spotify app files`, neither of which is a repo clone. The laptop (LAPTOP-CPTIHNGV, clone `Documents\cat-cafe`) has been offline since 10-27 23:52 with a held batch of checks.

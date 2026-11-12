@@ -1,5 +1,8 @@
 # Can threads see the weekly usage?
 
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
+
+
 Research-Agent, 2026-11-02, for Derek's 95% re-sync rule (the coordinator should push a full sync to the library repo before usage runs out).
 
 ## Answer

@@ -5,6 +5,9 @@ metadata:
   type: reference
 ---
 
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
+
+
 Derek 2026-11-02 18:59: at ~95% weekly usage the coordinator makes a full library re-sync the priority ("usage sync now" to Sync-Agent); rule written into collab-package 2-coordinator-guide.md and 5-sync-agent-guide.md (Sync-Agent, 19:05). He asked whether threads can see usage (74% of the week at 19:01).
 
 Tested 19:05 by Research-Agent: cloud threads cannot read the percentage. `get_session` (no args) returns `external_metadata.rate_limit_info` = {rateLimitType: seven_day, status: allowed_warning, resetsAt: 1794175200 (Sun 2026-11-08 22:00 UTC), isUsingOverage: false}. Status values allowed / allowed_warning / rejected; it already said allowed_warning at 74%, so the flag can't tell 75% from 95%. The `utilization` field exists in Claude Code's SDK schema but is absent there; nothing in the container caches it. `usage.cost_usd` in get_session is per-session cost, not plan %.

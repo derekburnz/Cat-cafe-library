@@ -144,6 +144,7 @@ Context file for a fresh Research-Agent session. Updated 2026-11-09 04:25 UTC. M
 - **Claude usage:**
   - Cloud threads see only the `get_session` flag.
   - The exact percentage comes from Derek's PC task "CatCafe Usage Check", which writes `C:\Users\Derek\Documents\cat-cafe-usage\usage.json`; Sync-Agent reads it.
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
   - Details are in `notes/usage-check-2026-11-02.md`.
 - **Library mirror:**
   - `research/collab-package/tools/library_sync.sh` force-pushes a snapshot of `/mnt/project-files` plus memory. Derek's project writes branch `main`, and the friend's project writes branch `friend`, imported as `Friend/`.

@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:31 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:32 UTC.
 
 ## MEMORY.md
 
@@ -31,6 +31,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 02:31
 - Derek's new issues 2026-11-12 about 02:00 UTC (all routed to existing threads): remove the arcade machine and its circle for now, priority, "will be replaced tomorrow" (#3443, PRs #3445, #3446; `arcade` flag OFF live since 02:07 UTC; plan A is arcade back on with Mouse Dash at 22:00 UTC); landing still moves the camera, remove (#3444, PR #3449); bigger station circles for step on auto claim (#3448, he OK'd radius 8 "ok for that size", picture Design-Agent/for-derek-2026-11-12/station-circles-before-after.png, built after launch work); park bench on the Park circle (#3447, PR #3452); prompt players to mark Interested on the event 3 to 10 minutes into the game (#3450, PR #3451, once per session); rework the Town Square layout for the update (#3454, nothing moves until he OKs the before and after picture from Model-Agent; full rework needs his OK by about 09:00 UTC, fallback moves only the Spin Wheel and Feedback stand).
 - Countdown icon (#3453, PR #3455): the tile hourglass is the game icon swapped by hand, no built in Roblox feature, each swap is moderated. Derek OK'd the sheet (Model-Agent/for-derek-2026-11-11/update-countdown-icons-3453.png, "that works") and said in the Growth-Agent thread 02:30 UTC "swap icons when its time". Growth-Agent does four swaps on his desktop PC Thursday Toronto time: 5 HOURS at noon, 3 HOURS 2 PM, 1 HOUR 4 PM, NOW! 5 PM. PC must stay on and signed in to Roblox in Chrome.
 - Studio sitting: Review-QA-Agent posts the steps when main has all launch PRs (at 02:30 UTC still out: #3436, #3413, #3439, #3445, #3446, #3449, #3451, #3452; slow check queue, nothing red).
+- Derek 2026-11-12 02:32 UTC: "I moved everything that was in documents to the cat cafe folder in downloads so only use that one going forward". On his desktop PC (DESKTOP-DFOGFG7) use only C:\Users\Derek\Downloads\catch a cat cafe\. Old Documents paths (Documents\cat-cafe, Documents\cat-cafe-usage, Documents\cat-cafe-dev-*.rbxl) are gone; the exact new subfolder names are not checked yet, and the hourly "CatCafe Usage Check" task may still point at the old path.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
 - [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open work, asset ids, upload OK and next work as of 2026-11-11
 
@@ -222,6 +223,8 @@ Update 02:30 UTC Nov 12: issue #3453 (hourglass countdown on the game icon). Fin
 Update 02:32 UTC Nov 12: Derek OK'd the countdown icons ('that works'). Four swap reminders set for Nov 12 at 16:45, 18:45, 20:45 and 21:50 UTC (5 HOURS, 3 HOURS, 1 HOUR, NOW!; files in docs/growth/store-art/2026-11-12-update/countdown/ on main once PR #3455 merges, and Model-Agent/store-and-ads/update-2026-11-12/countdown/). Waiting on Derek's reply in thread: 'swap icons' (PC session does them) or 'me'.
 
 Update 02:33 UTC Nov 12: Derek in thread (message cmsg_01MCxxGJfsqHYWej39x2j9jkFYEgoVjQE5AhyuuKvHc25g): 'swap icons when its time'. That is his go for the four icon swaps through the PC session on Thursday; pass that message id to start_remote_control at each step. PC must be on and signed in.
+
+Derek 2026-11-12 02:32 UTC: on his PC use only C:\Users\Derek\Downloads\catch a cat cafe\ (everything from Documents moved there).
 
 
 ## model-agent-lane.md

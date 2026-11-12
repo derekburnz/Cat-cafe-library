@@ -1,5 +1,8 @@
 # Cutting Claude usage in the project
 
+> **2026-11-12 02:32 UTC (Derek):** everything that was in `Documents` on the desktop PC (DESKTOP-DFOGFG7) was moved into `C:\Users\Derek\Downloads\catch a cat cafe\`. Use only that folder going forward. `Documents` paths in this file are old; the exact new subfolder names are not checked yet.
+
+
 Research-Agent, written 2026-11-08 (asked 11-04, delayed by the weekly limit). The week of 11-01 ran out in under 2 days: 75% by 11-02 19:15 UTC, 83% by 21:19, out on 11-04 15:06.
 
 ## Where the usage goes

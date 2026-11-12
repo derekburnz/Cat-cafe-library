@@ -44,3 +44,5 @@ Update 14:10 UTC: all launch steps 1 to 5 and 5b pass in Studio. Tutorial fixes 
 Update 14:28 UTC (main d9173fa8): steps 8, 9 and 10 pass, step 6 passes except the win card, step 7 fails at six Index Board circles (with Model-Agent). Step 11 is not run. AFK cafe bonus (#3587) works; its welcome back toast bug is fixed in #3599, retest pending.
 
 Update 15:55 UTC: Rummage Bin roll and board with the binRoll switch on (PR #3626 build): board, floor ring, three fixed prizes, kept prize after a miss, skip, walk away and refill timer pass. Roll ticking not yet seen (needs the effects build). Rejoin keeping the prize cannot be tested without data stores.
+
+Update 16:14 UTC: rich tip money bag fix #3634 at 481b62a5, Studio dev copy: Pass. Three bags paid within 0.12 s, one bag at once, a record with no bag is cleared, expiry clean, no errors. Not covered: a real click on the floating button.

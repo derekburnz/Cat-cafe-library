@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 19:04 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 20:36 UTC.
 
 ## MEMORY.md
 
@@ -37,6 +37,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 19:04
 - More files: [ci-and-actions-traps](ci-and-actions-traps.md), [design-agent-overnight-2026-11-12](design-agent-overnight-2026-11-12.md), [gameplay-engineer-lane](gameplay-engineer-lane.md), [half-price-sale-2026-11-12](half-price-sale-2026-11-12.md), [model-agent-lane](model-agent-lane.md), [model-agent-open-work-2026-11-12](model-agent-open-work-2026-11-12.md), [review-qa-agent-notes](review-qa-agent-notes.md), [secret-cats-dark-shape-rule](secret-cats-dark-shape-rule.md), [store-and-afk-2026-11-12](store-and-afk-2026-11-12.md).
 - [facts-2026-11-12-evening](facts-2026-11-12-evening.md): about 18:12 UTC: extra restart 19:10 UTC (Derek 17:54 UTC), intro scene split test #3666, golden crate odds #3665, new issues #3651 to #3662, idea credits, playtester names left in the repo, live reports only Derek can read
 - [derek-ok-2026-11-12-1903](derek-ok-2026-11-12-1903.md): Derek 19:03 UTC "go with recommended for everything waiting on me": crates 70/24/6, playtester names stay, idea credit line and hide row kept, half prices go ahead; binRoll held until after 22:00 UTC
+- [facts-2026-11-12-before-launch](facts-2026-11-12-before-launch.md): 20:36 UTC: station menus moved to Friday 22:00 UTC (11 AM plan dropped), launch go given, leaderboard cap fix #3688, pet a cat author agreed to be named, half prices live except Potion Pack L, #3690 to #3693
 
 ## cat-cafe-current-state.md
 
@@ -119,7 +120,7 @@ metadata:
 
 Derek 2026-11-12 13:00 to 13:08 UTC decisions, as the coordinator recorded them:
 
-1. Menus update: all station menus (#3558, five batches of mocks in Model-Agent/for-derek-2026-11-12/station-menus-batch1 to 5-3558.png) get built ("finish up those station updates and also do the stations in each area"); release tomorrow 11 AM Toronto (16:00 UTC Nov 13), own switch, no restart; event card, description line and @everyone group post drafted at Growth-Agent/update-stations/event-text.md and need his own reply in the Growth-Agent thread; in game notify prompt 3 to 5 minutes in.
+1. Menus update: all station menus (#3558, five batches of mocks in Model-Agent/for-derek-2026-11-12/station-menus-batch1 to 5-3558.png) get built ("finish up those station updates and also do the stations in each area"); release tomorrow 11 AM Toronto (16:00 UTC Nov 13), own switch, no restart; (changed 20:36 UTC: moved to Friday 22:00 UTC with the restart, see [[facts-2026-11-12-before-launch]]); event card, description line and @everyone group post drafted at Growth-Agent/update-stations/event-text.md and need his own reply in the Growth-Agent thread; in game notify prompt 3 to 5 minutes in.
 2. "shoes look good" and "same with icon/banner": Speed Shoes look and Friday icon and banner are final; Trait roll (option 1) stays the game icon.
 3. "post friday": Friday card "Speed Shoes + Secrets" and group post go up tonight just after 23:00 UTC.
 4. "fix eve with the cannon and tutorial and tutorial steps and push to live": tutorial and cannon fixes publish as they pass, no restart (#3557, #3560, #3571 goal card, #3513).
@@ -282,6 +283,30 @@ Filed from the Nov 11 read: #3529 NEW tag and pointer for five different cats (s
 
 Related: [[design-agent-asks-2026-11-12]], [[design-agent-lane]]
 
+## facts-2026-11-12-before-launch.md
+
+---
+name: facts-2026-11-12-before-launch
+description: 2026-11-12 20:36 UTC: station menus moved to Friday 22:00 UTC, launch go given, money leaderboard cap fix #3688, pet a cat author agreed to be named, half prices live, issues #3690 to #3693, short video idea
+metadata:
+  type: project
+---
+
+Facts of 2026-11-12 as the coordinator sent them at 20:36 UTC (second part of the evening facts; the first file was full):
+
+1. Station menus (station reworks) release moved to Friday 2026-11-13 22:00 UTC (5 PM Toronto) with the scheduled restart; the Friday 11 AM Toronto no restart plan is dropped. Event goes in the description schedule; group announcement is tomorrow. Derek 20:36 UTC, his words: "do 5 pm tommorow and put that event in the description and planning we will do the group announcement tommorow".
+2. Go given at 19:55 UTC for the 22:00 UTC launch. All launch PRs merged; main green and published 20:30 UTC.
+3. Money leaderboard was capped at $10M a second by an old safety limit (Derek spotted it 19:59 UTC); fix #3688, PR #3689 merged 20:16 UTC, live for all at the 22:00 UTC restart.
+4. Pet a cat idea author: read by Growth-Agent in Creator Hub on Derek's own ask at 19:59 UTC; the tick was on. The author is known and agreed to be named; the name is in the private project chat only and never goes in a repo or the library. Pet a cat PR #3687 passed code review, Studio look after launch.
+5. Half prices: 14 of 15 live since 20:32 UTC with the Sale badge; Potion Pack L held at 99 until Derek replies in the Growth-Agent thread ("yes Potion Pack L" or "leave L").
+6. New issues after launch: #3690 Neighborhood trampoline bounce (low priority), #3691 remove rally pill from cannon area cards (Rally and top banner stay), #3692 Rainbow and Gold words coloured in appear and caught lines, #3693 Cat food Buy All stuck on "Buying..." (likely fixed by #3684, recheck on new build).
+7. Derek at 19:59 UTC: he tested the rest that needed him and it is fine (phone looks and live checks no longer waiting on him).
+8. Short video idea (TikTok, Reels, Shorts): Growth-Agent proposed five real gameplay clips over seven days after Friday's update, judged by new players per day; waiting on Derek's "go".
+
+**Why:** state just before the launch; point 1 replaces the 16:00 UTC Nov 13 station menus date in [[derek-decisions-2026-11-12-afternoon]].
+
+**How to apply:** plan Friday as one release at 22:00 UTC. Still needs Derek: Potion Pack L reply, the short video "go". See [[facts-2026-11-12-evening]] and [[friday-update-2026-11-13]].
+
 ## facts-2026-11-12-coordinator.md
 
 ---
@@ -350,29 +375,29 @@ metadata:
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 18:35 UTC): what is live, what is held, what is next
+description: Gameplay-Engineer thread state on launch day 2026-11-12 (as of 19:40 UTC): what is live, armed, held and next
 metadata:
   type: project
-  modified: 2026-11-12T17:19:54.451Z
+  modified: 2026-11-12T19:33:17.709Z
 ---
 
-State of the Gameplay-Engineer lane, 2026-11-12 18:10 UTC. Launch is 22:00 UTC (tracking issue #3424). See [[ci-and-actions-traps]].
+Gameplay-Engineer lane, 2026-11-12 19:40 UTC. Launch 22:00 UTC (tracker #3424). See [[ci-and-actions-traps]].
 
-**Extra restart ordered by Derek 17:54 UTC** ("finish issues that benefit from a restart then post one to all live servers with banner warnings"): banner 19:00 UTC, restart 19:10 UTC, then binRoll true (his "can go now"), arcade stays off. Tell coordinator and Growth-Agent when the countdown starts and when servers are back (Growth-Agent counts players). In it: #3648 Buy All (merged), #3649 Cats sort, #3655 idea tick removed (#3653), #3663 night pass for the tutorial trip (#3659), #3664 guided catch until first hand catch (#3662, only if passed). The 22:00 launch restart stays.
+**Live since the 19:10 UTC restart:** build b6d40759. Merged after it (everyone gets them at 22:00): #3649, #3670, #3668 crates 70/24/6, #3674 net_ping, #3676 Global tab, #3678 tackle cue, #3672 cannon ring.
 
-**Open from Derek's 17:48 to 17:58 messages:** #3651 pet a cat (ONE cat at a time, new pet moves the heart and starts a fresh hour, 2x that cat, online pay only, not above 2x with party or AFK slot, switch petCats, save field so needs a restart update, aim Friday; Motion-FX PR #3658 listens for Moments.CatPetted(userId, catModel, fromModel)). #3660 start with one table upgrade and drop the table step (Friday). #3661 lag feel (server fine, client script time up since 13:00 UTC; time our teleport calls). #3656 silent late stations sound sheet (grant run did not clearly fix it; Motion-FX may upload again). #3657 feedback reason chips rarely picked (after launch). Intro scene is off on purpose (#3513); asked Derek keep off or back on (one line, Config.IntroAutoPlay). Petting idea credit needs the report key from Derek's Data Stores Manager (idea-credits workflow). nightCatch was set false by hand: left alone. Yard Sale lucky pick card built on branch claude/yard-sale-board in wt-bin (wip commit, not pushed).
+**Merged 19:46 to 20:16 UTC, in the launch build (main b559228a, published 20:30 UTC):** #3669, #3681 binRoll, #3684, #3685, #3689 money board cap.
 
-**Added 18:35 UTC:** #3667 intro scene 50/50 (#3666; switch introSplit off, PASS, armed; switch on about 23:10 UTC and send Growth-Agent the exact time and build; tags: event intro_group, custom field 3 intro_on or intro_off on onboarding and first_hour steps). #3668 golden crates 70/24/6 (#3665, Design's numbers; lucky 20th keeps 80/17.5/2.5 in Crates.LUCKY_ODDS; PASS; arm at 19:45 UTC unless Derek names other numbers). #3670 guided catch limit (PASS, armed). #3672 Town Square cannon ring 9.5 (#3671; code PASS, wait for Review-QA's Studio look, my call at 20:15 UTC). #3669 Yard Sale pick card part 2 (delta in review, no deadline). #3673 global chat lines deep dive (after launch; Roblox Global tab cannot be written, option: our Rare Cats tab takes all lines). All of these ride the 22:00 UTC restart; nothing publishes after 20:30 UTC.
+**Friday, unarmed:** #3679 start with one table (#3660; wants a Studio fresh join). #3687 pet a cat (#3651; switch petCats, shared/Pet, PetService, save field profile.pet with no version step, Moments.CatPetted for Motion-FX #3658; needs review, a check rerun and a Studio look).
 
-**Small:** #3642 Desert Index ring under the floor (after launch).
+**After 22:10 UTC:** #3689 money leaderboard cap 10M to 1e15 (#3688, Derek 19:59 UTC) if it missed the 20:30 publish cutoff. Pet a cat idea credit through the credit id route (coordinator note 20:01 UTC; nothing naming the player in the repo, issues or Actions logs). Held PRs had main merged in at 20:00 UTC and checks rerun 20:40 UTC; #3542 head 84491073 has a type fix and needs a Review-QA delta pass. New issues #3690 trampoline, #3691 rally pills, #3692 Rainbow and Gold word colours, #3693 Cat food Buying.
 
-**Menus stack** (#3575, #3601, #3604, #3606, #3619): held until after 22:10 UTC; needs LiveFlags merged again (take main's side, add menuFamily to each list, spec count +1).
+**Later:** #3683 (day clock over the bin board, bin does not restart after a win and refill while standing still), #3686, tips X hint behind the cannon window (#3639), #3661 data, #3656, #3657, #3642, badges #3617 and #3618, Yard Sale stall board. introSplit on about 23:10 UTC, send Growth-Agent the time and build.
 
-**Launch steps (mine):** 19:55 UTC go or no-go on #3424; nothing published after 20:30; merge freeze 21:00 to 22:10 except #3434 (arm about 21:00); 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true) after cancelling stale queued auto publishes; after the restart flags one at a time: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, rareCatsTab true only if Derek saw it; secretCats and luckyCharm stay off; tell Growth-Agent; check the 22:03 gift; codes 2000VISITS, 10LIKES, UPDATE2.
+**Held PRs to merge main into (21:05 UTC, heads to Review-QA):** #3542, #3601, #3604, #3606, #3619, #3561, #3515, #3528.
 
-**After 22:10 UTC:** arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look.
+**Launch steps (mine):** 19:55 go or no-go on #3424; freeze 21:00 to 22:10 except #3434 (arm about 21:00); 21:48 dispatch publish.yml (Published, restart_servers true, warn_players true) after cancelling stale queued publishes; after the restart flags one at a time, one line to the coordinator each: arcade true, traits true, mouseDash true, circleStreak false, cartTier6 true, binRoll true if #3681 is in, rareCatsTab true unless Derek says hold the tab; secretCats and luckyCharm stay off; tell Growth-Agent; check the 22:03 gift; codes 2000VISITS, 10LIKES, UPDATE2. Rule 30: after any restart record player counts and run a 10 minute event (the launch has its own hour). After 22:10 arm held PRs (#3532, #3515, #3542, #3561, #3565 after the gift, #3568, menus stack); #3490 after Derek's look.
 
-**How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that exact head; tell the coordinator one line each time a Derek fix goes live. Review-QA cannot use Studio's device emulator on Derek's PC, so notch phone looks need Derek.
+**How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that head; disable auto-merge before pushing to an armed PR. When the check queue backs up, cancel queued runs on superseded main commits and my own non-urgent PR runs, never another PR's.
 
 ## growth-agent-lane.md
 

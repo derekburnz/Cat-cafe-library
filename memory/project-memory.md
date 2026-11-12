@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 23:51 UTC 2026-11-11.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 00:11 UTC.
 
 ## MEMORY.md
 
@@ -17,6 +17,7 @@ Word-for-word copy of the project memory files (rule 29), as of 23:51 UTC 2026-1
 - Derek 2026-11-11 21:10 UTC: NO server restarts on publish for now (lots of players on), until he says otherwise. Threads keep working through the issues and PRs they can do without his input.
 - Derek 2026-11-11: all threads and the project default model are temporarily on Fable 5.2 medium (he has 2 Fable usage resets). Switch back when he says so: Opus 5.5 high for Gameplay-Engineer and Model-Agent; Opus 5.5 medium for Design-Agent, Review-QA-Agent, Motion-FX-Agent; Sonnet 5.5 for Growth-Agent and Sync-Agent; project default claude-opus-5-5[1m].
 - Derek 2026-11-11 23:51 UTC, Mouse Dash (#3296): he OK'd the fixed art (v2, #3400) for upload, then said "Swap this in for the current arcade game and vault the other one" and "make sure the rewards/leaderboard stuff still works". Read as: Mouse Dash replaces Circle Streak outright (no side by side), Circle Streak is vaulted (out of play, code and assets kept), and daily prizes, leaderboard and Arcade Legend title must keep working through the swap. Gameplay-Engineer builds, Design-Agent updates the spec.
+- Derek 2026-11-12 00:10 UTC (Growth-Agent thread): every stats update includes six benchmark tiles (average playtime, day 1 retention, day 7 retention, payer conversion, revenue per paying user, qualified play-through) with our value, percentile, change and genre 50th and 90th, plus the new funnels. Baseline page: Growth-Agent/Research-Agent/dashboard/dashboard-2026-11-12-0015.png. Real values need his screenshot of Creator Hub > Analytics > Benchmarks.
 - [growth-agent-lane](growth-agent-lane.md): Growth-Agent open work, standing duties and reminders as of 2026-11-11
 - [motion-fx-agent-lane](motion-fx-agent-lane.md): Motion-FX-Agent open PRs, asset ids, upload OK and next work as of 2026-11-11
 
@@ -102,39 +103,25 @@ Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
 ---
 name: design-agent-lane
-description: Design-Agent thread's open work and thread ids in the 2026-11-11 project (rich money bags #3360 spec and what waits)
+description: Design-Agent thread's open work, thread ids and Mouse Dash swap state as of 2026-11-12 00:05 UTC
 metadata:
   type: project
-  modified: 2026-11-11T20:54:21.610Z
+  modified: 2026-11-12T00:09:05.698Z
 ---
 
-Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej39x2j9jk): Design-Agent ...PLZP7qMpebFMmjtM1UJtJw, Gameplay-Engineer ...RceKfPpTMbdcBeJfbWjUPf, Review-QA-Agent ...5SFFx6iyzrxqoPEvMMm1p5, setup thread ...Ecp1oR3DmQDkuH7RPeBGow.
+Thread ids (project chan_01MCxxGJfsqHYWej39x2j9jk, prefix cmsg_01MCxxGJfsqHYWej39x2j9jk): Design-Agent ...PLZP7qMpebFMmjtM1UJtJw, Gameplay-Engineer ...RceKfPpTMbdcBeJfbWjUPf, Review-QA-Agent ...5SFFx6iyzrxqoPEvMMm1p5, setup thread ...Ecp1oR3DmQDkuH7RPeBGow. Branch for this thread is claude/project-thread-gmf5up; restart it from origin/main after each merged PR.
 
-2026-11-11 21:00 UTC: #3360 rich money bags spec written (docs/design/cat-cafe/rich-money-bags.md, copy in /mnt/project-files/Design-Agent/notes/rich-money-bags-3360.md). Root cause of short timers: RichTipService.open clamps expiresAt to dusk. Spec: bag 180 s from drop, no dusk clamp, up to 3 per plot, owner only, missed bag pays nothing. Sent to Gameplay-Engineer. PR #3363 (docs only, branch claude/project-thread-gmf5up) opened 21:02 UTC, review asked of Review-QA-Agent. Branch prefix for this project is claude/ (Derek 20:58 "go with whatever you recommend").
+How a spec PR goes: push, open PR, assign derekburnz, subscribe to PR events, ask Review-QA-Agent, arm auto-merge (MERGE) after its pass. Asking derekburnz for a review fails (he is the PR author), skip it. Every ask for Derek's OK needs a picture in /mnt/project-files/Design-Agent/for-derek-<date>/ with the path given to the coordinator.
 
-#3359 arcade part 4 numbers given to Gameplay-Engineer 21:05 UTC: start shrink 0.60, step every 5, MAX_STEP 20, shrink step 0.96, window step 0.97, floor 0.30 s, gaps unchanged. To do after it merges: update new-activities.md section 2 to match.
+OPEN NOW (2026-11-12 00:05 UTC): PR #3406 (docs: Mouse Dash swaps in for Circle Streak, plus Derek's art rules), head acbe744c1, assigned, subscribed, review asked. TO DO: arm auto-merge after the pass. Derek was already told the swap plan.
 
-21:20 UTC: #3363 merged 21:23 UTC (issue #3360 stays open for the Gameplay-Engineer build). #3336 re-passed at de4c87ec and is armed. #3336 (rank chat titles, branch friend/rank-titles) was dirty; merged main in as de4c87ec (comment-only conflict in LeaderboardService.luau), asked Review-QA-Agent for a re-pass, then arm auto-merge (could not subscribe to its PR events, so check it by hand). Next open design issues with no work waiting: #3162 blocked until the Nov 12 tutorial read, #2834 waits on live walk and QA, #3298 Lucky Charm and #3296 Mouse Dash wait on Derek.
+Mouse Dash (#3296), spec docs/design/cat-cafe/mouse-dash.md (copy /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md): nine holes, 3 hearts, golden mouse +3, napping kitten, 100 wins. Own store CatCafe_MouseDash, milestones and Arcade Legend shared through the existing CatCafe_Arcade save, no profile version step, no restart. Derek 23:55 UTC 2026-11-11: swap it in for Circle Streak outright and vault Circle Streak, rewards and leaderboard must keep working. Plan in section 8: one step, flag `mouseDash` on and new flag `circleStreak` off (LiveFlags are boolean only), Circle Streak kept but out of play, its board frozen as a Hall of Fame page. Derek's art rules (section 5): backdrop shapes at least half a hole's width from any hole, everything centred. Build is #3401 (Gameplay-Engineer), art #3400 (Model-Agent, Derek OK'd v2 for upload). To do later: record as-built readings in 4a, tune speed (section 6) if numbers drop after the swap.
 
-21:38 UTC: #3360 build made the Pace check "Tier 5 over 2 h with 4x Money" fail (median 1 h 59). Design call: raise Tier 5 cost 370M to 385M if median is then 2 h 02 or more, else 390M; never relax the floor or cut the bag. Gameplay-Engineer records it in decisions and economy-ladder section 3.
+Done and merged 2026-11-11: #3363 rich money bags spec (#3360; bag 180 s from drop, no dusk clamp, up to 3 per plot, owner only, missed bag pays nothing; build is #3382 with Tier 5 cost 370M to 390M to hold the 2 h Pace floor, rule: raise cost, never cut the reward). #3391 Circle Streak spec as built. #3398 Mystic Pool approved look (built purple pool model). #3402 Mouse Dash v2 spec. #3336 rank chat titles.
 
-21:57 UTC: #3360 build is PR #3382 (Gameplay-Engineer) with Tier 5 cost 370M to 390M (4x Money median 2 h 02, free 4 h 16). After it merges, check the spec's as-built notes.
+Facts worth keeping: the Mystic Pool needs NO restart (trait save is version 48, live since 2026-11-11 19:13 UTC); only the `traits` LiveFlag gates it. Arcade save is its own DataStore.
 
-22:35 UTC: #3336 rank chat titles merged 21:36 UTC. Design-Agent has no open PR. Main's strict type check was red until fix #3388 (Layout.spec too complex); merge main again after it lands if a PR goes red on that check.
-
-22:45 UTC: Derek's calls on Mouse Dash and Mystic Pool sent to the coordinator with pictures in /mnt/project-files/Design-Agent/for-derek-2026-11-11/ (rule: every ask for his OK needs a picture). PR #3391 (docs: Circle Streak spec matches #3359 build) open on claude/project-thread-gmf5up, review asked; arm auto-merge after the pass.
-
-23:22 UTC: PR #3391 merged. Design-Agent has no open PR. Waiting on Derek (via coordinator): Mouse Dash, Mystic Pool model and restart.
-
-23:35 UTC: Derek approved the built Mystic Pool model (purple pool, moon arch, cream stones; /mnt/project-files/Model-Agent/for-derek-2026-11-11/mystic-pool-model-3314.png) over the pink concept. PR #3398 updates trait-station.md section 1; review asked, arm auto-merge after the pass. CORRECTION: the Mystic Pool needs NO restart; the trait save step is version 48 (#3335), live since the 19:13 UTC restart. Only the `traits` LiveFlag gates it (UI, effects, Pace gate first). The library handoff's "Mystic Pool restart publish" item is stale.
-
-23:31 UTC Derek on Mouse Dash: "build mouse dash if making it high enough quality it honestly should replace the current game". Unpaused #3296; writing the full spec with a replace-Circle-Streak plan, then hand to Gameplay-Engineer (art asks to Model-Agent, effects and sound to Motion-FX-Agent). Arcade save is its own DataStore (no profile version step, no restart).
-
-23:45 UTC: Mouse Dash v2 spec written (docs/design/cat-cafe/mouse-dash.md; copy /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md; mockup for-derek-2026-11-11/mouse-dash-v2-concept.png). Nine holes, 3 hearts, golden mouse +3, napping kitten, 100 wins, milestones SHARED with Circle Streak (existing CatCafe_Arcade save), own store CatCafe_MouseDash, flags mouseDash and mouseDashMain (LiveFlags are boolean only), no restart. Handed to Gameplay-Engineer (build), Motion-FX-Agent (5b), Model-Agent (sheet, needs Derek's OK before upload). DONE 23:50 UTC: #3398 merged; the spec is PR #3402 (head 768f11c4f, review asked; arm auto-merge after the pass). Build is #3401 (Gameplay-Engineer, as-built readings in spec 4a), art is #3400 (Model-Agent, notes in 5a; upload waits on Derek's OK of /mnt/project-files/Model-Agent/for-derek-2026-11-11/mouse-dash-art-3296.png).
-
-23:47 UTC: #3402 passed review and is armed. Next Mouse Dash spec edit (after #3402 merges, new PR) must add to 4a: golden window = max(0.75 x window, 0.40 floor); a missed golden mouse does not break the heart-back streak (only a grey escape or a tapped kitten). Gameplay-Engineer told.
-
-23:50 UTC: Derek on the Mouse Dash art: "looks good" but the top-left backdrop symbol is too close to a spawn hole and distracting, and some kittens/things look off centre. Both rules plus the two review follow-ups are written into the spec on LOCAL branch mouse-dash-followup (and the shared copy). TO DO: when #3402 merges, restart claude/project-thread-gmf5up from main, merge mouse-dash-followup, push, open a PR, ask Review-QA-Agent, arm.
+Waiting, no work for Design-Agent yet: #3162 blocked until the Nov 12 tutorial read (about 10:45 UTC), #2834 waits on a live walk and QA, #3298 Lucky Charm waits on Derek. Review the halved pity timers on 2026-11-16. Update the library's `Design Agent.md` before a context reset.
 
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
@@ -185,6 +172,10 @@ Never touch spend, Ads Manager, prices or store settings; Derek does those. Rela
 
 Update 22:46 UTC: arcade funnel work is issue #3378. Gameplay-Engineer's #3383 (arcade_v1 funnel, leaderboard reset) merged 22:43 UTC; first full day for arcade_v1 and the new board is 2026-11-12 UTC, so the first read is on 2026-11-13. Growth-Agent PRs: #3379 merged (rows for arcade_run, upgrade_bought); #3386 (funnel labels, by-device table, rows for arcade_quit, arcade_blocked, arcade_board_top, title_set, tackle_shield, stray_call) reviewed with auto-merge on, red only from main's Layout.spec type check until #3388 merges, then merge main in. Thumbnail upload folder (Research-Agent/thumbnails/2026-11-10-phone-set/upload/) now holds all 5 files; Derek uploads.
 
+Update 23:55 UTC: stats baseline is now dashboard-2026-11-11-2350.png and funnels-2026-11-11-2350.png in /mnt/project-files/Growth-Agent/Research-Agent/dashboard/ (Derek, 23:52 UTC Nov 11; visits 1,670, favorites 87, votes 14/3). The funnels page includes empty blocks for the 3 and 4 minute marks, arcade_v1 and the first five minutes panel; fill them from the Nov 12 read. The Roblox public API is blocked from the container shell; use WebFetch.
+
+Update 2026-11-12 00:20 UTC: Derek's standing order: every stats update includes six benchmark tiles (average playtime, D1, D7, payer conversion, revenue per paying user, qualified play-through) with our value, percentile, change and genre 50th and 90th. Template supports it; values need a screenshot of this game's Creator Hub Benchmarks page. Baseline dashboard page is now dashboard-2026-11-12-0015.png. Details in Research-Agent/HANDOFF.md.
+
 
 ## model-agent-lane.md
 
@@ -219,25 +210,23 @@ Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
 ---
 name: motion-fx-agent-lane
-description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-11 23:15 UTC
+description: Motion-FX-Agent open work, PRs, asset ids, upload and moderation-check process as of 2026-11-12 00:00 UTC
 metadata:
   type: project
-  modified: 2026-11-11T23:08:06.305Z
+  modified: 2026-11-11T23:59:18.852Z
 ---
 
-Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-11 23:15 UTC.
+Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-12 00:00 UTC.
 
-- Merged: #3364 station ring icons (closed #3347), #3370 station reveal fanfare id 119242621398873, #3380 AssetCheck tool.
-- Arcade background tile: rbxassetid://103715872453589 (transparent, 512 px seamless), wired by Gameplay-Engineer in #3373. Id 113459447086139 is an unused opaque version.
-- PR #3392 (closes #3389): Mystic Pool sounds, sheet `CatCafe_Sheet_Pool` id 86210298933711, cues poolDrop, poolStep, poolReveal, poolMythic; `Effects/MysticPool.onBeat` feeds `Audio`. Reviewed, auto-merge on.
-- PR #3387: money bag effect `Effects/MoneyBag.luau`, stacked on Gameplay's #3382 (rich money bags). Reviewer PASS at 01c0e7ad3. After #3382 merges: merge main in, wait for green CI, send the new head to Review-QA-Agent for SAME_CODE, then arm auto-merge. No new bag sound needed (drop plays richArrive, collect plays richTip).
-- PR #3395 (closes #3394): AssetCheck takes ids from the `ids` input of `run-luau.yml`. To check that an upload passed moderation once this merges: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts). Before it merges, edit IDS on a branch instead.
-- Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). Derek's 21:06 OK covers these.
-- Actions runners can queue 10+ minutes when many threads push; never `gh run watch` in the foreground for long.
-- After a merge with conflicts, check the result before `git add -A` (conflict markers were pushed once to docs/decisions.md).
-- Review-QA-Agent cannot arm auto-merge; the PR's own thread arms it after the PASS.
-- Reviewer's non-blocking note: station icon ids live twice (client ShopIcons, server WorldBuilder literals); a shared table would stop drift.
-- Leftovers: Garden Nursery tab icons (first tab sits under the Roblox menu on small phones; needs a layout fix), Mystic Pool rarity check once Gameplay wires the menu (#3314), Arcade win plays the borrowed `indexReward` jingle (candidate for its own sound).
+- Merged on 2026-11-11: #3364 station ring icons, #3370 station reveal fanfare (119242621398873), #3380 AssetCheck tool, #3392 Mystic Pool sounds (sheet 86210298933711), #3387 money bag effect, #3395 AssetCheck ids input, #3397 shared `Shared/StationIcons.luau` (station icon ids in one table).
+- Arcade background tile: rbxassetid://103715872453589 (transparent, 512 px seamless). Id 113459447086139 is an unused opaque version.
+- Mouse Dash (#3296, Derek 23:30 UTC: build it, good enough to replace the current arcade game). Spec v2: /mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md (section 5b is this lane's). PR #3404 (branch claude/mouse-dash-fx): `Effects/MouseDashFx.luau` (pop, catch, escape, wrong, heart, faster, best, bounce), `Presets.mouseDash`, Audio handlers for MouseDash* moments, sheet `CatCafe_Sheet_Mouse` id 74952684733332 (eleven parts; 123049114889142 is an unused six part first upload). Reviewed PASS, auto-merge on. Gameplay-Engineer builds the window (`Screens/MouseDash.luau`, holes Hole1 to Hole9 in Board, Heart1 to Heart3 in Hearts, label Score; branches claude/mouse-dash-rules, -server, -window) and calls the hooks. Still owed: a look and listen in game once the window exists (pop volumes, purr is a quiet file), and any hook changes Gameplay asks for.
+- Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
+- Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.
+- Actions runners can queue 10+ minutes; never `gh run watch` in the foreground for long. The full `node run-tests.mjs` takes about 14 minutes; use `--filter <Spec>` and let CI run the rest.
+- After a merge with conflicts, check the result before `git add -A`. `docs/vfx/cat-cafe/effects-list.md` conflicts often (everyone appends); keep both sides.
+- Review-QA-Agent cannot arm auto-merge; the PR's own thread arms it after the PASS, and sends a new head for SAME_CODE after merging main in.
+- Leftovers: Garden Nursery tab icons (first tab sits under the Roblox menu on small phones; needs a layout fix), Mystic Pool rarity check in Studio, Arcade win plays the borrowed `indexReward` jingle.
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 
@@ -249,6 +238,7 @@ name: review-qa-agent-notes
 description: Review-QA-Agent working notes for this project (how verdicts flow, what the thread cannot do, test tooling limits), from 2026-11-11
 metadata:
   type: project
+  modified: 2026-11-11T23:56:05.324Z
 ---
 
 Review-QA-Agent (thread started 2026-11-11) notes that the library role file does not have:
@@ -259,6 +249,8 @@ Review-QA-Agent (thread started 2026-11-11) notes that the library role file doe
 - cloudcheck in a cloud thread: the full `run-tests.mjs` takes about 15 minutes alone and about 2 GB. Never run more than one full suite at a time (five in parallel hit the memory limit, crashed batches and made Stress.spec fail on time). Use `--filter <Spec>` for the PR's own specs plus Stress, and leave the full suite to CI. One `npm ci` in the main clone, then symlink `node_modules` into each git worktree.
 - GitHub job logs returned 502 on 2026-11-11; reproduce locally instead.
 - Old friend/ PRs with no owner thread (#3357, #3337, #3311, #3310) were handed to Gameplay-Engineer to merge main in and re-arm; all four passed review on code.
+- Derek, 2026-11-11 23:51 UTC: Mouse Dash (#3296) replaces Circle Streak outright and Circle Streak is vaulted (hidden, code kept); "make sure the rewards/leaderboard stuff still works". The swap PR review must check daily prizes, leaderboards and Arcade Legend after the swap, and no restart. Passed so far: #3400 art, #3401 rules, #3402 spec, #3403 server. The service has no spec, so a Studio run of spec section 9 is owed before the switch goes on.
+- CI failure study, 2026-11-11 (200 check runs): 50 of 60 cancels were same-commit restarts from check.yml's auto_merge_enabled trigger; 5 of 8 failures were main's Layout.spec break (#3388); 1 was CI luau-lsp stricter than analyze.mjs; 3 were UI gate scenes not updated. Fixes handed to Gameplay-Engineer. Reviewer rule since then: run `node uigate.mjs --scene <Name>` for every UI file a PR touches, with main merged in, before a PASS (#3337 passed review but failed PotionsUseAll in CI). GitHub job logs work again through get_job_logs with failed_only and tail_lines.
 
 **Why:** a fresh thread would otherwise retry arming and parallel test runs.
 **How to apply:** read with [[cat-cafe-current-state]] and the role file `library/Review-QA-Agent/Review QA Agent.md`.

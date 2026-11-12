@@ -52,3 +52,5 @@ Update 16:28 UTC: Index Board off the drop off box, #3635 at 12c9da69, Studio de
 Update 16:35 UTC: rich tip bubble made smaller, #3636 at 0670f684 on main 0233f7a0, Studio dev copy: Pass at 1218 x 841 with a mouse. Text fits, walk-in paid 5 of 5, intro shot fine, no new errors. Not covered: phone sizes and touch (the device emulator cannot be set on that PC).
 
 Update 16:38 UTC: loot card over the Tackle bar, #3637 at 251a68fb on main 6be4f121, Studio dev copy: Pass. The card is in front, rows are readable, the Tackle bar works after. New finding: the "Need a hand?" ask card opens under the Tackle bar and the Safe chip (in the live game today). Not covered: tap to dismiss, phone size.
+
+Update 16:46 UTC: cannon move after the first bowl cat, #3641 at 9ab469c1 on main 6be4f121, Studio dev copy: Pass on function. The move comes 0.95 s after the claim, camera behind, the window is never over the cat card, no errors. Note: the cat card shows only about 1 s, 2 s advised. Studio work on the PC is paused while someone is using it.

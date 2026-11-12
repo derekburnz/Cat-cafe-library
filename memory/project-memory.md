@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:14 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:15 UTC.
 
 ## MEMORY.md
 
@@ -36,6 +36,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-12 15:14
 - Corrections 2026-11-12: #3548, #3549 and the no Skip part of #3550 were caused by Review-QA's own Studio test in the window Derek was playing in, closed; threads with a PC session never drive a Studio window he might be playing in. Frame rate did not really fall (PC mix on Nov 10; phones flat at 45 to 58). Animation load errors (106) come from the intro cutscene copies and are harmless.
 - Cleanup (Derek 2026-11-12 13:11 UTC, "up to you" in the Sync-Agent thread): delete the 101 merged branches after the launch (list at Sync-Agent/notes/merged-branches-2026-11-12.md; Sync-Agent sends one PowerShell block, he pastes it). The planned ad budget figure in a few older public repo files is left as it is.- [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md): Rummage Bin roll and list (#3608, table OK'd), Yard Sale lucky pick (#3609, OK'd 15:09 UTC), auto rejoin now wanted (#3602)
 - [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md): about 15:14 UTC: extra restart done 14:08 UTC, auto rejoin and AFK 2x OK'd, half price timing, Mystic Pool replaces the Picnic Basket, badge issues, station menus batches 2 and 3 held until after 22:10 UTC
+- Badges (Derek 2026-11-12 15:15 UTC, standing rule): "only ever make badges if its free". Only the 5 free badges a day, never pay the 100 Robux, spread new badges over days. Issues #3617 Met the Owner badge bug, #3618 badge order.
 
 ## cat-cafe-current-state.md
 

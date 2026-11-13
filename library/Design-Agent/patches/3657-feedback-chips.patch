@@ -1,0 +1,226 @@
+diff --git a/games/cat-cafe/src/client/UI/Components/FeedbackLogic.luau b/games/cat-cafe/src/client/UI/Components/FeedbackLogic.luau
+index 7a4e80248..5cb9dcc3d 100644
+--- a/games/cat-cafe/src/client/UI/Components/FeedbackLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/FeedbackLogic.luau
+@@ -12,6 +12,8 @@
+ --   earlyDue(asked, played, working, free) -> boolean   #2681: the same ask once earlier for a player never asked,
+ --                                     at EARLY_MINUTES (#2880: 8, and no longer sooner once a cat has served; `working`
+ --                                     is kept for the callers but no longer read)
++--   why(face) -> { Choice }?          #3657: the slide-in ask's second step after an "ok" or "no": five chips and
++--                                     Skip (id SKIP) under WHY_TITLE for WHY_SECONDS; nil after a thumbs up
+ --   answer() -> Answer                :pick(face, now), :chip(id) -> (face, chip)?, :due(now) -> (face, nil)?,
+ --                                     :flush() -> (face, nil)?, :face(), :sent(), :reset()
+ -- Pure, so the cloud spec runner checks it.
+@@ -67,6 +69,29 @@ end
+ 
+ FeedbackLogic.FACES = choices(Tips.FACES, FACE_LOOKS)
+ FeedbackLogic.CHIPS = choices(Tips.CHIPS, CHIP_LOOKS)
++FeedbackLogic.CHIPS_IDS = Tips.CHIPS :: { string } -- the values the server takes
++
++-- #3657: of 106 faces picked on the slide-in ask in a day, one came with a chip, because the ask never showed the
++-- chips (they were only in the Feedback window). Now a face that is not a thumbs up turns the same card into the
++-- chips, in two rows of three with Skip last. Short labels, no pictures: six buttons share a 340 px phone card.
++FeedbackLogic.WHY_TITLE = "What could be better?"
++FeedbackLogic.WHY_SECONDS = 8
++FeedbackLogic.SKIP = "skip"
++local WHY: { Choice } = {
++	{ id = "too_hard", label = "Too hard", glyph = "" },
++	{ id = "confusing", label = "Confusing", glyph = "" },
++	{ id = "boring", label = "Boring", glyph = "" },
++	{ id = "laggy", label = "Laggy", glyph = "" },
++	{ id = "more_cats", label = "More cats", glyph = "" },
++	{ id = FeedbackLogic.SKIP, label = "Skip", glyph = "" },
++}
++
++function FeedbackLogic.why(face: string): { Choice }?
++	if face ~= "ok" and face ~= "no" then
++		return nil
++	end
++	return table.clone(WHY)
++end
+ 
+ function FeedbackLogic.askDue(asked: boolean?, played: number, free: boolean): boolean
+ 	return asked == false and played >= FeedbackLogic.ASK_MINUTES * 60 and free
+diff --git a/games/cat-cafe/src/client/UI/Screens/AskCard.luau b/games/cat-cafe/src/client/UI/Screens/AskCard.luau
+index 383d5bb00..3b057d94d 100644
+--- a/games/cat-cafe/src/client/UI/Screens/AskCard.luau
++++ b/games/cat-cafe/src/client/UI/Screens/AskCard.luau
+@@ -9,6 +9,7 @@
+ --   * F92's one invite nudge, "Playing with a friend gives you both +10% tips. Invite one?" with Invite and Not now,
+ --     on two title lines (Ask.lines)
+ --   show(ask)      slides it up with these words and buttons; an ask already up is answered nil and replaced
++--                  (#3657: `rows = 2` for up to six buttons, `next` for a follow-up ask in the same card)
+ --   hide(how?)     slides it away, answering nil
+ --   follow()       keeps a shown card just over the HUD's bottom row as that row moves (#2694)
+ --   isShowing() -> boolean
+@@ -42,6 +43,10 @@ export type Ask = {
+ 	seconds: number, -- how long it stays with no answer
+ 	thanks: string?, -- said for THANKS_SECONDS after a press, in place of the title; nil slides away at once
+ 	lines: number?, -- F92: 2 wraps a long title onto two lines and makes the card that much taller; 1 by default
++	rows: number?, -- #3657: 2 shares the buttons over two rows (up to six); 1 by default
++	-- #3657: a follow-up ask for the button pressed, shown in place with no "Thanks!" between (the faces' "What
++	-- could be better?"); nil, or a nil result, ends the ask as before
++	next: ((id: string) -> Ask?)?,
+ 	answer: (id: string?) -> (),
+ 	ended: ((how: string) -> ())?,
+ }
+@@ -177,6 +182,20 @@ function AskCard.new(parent: Instance, callbacks: Callbacks): AskCard
+ 			SortOrder = Enum.SortOrder.LayoutOrder,
+ 		}),
+ 	})
++	-- #3657: the second row of a two row ask
++	self._row2 = Create("Frame", {
++		Name = "Choices2",
++		BackgroundTransparency = 1,
++		Size = UDim2.new(1, -2 * PAD, 0, choiceH),
++		Visible = false,
++		Parent = card,
++	}, {
++		Create("UIListLayout", {
++			FillDirection = Enum.FillDirection.Horizontal,
++			Padding = UDim.new(0, GAP),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
++	})
+ 	local track: Frame = Create("Frame", {
+ 		Name = "Track",
+ 		BackgroundColor3 = Theme.colors.line,
+@@ -207,13 +226,17 @@ function AskCard._fit(self: any)
+ 	self._holder.Size = UDim2.fromOffset(math.min(CARD_W, math.max(280, width - 32)), self._cardH)
+ end
+ 
+--- F92: one title line or two; the buttons and the card's foot move down with it.
+-function AskCard._setLines(self: any, lines: number)
++-- F92: one title line or two; the buttons and the card's foot move down with it. #3657: one row of buttons or two.
++function AskCard._setLines(self: any, lines: number, rows: number)
+ 	local titleH = if lines >= 2 then TITLE_H * 2 - 2 else TITLE_H
++	local top = PAD + titleH + 6
++	local rowsH = self._choiceH * rows + GAP * (rows - 1)
+ 	self._title.TextWrapped = lines >= 2
+ 	self._title.Size = UDim2.new(1, -2 * PAD - TITLE_RIGHT, 0, titleH)
+-	self._row.Position = UDim2.fromOffset(PAD, PAD + titleH + 6)
+-	self._cardH = PAD + titleH + 6 + self._choiceH + PAD + BAR_H
++	self._row.Position = UDim2.fromOffset(PAD, top)
++	self._row2.Position = UDim2.fromOffset(PAD, top + self._choiceH + GAP)
++	self._row2.Visible = rows >= 2
++	self._cardH = top + rowsH + PAD + BAR_H
+ 	self:_fit()
+ end
+ 
+@@ -222,13 +245,13 @@ function AskCard._place(self: any, shown: boolean): UDim2
+ 	return if shown then UDim2.new(0.5, 0, 1, lift) else UDim2.new(0.5, 0, 1, self._cardH + 24)
+ end
+ 
+--- The ask's buttons, made again for each ask, sharing the row evenly.
+-function AskCard._buildChoices(self: any, choices: { Choice })
++-- The ask's buttons, made again for each ask, sharing the row evenly (#3657: the two rows, the first one full).
++function AskCard._buildChoices(self: any, choices: { Choice }, rows: number)
+ 	for _, button: Button.Button in self._buttons do
+ 		button:destroy()
+ 	end
+ 	table.clear(self._buttons)
+-	local count = math.max(1, #choices)
++	local count = math.max(1, math.ceil(#choices / rows))
+ 	for index, choice in choices do
+ 		local id = choice.id
+ 		table.insert(
+@@ -245,7 +268,7 @@ function AskCard._buildChoices(self: any, choices: { Choice })
+ 				textSize = CHOICE_TEXT,
+ 				size = UDim2.new(1 / count, -GAP * (count - 1) / count, 1, 0),
+ 				layoutOrder = index,
+-				parent = self._row,
++				parent = if index > count then self._row2 else self._row,
+ 				sound = "uiToggle",
+ 				onClick = function()
+ 					self:_press(id)
+@@ -292,8 +315,9 @@ function AskCard.show(self: any, ask: Ask)
+ 	self._token += 1
+ 	local token = self._token
+ 	self._title.Text = ask.title
+-	self:_setLines(ask.lines or 1)
+-	self:_buildChoices(ask.choices)
++	local rows = if (ask.rows or 1) >= 2 then 2 else 1
++	self:_setLines(ask.lines or 1, rows)
++	self:_buildChoices(ask.choices, rows)
+ 	local card: Frame = self._holder
+ 	local wasVisible = card.Visible
+ 	card.Visible = true
+@@ -343,6 +367,11 @@ function AskCard._press(self: any, id: string)
+ 	end
+ 	self._close.instance.Visible = false
+ 	self:_answer(id, "answered")
++	local follow: Ask? = if ask.next then ask.next(id) else nil
++	if follow ~= nil then
++		self:show(follow)
++		return
++	end
+ 	local thanks = ask.thanks
+ 	if thanks == nil then
+ 		self:hide()
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index ab3550022..dfd2fbbf0 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -5380,8 +5380,35 @@ do
+ 				if face ~= nil then
+ 					early.answered = true
+ 					(state :: any).feedbackAsked = true
+-					UI.events.sendFeedback:Fire(face, nil)
++					if FeedbackLogic.why(face) == nil then
++						UI.events.sendFeedback:Fire(face, nil)
++					end
++				end
++			end,
++			-- #3657: after an "ok" or a "no" the card turns into the chips. The face goes with the chip, or alone on
++			-- Skip, the X, the 8 seconds or another card taking its place, so an ask is still one SendFeedback.
++			next = function(face: string): AskCard.Ask?
++				local chips = FeedbackLogic.why(face)
++				if chips == nil then
++					return nil
+ 				end
++				local why: { AskCard.Choice } = {}
++				for _, chip in chips do
++					table.insert(why, { id = chip.id, label = chip.label })
++				end
++				return {
++					title = FeedbackLogic.WHY_TITLE,
++					choices = why,
++					rows = 2,
++					seconds = FeedbackLogic.WHY_SECONDS,
++					thanks = "Thanks!",
++					answer = function(chip: string?)
++						UI.events.sendFeedback:Fire(
++							face,
++							if chip ~= FeedbackLogic.SKIP then chip else nil
++						)
++					end,
++				}
+ 			end,
+ 		})
+ 		local saved: any = state
+diff --git a/games/cat-cafe/tests/specs/FeedbackLogic.spec.luau b/games/cat-cafe/tests/specs/FeedbackLogic.spec.luau
+index 70f8bad42..68a1823fc 100644
+--- a/games/cat-cafe/tests/specs/FeedbackLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/FeedbackLogic.spec.luau
+@@ -96,6 +96,21 @@ return function()
+ 			expect(closed:flush()).to.equal(nil)
+ 		end)
+ 
++		it("asks why after an ok or a no, never after a thumbs up (#3657)", function()
++			expect(FeedbackLogic.why("love")).to.equal(nil)
++			for _, face in { "ok", "no" } do
++				local chips = FeedbackLogic.why(face)
++				assert(chips, "no chips after " .. face)
++				expect(#chips).to.equal(6)
++				expect(chips[6].id).to.equal(FeedbackLogic.SKIP)
++				for index = 1, 5 do
++					-- every chip is a value the server takes, and short enough for a third of a phone card
++					expect(table.find(FeedbackLogic.CHIPS_IDS, chips[index].id) ~= nil).to.equal(true)
++					expect(#chips[index].label <= 10).to.equal(true)
++				end
++			end
++		end)
++
+ 		it("sends nothing without a face", function()
+ 			local answer = FeedbackLogic.answer()
+ 			expect(answer:chip("boring")).to.equal(nil)

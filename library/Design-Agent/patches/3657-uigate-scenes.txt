@@ -1,0 +1,45 @@
+Paste into tools/cloudcheck/uigate-scenes.luau.
+
+== after the FeedbackAsk scene ==
+	-- #3657: a thumbs down turns the same card into the chips, two rows of three with Skip last; the face is sent
+	-- once, with the chip
+	{ "FeedbackAskWhy", function()
+		local sent: { { string? } } = {}
+		local connection = UI.events.sendFeedback:Connect(function(face: string, chip: string?)
+			table.insert(sent, { face, chip })
+		end)
+		UI.tips.showAsk()
+		press("CatCafeAsk", "Choice_no")
+		local ask = UIShim.playerGui:FindFirstChild("CatCafeAsk") :: Instance
+		local title = ask:FindFirstChild("Title", true) :: TextLabel
+		assert(title.Text == "What could be better?", "uigate: after a thumbs down the ask reads " .. title.Text .. " (#3657)")
+		assert(title.TextFits, "uigate: the chips' title does not fit (#3657)")
+		assert(#sent == 0, "uigate: the face was sent before the chips had their turn (#3657)")
+		for _, id in { "too_hard", "confusing", "boring", "laggy", "more_cats", "skip" } do
+			local chip = ask:FindFirstChild("Choice_" .. id, true) :: GuiObject?
+			assert(chip and chip.Visible, "uigate: no " .. id .. " chip on the ask (#3657)")
+		end
+		Scenes._feedbackWhy = function()
+			press("CatCafeAsk", "Choice_boring")
+			connection:Disconnect()
+			assert(#sent == 1, ("uigate: a face and a chip sent %d answers, not 1 (#3657)"):format(#sent))
+			assert(
+				sent[1][1] == "no" and sent[1][2] == "boring",
+				("uigate: sent %s, %s (#3657)"):format(tostring(sent[1][1]), tostring(sent[1][2]))
+			)
+		end
+	end },
+
+== in Scenes.close, before '-- the help card waits for Got it' ==
+	-- #3657's scene: the chip is pressed after the picture of the chips is taken
+	if Scenes._feedbackWhy then
+		local check = Scenes._feedbackWhy
+		Scenes._feedbackWhy = nil
+		check()
+	end
+
+== in Scenes.close, after the Choice_ok press ==
+	-- #3657: the faces ask's "ok" turns the card into the chips; Skip puts it away
+	if ask and ask:FindFirstChild("Choice_skip", true) and ask:FindFirstChild("Card", true).Visible then
+		press("CatCafeAsk", "Choice_skip")
+	end

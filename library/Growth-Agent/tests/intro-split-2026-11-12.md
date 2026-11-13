@@ -33,3 +33,6 @@ Switch introSplit, off until after the launch hour (about 23:10 UTC Nov 12; exac
 
 ## Funnel version note (2026-11-12 20:50 UTC)
 The split still starts tonight about 23:10 UTC. From Friday Nov 13 22:00 UTC the onboarding funnel is onboarding_v7 (#3697: v6 steps in the same order without returned_next_day). Compare the two intro groups inside one funnel version at a time: night one on v6, everything after on v7 (the v7 baseline starts Friday 22:00 UTC). The intro_group event, the first hour marks and day 1 return do not depend on the funnel version and carry the day 3 and day 6 to 7 calls.
+
+## Started
+introSplit ON 23:05:33 UTC 2026-11-12 (flags run 43325109645), build main 67c6103d on every server. Read the split from 23:07 UTC. Day 3 call: Nov 15. Day 6 to 7 call: Nov 18 to 19.

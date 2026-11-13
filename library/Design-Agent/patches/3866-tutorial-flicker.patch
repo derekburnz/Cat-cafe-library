@@ -1,0 +1,123 @@
+From b2cc50f7534018e1d5f48969b451783097d9192a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 13:46:53 +0000
+Subject: [PATCH] Tutorial strip: no more flicker between the keyboard and
+ touch lines (#3865)
+
+The strip followed every input switch at once, so a touch laptop or Studio's
+device view flipped the line back and forth. It now follows a new input only
+once it has held for 1.5 s, and keeps the wrap until the new line is measured.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../src/client/UI/Components/TipQueue.luau    | 35 +++++++++++++++++++
+ games/cat-cafe/src/client/UI/Screens/HUD.luau |  2 +-
+ games/cat-cafe/src/client/UI/init.luau        |  5 ++-
+ games/cat-cafe/tests/specs/TipQueue.spec.luau | 14 ++++++++
+ 4 files changed, 54 insertions(+), 2 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/TipQueue.luau b/games/cat-cafe/src/client/UI/Components/TipQueue.luau
+index 3bc19d662..db816bce2 100644
+--- a/games/cat-cafe/src/client/UI/Components/TipQueue.luau
++++ b/games/cat-cafe/src/client/UI/Components/TipQueue.luau
+@@ -119,6 +119,41 @@ function TipQueue.device(lastInput: string, touch: boolean): Device
+ 	return device
+ end
+ 
++-- #3865 (Derek 2026-11-13: "the upgrades is spamming ... and u back and forth"): where the last input flips back and
++-- forth (a tap and the mouse it moves on a touch laptop or in Studio's device view), the tutorial strip swapped its
++-- keyboard and touch lines several times a second and its wrap check flashed "..." each time. A new device now counts
++-- only once it has held for SETTLE_SECONDS without the old one coming back.
++TipQueue.SETTLE_SECONDS = 1.5
++export type Settle = { device: Device?, candidate: Device?, since: number }
++
++function TipQueue.newSettle(): Settle
++	return { device = nil, candidate = nil, since = 0 }
++end
++
++-- The settled device for the device read `now` at time `clock` (seconds). Mutates `settle`.
++function TipQueue.settle(settle: Settle, now: Device, clock: number): Device
++	local current = settle.device
++	if current == nil then
++		settle.device = now
++		return now
++	end
++	if now == current then
++		settle.candidate = nil
++		return current
++	end
++	if settle.candidate ~= now then
++		settle.candidate = now
++		settle.since = clock
++		return current
++	end
++	if clock - settle.since >= TipQueue.SETTLE_SECONDS then
++		settle.device = now
++		settle.candidate = nil
++		return now
++	end
++	return current
++end
++
+ function TipQueue.line(id: string, device: Device, cut: boolean?, nextArea: string?): string?
+ 	local line: Line? = if cut then CUT[id] else nil
+ 	if line == nil then
+diff --git a/games/cat-cafe/src/client/UI/Screens/HUD.luau b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+index 9a88044b9..d3895ac10 100644
+--- a/games/cat-cafe/src/client/UI/Screens/HUD.luau
++++ b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+@@ -3302,7 +3302,7 @@ function HUD.setTutorial(self: any, text: string?)
+ 			Tween.popIn(self._tutorial, 0.92)
+ 		end
+ 		if self._tutorial.Text ~= text then
+-			self._tutorial.TextWrapped = false
++			-- #3865: the wrap stays as it was until the new line is measured, so a long line never flashes "..."
+ 			self._tutorial.Text = text
+ 			self:_wrapTutorial(text)
+ 		end
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index e3dae710a..27f201d98 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -5733,8 +5733,11 @@ do
+ 	local hinted: { state: any, text: string?, device: TipQueue.Device? } = {}
+ 	local stall = { step = -1, seconds = 0, pulses = 0, asked = false, clock = 0 }
+ 
++	-- #3865: the strip follows a new input only once it has held a moment (TipQueue.settle)
++	local settle = TipQueue.newSettle()
+ 	local function inputDevice(): TipQueue.Device
+-		return TipQueue.device(UserInputService:GetLastInputType().Name, Scale.isTouch())
++		local now = TipQueue.device(UserInputService:GetLastInputType().Name, Scale.isTouch())
++		return TipQueue.settle(settle, now, os.clock())
+ 	end
+ 
+ 	local function hintFor(s: any, device: TipQueue.Device): string?
+diff --git a/games/cat-cafe/tests/specs/TipQueue.spec.luau b/games/cat-cafe/tests/specs/TipQueue.spec.luau
+index 32da09949..b7209615a 100644
+--- a/games/cat-cafe/tests/specs/TipQueue.spec.luau
++++ b/games/cat-cafe/tests/specs/TipQueue.spec.luau
+@@ -87,6 +87,20 @@ return function()
+ 			expect(TipQueue.device("None", true)).to.equal("touch")
+ 			expect(TipQueue.device("None", false)).to.equal("keyboard")
+ 		end)
++
++		-- #3865: a flip back and forth never moves the settled device; one that holds does
++		it("settles on a new device only once it holds", function()
++			local settle = TipQueue.newSettle()
++			expect(TipQueue.settle(settle, "touch", 0)).to.equal("touch")
++			for step = 1, 20 do
++				local now: any = if step % 2 == 1 then "keyboard" else "touch"
++				expect(TipQueue.settle(settle, now, step * 0.25)).to.equal("touch")
++			end
++			expect(TipQueue.settle(settle, "keyboard", 10)).to.equal("touch")
++			expect(TipQueue.settle(settle, "keyboard", 10 + TipQueue.SETTLE_SECONDS - 0.1)).to.equal("touch")
++			expect(TipQueue.settle(settle, "keyboard", 10 + TipQueue.SETTLE_SECONDS)).to.equal("keyboard")
++			expect(TipQueue.settle(settle, "keyboard", 20)).to.equal("keyboard")
++		end)
+ 	end)
+ 
+ 	describe("TipQueue.free", function()
+-- 
+2.43.0
+

@@ -1,0 +1,225 @@
+From 5eed443522654ce7882aa08f10fcb28a5d85aaa6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 15:51:25 +0000
+Subject: [PATCH] Thank You board: idea cards shrink their words to fit instead
+ of "..." (#3926)
+
+Derek 2026-11-13: "a lot of thank you for ideas get cut off". The idea gets the card's height
+above the credit and FitText shrinks it; the credit wraps for a long name; What's new lines
+shrink too. uigate's shim honours a SurfaceGui's CanvasSize so ThanksBoardFit tests the real
+486 x 333 board (it fails on the old layout).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |  4 +
+ .../src/client/UI/Screens/ThanksBoard.luau    | 95 +++++++++++--------
+ games/cat-cafe/tools/cloudcheck/ui-shim.luau  |  7 ++
+ .../tools/cloudcheck/uigate-scenes.luau       | 26 +++++
+ 4 files changed, 95 insertions(+), 37 deletions(-)
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 43406d1c8..ef3cd997f 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1137,3 +1137,7 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ ## 2026-11-13 The first bowl cat's card has one button (#3815, Design-Agent)
+ - **Why:** about 31% of players who put the first food in the bowl never pressed Tame or Let go, and that card ends the tutorial's step 4 (#3158). Derek's overnight blanket OK (2026-11-13 01:31 UTC) covers going with the recommendation.
+ - **What:** while the tutorial is on step 4 the bait card shows one wide glowing "Tame it!" with the tutorial arrow, and no X or Let go. Later bowl cats are unchanged. Spec: `docs/design/cat-cafe/first-hour.md` section 7.
++
++## 2026-11-13 Thank You cards shrink their words instead of cutting them (#3926, Design-Agent)
++- **Why:** Derek, 15:27 UTC: "a lot of thank you for ideas get cut off". An idea of up to 48 bytes had one 21 px line on its card and ended in "...".
++- **What:** the idea takes every line above the credit and shrinks to fit (down to 11 px, 0.17 studs); the credit wraps to two small lines for a long name; What's new rows shrink the same way. The UI gate's shim now takes a SurfaceGui's FixedSize CanvasSize as its face, so scene ThanksBoardFit checks the board at its real 486 x 333 px.
+diff --git a/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau b/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
+index 85ba47a16..42bc714cd 100644
+--- a/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
++++ b/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
+@@ -16,6 +16,7 @@ local Workspace = game:GetService("Workspace")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
+ local Create = require(script.Parent.Parent.Components.Create)
++local FitText = require(script.Parent.Parent.Components.FitText)
+ local IconArt = require(script.Parent.Parent.Components.IconArt)
+ local Outline = require(script.Parent.Parent.Components.Outline)
+ local ThanksBoardLogic = require(script.Parent.Parent.Components.ThanksBoardLogic)
+@@ -67,6 +68,8 @@ local NEW_TITLE = 40
+ local NEW_ROW = 30
+ local NEW_CREDIT = 18
+ local NEW_DATE_W = 60
++local CARD_CREDIT = 26 -- the credit at a card's foot (#3926): one line, or two small ones for a long name
++local CARD_TEXT_MIN = 11 -- px: 0.17 studs, the smallest a card's words shrink to (#3926)
+ 
+ local function partOf(model: Instance, name: string): BasePart?
+ 	local part = model:FindFirstChild(name, true)
+@@ -282,15 +285,19 @@ function ThanksBoard._buildWhatsNew(self: any, parent: Instance)
+ 			Parent = row,
+ 		})
+ 		IconArt.set(icon, line.glyph)
+-		text({
+-			Name = "Text",
+-			Position = UDim2.fromOffset(34, 2),
+-			Size = UDim2.new(1, -34 - NEW_DATE_W, 0, 26), -- 28 characters fit beside the date at this size
+-			FontFace = Theme.fonts.display,
+-			TextSize = 22, -- 0.34 studs at 64 px a stud, still readable from a few steps
+-			Text = line.text,
+-			Parent = row,
+-		})
++		-- #3926: a long update shrinks to fit beside the date instead of ending in "..."
++		FitText.shrink(
++			text({
++				Name = "Text",
++				Position = UDim2.fromOffset(34, 2),
++				Size = UDim2.new(1, -34 - NEW_DATE_W, 0, 26), -- 28 characters fit beside the date at this size
++				FontFace = Theme.fonts.display,
++				TextSize = 22, -- 0.34 studs at 64 px a stud, still readable from a few steps
++				Text = line.text,
++				Parent = row,
++			}),
++			CARD_TEXT_MIN
++		)
+ 		text({
+ 			Name = "Date",
+ 			AnchorPoint = Vector2.new(1, 0),
+@@ -302,16 +309,19 @@ function ThanksBoard._buildWhatsNew(self: any, parent: Instance)
+ 			Text = line.date,
+ 			Parent = row,
+ 		})
+-		text({
+-			Name = "Credit",
+-			Position = UDim2.fromOffset(34, NEW_ROW - 2),
+-			Size = UDim2.new(1, -34, 0, 16),
+-			TextSize = 16,
+-			TextColor3 = BERRY,
+-			Text = line.credit or "",
+-			Visible = line.credit ~= nil,
+-			Parent = row,
+-		})
++		FitText.shrink(
++			text({
++				Name = "Credit",
++				Position = UDim2.fromOffset(34, NEW_ROW - 2),
++				Size = UDim2.new(1, -34, 0, 16),
++				TextSize = 16,
++				TextColor3 = BERRY,
++				Text = line.credit or "",
++				Visible = line.credit ~= nil,
++				Parent = row,
++			}),
++			CARD_TEXT_MIN
++		)
+ 	end
+ 	self._newRows = list
+ end
+@@ -403,24 +413,35 @@ function ThanksBoard._card(self: any, index: number): Frame
+ 		Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
+ 		Create("UIStroke", { Color = Color3.fromRGB(226, 205, 178), Thickness = 2 }),
+ 	})
+-	text({
+-		Name = "Idea",
+-		Position = UDim2.fromOffset(10, 6),
+-		Size = UDim2.new(1, -20, 0.55, -6),
+-		FontFace = Theme.fonts.display,
+-		TextSize = 21,
+-		TextWrapped = true,
+-		TextYAlignment = Enum.TextYAlignment.Top,
+-		Parent = made,
+-	})
+-	text({
+-		Name = "Credit",
+-		Position = UDim2.new(0, 10, 0.55, 2),
+-		Size = UDim2.new(1, -20, 0.45, -8),
+-		TextSize = 16,
+-		TextColor3 = BERRY,
+-		Parent = made,
+-	})
++	-- #3926 (Derek 2026-11-13: "a lot of thank you for ideas get cut off"): the idea takes every line above the credit
++	-- and its words shrink to fit (down to CARD_TEXT_MIN) instead of ending in "...", as does the credit line
++	FitText.shrink(
++		text({
++			Name = "Idea",
++			Position = UDim2.fromOffset(10, 5),
++			Size = UDim2.new(1, -20, 1, -(5 + CARD_CREDIT + 6)),
++			FontFace = Theme.fonts.display,
++			TextSize = 21,
++			TextWrapped = true,
++			TextYAlignment = Enum.TextYAlignment.Top,
++			Parent = made,
++		}),
++		CARD_TEXT_MIN
++	)
++	FitText.shrink(
++		text({
++			Name = "Credit",
++			AnchorPoint = Vector2.new(0, 1),
++			Position = UDim2.new(0, 10, 1, -4),
++			Size = UDim2.new(1, -20, 0, CARD_CREDIT),
++			TextSize = 16,
++			TextWrapped = true,
++			TextYAlignment = Enum.TextYAlignment.Bottom,
++			TextColor3 = BERRY,
++			Parent = made,
++		}),
++		CARD_TEXT_MIN
++	)
+ 	self._cards[index] = made
+ 	return made
+ end
+diff --git a/games/cat-cafe/tools/cloudcheck/ui-shim.luau b/games/cat-cafe/tools/cloudcheck/ui-shim.luau
+index c797182f8..f41e38e6f 100644
+--- a/games/cat-cafe/tools/cloudcheck/ui-shim.luau
++++ b/games/cat-cafe/tools/cloudcheck/ui-shim.luau
+@@ -1334,7 +1334,14 @@ local function layoutWorldGui(gui)
+ 	local size = rawProp(gui, "Size") or UDim2.new(0, 200, 0, 50)
+ 	local w, h = math.max(1, size.X.Offset), math.max(1, size.Y.Offset)
+ 	if classOf(gui) == "SurfaceGui" then
++		-- a scene can give the face's real size as a FixedSize CanvasSize (#3926: the Thank You board, 486 x 333)
++		local canvas = rawProp(gui, "CanvasSize")
+ 		w, h = 800, 600
++		local cw = if canvas ~= nil then (canvas :: any).X else nil
++		local ch = if canvas ~= nil then (canvas :: any).Y else nil
++		if type(cw) == "number" and type(ch) == "number" and cw > 0 and ch > 0 then
++			w, h = cw, ch
++		end
+ 	end
+ 	if cache[gui] ~= nil and not subDirty[gui] then
+ 		return
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 5f689cbd1..b658e03c9 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -5124,6 +5124,32 @@ local SCENES = {
+ 		end)
+ 	end },
+ 	-- #1618 (Derek2 11-05: "don't even need that button just remove it"): no Sell extras card in the cat room
++	-- #3926 (Derek 2026-11-13: "a lot of thank you for ideas get cut off"): a 48 byte idea and a long name fit their card
++	{ "ThanksBoardFit", function()
++		local long = "Let cats nap on a sunny window seat in each cafe" -- IdeaCredits.IDEA_BYTES (48)
++		assert(#long == 48, "uigate: the long idea is " .. #long .. " bytes")
++		local rows = {}
++		for i = 1, 6 do
++			table.insert(rows, { idea = long, version = 1234, name = "LongestDisplayName0" .. i, supporter = i == 1 }) -- a 20 character name, the most
++		end
++		UI.thanksBoard(rows, false)
++		task.wait(0.1)
++		local gui = UIShim.playerGui:FindFirstChild("CatCafeThanksBoard")
++		assert(gui, "uigate: no Thank You board (#3926)")
++		-- the board's 7.6 x 5.2 stud Screen at 64 px a stud, which PixelsPerStud gives it in game
++		gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
++		gui.CanvasSize = Vector2.new(486, 333)
++		task.wait(0.1)
++		local cards = 0
++		for _, piece in gui:GetDescendants() do
++			if piece:IsA("TextLabel") and (piece.Name == "Idea" or piece.Name == "Credit") and piece.Text ~= "" then
++				assert(piece.TextFits, "uigate: a Thank You card's " .. piece.Name .. " is cut off: " .. piece.Text .. " (#3926)")
++				cards += 1
++			end
++		end
++		assert(cards == 12, "uigate: " .. cards .. " card lines on the board, wanted 12 (#3926)")
++		UI.thanksBoard({}, false)
++	end },
+ 	{ "CatsNoSellExtras", function()
+ 		UI.open("Cats")
+ 		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
+-- 
+2.43.0
+

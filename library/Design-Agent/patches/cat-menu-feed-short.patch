@@ -1,0 +1,64 @@
+From c2eb5645947159591957f75891124d97c6658de5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 18:19:59 +0000
+Subject: [PATCH] Cat menu: the food tiles stay above Equip / Feed in a short
+ window (#3982 follow-up)
+
+In a short window with a mouse the open food row ran under the actions row,
+so only its x3 badges showed. Where it would, the row takes the buff chips'
+place while Feed is open (they come back on the next refresh). The CatsFeed
+scene checks the tiles sit above the actions row.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/src/client/UI/Screens/CatRoom.luau  | 13 +++++++++++++
+ games/cat-cafe/tools/cloudcheck/uigate-scenes.luau |  8 ++++++++
+ 2 files changed, 21 insertions(+)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+index 01726c152..ea98f4e72 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+@@ -1497,6 +1497,19 @@ function CatRoom._placeFeed(self: any)
+ 		)
+ 		else BUFFS_H
+ 	local top: number = self._favTop + used + 6
++	-- #3982 (Review-QA, a 667 x 375 window with a mouse): where the open food row would run under the actions row,
++	-- it takes the buff chips' place while it shows (they come back when Feed closes), and failing that it sits right
++	-- on top of the actions row
++	local body = self._feedRow.Parent :: GuiObject
++	local bodyH = body.AbsoluteSize.Y / (if scale > 0 then scale else 1)
++	local actionsTop = bodyH - 10 - (self._actionsH or 0) - 4
++	local squeezed = self._feedRow.Visible and bodyH > 0 and top + FEED_H > actionsTop
++	if squeezed then
++		top = math.max(0, math.min(self._favTop, actionsTop - FEED_H))
++		-- _renderDetail shows them again on the next refresh (closing Feed is one)
++		self._detailBuffs.Visible = false
++		self._detailInfo.Visible = false
++	end
+ 	self._feedRow.Position = UDim2.fromOffset(10, top)
+ 	local descTop = top + (if self._feedRow.Visible then FEED_H + 6 else 0)
+ 	-- #3717: the trait row, then the description under it
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 7af76a169..a54e1100a 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2042,6 +2042,14 @@ local SCENES = {
+ 			tiles += 1
+ 		end
+ 		assert(tiles == 3, "uigate: food tiles " .. tiles)
++		-- #3982 (Review-QA, a short window with a mouse): the tiles sit above the Equip / Feed / Lock row, whole
++		local actions = card:FindFirstChild("Actions") :: GuiObject?
++		if actions ~= nil then
++			for _, id in { "small_cat_snack", "cat_snack", "big_cat_snack" } do
++				local tile = row:FindFirstChild(id) :: GuiObject
++				assert(tile.AbsolutePosition.Y + tile.AbsoluteSize.Y <= actions.AbsolutePosition.Y + 1, "uigate: the " .. id .. " tile runs under the actions row (#3982)")
++			end
++		end
+ 		local count = row:FindFirstChild("cat_snack"):FindFirstChild("Count") :: TextLabel
+ 		assert(count.Text == "x3", "uigate: the cat_snack tile counts " .. count.Text .. " (#2418)")
+ 		local fed: { string } = {}
+-- 
+2.43.0
+

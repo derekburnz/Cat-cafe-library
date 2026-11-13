@@ -20,3 +20,6 @@ What waits for the Nov 14 run (and later)
 Format for Derek: one PNG plus at most five lines, answer first. Money numbers go to key-stats-private only.
 - #3815 after read: Nov 14 UTC data (Nov 15 run), #3824 card on every server after the Friday restart.
 - #3772 return gift: D1 return of the Nov 13 cohort (switch on 06:05 UTC Nov 13) against Nov 11 and 12.
+
+## rarity_v1 (#3878, live with secretCats at 22:00 UTC Nov 13)
+First full day is Nov 14 (Nov 15 run). Reading notes from Review-QA: found_common is about everyone (the starter cat is in every Index), so read the steps from found_rare_plus down. Steps can come from bought or gift cats (Starter Bundle's Sprinkles and other spare cats), not only catches. Each session re-logs steps; FunnelUserTotalCount counts a player once.

@@ -1,0 +1,2187 @@
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 30ee1beb3..bd8348513 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1158,3 +1158,25 @@ Derek 16:17 UTC: "honestly don't like the purple theme menu as much where possib
+ 
+ ## 2026-11-13: Yard Sale card and lucky pick redone (#3953)
+ Derek 16:0x UTC: "yard sale seems like same old menu needs a change". The free crate card is now one wide picture card: the crate on a gold tile with a FREE TODAY / TAKEN pill, its name in the display font, the Market's price and its odds as coloured rarity pills always in view (the Odds button and its hidden sheet are gone; the crate is random, so its odds show before it is taken, monetization-policy section 2) and a wide Take button. The lucky pick's side is a cream card with the Yard Sale's picture, a FREE / SOON pill, its line in ink (it was ink on the dark body, unreadable) and a wide Lucky pick button. The window is 560 design px wide (was 480). Looks only: no prices, odds or rules change.
++
++## 2026-11-13: the Lost and Found gets a card (#3955)
++Derek 16:08 UTC: "lost and found also needs changing it just doesnt do anything but walk on and give u smth u cant even tell". Its ring and prompt now open a station card (`Screens/LostFound`, the station menus look): the picture with a "2 WAITING" / "SOON" pill, how many finds wait or when the next comes, what can turn up as picture tiles with their chances (Config.LostFoundTable, shown though the finds are free), and a Claim button that sends the same CollectCampExtra("lostFound"). The answer turns the card to a reveal of the find, large with a banner, instead of a toast. Walking into the ring no longer claims (`CampExtras.autoClaim` returns nothing for it), and the Cat Cannon strip's button opens the card from anywhere. The server is unchanged: it still decides each find and its timer.
++## 2026-11-13 Trait rarity in strong colour, on pills (#3950, Design-Agent)
++- **Why:** Derek, 16:02 UTC, priority: "the trait doesn't show rarity very well the text color is hard to see which color it is maybe bold it and make it stronger colored", and the same for the Keep old / Take new cards.
++- **What:** in the Mystic Pool's cat list a trait is a bold pill filled with its rarity's colour (white words, dark on Legendary's gold); on the Keep old / Take new cards the rarity sits on such a pill, the border is 4 px of that colour, the card takes a faint wash of it and the name is the colour deepened a third toward the cocoa ink. The cat card's trait line is bold in the deepened colour (`CatCardLogic.strong`).
++
++## 2026-11-13: Mystic Pool main card closer to the station menus picture (#3961 batch 3)
++The main card's odds are now six pills in the rarities' colours (two rows of three, "Common 30%"), with "Each trait inside a rarity is equally likely" beside them; Change cat and Odds are blue buttons; the trait's name is bigger and its effect lines bold. Same odds, prices and rules; the Keep old / Take new choice and the bundle offer keep their odds lines.
++
++## 2026-11-13 The Index's Decor tabs wrap into rows (#3931, Design-Agent)
++- **Why:** Derek, 15:35 UTC: "the decor menu side gets cut off for the new areas in index". With the new areas the tabs scrolled off the right edge.
++- **What:** each tab gets an equal share of its row; one row while that is at least 100 px, else the fewest rows (up to 3) at 84 px or more, so every area shows without scrolling. The completion line and the page move down under the rows. UI gate scene IndexDecorTabsFit.
++## 2026-11-13 Thank You cards shrink their words instead of cutting them (#3926, Design-Agent)
++- **Why:** Derek, 15:27 UTC: "a lot of thank you for ideas get cut off". An idea of up to 48 bytes had one 21 px line on its card and ended in "...".
++- **What:** the idea takes every line above the credit and shrinks to fit (down to 11 px, 0.17 studs); the credit wraps to two small lines for a long name; What's new rows shrink the same way. The UI gate's shim now takes a SurfaceGui's FixedSize CanvasSize as its face, so scene ThanksBoardFit checks the board at its real 486 x 333 px.
++## 2026-11-13 The Potions button counts only potions that can be drunk (#3937, Design-Agent)
++- **Why:** Derek, 15:43 UTC, with a picture of 26 Quick Bait potions all reading Full: don't show "potion numbers for ones that cant be drank because already full".
++- **What:** the HUD Potions pill adds only the potions whose Use is on now (`PotionLogic.drinkable`, the rows' own canUse) and hides at none. While some wait behind a Full timer it looks again every 5 seconds. The rows keep their own counts.
++## 2026-11-13 The Bag's Titles tab lists titles rarest first (Design-Agent)
++- **Why:** Derek: "sort titles in backpack section to sort rarest first so that leaderboards players can see their good titles first".
++- **What:** owned titles, then locked ones, each in `TitlesLogic.RAREST`: #1, #2, #3, then the big achievements hardest first (Cat Legend, Devoted, Steady Hands, Week Champion, Gold Rush), then Grand Opener, Maple, Thank You and VIP. The server's default title (`ChatTags.ORDER`) is unchanged.
+diff --git a/games/cat-cafe/src/client/Controllers/CampExtrasController.luau b/games/cat-cafe/src/client/Controllers/CampExtrasController.luau
+index edc71d67b..0835c6562 100644
+--- a/games/cat-cafe/src/client/Controllers/CampExtrasController.luau
++++ b/games/cat-cafe/src/client/Controllers/CampExtrasController.luau
+@@ -130,6 +130,12 @@ local function onTriggered(extraId: string)
+ 			end
+ 			return
+ 		end
++		-- #3955: the Lost and Found's card, where the player claims and sees what turned up
++		local openLost = if extraId == "lostFound" then hook("openLostFound") else nil
++		if openLost ~= nil then
++			openLost()
++			return
++		end
+ 		Net.fire("CollectCampExtra", extraId)
+ 		return
+ 	end
+diff --git a/games/cat-cafe/src/client/Controllers/WalkUpController.luau b/games/cat-cafe/src/client/Controllers/WalkUpController.luau
+index be5cc6b46..c7258c0aa 100644
+--- a/games/cat-cafe/src/client/Controllers/WalkUpController.luau
++++ b/games/cat-cafe/src/client/Controllers/WalkUpController.luau
+@@ -175,6 +175,18 @@ local KINDS: { Kind } = {
+ 			UI.campExtras.openYardSale(nil)
+ 		end,
+ 	},
++	-- #3955: the Lost and Found's ring opens its card (it used to claim silently on the step)
++	{
++		tag = CampExtras.TAG,
++		prompt = CampExtras.PROMPT,
++		window = "LostFound",
++		only = function(model: Instance)
++			return model:GetAttribute("ExtraId") == "lostFound"
++		end,
++		open = function()
++			UI.campExtras.openLostFound()
++		end,
++	},
+ 	-- #3715: with Picnic Treats on, the Picnic Basket has a card too: its ring opens the pick card
+ 	{
+ 		tag = CampExtras.TAG,
+diff --git a/games/cat-cafe/src/client/UI/Components/CatCardLogic.luau b/games/cat-cafe/src/client/UI/Components/CatCardLogic.luau
+index 12472c2ee..ffefe56e7 100644
+--- a/games/cat-cafe/src/client/UI/Components/CatCardLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/CatCardLogic.luau
+@@ -31,6 +31,14 @@ end
+ -- #3196: a cat's Mystic Pool trait for its card: the title in rich text, a dot in the rarity's colour before
+ -- "Rare Big Tipper", and one line per effect ("+12% this cat's income"). Nil and no lines for no trait or an id this
+ -- client does not know (a newer server's).
++-- #3950: a rarity's "#RRGGBB" deepened a third of the way toward the cards' cocoa ink, as hex without "#"
++local INK = Color3.fromRGB(64, 40, 28)
++function CatCardLogic.strong(color: string): string
++	local ok, parsed = pcall(Color3.fromHex, color)
++	local base = if ok then parsed else Color3.fromRGB(150, 150, 150)
++	return base:Lerp(INK, 0.33):ToHex():upper()
++end
++
+ function CatCardLogic.trait(trait: { id: string }?): (string?, { string })
+ 	if type(trait) ~= "table" or type(trait.id) ~= "string" then
+ 		return nil, {}
+@@ -39,8 +47,11 @@ function CatCardLogic.trait(trait: { id: string }?): (string?, { string })
+ 	if def == nil then
+ 		return nil, {}
+ 	end
+-	local hex = tostring(def.rarity.color):gsub("^#", "")
+-	local title = string.format('<font color="#%s">●</font> %s', hex, Traits.fullTitle(trait))
++	-- #3950 (Derek 2026-11-13: "the trait doesn't show rarity very well ... maybe bold it and make it stronger
++	-- colored"): the dot and the whole title bold, in the rarity's colour deepened (CatCardLogic.strong) to read on cream
++	local hex = CatCardLogic.strong(tostring(def.rarity.color))
++	local title =
++		string.format('<b><font color="#%s">● %s</font></b>', hex, Traits.fullTitle(trait))
+ 	return title, Traits.effectLines(trait)
+ end
+ 
+diff --git a/games/cat-cafe/src/client/UI/Components/LostFoundLogic.luau b/games/cat-cafe/src/client/UI/Components/LostFoundLogic.luau
+new file mode 100644
+index 000000000..96efe97ba
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Components/LostFoundLogic.luau
+@@ -0,0 +1,86 @@
++--!strict
++-- #3955 (Derek 2026-11-13: "lost and found also needs changing it just doesnt do anything but walk on and give u smth
++-- u cant even tell"): the words and rows of the Lost and Found's card (Screens/LostFound). Pure, so the specs read it.
++--   LostFoundLogic.status(view, now)   the card's title, its line, the pill on the picture and whether Claim works:
++--                                      "2 finds waiting" / "Claim to see what turned up" / "2 WAITING" / true
++--   LostFoundLogic.button(view, now, pending)   the Claim button's words: "Claim 2", "Next find in 1 h 20 m", "..."
++--   LostFoundLogic.rows()              what can turn up, from Config.LostFoundTable: each row's prize, the rarity of a
++--                                      lost cat it brings (nil for none) and its chance as words ("30%")
++--   LostFoundLogic.foundText(paid)     the reveal's banner from the server's paid lines: "25 golden fish"
++
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++
++local Shared = ReplicatedStorage:WaitForChild("Shared")
++local CampExtras = require(Shared:WaitForChild("CampExtras")) :: any
++local Config = require(Shared:WaitForChild("Config")) :: any
++local SharedTypes = require(Shared:WaitForChild("Types"))
++
++local MarketLogic = require(script.Parent:WaitForChild("MarketLogic"))
++
++local LostFoundLogic = {}
++
++export type Row = {
++	prize: SharedTypes.IndexPrize,
++	lostCat: string?,
++	chance: string,
++}
++
++function LostFoundLogic.status(
++	view: SharedTypes.CampExtraView?,
++	now: number
++): (string, string, string, boolean)
++	if view == nil or not view.open then
++		return "Lost and Found", "Opens with the Sewer", "SHUT", false
++	end
++	local held = math.max(0, math.floor(view.held or 0))
++	if held > 0 then
++		local title = if held == 1
++			then "1 find waiting"
++			else string.format("%d finds waiting", held)
++		return title, "Claim to see what turned up", string.format("%d WAITING", held), true
++	end
++	local line = if view.nextAt ~= nil
++		then "Next find in " .. CampExtras.waitText(math.max(0, view.nextAt - now))
++		else "Next find soon"
++	return "Nothing found yet", line, "SOON", false
++end
++
++function LostFoundLogic.button(
++	view: SharedTypes.CampExtraView?,
++	now: number,
++	pending: boolean
++): string
++	if pending then
++		return "..."
++	end
++	local _, line, _, ready = LostFoundLogic.status(view, now)
++	if not ready then
++		return line
++	end
++	local held = if view ~= nil then math.floor(view.held or 0) else 0
++	return if held > 1 then string.format("Claim %d", held) else "Claim"
++end
++
++function LostFoundLogic.rows(): { Row }
++	local rows: { Row } = {}
++	local total = 0
++	for _, row in Config.LostFoundTable do
++		-- the prize of this row, read through the shared table's own roll (the middle of the row's share)
++		local prize, lostCat = CampExtras.lostFoundPrize(total + row.chance / 2)
++		total += row.chance
++		table.insert(
++			rows,
++			{ prize = prize, lostCat = lostCat, chance = MarketLogic.percent(row.chance * 100) }
++		)
++	end
++	return rows
++end
++
++function LostFoundLogic.foundText(paid: { string }?): string
++	if type(paid) ~= "table" or #paid == 0 then
++		return "Something turned up!"
++	end
++	return table.concat(paid, ", ")
++end
++
++return LostFoundLogic
+diff --git a/games/cat-cafe/src/client/UI/Components/MenuFamily.luau b/games/cat-cafe/src/client/UI/Components/MenuFamily.luau
+index 244bc1722..9b0ae31b1 100644
+--- a/games/cat-cafe/src/client/UI/Components/MenuFamily.luau
++++ b/games/cat-cafe/src/client/UI/Components/MenuFamily.luau
+@@ -2,9 +2,10 @@
+ -- #3558 (Derek 2026-11-12, on the Cat Arcade mock: "make sure all the other stations menu's etc look that good and
+ -- organized (and also work on phone)"): the station menu family's shared look, behind the `menuFamily` switch
+ -- (shared/LiveFlags, off by default). With the switch on, every dark window (Panel's `dark`) wears the family dress:
+---   a near-black body with charcoal cards, in place of the cocoa body (PALETTE, the same keys as Theme.dark, so a
++--   the cocoa body and cards of Theme.dark (PALETTE, #3965: violet, then near black, then back to cocoa; same keys, so a
+ --     window that colours itself from its palette changes with no code of its own),
+---   a plain title band (BULBS = 0: Derek 2026-11-13 #3965 dropped the violet and the bulbs for a cleaner black), a round picture badge that sits straight, and no ears
++--   a plain title band (BULBS = 0: Derek 2026-11-13 #3965 dropped the party bulbs for a cleaner look), a round
++--     picture badge that sits straight, and no ears
+ --     (Components/Panel reads `on()`).
+ -- A screen takes its palette as `local PAL = MenuFamily.pal`: each read gives the family's colour when the switch
+ -- was on at this session's start and Theme.dark's otherwise (`on` keeps its first answer).
+@@ -24,20 +25,10 @@ MenuFamily.FLAG = "menuFamily"
+ 
+ export type Palette = typeof(Theme.dark)
+ 
+-MenuFamily.PALETTE = {
+-	panel = Color3.fromHex("1E1C22"), -- #3965: near black (was violet 6646A8)
+-	card = Color3.fromHex("2D2A32"),
+-	cardStroke = Color3.fromHex("0B0A0D"),
+-	text = Theme.colors.white,
+-	subtext = Color3.fromHex("DAD5DF"),
+-	line = Color3.fromHex("3D3943"), -- bar tracks and chips
+-	good = Color3.fromHex("9BF5AE"),
+-	gold = Color3.fromHex("FFD650"),
+-	caramel = Color3.fromHex("BDB6C6"), -- scroll bars
+-	red = Color3.fromHex("FFC4BF"),
+-	warn = Color3.fromHex("FFC896"),
+-	goldCard = Color3.fromHex("4A4236"), -- a gold-tinted card
+-} :: Palette
++-- #3965 (Derek 2026-11-13 17:32: "do the old colour for menus", "gives cozy vibes"): the cocoa body and cards of
++-- Theme.dark again (it was violet, then near black for an hour); the cream picture cards, the plain title band and the
++-- round badge stay
++MenuFamily.PALETTE = table.clone(Theme.dark) :: Palette
+ 
+ -- the bulbs along the top of the title band: how many, their size in px and their two colours
+ MenuFamily.BULBS = 0 -- #3965: none (was 14)
+@@ -66,7 +57,7 @@ end
+ -- The family's picture cards (the mocks' cream cards on the dark body): the colours for a card and for what sits
+ -- on it, with the same keys as PALETTE. Every text colour reads at 4.5:1 or better on `card`.
+ MenuFamily.CARD = {
+-	panel = Color3.fromHex("1E1C22"),
++	panel = Theme.dark.panel,
+ 	card = Color3.fromHex("FFF6E8"), -- Model-Agent's kit: cream card
+ 	cardStroke = Color3.fromHex("2C1642"), -- the kit's ink
+ 	text = Color3.fromHex("2C1642"),
+diff --git a/games/cat-cafe/src/client/UI/Components/PotionLogic.luau b/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
+index fdedc6f78..150d99164 100644
+--- a/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
+@@ -346,6 +346,24 @@ function PotionLogic.owned(catalog: Types.Catalog?, state: Types.PlayerState, no
+ 	return owned
+ end
+ 
++-- #3937 (Derek 2026-11-13: not "potion numbers for ones that cant be drank because already full"): the Potions
++-- button's count, the potions in the bag whose Use is on now (a row reading "Full" adds none), and how many the bag
++-- holds in all, so the HUD knows a Full one may come back as its timer runs down.
++function PotionLogic.drinkable(
++	catalog: Types.Catalog?,
++	state: Types.PlayerState,
++	now: number
++): (number, number)
++	local usable, held = 0, 0
++	for _, row in PotionLogic.rows(catalog, state, now) do
++		held += row.count
++		if row.canUse then
++			usable += row.count
++		end
++	end
++	return usable, held
++end
++
+ function PotionLogic.boosts(catalog: Types.Catalog?, state: Types.PlayerState, now: number): Boosts
+ 	local defs: { [string]: Types.PotionDef } = {}
+ 	local list: { Types.PotionDef } = if catalog and type(catalog.potions) == "table"
+diff --git a/games/cat-cafe/src/client/UI/Components/RollBoard.luau b/games/cat-cafe/src/client/UI/Components/RollBoard.luau
+index 4c73de05a..18085156b 100644
+--- a/games/cat-cafe/src/client/UI/Components/RollBoard.luau
++++ b/games/cat-cafe/src/client/UI/Components/RollBoard.luau
+@@ -1,6 +1,6 @@
+ --!strict
+ -- The roll board (#3611, part of #3608): the list that hovers over a station whose prize is rolled, drawn from a
+--- RollBoardLogic.View. A charcoal card (#3965, was violet) with the station's name, one line, and a row per prize: its picture on a cream
++-- RollBoardLogic.View. A cocoa card (#3965, was violet, then charcoal) with the station's name, one line, and a row per prize: its picture on a cream
+ -- tile (a food with a small golden fish when it brings both), its name and its chance. A better prize has a blue
+ -- edge, the best a gold edge and a gold chance. While the roll passes, the row it is on lights soft blue (LIT:
+ -- never white or gold, which are resting edges on the Yard Sale's board, Derek 2026-11-12) and the others fade; the
+@@ -49,13 +49,13 @@ local LINE_SIZE = 15
+ local NAME_SIZE = 17
+ local FADED = 0.55 -- a row the roll is not on, and every row of an empty bin: 45% of itself
+ 
+-local BODY = Color3.fromHex("2D2A32")
+-local ROW = Color3.fromHex("3D3943")
+-local ROW_EDGE = Color3.fromHex("57525F")
++local BODY = Color3.fromHex("3F332E") -- #3965: cocoa, the menus' card
++local ROW = Color3.fromHex("4A3C35")
++local ROW_EDGE = Color3.fromHex("5E4C42")
+ local TILE_COLOR = Color3.fromHex("FFE296")
+ local BLUE = Color3.fromHex("6EB4FF")
+ local GOLD = Color3.fromHex("FFD650")
+-local LINE = Color3.fromHex("DAD5DF") -- the line under the title: about 11:1 on the body
++local LINE = Color3.fromHex("F2E3D3") -- the line under the title: about 10:1 on the body
+ local LIT = Color3.fromRGB(143, 208, 255) -- the roll's light, the effects' soft blue
+ local LIT_FILL = Color3.fromHex("3F7FD0") -- under white words: 4.2:1, and the words wear an ink outline
+ local INK = Theme.colors.ink
+diff --git a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+index 42efcab87..c19a13db6 100644
+--- a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+@@ -4,7 +4,8 @@
+ -- player has, then the rest greyed out with where they come from. Equip sends PassSetTag, which the server checks
+ -- against ChatTags.choices, so this only draws. Kept pure so the cloud tests can load it.
+ --
+---   rows(view)        the tab's rows, in order: { id, text, color, how, owned, equipped }
++--   rows(view)        the tab's rows, in order: { id, text, color, how, owned, equipped }; owned and locked each
++--                     rarest first (RAREST)
+ --   HOW               title id -> where it comes from, for the greyed rows
+ 
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+@@ -41,6 +42,35 @@ local HOW: { [string]: string } = {
+ table.freeze(HOW)
+ TitlesLogic.HOW = HOW
+ 
++-- Derek 2026-11-13 ("sort titles in backpack section to sort rarest first so that leaderboards players can see
++-- their good titles first"): the tab's order, rarest first. The leaderboard places (three players each), then the
++-- big achievements hardest first, then the event and season rewards, then the bought ones. A title missing here
++-- (a new ChatTags id) goes after these, in ChatTags.ORDER.
++TitlesLogic.RAREST = table.freeze({
++	"rank_1",
++	"rank_2",
++	"rank_3",
++	"title_cat_legend",
++	"title_devoted",
++	"title_steady_hands",
++	"title_week_champion",
++	"title_gold_rush",
++	"tag_grand_opener",
++	"tag_maple",
++	"supporter",
++	"vip",
++}) :: { string }
++
++local function rarestOrder(): { string }
++	local order: { string } = table.clone(TitlesLogic.RAREST)
++	for _, id in ChatTags.ORDER do
++		if not table.find(order, id) then
++			table.insert(order, id)
++		end
++	end
++	return order
++end
++
+ -- The rows for the last CafePassState (`tags` the ones the player may show, `tagShown` the one their name shows).
+ function TitlesLogic.rows(view: Types.CafePassView?): { Row }
+ 	local have: { [string]: boolean } = {}
+@@ -66,7 +96,7 @@ function TitlesLogic.rows(view: Types.CafePassView?): { Row }
+ 		},
+ 	}
+ 	local locked: { Row } = {}
+-	for _, id in ChatTags.ORDER do
++	for _, id in rarestOrder() do
+ 		local tag = ChatTags.TAGS[id]
+ 		if tag ~= nil then
+ 			local row: Row = {
+diff --git a/games/cat-cafe/src/client/UI/Screens/DecorIndex.luau b/games/cat-cafe/src/client/UI/Screens/DecorIndex.luau
+index e9deb3c00..fd4ab41fd 100644
+--- a/games/cat-cafe/src/client/UI/Screens/DecorIndex.luau
++++ b/games/cat-cafe/src/client/UI/Screens/DecorIndex.luau
+@@ -67,6 +67,13 @@ local CHIP_HEIGHT = 46
+ -- #2675: a page tab is never narrower than this (design px), so "Neighbourhood" keeps a 9 px name on a phone; with
+ -- more pages than fit, the row scrolls sideways
+ local TAB_MIN = 100
++-- #3931 (Derek 2026-11-13: "the decor menu side gets cut off for the new areas"): when the tabs would go under TAB_MIN
++-- in one row they wrap into rows of equal tabs, up to TAB_ROWS, each at least TAB_WRAP_MIN, so every area shows
++local TAB_ROWS = 3
++local TAB_WRAP_MIN = 84
++-- #3931 (Review-QA): on a short screen (a phone held sideways) the rows of tabs left no decor in view, so there the
++-- tabs stand in a column down the left side, RAIL_W wide, scrolling when they do not fit, with the page beside them
++local RAIL_W = 112
+ local TAB_PAD = 3 -- room for a tab's outline inside the clipping row
+ local TAB_BADGE = 4 -- and more above and right of the tabs for a page's red count badge, which sits over the corner
+ local TAB_BAR = 4 -- the row's scroll bar, under the tabs
+@@ -74,6 +81,7 @@ local PROGRESS_HEIGHT = 28
+ local RALLY_POOL = "rally" -- shared Catalog.RALLY_POOL: the Rescue Rally's own crate, never sold (F101)
+ local RALLY_SOURCE = "From the Rescue Rally, every weekend"
+ local RALLY_LOCKED = "Rally Crate"
++local RALLY_TAB_SHORT = "Rally (weekends)" -- #3931: the Rally tab in the short screen's column, with RALLY_SOURCE's news
+ local FULL_MILESTONE = "decor10" -- the whole page's milestone (all 12 since F80), whose claim puts on the gold frame
+ 
+ local DecorIndex = {}
+@@ -146,14 +154,19 @@ function DecorIndex.new(parent: Instance, callbacks: Callbacks): DecorIndex
+ 			PaddingRight = UDim.new(0, TAB_PAD + TAB_BADGE),
+ 			PaddingTop = UDim.new(0, TAB_PAD + TAB_BADGE),
+ 		}),
+-		Create("UIListLayout", {
++		Create("UIGridLayout", {
++			Name = "Tabs",
+ 			FillDirection = Enum.FillDirection.Horizontal,
+-			Padding = UDim.new(0, gap),
++			CellPadding = UDim2.fromOffset(gap, gap),
++			CellSize = UDim2.fromOffset(TAB_MIN, chipHeight),
+ 			SortOrder = Enum.SortOrder.LayoutOrder,
+ 		}),
+ 	})
++	self._tabGrid = self._chipBar:FindFirstChild("Tabs") :: UIGridLayout
++	self._tabRows = 1
+ 
+-	self._resized = self._chipBar:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
++	self._rail = false
++	self._resized = self.frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+ 		self:_sizeTabs()
+ 	end)
+ 
+@@ -166,6 +179,7 @@ function DecorIndex.new(parent: Instance, callbacks: Callbacks): DecorIndex
+ 		Size = UDim2.new(1, 0, 0, PROGRESS_HEIGHT),
+ 		Parent = self.frame,
+ 	})
++	self._progress = progress
+ 	self._progressName = text({
+ 		Name = "Page",
+ 		Size = UDim2.new(0, 190, 1, 0),
+@@ -419,21 +433,66 @@ function DecorIndex._buildPage(self: any, pool: string)
+ 	end
+ end
+ 
+--- Each page tab gets an equal share of the row, or TAB_MIN when that share is narrower (the row then scrolls).
++-- Each page tab gets an equal share of its row. One row while that share is at least TAB_MIN, else the fewest rows
++-- (up to TAB_ROWS) whose share is at least TAB_WRAP_MIN (#3931); only past TAB_ROWS does the row scroll. The
++-- completion line and the page move down under the rows. On a short screen, where rows would leave no decor in
++-- view, more than one row becomes the left column (RAIL_W) instead, the page beside it (the completion line hides there: the open tab shows the page's count).
+ function DecorIndex._sizeTabs(self: any)
+ 	local count = #self._chips
+ 	if count == 0 then
+ 		return
+ 	end
+ 	local gap = Theme.sizes.gap
+-	local width = self._chipBar.AbsoluteSize.X / math.max(Scale.get(), 0.01)
+-		- TAB_PAD * 2
+-		- TAB_BADGE
+-	local share = math.floor((width - gap * (count - 1)) / count)
+-	local tab = math.max(TAB_MIN, share)
++	local width = self.frame.AbsoluteSize.X / math.max(Scale.get(), 0.01) - TAB_PAD * 2 - TAB_BADGE
++	local rows, tab = TAB_ROWS, TAB_WRAP_MIN
++	for tryRows = 1, TAB_ROWS do
++		local perRow = math.ceil(count / tryRows)
++		local share = math.floor((width - gap * (perRow - 1)) / perRow)
++		if share >= (if tryRows == 1 then TAB_MIN else TAB_WRAP_MIN) then
++			rows, tab = tryRows, share
++			break
++		end
++	end
++	local rail = rows > 1 and Scale.isShort()
++	if rail then
++		tab = RAIL_W
++	end
++	local chipHeight = self._chipHeight
++	local grid: UIGridLayout = self._tabGrid
++	grid.CellSize = UDim2.fromOffset(tab, chipHeight)
+ 	for _, chip: Chip in self._chips do
+-		chip.frame.Size = UDim2.new(0, tab, 0, self._chipHeight)
++		chip.frame.Size = UDim2.new(0, tab, 0, chipHeight)
+ 	end
++	if rows == self._tabRows and rail == self._rail and self._laidOut then
++		return
++	end
++	self._tabRows = rows
++	self._rail = rail
++	self._laidOut = true
++	local bar: ScrollingFrame = self._chipBar
++	if rail then
++		local railWidth = RAIL_W + TAB_PAD * 2 + TAB_BADGE + TAB_BAR
++		bar.Size = UDim2.new(0, railWidth, 1, 0)
++		bar.AutomaticCanvasSize = Enum.AutomaticSize.Y
++		bar.ScrollingDirection = Enum.ScrollingDirection.Y
++		bar.CanvasPosition = Vector2.zero
++		-- the completion line goes: the open tab in the column already shows the page's "3 / 12"
++		local left = railWidth + gap
++		self._progress.Visible = false
++		self._page.Position = UDim2.fromOffset(left, 0)
++		self._page.Size = UDim2.new(1, -left, 1, 0)
++		return
++	end
++	local barHeight = rows * chipHeight + (rows - 1) * gap + TAB_PAD * 2 + TAB_BADGE + TAB_BAR
++	bar.Size = UDim2.new(1, 0, 0, barHeight)
++	bar.AutomaticCanvasSize = Enum.AutomaticSize.X
++	bar.ScrollingDirection = Enum.ScrollingDirection.X
++	local progressTop = barHeight + gap
++	self._progress.Visible = true
++	self._progress.Position = UDim2.fromOffset(0, progressTop)
++	local pageTop = progressTop + PROGRESS_HEIGHT + gap
++	self._page.Position = UDim2.fromOffset(0, pageTop)
++	self._page.Size = UDim2.new(1, 0, 1, -pageTop)
+ end
+ 
+ function DecorIndex._buildCell(self: any, def: Types.DecorDef, order: number): Cell
+@@ -500,6 +559,9 @@ function DecorIndex.render(self: any, state: Types.PlayerState)
+ 		chip.frame.BackgroundColor3 = if selected then chip.color else CARD.card
+ 		chip.border.Color = if selected then Theme.colors.outline else CARD.cardStroke
+ 		chip.label.TextColor3 = if selected then Theme.colors.white else CARD.text
++		chip.label.Text = if self._rail and chip.pool == RALLY_POOL
++			then RALLY_TAB_SHORT
++			else chip.name
+ 		chip.count.Text = if have >= all and all > 0
+ 			then "Complete!"
+ 			else ("%d / %d"):format(have, all)
+@@ -537,7 +599,9 @@ function DecorIndex.render(self: any, state: Types.PlayerState)
+ 		self:_buildPage(open)
+ 	end
+ 	local rally = open == RALLY_POOL
+-	self._source.Visible = rally
++	-- #3931: beside the short screen's tab column the line would push the Rally's pieces out of view; the Rally tab
++	-- says "weekends" there instead
++	self._source.Visible = rally and not self._rail
+ 	local shown = 0
+ 	for pool, cells in self._cells do
+ 		local onPage = pool == open
+diff --git a/games/cat-cafe/src/client/UI/Screens/HUD.luau b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+index 1fd6c3fe1..588a3f80c 100644
+--- a/games/cat-cafe/src/client/UI/Screens/HUD.luau
++++ b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+@@ -71,6 +71,7 @@ local Outline = require(script.Parent.Parent.Components.Outline)
+ local PalMarker = require(script.Parent.PalMarker)
+ local PassShop = require(script.Parent.Parent.Components.PassShop)
+ local PityLogic = require(script.Parent.Parent.Components.PityLogic)
++local PotionLogic = require(script.Parent.Parent.Components.PotionLogic)
+ local PromptKey = require(script.Parent.Parent.Components.PromptKey)
+ local QuestLogic = require(script.Parent.Parent.Components.QuestLogic)
+ local RankUp = require(script.Parent.RankUp)
+@@ -2906,14 +2907,8 @@ function HUD.render(self: any, state: Types.PlayerState)
+ 	if self._boosts.Visible then
+ 		self:_renderBoosts()
+ 	end
+-	local potions = 0
+-	local bag: { [string]: number } = state.potions or {}
+-	for _, count in bag do
+-		potions += math.max(0, count)
+-	end
+-	self._potionCount.Text = tostring(potions)
+-	self._potionCount.Visible = potions > 0
+ 	self._state = state
++	self:_renderPotionCount()
+ 	self._carryState = state.carrying ~= nil
+ 	self:setPacked(self._packed) -- #2731
+ 	self:_renderTravel()
+@@ -5294,6 +5289,26 @@ function HUD._startSecond(self: any)
+ 	self._secondRun = (self._secondRun or 0) + 1
+ end
+ 
++-- The Potions pill's count (#3937): only potions that can be drunk now, hidden at none. While some wait behind a Full
++-- timer it looks again every POTION_RECHECK seconds, since that timer running down makes them drinkable.
++local POTION_RECHECK = 5
++function HUD._renderPotionCount(self: any)
++	local state: Types.PlayerState? = self._state
++	if state == nil or self._potionCount.Parent == nil then
++		return
++	end
++	local usable, held = PotionLogic.drinkable(self._catalog, state, Workspace:GetServerTimeNow())
++	self._potionCount.Text = tostring(usable)
++	self._potionCount.Visible = usable > 0
++	if held > usable and not self._potionRecheck then
++		self._potionRecheck = true
++		task.delay(POTION_RECHECK, function()
++			self._potionRecheck = false
++			self:_renderPotionCount()
++		end)
++	end
++end
++
+ function HUD.destroy(self: any)
+ 	self._gone = true -- #3022: the second cat goal's timers stop here
+ 	self:_stopClock()
+diff --git a/games/cat-cafe/src/client/UI/Screens/LostFound.luau b/games/cat-cafe/src/client/UI/Screens/LostFound.luau
+new file mode 100644
+index 000000000..479989543
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Screens/LostFound.luau
+@@ -0,0 +1,502 @@
++--!strict
++-- #3955 (Derek 2026-11-13: "lost and found also needs changing it just doesnt do anything but walk on and give u smth
++-- u cant even tell"): the Sewer's Lost and Found as a station card, opened by its ring (WalkUpController) or prompt
++-- (CampExtrasController) in place of the silent walk-on claim. One cream picture card as the station menus mock and
++-- the Yard Sale's: the station's picture on a gold tile with a "2 WAITING" / "SOON" pill, how many finds wait (or
++-- "Nothing found yet" and when the next one comes), what can turn up as small picture tiles with their chances
++-- (Config.LostFoundTable, LostFoundLogic.rows), and a wide Claim button. Claim sends CollectCampExtra("lostFound");
++-- the server still decides what each find is. Its answer (`found`) turns the card over to a reveal: the find's
++-- pictures large with a banner naming it, until a tap or REVEAL_SECONDS. Free and never sold.
++--   LostFound.new(callbacks)   built hidden; the UI registers its frame as the "LostFound" modal
++--   :setCatalog(catalog) :setView(view) :opened() :closed() :found(prize, paid) :refused() :destroy()
++
++local GuiService = game:GetService("GuiService")
++local Workspace = game:GetService("Workspace")
++
++local Button = require(script.Parent.Parent.Components.Button)
++local Create = require(script.Parent.Parent.Components.Create)
++local ItemIcon = require(script.Parent.Parent.Components.ItemIcon)
++local LostFoundLogic = require(script.Parent.Parent.Components.LostFoundLogic)
++local MenuFamily = require(script.Parent.Parent.Components.MenuFamily)
++local Outline = require(script.Parent.Parent.Components.Outline)
++local Panel = require(script.Parent.Parent.Components.Panel)
++local PrizeChips = require(script.Parent.Parent.Components.PrizeChips)
++local Scale = require(script.Parent.Parent.Scale)
++local ShopIcons = require(script.Parent.Parent.Components.ShopIcons)
++local Theme = require(script.Parent.Parent.Theme)
++local Tween = require(script.Parent.Parent.Components.Tween)
++local Types = require(script.Parent.Parent.Types)
++
++local PAL = MenuFamily.pal
++local CARD = MenuFamily.card
++
++export type Callbacks = {
++	collect: () -> (),
++	close: () -> (),
++	far: (() -> boolean)?, -- true once the player has walked away: the card closes
++}
++
++export type LostFound = {
++	frame: Frame,
++	setCatalog: (self: LostFound, catalog: Types.Catalog) -> (),
++	setView: (self: LostFound, view: Types.CampExtraView?) -> (),
++	opened: (self: LostFound) -> (),
++	closed: (self: LostFound) -> (),
++	-- CampExtraResult ok for the Lost and Found: the reveal of what turned up
++	found: (self: LostFound, prize: Types.IndexPrize?, paid: { string }?) -> (),
++	-- CampExtraResult refused: the "..." lifts (the server's toast says why)
++	refused: (self: LostFound) -> (),
++	destroy: (self: LostFound) -> (),
++}
++
++local MAX_WIDTH = 540
++local TILE = 104 -- the station's picture tile
++local STATUS_H = 22 -- the pill on the tile's edge
++local FIND_H = 50 -- one "can turn up" tile
++local FIND_PICTURE = 22
++local REVEAL_PICTURE = 56
++local REVEAL_SECONDS = 4
++local PENDING_SECONDS = 5 -- a claim with no answer lets the button go again after this long
++local GAP = Theme.sizes.gap
++local SUBTITLE = "Lost things turn up here"
++local NOTE = "Something turns up every 2 hours. Claim takes every find waiting."
++
++local LostFound = {}
++LostFound.__index = LostFound
++
++local function text(props: { [string]: any }, children: { Instance }?): TextLabel
++	local merged: { [string]: any } = {
++		BackgroundTransparency = 1,
++		FontFace = Theme.fonts.body,
++		TextSize = Theme.sizes.textBody,
++		TextColor3 = CARD.text,
++		TextXAlignment = Enum.TextXAlignment.Center,
++		TextTruncate = Enum.TextTruncate.AtEnd,
++		Text = "",
++	}
++	for key, value in props do
++		merged[key] = value
++	end
++	return Create("TextLabel", merged, children)
++end
++
++-- A pill of white display words on `fill` with the card's ink edge.
++local function pill(props: { [string]: any }): TextLabel
++	local label = text(props, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }),
++		Create("UIStroke", {
++			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
++			Color = CARD.cardStroke,
++			Thickness = 2,
++		}),
++	})
++	Outline.text(label, 1)
++	return label
++end
++
++function LostFound.new(callbacks: Callbacks): LostFound
++	local self = setmetatable({}, LostFound) :: any
++	self._callbacks = callbacks
++	self._view = nil :: Types.CampExtraView?
++	self._pending = false
++	self._pendingToken = 0
++	self._open = false
++	self._tick = 0
++	self._revealToken = 0
++	self._label = ""
++	self._enabled = nil :: boolean?
++	self._chips = {} :: { PrizeChips.PrizeChips }
++
++	local buyH = Scale.tapHeight(44, Theme.sizes.buttonDepth)
++	local rows = LostFoundLogic.rows()
++	local findRows = math.ceil(#rows / 4)
++	local findsH = findRows * FIND_H + (findRows - 1) * 4
++	local top = math.max(TILE + math.ceil(STATUS_H / 2) + 12, 28 + 20 + 4 + findsH + 8)
++	local cardH = top + buyH + 8
++	local height = cardH + GAP + 18 + 56
++
++	local panel = Panel.new({
++		dark = true,
++		name = "LostFound",
++		title = "Lost and Found",
++		subtitle = SUBTITLE,
++		color = Theme.colors.mintDark,
++		icon = "📦",
++		image = ShopIcons.hud("LostFound"),
++		size = UDim2.new(1, 0, 0, height),
++		onClose = callbacks.close,
++	})
++	Create("UISizeConstraint", { MaxSize = Vector2.new(MAX_WIDTH, height), Parent = panel.frame })
++	panel.frame.AnchorPoint = Vector2.new(0.5, 0.5)
++	panel.frame.Position = UDim2.fromScale(0.5, 0.5)
++	self._panel = panel
++	self.frame = panel.frame
++	local content = panel.content
++
++	local card: Frame = Create("Frame", {
++		Name = "Card",
++		BackgroundColor3 = CARD.card,
++		BorderSizePixel = 0,
++		Size = UDim2.new(1, 0, 0, cardH),
++		Parent = content,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
++		Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
++	})
++	self._card = card
++	local tile: Frame = Create("Frame", {
++		Name = "Tile",
++		BackgroundColor3 = CARD.goldCard,
++		BorderSizePixel = 0,
++		Position = UDim2.fromOffset(10, 8),
++		Size = UDim2.fromOffset(TILE, TILE),
++		Parent = card,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
++		Create("UIStroke", { Color = CARD.cardStroke, Thickness = 2 }),
++	})
++	self._icon = ItemIcon.new({
++		parent = tile,
++		size = UDim2.fromOffset(TILE - 14, TILE - 14),
++		anchorPoint = Vector2.new(0.5, 0.5),
++		position = UDim2.fromScale(0.5, 0.5),
++	})
++	self._icon:set(nil, "📦", "Rare", ShopIcons.hud("LostFound"))
++	self._status = pill({
++		Name = "Status",
++		AutomaticSize = Enum.AutomaticSize.X,
++		AnchorPoint = Vector2.new(0.5, 0.5),
++		BackgroundTransparency = 0,
++		BackgroundColor3 = Theme.colors.goodDark,
++		Position = UDim2.fromOffset(10 + math.floor(TILE / 2), 8 + TILE),
++		Size = UDim2.fromOffset(0, STATUS_H),
++		FontFace = Theme.fonts.display,
++		TextSize = Theme.sizes.textTiny + 1,
++		TextColor3 = Theme.colors.white,
++		TextTruncate = Enum.TextTruncate.None,
++		ZIndex = 2,
++		Parent = card,
++	})
++	local left = 10 + TILE + 12
++	local info: Frame = Create("Frame", {
++		Name = "Info",
++		BackgroundTransparency = 1,
++		Position = UDim2.fromOffset(left, 8),
++		Size = UDim2.new(1, -(left + 10), 0, top - 8),
++		Parent = card,
++	})
++	self._title = text({
++		Name = "Heading",
++		Size = UDim2.new(1, 0, 0, 28),
++		FontFace = Theme.fonts.display,
++		TextSize = Theme.sizes.textTitle - 2,
++		TextXAlignment = Enum.TextXAlignment.Left,
++		Parent = info,
++	})
++	self._line = text({
++		Name = "Line",
++		Position = UDim2.fromOffset(0, 28),
++		Size = UDim2.new(1, 0, 0, 20),
++		FontFace = Theme.fonts.bodyBold,
++		TextSize = Theme.sizes.textSmall,
++		TextColor3 = CARD.subtext,
++		TextXAlignment = Enum.TextXAlignment.Left,
++		Parent = info,
++	})
++	-- what can turn up: a small tile per row of the table, its pictures over its chance
++	local finds: Frame = Create("Frame", {
++		Name = "Finds",
++		BackgroundTransparency = 1,
++		Position = UDim2.fromOffset(0, 52),
++		Size = UDim2.new(1, 0, 0, findsH),
++		Parent = info,
++	}, {
++		Create("UIGridLayout", {
++			CellPadding = UDim2.fromOffset(4, 4),
++			CellSize = UDim2.new(0.25, -3, 0, FIND_H),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
++	})
++	for order, row in rows do
++		local cell: Frame = Create("Frame", {
++			Name = "Find" .. order,
++			BackgroundColor3 = CARD.goldCard,
++			BorderSizePixel = 0,
++			LayoutOrder = order,
++			Parent = finds,
++		}, {
++			Create("UICorner", { CornerRadius = UDim.new(0, 8) }),
++			Create("UIStroke", { Color = CARD.line, Thickness = 1 }),
++		})
++		if row.lostCat ~= nil then
++			text(
++				{
++					Name = "Cat",
++					Position = UDim2.fromOffset(2, 3),
++					Size = UDim2.new(1, -4, 0, FIND_PICTURE + 4),
++					FontFace = Theme.fonts.bodyBold,
++					TextScaled = true,
++					TextColor3 = MenuFamily.rarity(row.lostCat),
++					Text = "🐱 " .. row.lostCat .. " cat",
++					Parent = cell,
++				},
++				{
++					Create(
++						"UITextSizeConstraint",
++						{ MaxTextSize = Theme.sizes.textSmall, MinTextSize = 9 }
++					),
++				}
++			)
++		else
++			local chips = PrizeChips.new({
++				parent = cell,
++				tile = FIND_PICTURE,
++				textSize = Theme.sizes.textTiny,
++				textColor = CARD.text,
++				showBonus = false,
++				maxPictures = 2,
++				fitTo = cell,
++				fitPad = 4,
++				anchorPoint = Vector2.new(0.5, 0),
++				position = UDim2.new(0.5, 0, 0, 3),
++				align = Enum.HorizontalAlignment.Center,
++			})
++			chips:set(row.prize :: any) -- the shared IndexPrize, the same fields
++			table.insert(self._chips, chips)
++		end
++		text({
++			Name = "Chance",
++			AnchorPoint = Vector2.new(0, 1),
++			Position = UDim2.new(0, 0, 1, -2),
++			Size = UDim2.new(1, 0, 0, 16),
++			FontFace = Theme.fonts.display,
++			TextSize = Theme.sizes.textSmall,
++			Text = row.chance,
++			Parent = cell,
++		})
++	end
++	self._button = Button.new({
++		name = "Claim",
++		text = "Claim",
++		style = "primary",
++		size = UDim2.new(1, -16, 0, buyH),
++		anchorPoint = Vector2.new(0.5, 1),
++		position = UDim2.new(0.5, 0, 1, -8),
++		textSize = Theme.sizes.textBody + 2,
++		parent = card,
++		onClick = function()
++			self:_press()
++		end,
++	})
++	text({
++		Name = "Note",
++		Position = UDim2.fromOffset(0, cardH + GAP),
++		Size = UDim2.new(1, 0, 0, 18),
++		TextSize = Theme.sizes.textTiny,
++		TextColor3 = PAL.subtext,
++		Text = NOTE,
++		Parent = content,
++	})
++
++	-- the reveal: over the whole card, the find large with a banner; a tap or REVEAL_SECONDS puts the card back
++	local reveal: TextButton = Create("TextButton", {
++		Name = "Reveal",
++		AutoButtonColor = false,
++		BackgroundColor3 = CARD.card,
++		BorderSizePixel = 0,
++		Size = UDim2.fromScale(1, 1),
++		Text = "",
++		Visible = false,
++		ZIndex = 10,
++		Parent = card,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
++		Create("UIStroke", { Color = Theme.colors.gold, Thickness = 4 }),
++	})
++	self._reveal = reveal
++	self._revealBanner = pill({
++		Name = "Banner",
++		AutomaticSize = Enum.AutomaticSize.X,
++		AnchorPoint = Vector2.new(0.5, 0),
++		BackgroundTransparency = 0,
++		BackgroundColor3 = Theme.colors.goldDark,
++		Position = UDim2.new(0.5, 0, 0, 10),
++		Size = UDim2.fromOffset(0, 30),
++		FontFace = Theme.fonts.display,
++		TextSize = Theme.sizes.textBody + 2,
++		TextColor3 = Theme.colors.white,
++		TextTruncate = Enum.TextTruncate.None,
++		Text = "YOU FOUND",
++		ZIndex = 12,
++		Parent = reveal,
++	})
++	self._revealChips = PrizeChips.new({
++		parent = reveal,
++		tile = REVEAL_PICTURE,
++		textSize = Theme.sizes.textBody + 2,
++		textColor = CARD.text,
++		maxPictures = 3,
++		fitTo = reveal,
++		fitPad = 20,
++		anchorPoint = Vector2.new(0.5, 0.5),
++		position = UDim2.fromScale(0.5, 0.5),
++		align = Enum.HorizontalAlignment.Center,
++	})
++	self._revealChips.frame.ZIndex = 11
++	self._revealWords = text({
++		Name = "Words",
++		AnchorPoint = Vector2.new(0.5, 1),
++		Position = UDim2.new(0.5, 0, 1, -10),
++		Size = UDim2.new(1, -20, 0, 24),
++		FontFace = Theme.fonts.display,
++		TextSize = Theme.sizes.textBody + 1,
++		TextWrapped = true,
++		ZIndex = 12,
++		Parent = reveal,
++	})
++	self._revealTap = reveal.Activated:Connect(function()
++		self:_hideReveal()
++	end)
++	self:_paint()
++	return self :: LostFound
++end
++
++function LostFound._press(self: any)
++	local view: Types.CampExtraView? = self._view
++	local _, _, _, ready = LostFoundLogic.status(view, Workspace:GetServerTimeNow())
++	if self._pending or not ready then
++		return
++	end
++	self._pending = true
++	self._pendingToken += 1
++	local token = self._pendingToken
++	task.delay(PENDING_SECONDS, function()
++		if self._pendingToken == token and self._pending then
++			self._pending = false
++			self:_paint()
++		end
++	end)
++	self:_paint()
++	self._callbacks.collect()
++end
++
++function LostFound._paint(self: any)
++	local view: Types.CampExtraView? = self._view
++	local now = Workspace:GetServerTimeNow()
++	local title, line, status, ready = LostFoundLogic.status(view, now)
++	self._title.Text = title
++	self._line.Text = line
++	local statusLabel: TextLabel = self._status
++	statusLabel.Text = status
++	statusLabel.BackgroundColor3 = if ready
++		then Theme.colors.goodDark
++		else Theme.colors.disabledDark
++	local label = LostFoundLogic.button(view, now, self._pending)
++	if self._label ~= label then
++		self._label = label
++		self._button:setText(label)
++	end
++	local enabled = ready and not self._pending
++	if self._enabled ~= enabled then
++		self._enabled = enabled
++		self._button:setEnabled(enabled)
++	end
++end
++
++function LostFound._hideReveal(self: any)
++	self._revealToken += 1
++	self._reveal.Visible = false
++end
++
++function LostFound.found(self: any, prize: Types.IndexPrize?, paid: { string }?)
++	self._pending = false
++	self._pendingToken += 1
++	self:_paint()
++	self._revealChips:set(prize)
++	self._revealChips.frame.Visible = prize ~= nil
++	self._revealWords.Text = LostFoundLogic.foundText(paid)
++	local reveal: TextButton = self._reveal
++	reveal.Visible = true
++	if not GuiService.ReducedMotionEnabled then
++		Tween.popIn(self._revealChips.frame, 0.6)
++	end
++	self._revealToken += 1
++	local token = self._revealToken
++	task.delay(REVEAL_SECONDS, function()
++		if self._revealToken == token then
++			self:_hideReveal()
++		end
++	end)
++end
++
++function LostFound.refused(self: any)
++	self._pending = false
++	self._pendingToken += 1
++	self:_paint()
++	local button: Frame = self._button.instance
++	button.Rotation = -8
++	Tween.to(
++		button,
++		TweenInfo.new(0.45, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out),
++		{ Rotation = 0 }
++	)
++end
++
++function LostFound.setCatalog(self: any, catalog: Types.Catalog)
++	for _, chips: PrizeChips.PrizeChips in self._chips do
++		chips:setCatalog(catalog)
++	end
++	self._revealChips:setCatalog(catalog)
++end
++
++function LostFound.setView(self: any, view: Types.CampExtraView?)
++	self._view = view
++	self._pending = false
++	self._pendingToken += 1
++	self:_paint()
++end
++
++-- While open the "Next find in" line moves once a second, and walking away closes the card.
++function LostFound.opened(self: any)
++	self._open = true
++	self._tick += 1
++	local tick = self._tick
++	self:_hideReveal()
++	self:_paint()
++	task.spawn(function()
++		while self._open and self._tick == tick do
++			task.wait(1)
++			if self._open and self._tick == tick then
++				local far = (self._callbacks :: Callbacks).far
++				if far ~= nil and far() then
++					self._callbacks.close()
++					return
++				end
++				self:_paint()
++			end
++		end
++	end)
++end
++
++function LostFound.closed(self: any)
++	self._open = false
++	self._tick += 1
++	self:_hideReveal()
++end
++
++function LostFound.destroy(self: any)
++	self._open = false
++	self._tick += 1
++	self._revealToken += 1
++	self._revealTap:Disconnect()
++	for _, chips: PrizeChips.PrizeChips in self._chips do
++		chips:destroy()
++	end
++	self._revealChips:destroy()
++	self._icon:destroy()
++	self._button:destroy()
++	self._panel:destroy()
++end
++
++return LostFound
+diff --git a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+index e1eb1056b..2da9e49a7 100644
+--- a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
++++ b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+@@ -91,6 +91,7 @@ local PICTURE = 48
+ local TILE_W = 150
+ local TILE_H = 100 -- the cat's tile and the trait's card
+ local ODDS_W = 84
++local ODDS_SHARE = 0.66 -- #3961: the odds pills' share of the row, the "equally likely" line in the rest
+ local WORDS_H = 18 + 28 -- what the player has (or why Roll is grey), then the odds on two lines
+ -- #3848 (Derek 2026-11-13: "the collect trait reroll button is cutoff a bit on mobile"): on a short screen the card
+ -- reached the screen's bottom edge, so the line of what the player has moves beside Collect, over the token line, and
+@@ -136,7 +137,7 @@ MysticPool.__index = MysticPool
+ -- #3864: `offered`, once the token offer has shown this session (a "No thanks" holds for the session)
+ local remembered = { sort = CatPickLogic.DEFAULT_SORT, flipped = false, offered = false }
+ 
+-local function text(props: { [string]: any }): TextLabel
++local function text(props: { [string]: any }, children: { Instance }?): TextLabel
+ 	local merged: { [string]: any } = {
+ 		BackgroundTransparency = 1,
+ 		FontFace = Theme.fonts.body,
+@@ -149,7 +150,19 @@ local function text(props: { [string]: any }): TextLabel
+ 	for key, value in props do
+ 		merged[key] = value
+ 	end
+-	return Create("TextLabel", merged)
++	return Create("TextLabel", merged, children)
++end
++
++-- #3950 (Derek 2026-11-13: "the trait doesn't show rarity very well ... maybe bold it and make it stronger colored"):
++-- a trait's rarity is shown on a pill filled with its own colour, never as pale words. The words on it are white,
++-- or dark ink on a light fill (Legendary's gold), so they read on every rarity.
++local function inkOn(fill: Color3): Color3
++	local light = 0.299 * fill.R + 0.587 * fill.G + 0.114 * fill.B
++	return if light > 0.62 then Theme.colors.ink else Theme.colors.white
++end
++-- a trait's name in its rarity's colour on the cream card: the colour itself, a little deeper so pale ones read
++local function deep(color: Color3): Color3
++	return if MenuFamily.on() then color:Lerp(Theme.colors.ink, 0.35) else color
+ end
+ 
+ -- A page over the card's content: a little past its edges (and the bottom row's button lips), so nothing under it
+@@ -200,18 +213,26 @@ local function traitCard(
+ 		Position = UDim2.fromOffset(8, 5),
+ 		Size = UDim2.new(1, -16, 0, 22),
+ 		FontFace = Theme.fonts.display,
+-		TextSize = Theme.sizes.textBody + 2,
++		TextSize = Theme.sizes.textTitle - 4, -- #3961: the trait's name big, as the picture
+ 		ZIndex = z + 1,
+ 		Parent = frame,
+ 	})
++	-- #3950: "Now · Epic" on a pill of the rarity's colour, centred under the name
+ 	local rarity = text({
+ 		Name = "Rarity",
+-		Position = UDim2.fromOffset(8, 27),
+-		Size = UDim2.new(1, -16, 0, 15),
++		AnchorPoint = Vector2.new(0.5, 0),
++		AutomaticSize = Enum.AutomaticSize.X,
++		BackgroundTransparency = 1,
++		Position = UDim2.new(0.5, 0, 0, 27),
++		Size = UDim2.fromOffset(0, 17),
+ 		FontFace = Theme.fonts.bodyBold,
+-		TextSize = Theme.sizes.textTiny,
++		TextSize = Theme.sizes.textTiny + 1,
++		TextTruncate = Enum.TextTruncate.None,
+ 		ZIndex = z + 1,
+ 		Parent = frame,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, 5) }),
++		Create("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }),
+ 	})
+ 	local lines: { TextLabel } = {}
+ 	for index = 1, EFFECT_LINES do
+@@ -219,6 +240,7 @@ local function traitCard(
+ 			Name = "Effect" .. index,
+ 			Position = UDim2.fromOffset(8, 28 + index * 17),
+ 			Size = UDim2.new(1, -16, 0, 17),
++			FontFace = Theme.fonts.bodyBold,
+ 			TextSize = Theme.sizes.textSmall,
+ 			ZIndex = z + 1,
+ 			Parent = frame,
+@@ -243,22 +265,84 @@ local function oddsLines(parent: Instance, top: number, z: number)
+ 	end
+ end
+ 
++-- #3961 (the station menus picture): the main card's odds as six pills of the rarities' colours, "Common 30%", in two
++-- rows of three, with the "equally likely" line beside them, in the two lines' place at `top`.
++local function oddsPills(parent: Instance, top: number, z: number)
++	local row: Frame = Create("Frame", {
++		Name = "OddsPills",
++		BackgroundTransparency = 1,
++		Position = UDim2.fromOffset(0, top),
++		Size = UDim2.new(ODDS_SHARE, 0, 0, 28),
++		ZIndex = z,
++		Parent = parent,
++	}, {
++		Create("UIGridLayout", {
++			CellPadding = UDim2.fromOffset(3, 2),
++			CellSize = UDim2.new(1 / 3, -3, 0, 13),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
++	})
++	for order, odds in MysticPoolLogic.odds() do
++		local color = Color3.fromHex(odds.color)
++		text({
++			Name = odds.name,
++			LayoutOrder = order,
++			BackgroundTransparency = 0,
++			BackgroundColor3 = color,
++			FontFace = Theme.fonts.bodyBold,
++			TextScaled = true,
++			TextColor3 = inkOn(color),
++			TextTruncate = Enum.TextTruncate.None,
++			Text = ("%s %d%%"):format(odds.name, odds.percent),
++			ZIndex = z,
++			Parent = row,
++		}, {
++			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++			Create("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4) }),
++			Create("UIStroke", {
++				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
++				Color = CARD.cardStroke,
++				Thickness = 1,
++			}),
++			Create("UITextSizeConstraint", { MaxTextSize = Theme.sizes.textTiny, MinTextSize = 9 }),
++		})
++	end
++	text({
++		Name = "OddsNote",
++		Position = UDim2.new(ODDS_SHARE, 6, 0, top),
++		Size = UDim2.new(1 - ODDS_SHARE, -6, 0, 28),
++		TextSize = Theme.sizes.textTiny,
++		TextColor3 = PAL.subtext,
++		TextWrapped = true,
++		TextTruncate = Enum.TextTruncate.None,
++		TextXAlignment = Enum.TextXAlignment.Left,
++		Text = MysticPoolLogic.ODDS_LINES[#MysticPoolLogic.ODDS_LINES],
++		ZIndex = z,
++		Parent = parent,
++	})
++end
++
+ -- `rarity` is the line under the name: the trait's rarity, or `none` for a card without one ("Now: no trait").
+ local function fill(card: TraitCard, trait: MysticPoolLogic.Card, head: string?, none: string?)
+ 	local color = Color3.fromHex(trait.color)
+ 	card.name.Text = trait.name
+-	card.name.TextColor3 = if trait.has then MenuFamily.onCard(color) else CARD.subtext
++	card.name.TextColor3 = if trait.has then deep(color) else CARD.subtext
+ 	local rarity = if trait.has then trait.rarity else none or ""
+ 	card.rarity.Text = if head ~= nil and rarity ~= ""
+ 		then head .. " · " .. rarity
+ 		else head or rarity
+-	card.rarity.TextColor3 = if trait.has then MenuFamily.onCard(color) else CARD.subtext
++	-- #3950: the rarity on a pill of its colour, a thick border of it and a faint wash of it over the card
++	card.rarity.BackgroundTransparency = if trait.has then 0 else 1
++	card.rarity.BackgroundColor3 = color
++	card.rarity.TextColor3 = if trait.has then inkOn(color) else CARD.subtext
+ 	for index, label in card.lines do
+ 		label.Text = trait.lines[index] or ""
+ 	end
++	card.frame.BackgroundColor3 = if trait.has then CARD.card:Lerp(color, 0.12) else CARD.card
+ 	local stroke = card.frame:FindFirstChildWhichIsA("UIStroke") :: UIStroke?
+ 	if stroke then
+ 		stroke.Color = if trait.has then color else CARD.cardStroke
++		stroke.Thickness = if trait.has then 4 else Theme.sizes.stroke
+ 	end
+ end
+ 
+@@ -411,7 +495,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 	self._oddsButton = Button.new({
+ 		name = "Odds",
+ 		text = "Odds",
+-		style = "ghost",
++		style = "sky", -- #3961: blue, as the station menus picture
+ 		size = UDim2.fromOffset(ODDS_W, rowH),
+ 		anchorPoint = Vector2.new(1, 0),
+ 		position = UDim2.new(1, 0, 0, rollTop),
+@@ -435,7 +519,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		TextColor3 = PAL.text,
+ 		Parent = content,
+ 	})
+-	oddsLines(content, if short then lineTop else lineTop + 18, 1)
++	oddsPills(content, if short then lineTop else lineTop + 18, 1)
+ 	-- the station's free tokens
+ 	self._tokens = text({
+ 		Name = "Tokens",
+@@ -1285,26 +1369,61 @@ function MysticPool._row(self: any, order: number, cat: any): Row
+ 		Parent = facts,
+ 	})
+ 	-- its trait in the rarity's colour, so the list shows which cats still have none
++	-- #3950: a trait shows as a bold pill of its rarity's colour; none is grey words
+ 	local trait = MysticPoolLogic.card(cat.trait)
+-	text({
+-		Name = "Trait",
++	local traitColor = Color3.fromHex(trait.color)
++	local traitRow: Frame = Create("Frame", {
++		Name = "TraitRow",
++		BackgroundTransparency = 1,
++		ClipsDescendants = true,
+ 		Position = if short
+-			then UDim2.new(0.55, left - math.floor((left + right) * 0.55) + 6, 0, 4)
++			then UDim2.new(0.55, left - math.floor((left + right) * 0.55) + 10, 0, 4) -- 4 px clear of "Lv 22"
+ 			else UDim2.fromOffset(left, 45),
+ 		Size = if short
+-			then UDim2.new(0.45, -(math.ceil((left + right) * 0.45) + 6), 0, 18)
++			then UDim2.new(0.45, -(math.ceil((left + right) * 0.45) + 10), 0, 18)
+ 			else UDim2.new(1, -(left + right), 0, 18),
+-		TextSize = Theme.sizes.textSmall,
+-		TextColor3 = if trait.has
+-			then MenuFamily.onCard(Color3.fromHex(trait.color))
+-			else CARD.subtext,
+-		TextXAlignment = if short then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left,
+-		Text = if trait.has
+-			then (if short then trait.name else "Trait: " .. trait.name)
+-			else trait.name,
+ 		ZIndex = 7,
+ 		Parent = frame,
++	}, {
++		Create("UIListLayout", {
++			FillDirection = Enum.FillDirection.Horizontal,
++			HorizontalAlignment = if short
++				then Enum.HorizontalAlignment.Right
++				else Enum.HorizontalAlignment.Left,
++			VerticalAlignment = Enum.VerticalAlignment.Center,
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
+ 	})
++	if trait.has then
++		text({
++			Name = "Trait",
++			AutomaticSize = Enum.AutomaticSize.X,
++			BackgroundTransparency = 0,
++			BackgroundColor3 = traitColor,
++			Size = UDim2.new(0, 0, 1, 0),
++			FontFace = Theme.fonts.bodyBold,
++			TextSize = Theme.sizes.textSmall,
++			TextColor3 = inkOn(traitColor),
++			TextTruncate = Enum.TextTruncate.None,
++			Text = if short then trait.name else "Trait: " .. trait.name,
++			ZIndex = 7,
++			Parent = traitRow,
++		}, {
++			Create("UICorner", { CornerRadius = UDim.new(0, 5) }),
++			Create("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }),
++		})
++	else
++		text({
++			Name = "Trait",
++			Size = UDim2.fromScale(1, 1),
++			TextSize = Theme.sizes.textSmall,
++			TextColor3 = CARD.subtext,
++			TextXAlignment = if short then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left,
++			Text = trait.name,
++			ZIndex = 7,
++			Parent = traitRow,
++		})
++	end
+ 	local uid = cat.uid
+ 	local button = Button.new({
+ 		name = "Pick",
+@@ -1484,7 +1603,7 @@ function MysticPool._paint(self: any)
+ 	if self._changeText ~= changeText then
+ 		self._changeText = changeText
+ 		self._change:setText(changeText)
+-		self._change:setStyle(if cat ~= nil then "ghost" else "primary")
++		self._change:setStyle(if cat ~= nil then "sky" else "primary") -- #3961: blue, as the picture
+ 	end
+ 	self._change:setEnabled(not resting)
+ 	fill(
+diff --git a/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau b/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
+index 85ba47a16..42bc714cd 100644
+--- a/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
++++ b/games/cat-cafe/src/client/UI/Screens/ThanksBoard.luau
+@@ -16,6 +16,7 @@ local Workspace = game:GetService("Workspace")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
+ local Create = require(script.Parent.Parent.Components.Create)
++local FitText = require(script.Parent.Parent.Components.FitText)
+ local IconArt = require(script.Parent.Parent.Components.IconArt)
+ local Outline = require(script.Parent.Parent.Components.Outline)
+ local ThanksBoardLogic = require(script.Parent.Parent.Components.ThanksBoardLogic)
+@@ -67,6 +68,8 @@ local NEW_TITLE = 40
+ local NEW_ROW = 30
+ local NEW_CREDIT = 18
+ local NEW_DATE_W = 60
++local CARD_CREDIT = 26 -- the credit at a card's foot (#3926): one line, or two small ones for a long name
++local CARD_TEXT_MIN = 11 -- px: 0.17 studs, the smallest a card's words shrink to (#3926)
+ 
+ local function partOf(model: Instance, name: string): BasePart?
+ 	local part = model:FindFirstChild(name, true)
+@@ -282,15 +285,19 @@ function ThanksBoard._buildWhatsNew(self: any, parent: Instance)
+ 			Parent = row,
+ 		})
+ 		IconArt.set(icon, line.glyph)
+-		text({
+-			Name = "Text",
+-			Position = UDim2.fromOffset(34, 2),
+-			Size = UDim2.new(1, -34 - NEW_DATE_W, 0, 26), -- 28 characters fit beside the date at this size
+-			FontFace = Theme.fonts.display,
+-			TextSize = 22, -- 0.34 studs at 64 px a stud, still readable from a few steps
+-			Text = line.text,
+-			Parent = row,
+-		})
++		-- #3926: a long update shrinks to fit beside the date instead of ending in "..."
++		FitText.shrink(
++			text({
++				Name = "Text",
++				Position = UDim2.fromOffset(34, 2),
++				Size = UDim2.new(1, -34 - NEW_DATE_W, 0, 26), -- 28 characters fit beside the date at this size
++				FontFace = Theme.fonts.display,
++				TextSize = 22, -- 0.34 studs at 64 px a stud, still readable from a few steps
++				Text = line.text,
++				Parent = row,
++			}),
++			CARD_TEXT_MIN
++		)
+ 		text({
+ 			Name = "Date",
+ 			AnchorPoint = Vector2.new(1, 0),
+@@ -302,16 +309,19 @@ function ThanksBoard._buildWhatsNew(self: any, parent: Instance)
+ 			Text = line.date,
+ 			Parent = row,
+ 		})
+-		text({
+-			Name = "Credit",
+-			Position = UDim2.fromOffset(34, NEW_ROW - 2),
+-			Size = UDim2.new(1, -34, 0, 16),
+-			TextSize = 16,
+-			TextColor3 = BERRY,
+-			Text = line.credit or "",
+-			Visible = line.credit ~= nil,
+-			Parent = row,
+-		})
++		FitText.shrink(
++			text({
++				Name = "Credit",
++				Position = UDim2.fromOffset(34, NEW_ROW - 2),
++				Size = UDim2.new(1, -34, 0, 16),
++				TextSize = 16,
++				TextColor3 = BERRY,
++				Text = line.credit or "",
++				Visible = line.credit ~= nil,
++				Parent = row,
++			}),
++			CARD_TEXT_MIN
++		)
+ 	end
+ 	self._newRows = list
+ end
+@@ -403,24 +413,35 @@ function ThanksBoard._card(self: any, index: number): Frame
+ 		Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
+ 		Create("UIStroke", { Color = Color3.fromRGB(226, 205, 178), Thickness = 2 }),
+ 	})
+-	text({
+-		Name = "Idea",
+-		Position = UDim2.fromOffset(10, 6),
+-		Size = UDim2.new(1, -20, 0.55, -6),
+-		FontFace = Theme.fonts.display,
+-		TextSize = 21,
+-		TextWrapped = true,
+-		TextYAlignment = Enum.TextYAlignment.Top,
+-		Parent = made,
+-	})
+-	text({
+-		Name = "Credit",
+-		Position = UDim2.new(0, 10, 0.55, 2),
+-		Size = UDim2.new(1, -20, 0.45, -8),
+-		TextSize = 16,
+-		TextColor3 = BERRY,
+-		Parent = made,
+-	})
++	-- #3926 (Derek 2026-11-13: "a lot of thank you for ideas get cut off"): the idea takes every line above the credit
++	-- and its words shrink to fit (down to CARD_TEXT_MIN) instead of ending in "...", as does the credit line
++	FitText.shrink(
++		text({
++			Name = "Idea",
++			Position = UDim2.fromOffset(10, 5),
++			Size = UDim2.new(1, -20, 1, -(5 + CARD_CREDIT + 6)),
++			FontFace = Theme.fonts.display,
++			TextSize = 21,
++			TextWrapped = true,
++			TextYAlignment = Enum.TextYAlignment.Top,
++			Parent = made,
++		}),
++		CARD_TEXT_MIN
++	)
++	FitText.shrink(
++		text({
++			Name = "Credit",
++			AnchorPoint = Vector2.new(0, 1),
++			Position = UDim2.new(0, 10, 1, -4),
++			Size = UDim2.new(1, -20, 0, CARD_CREDIT),
++			TextSize = 16,
++			TextWrapped = true,
++			TextYAlignment = Enum.TextYAlignment.Bottom,
++			TextColor3 = BERRY,
++			Parent = made,
++		}),
++		CARD_TEXT_MIN
++	)
+ 	self._cards[index] = made
+ 	return made
+ end
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index 5067828de..3a66fa7e4 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -1024,6 +1024,11 @@ function UI.init(config: Types.InitConfig)
+ 				UI.campExtras.openPicnic()
+ 				return
+ 			end
++			-- #3955: the Lost and Found's button opens its card, where the find is revealed
++			if extraId == "lostFound" then
++				UI.campExtras.openLostFound(true)
++				return
++			end
+ 			UI.events.collectCampExtra:Fire(extraId)
+ 		end,
+ 		-- #3082: Open on a card's strip: the station's own card takes the picker's place
+@@ -6951,6 +6956,7 @@ end
+ do
+ 	local CampExtrasLogic = require(script.Components.CampExtrasLogic)
+ 	local YardSale = require(script.Screens.YardSale)
++	local LostFound = require(script.Screens.LostFound) -- #3955
+ 	local ReadyBang = require(script.Components.ReadyBang)
+ 	local MarketBang = require(script.Components.MarketBang)
+ 	local RescueBang = require(script.Components.RescueBang)
+@@ -6965,6 +6971,8 @@ do
+ 		late = nil :: any, -- #2651 part 4: the last LateStationsState
+ 		yard = nil :: YardSale.YardSale?,
+ 		picnic = nil :: PicnicTreats.PicnicTreats?, -- #3715: the Picnic Treats pick card
++		lost = nil :: LostFound.LostFound?, -- #3955: the Lost and Found's card
++		lostAnywhere = false, -- #3955: opened from the Cannon menu, walking away does not close it
+ 		info = {} :: { [string]: StationInfo.StationInfo }, -- #3938: each station's card while nothing waits
+ 		bang = nil :: ReadyBang.ReadyBang?, -- the red "!" over each ready station (camp-stations.md section 1)
+ 		market = nil :: MarketBang.MarketBang?, -- #2214: the "!" over the Fish Market while crates wait to open
+@@ -6978,8 +6986,9 @@ do
+ 		return if current ~= nil then current.yardSale else nil
+ 	end
+ 
+-	-- Studs from this player's character to the Yard Sale's model, or nil while either is streamed out.
+-	local function yardDistance(): number?
++	-- Studs from this player's character to a camp extra's model (the Yard Sale's by default), or nil while either is
++	-- streamed out.
++	local function yardDistance(extraId: string?): number?
+ 		local character = Players.LocalPlayer.Character
+ 		local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+ 		if root == nil or not root:IsA("BasePart") then
+@@ -6988,7 +6997,7 @@ do
+ 		for _, model in CollectionService:GetTagged(CAMP_TAG) do
+ 			if
+ 				model:IsA("Model")
+-				and model:GetAttribute("ExtraId") == CampExtrasLogic.YARD_SALE
++				and model:GetAttribute("ExtraId") == (extraId or CampExtrasLogic.YARD_SALE)
+ 				and model:IsDescendantOf(Workspace)
+ 			then
+ 				return ((model :: Model):GetPivot().Position - (root :: BasePart).Position).Magnitude
+@@ -7097,6 +7106,38 @@ do
+ 		})
+ 		camp.picnic = picnic
+ 		picnic:setView(if camp.state ~= nil then camp.state.picnic else nil)
++		-- #3955: the Lost and Found's card; its Claim sends the same CollectCampExtra the ring used to
++		local lost = LostFound.new({
++			collect = function()
++				UI.events.collectCampExtra:Fire("lostFound")
++			end,
++			close = function()
++				if modalView:current() == "LostFound" then
++					modalView:close()
++				end
++			end,
++			far = function(): boolean
++				if camp.lostAnywhere then
++					return false
++				end
++				local distance = yardDistance("lostFound")
++				return distance ~= nil and distance > FAR_STUDS
++			end,
++		})
++		camp.lost = lost
++		lost:setView(if camp.state ~= nil then (camp.state :: any).lostFound else nil)
++		if currentCatalog then
++			lost:setCatalog(currentCatalog)
++		end
++		modalView:register("LostFound", {
++			frame = lost.frame,
++			onOpen = function()
++				lost:opened()
++			end,
++			onClose = function()
++				lost:closed()
++			end,
++		})
+ 		-- #3938: a station square with nothing ready opens its card with the timer
+ 		local SharedCatalog =
+ 			require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
+@@ -7163,6 +7204,10 @@ do
+ 	end
+ 
+ 	function UI.campExtras.setCatalog(catalog: Types.Catalog)
++		local lost = camp.lost
++		if lost then
++			lost:setCatalog(catalog)
++		end
+ 		local yard = camp.yard
+ 		if yard then
+ 			yard:setCatalog(catalog)
+@@ -7198,6 +7243,10 @@ do
+ 		if picnic then
+ 			picnic:setView(extras.picnic)
+ 		end
++		local lost = camp.lost
++		if lost then
++			lost:setView((extras :: any).lostFound)
++		end
+ 		for extraId, card in camp.info do
+ 			card:setView((extras :: any)[extraId])
+ 		end
+@@ -7237,6 +7286,16 @@ do
+ 		modalView:open("PicnicTreats")
+ 	end
+ 
++	-- #3955: the Lost and Found's ring or prompt (or, `anywhere`, the Cat Cannon menu): its card.
++	function UI.campExtras.openLostFound(anywhere: boolean?)
++		local modalView = modal
++		if camp.lost == nil or modalView == nil then
++			return
++		end
++		camp.lostAnywhere = anywhere == true
++		modalView:open("LostFound")
++	end
++
+ 	-- The Yard Sale's prompt: its card with today's crates.
+ 	function UI.campExtras.openYardSale(view: Types.CampExtraView?, anywhere: boolean?)
+ 		camp.yardAnywhere = anywhere == true -- #3213: from the Cannon menu, walking away does not close it
+@@ -7252,6 +7311,13 @@ do
+ 	-- CampExtraResult ok: the prize toast, the extra's name and what it paid as at most two pictures ("Fish Pond" and
+ 	-- the gold fish "x14"); with no prize the server's words say it ("Fish Pond: +14 golden fish").
+ 	function UI.campExtras.collected(extraId: string, paid: { string }?, prize: Types.IndexPrize?)
++		-- #3955: with its card open the Lost and Found's find shows there, large, in place of the toast
++		local lost = camp.lost
++		local modalView = modal
++		if extraId == "lostFound" and lost and modalView and modalView:current() == "LostFound" then
++			lost:found(prize, paid)
++			return
++		end
+ 		if toasts then
+ 			toasts:prize(
+ 				CampExtrasLogic.prizeTitle(extraId, if prize ~= nil then nil else paid),
+@@ -7278,6 +7344,10 @@ do
+ 		if picnic and extraId == "picnic" then
+ 			picnic:refused()
+ 		end
++		local lost = camp.lost
++		if lost and extraId == "lostFound" then
++			lost:refused()
++		end
+ 	end
+ 
+ 	-- UI.destroy: the card goes with the modal and the "!" with the UI; the state stays for the next build.
+@@ -7292,6 +7362,11 @@ do
+ 			picnic:destroy()
+ 		end
+ 		camp.picnic = nil
++		local lost = camp.lost
++		if lost then
++			lost:destroy()
++		end
++		camp.lost = nil
+ 		for _, card in camp.info do
+ 			card:destroy()
+ 		end
+diff --git a/games/cat-cafe/src/shared/CampExtras.luau b/games/cat-cafe/src/shared/CampExtras.luau
+index 8ce5ee3fd..abf5f1b63 100644
+--- a/games/cat-cafe/src/shared/CampExtras.luau
++++ b/games/cat-cafe/src/shared/CampExtras.luau
+@@ -603,6 +603,9 @@ function CampExtras.autoClaim(extraId: string, view: Types.CampExtraView): (stri
+ 	if view.treats ~= nil then
+ 		return nil, nil -- Picnic Treats: the player picks on the card, walking up never picks for them
+ 	end
++	if extraId == "lostFound" then
++		return nil, nil -- #3955: the ring opens the Lost and Found's card; Claim there shows what turned up
++	end
+ 	if extraId == CampExtras.YARD_SALE then
+ 		-- #3615: a lucky pick is pressed on the card, where its board rolls; walking up never spends it
+ 		if view.pick ~= nil then
+@@ -622,7 +625,8 @@ end
+ 
+ -- #3938 (Derek 2026-11-13: "the squares don't open menus if item not ready"): what stepping into an extra's ring
+ -- does. "collect" and "yard" (with the free crate's id) claim as autoClaim does; "treats" opens the Picnic Treats
+--- pick card and "yardCard" the Yard Sale's card, ready or not; "info" opens the station's card with its timer when
++-- pick card, "yardCard" the Yard Sale's card, ready or not, and "lostCard" the Lost and Found's card, open or shut
++-- (#3955: WalkUpController opens those three); "info" opens the station's card with its timer when
+ -- nothing waits (or the extra is still shut). Walking up never spends a lucky pick or picks a treat.
+ function CampExtras.walkUp(extraId: string, view: Types.CampExtraView): (string, string?)
+ 	local how, crateId = CampExtras.autoClaim(extraId, view)
+@@ -635,6 +639,9 @@ function CampExtras.walkUp(extraId: string, view: Types.CampExtraView): (string,
+ 	if extraId == CampExtras.YARD_SALE then
+ 		return if view.open then "yardCard" else "info", nil
+ 	end
++	if extraId == "lostFound" then
++		return "lostCard", nil
++	end
+ 	return "info", nil
+ end
+ 
+diff --git a/games/cat-cafe/tests/specs/CampExtras.spec.luau b/games/cat-cafe/tests/specs/CampExtras.spec.luau
+index b36dc9761..761104b4a 100644
+--- a/games/cat-cafe/tests/specs/CampExtras.spec.luau
++++ b/games/cat-cafe/tests/specs/CampExtras.spec.luau
+@@ -575,23 +575,23 @@ return function()
+ 	end)
+ 
+ 	describe("walk-up claims (#2498)", function()
+-		it(
+-			"takes what waits at the basket, pond and lost and found, and nothing while empty or shut",
+-			function()
+-				local fresh = at(CampExtras.fresh(T), 5, T)
+-				for _, id in CampExtras.COLLECT do
+-					local view = (fresh :: any)[id]
+-					expect(view.held > 0).to.equal(true)
+-					expect((CampExtras.autoClaim(id, view))).to.equal("collect")
+-				end
+-				local empty = CampExtras.view(emptied(5), 5, T)
+-				for _, id in CampExtras.COLLECT do
+-					expect((CampExtras.autoClaim(id, (empty :: any)[id]))).to.equal(nil)
+-				end
+-				local shut = at(CampExtras.fresh(T), 1, T)
+-				expect((CampExtras.autoClaim("pond", shut.pond))).to.equal(nil)
++		it("takes what waits at the basket and pond, and nothing while empty or shut", function()
++			local fresh = at(CampExtras.fresh(T), 5, T)
++			for _, id in CampExtras.COLLECT do
++				local view = (fresh :: any)[id]
++				expect(view.held > 0).to.equal(true)
++				-- #3955: the Lost and Found's ring opens its card instead; Claim there sends the collect
++				expect((CampExtras.autoClaim(id, view))).to.equal(
++					if id == "lostFound" then nil else "collect"
++				)
+ 			end
+-		)
++			local empty = CampExtras.view(emptied(5), 5, T)
++			for _, id in CampExtras.COLLECT do
++				expect((CampExtras.autoClaim(id, (empty :: any)[id]))).to.equal(nil)
++			end
++			local shut = at(CampExtras.fresh(T), 1, T)
++			expect((CampExtras.autoClaim("pond", shut.pond))).to.equal(nil)
++		end)
+ 
+ 		it("takes the Yard Sale's free crate while it waits, and nothing once taken", function()
+ 			local save = CampExtras.fresh(T)
+@@ -613,11 +613,14 @@ return function()
+ 		it("opens the station's card when nothing waits, or it is shut (#3938)", function()
+ 			local fresh = at(CampExtras.fresh(T), 5, T)
+ 			for _, id in CampExtras.COLLECT do
+-				expect((CampExtras.walkUp(id, (fresh :: any)[id]))).to.equal("collect")
++				-- #3955: the Lost and Found's ring opens its own card, full or empty
++				local want = if id == "lostFound" then "lostCard" else "collect"
++				expect((CampExtras.walkUp(id, (fresh :: any)[id]))).to.equal(want)
+ 			end
+ 			local empty = CampExtras.view(emptied(5), 5, T)
+ 			for _, id in CampExtras.COLLECT do
+-				expect((CampExtras.walkUp(id, (empty :: any)[id]))).to.equal("info")
++				local want = if id == "lostFound" then "lostCard" else "info"
++				expect((CampExtras.walkUp(id, (empty :: any)[id]))).to.equal(want)
+ 			end
+ 			local shut = at(CampExtras.fresh(T), 1, T)
+ 			expect((CampExtras.walkUp("pond", shut.pond))).to.equal("info")
+diff --git a/games/cat-cafe/tests/specs/CatCardLogic.spec.luau b/games/cat-cafe/tests/specs/CatCardLogic.spec.luau
+index f95b2a61c..780126177 100644
+--- a/games/cat-cafe/tests/specs/CatCardLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/CatCardLogic.spec.luau
+@@ -73,8 +73,9 @@ return function()
+ 			for _, def in Traits.LIST do
+ 				local title, lines = CatCardLogic.trait({ id = def.id })
+ 				expect(title).to.be.ok()
+-				local hex = def.rarity.color:gsub("^#", "")
+-				expect(title:find('<font color="#' .. hex .. '">●</font> ', 1, true)).to.equal(1)
++				local hex = CatCardLogic.strong(def.rarity.color) -- #3950: bold, deepened
++				expect(title:find('<b><font color="#' .. hex .. '">● ', 1, true)).to.equal(1)
++				expect(title:sub(-11)).to.equal("</font></b>")
+ 				expect(title:find(def.rarity.name .. " " .. def.name, 1, true)).to.be.ok()
+ 				expect(#lines).to.equal(#def.effects)
+ 				for _, line in lines do
+diff --git a/games/cat-cafe/tests/specs/LostFoundLogic.spec.luau b/games/cat-cafe/tests/specs/LostFoundLogic.spec.luau
+new file mode 100644
+index 000000000..d7cf06674
+--- /dev/null
++++ b/games/cat-cafe/tests/specs/LostFoundLogic.spec.luau
+@@ -0,0 +1,73 @@
++--!strict
++-- Components/LostFoundLogic (#3955): the Lost and Found card's words and its "what can turn up" rows.
++
++return function()
++	local ReplicatedStorage = game:GetService("ReplicatedStorage")
++	local Config = require(ReplicatedStorage.Shared.Config) :: any
++	local Client =
++		game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client")
++	local LostFoundLogic = require(
++		Client:WaitForChild("UI"):WaitForChild("Components"):WaitForChild("LostFoundLogic")
++	) :: any
++
++	local NOW = 1000000
++
++	describe("LostFoundLogic", function()
++		it("names the finds waiting and lets Claim go", function()
++			local title, line, status, ready = LostFoundLogic.status({ open = true, held = 2 }, NOW)
++			expect(title).to.equal("2 finds waiting")
++			expect(line).to.equal("Claim to see what turned up")
++			expect(status).to.equal("2 WAITING")
++			expect(ready).to.equal(true)
++			expect(LostFoundLogic.button({ open = true, held = 2 }, NOW, false)).to.equal("Claim 2")
++			expect(LostFoundLogic.button({ open = true, held = 1 }, NOW, false)).to.equal("Claim")
++			expect(LostFoundLogic.button({ open = true, held = 1 }, NOW, true)).to.equal("...")
++		end)
++
++		it("says when the next find comes while nothing waits", function()
++			local view = { open = true, held = 0, nextAt = NOW + 4800 }
++			local title, line, status, ready = LostFoundLogic.status(view, NOW)
++			expect(title).to.equal("Nothing found yet")
++			expect(string.sub(line, 1, 14)).to.equal("Next find in 1")
++			expect(status).to.equal("SOON")
++			expect(ready).to.equal(false)
++			expect(LostFoundLogic.button(view, NOW, false)).to.equal(line)
++			local _, _, _, shut = LostFoundLogic.status({ open = false, held = 3 }, NOW)
++			expect(shut).to.equal(false)
++			local _, _, _, none = LostFoundLogic.status(nil, NOW)
++			expect(none).to.equal(false)
++		end)
++
++		it("lists every row of the table with its chance, the lost cat as a cat", function()
++			local rows = LostFoundLogic.rows()
++			expect(#rows).to.equal(#Config.LostFoundTable)
++			local cats = 0
++			for index, row in rows do
++				local def = Config.LostFoundTable[index]
++				expect(string.sub(row.chance, -1)).to.equal("%")
++				if def.lostCat ~= nil then
++					cats += 1
++					expect(row.lostCat).to.equal(def.lostCat)
++				else
++					expect(row.lostCat).to.equal(nil)
++				end
++				if def.fish ~= nil then
++					expect(row.prize.fish).to.equal(def.fish)
++				end
++				if def.crate ~= nil then
++					expect(row.prize.crates[def.crate]).to.equal(1)
++				end
++			end
++			expect(cats).to.equal(1)
++			expect(rows[1].chance).to.equal("30%")
++		end)
++
++		it("names what turned up from the server's lines", function()
++			expect(LostFoundLogic.foundText({ "+25 golden fish" })).to.equal("+25 golden fish")
++			expect(LostFoundLogic.foundText({ "+2 spins", "1 Sewer Crate" })).to.equal(
++				"+2 spins, 1 Sewer Crate"
++			)
++			expect(LostFoundLogic.foundText(nil)).to.equal("Something turned up!")
++		end)
++	end)
++end
+diff --git a/games/cat-cafe/tests/specs/PotionLogic.spec.luau b/games/cat-cafe/tests/specs/PotionLogic.spec.luau
+index fc8a745f7..01cabc989 100644
+--- a/games/cat-cafe/tests/specs/PotionLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/PotionLogic.spec.luau
+@@ -91,6 +91,30 @@ return function()
+ 			expect(base.buffs.tip_potion).to.equal(NOW + 60)
+ 		end)
+ 
++		it("counts only potions Use can drink now for the Potions button (#3937)", function()
++			local max = PotionLogic.MAX_MINUTES * 60
++			local usable, held = PotionLogic.drinkable(
++				nil,
++				state({ tip_potion = 3, lucky_potion = 16, swift_potion = 0 }, {
++					tip_potion = NOW + max - 10 * 60, -- room for one more: Use is on for all 3
++					lucky_potion = NOW + max - 60, -- Full: none of the 16 count
++				}),
++				NOW
++			)
++			expect(usable).to.equal(3)
++			expect(held).to.equal(19)
++			usable, held = PotionLogic.drinkable(
++				nil,
++				state({ lucky_potion = 2 }, { lucky_potion = NOW + max }),
++				NOW
++			)
++			expect(usable).to.equal(0)
++			expect(held).to.equal(2)
++			usable, held = PotionLogic.drinkable(nil, state(nil, nil), NOW)
++			expect(usable).to.equal(0)
++			expect(held).to.equal(0)
++		end)
++
+ 		it("lets Use take a potion only with one in the bag and room under the cap", function()
+ 			local max = PotionLogic.MAX_MINUTES * 60
+ 			local rows = PotionLogic.rows(
+diff --git a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+index 4acb7a483..d49e8cbf0 100644
+--- a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+@@ -16,28 +16,47 @@ return function()
+ 		return out
+ 	end
+ 
+-	it("lists Off, then the owned titles, then the rest", function()
++	it("lists Off, then the owned titles, then the rest, each rarest first", function()
+ 		local rows = TitlesLogic.rows({ tags = { "tag_maple" }, tagShown = "tag_maple" } :: any)
+ 		expect(ids(rows) :: any).to.deepEqual({
+ 			ChatTags.OFF,
+ 			"tag_maple",
+-			"vip",
+-			"supporter",
+-			"tag_grand_opener",
++			"rank_1", -- #3333
++			"rank_2",
++			"rank_3",
+ 			"title_cat_legend", -- #3694
+-			"title_steady_hands",
+ 			"title_devoted",
++			"title_steady_hands",
+ 			"title_week_champion",
+ 			"title_gold_rush",
+-			"rank_1", -- #3333
+-			"rank_2",
+-			"rank_3",
++			"tag_grand_opener",
++			"supporter",
++			"vip",
+ 		})
+ 		expect(rows[2].owned and rows[2].equipped).to.equal(true)
+ 		expect(rows[1].equipped).to.equal(false)
+ 		expect(rows[3].owned).to.equal(false)
+ 	end)
+ 
++	it("puts a leaderboard player's place first among their titles (Derek 2026-11-13)", function()
++		local rows = TitlesLogic.rows(
++			{ tags = { "vip", "title_gold_rush", "rank_2" }, tagShown = "vip" } :: any
++		)
++		expect(rows[2].id).to.equal("rank_2")
++		expect(rows[3].id).to.equal("title_gold_rush")
++		expect(rows[4].id).to.equal("vip")
++		expect(rows[5].owned).to.equal(false)
++	end)
++
++	it("orders every title, and only real ones", function()
++		for _, id in ChatTags.ORDER do
++			expect(table.find(TitlesLogic.RAREST, id) ~= nil).to.equal(true)
++		end
++		for _, id in TitlesLogic.RAREST do
++			expect(ChatTags.TAGS[id] ~= nil).to.equal(true)
++		end
++	end)
++
+ 	it("marks Off equipped when no title shows", function()
+ 		local rows = TitlesLogic.rows({ tags = { "vip" }, tagShown = nil } :: any)
+ 		expect(rows[1].equipped).to.equal(true)
+diff --git a/games/cat-cafe/tools/cloudcheck/ui-shim.luau b/games/cat-cafe/tools/cloudcheck/ui-shim.luau
+index c797182f8..f41e38e6f 100644
+--- a/games/cat-cafe/tools/cloudcheck/ui-shim.luau
++++ b/games/cat-cafe/tools/cloudcheck/ui-shim.luau
+@@ -1334,7 +1334,14 @@ local function layoutWorldGui(gui)
+ 	local size = rawProp(gui, "Size") or UDim2.new(0, 200, 0, 50)
+ 	local w, h = math.max(1, size.X.Offset), math.max(1, size.Y.Offset)
+ 	if classOf(gui) == "SurfaceGui" then
++		-- a scene can give the face's real size as a FixedSize CanvasSize (#3926: the Thank You board, 486 x 333)
++		local canvas = rawProp(gui, "CanvasSize")
+ 		w, h = 800, 600
++		local cw = if canvas ~= nil then (canvas :: any).X else nil
++		local ch = if canvas ~= nil then (canvas :: any).Y else nil
++		if type(cw) == "number" and type(ch) == "number" and cw > 0 and ch > 0 then
++			w, h = cw, ch
++		end
+ 	end
+ 	if cache[gui] ~= nil and not subDirty[gui] then
+ 		return
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index c2b66f48a..f2a2b22a3 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2557,8 +2557,10 @@ local SCENES = {
+ 		assert(name.Text == "Golden Whiskers", "uigate: the trait card reads " .. name.Text .. " (#3196)")
+ 		local effects = window:FindFirstChild("Trait", true):FindFirstChild("Effect2")
+ 		assert(effects.Text ~= "", "uigate: a Legendary trait shows one effect only (#3196)")
+-		local odds = window:FindFirstChild("OddsLine", true)
+-		assert(odds.Visible and odds.Text:find("Mythic 5%", 1, true), "uigate: the odds line is not on the card: " .. odds.Text .. " (#3196)")
++		-- #3961: the main card's odds are six rarity pills
++		local pills = window:FindFirstChild("OddsPills", true)
++		local mythic = pills and pills:FindFirstChild("Mythic") :: TextLabel?
++		assert(pills and pills.Visible and mythic and mythic.Text == "Mythic 5%", "uigate: the odds pills are not on the card (#3196, #3961)")
+ 		local roll = window:FindFirstChild("Roll", true):FindFirstChildWhichIsA("TextLabel", true)
+ 		assert(roll.Text == "Re-roll · 1 Trait Token", "uigate: Roll reads " .. roll.Text .. " (#3196)")
+ 		local tokens = window:FindFirstChild("Tokens", true)
+@@ -2612,8 +2614,12 @@ local SCENES = {
+ 			rows += if row:IsA("Frame") then 1 else 0
+ 		end
+ 		assert(rows >= 10, "uigate: the cat list has only " .. rows .. " cats (#3196)")
+-		local trait = list:FindFirstChild("gate_1"):FindFirstChild("Trait")
++		local trait = list:FindFirstChild("gate_1"):FindFirstChild("Trait", true)
+ 		assert(trait.Text:find("Golden Whiskers", 1, true), "uigate: the row reads " .. trait.Text .. " (#3196)")
++		-- #3950: a trait is a bold pill of its rarity's colour that fits its row
++		assert(trait.BackgroundTransparency == 0 and trait.TextFits, "uigate: the row's trait is not a whole pill (#3950)")
++		local holder = trait.Parent :: GuiObject
++		assert(trait.AbsolutePosition.X + trait.AbsoluteSize.X <= holder.AbsolutePosition.X + holder.AbsoluteSize.X + 1, "uigate: the trait pill spills off its row (#3950)")
+ 		-- #3874 (Derek 2026-11-13: "a search bar and a filter menu that they can pop up and close with an X. Make the
+ 		-- default sort by money"): the search box, Filter and Back share one row and the list starts right under it;
+ 		-- on a short screen at least three whole rows show at once
+@@ -5301,6 +5307,32 @@ local SCENES = {
+ 		end)
+ 	end },
+ 	-- #1618 (Derek2 11-05: "don't even need that button just remove it"): no Sell extras card in the cat room
++	-- #3926 (Derek 2026-11-13: "a lot of thank you for ideas get cut off"): a 48 byte idea and a long name fit their card
++	{ "ThanksBoardFit", function()
++		local long = "Let cats nap on a sunny window seat in each cafe" -- IdeaCredits.IDEA_BYTES (48)
++		assert(#long == 48, "uigate: the long idea is " .. #long .. " bytes")
++		local rows = {}
++		for i = 1, 6 do
++			table.insert(rows, { idea = long, version = 1234, name = "LongestDisplayName0" .. i, supporter = i == 1 }) -- a 20 character name, the most
++		end
++		UI.thanksBoard(rows, false)
++		task.wait(0.1)
++		local gui = UIShim.playerGui:FindFirstChild("CatCafeThanksBoard")
++		assert(gui, "uigate: no Thank You board (#3926)")
++		-- the board's 7.6 x 5.2 stud Screen at 64 px a stud, which PixelsPerStud gives it in game
++		gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
++		gui.CanvasSize = Vector2.new(486, 333)
++		task.wait(0.1)
++		local cards = 0
++		for _, piece in gui:GetDescendants() do
++			if piece:IsA("TextLabel") and (piece.Name == "Idea" or piece.Name == "Credit") and piece.Text ~= "" then
++				assert(piece.TextFits, "uigate: a Thank You card's " .. piece.Name .. " is cut off: " .. piece.Text .. " (#3926)")
++				cards += 1
++			end
++		end
++		assert(cards == 12, "uigate: " .. cards .. " card lines on the board, wanted 12 (#3926)")
++		UI.thanksBoard({}, false)
++	end },
+ 	{ "CatsNoSellExtras", function()
+ 		UI.open("Cats")
+ 		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
+@@ -5339,7 +5371,11 @@ local SCENES = {
+ 		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
+ 		local window = modals and modals:FindFirstChild("Collection", true)
+ 		local source = window and window:FindFirstChild("Source", true)
+-		assert(source and source.Visible, "uigate: the Rally page does not say where its pieces come from (#1766)")
++		-- #3931: beside a short screen's tab column the Rally tab itself says "weekends"
++		local rallyTab = window and window:FindFirstChild("rally", true)
++		local tabName = rallyTab and rallyTab:FindFirstChild("Name") :: TextLabel?
++		local onTab = tabName ~= nil and string.find(tabName.Text, "weekend") ~= nil
++		assert(source and (source.Visible or onTab), "uigate: the Rally page does not say where its pieces come from (#1766)")
+ 		local locked = 0
+ 		for _, child in window:GetDescendants() do
+ 			if child:IsA("TextLabel") and child.Text == "Rally Crate" and child.Visible then
+@@ -5348,6 +5384,60 @@ local SCENES = {
+ 		end
+ 		assert(locked > 0, "uigate: no Rally piece reads Rally Crate (#1766)")
+ 	end },
++	-- #3931 (Derek 2026-11-13: "the decor menu side gets cut off for the new areas in index"): with every area the
++	-- page tabs wrap into rows, each tab whole inside the tab row, none past the window's right edge
++	{ "IndexDecorTabsFit", function()
++		UI.setCatalog(catalogLikeTheGame())
++		UI.open("Collection")
++		press("Collection", "DecorTab")
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local window = modals and modals:FindFirstChild("Collection", true) :: Instance
++		local decor = window:FindFirstChild("DecorIndex", true) :: Instance
++		local bar = decor:FindFirstChild("Pages") :: GuiObject
++		assert(bar, "uigate: no Decor Index tab row (#3931)")
++		-- Review-QA: each page checked from a named tab, whatever page the scene before left open
++		for _, pool in { "alley", "rally" } do
++			press("Collection", "Pages." .. pool)
++			task.wait(0.2)
++			local x0, x1 = bar.AbsolutePosition.X, bar.AbsolutePosition.X + bar.AbsoluteSize.X
++			local y0, y1 = bar.AbsolutePosition.Y, bar.AbsolutePosition.Y + bar.AbsoluteSize.Y
++			-- on a short screen the tabs stand in a scrolling column on the left: only their width must fit there
++			local rail = (bar :: ScrollingFrame).ScrollingDirection == Enum.ScrollingDirection.Y
++			local tabs = 0
++			for _, tab in bar:GetChildren() do
++				if tab:IsA("TextButton") then
++					tabs += 1
++					local p, z = tab.AbsolutePosition, tab.AbsoluteSize
++					local across = p.X >= x0 - 1 and p.X + z.X <= x1 + 1
++					local down = rail or (p.Y >= y0 - 1 and p.Y + z.Y <= y1 + 1)
++					assert(across and down, "uigate: the " .. tab.Name .. " tab is cut off (#3931)")
++					local name = tab:FindFirstChild("Name") :: TextLabel
++					assert(name and name.TextFits, "uigate: the " .. tab.Name .. " tab's name does not fit (#3931)")
++				end
++			end
++			assert(tabs >= 9, "uigate: only " .. tabs .. " Decor Index tabs (#3931)")
++			local progress = decor:FindFirstChild("Progress") :: GuiObject
++			if rail then
++				assert(not progress.Visible, "uigate: the completion line shows beside the tab column (#3931)")
++			else
++				assert(progress.AbsolutePosition.Y >= y1 - 1, "uigate: the completion line sits under the tabs (#3931)")
++			end
++			-- decor in view under (or beside) the tabs with no scrolling: a cell with at least a third of it showing
++			-- (the Index's next reward card sits over the cells on every page)
++			local grid = decor:FindFirstChild("Grid", true) :: GuiObject
++			local g0, g1 = grid.AbsolutePosition, grid.AbsolutePosition + grid.AbsoluteSize
++			local seen = 0
++			for _, cell in grid:GetDescendants() do
++				if cell:IsA("Frame") and cell.Visible and cell.Parent and cell.Parent.Name == "Cells" then
++					local p, z = cell.AbsolutePosition, cell.AbsoluteSize
++					if p.X >= g0.X - 1 and p.Y >= g0.Y - 1 and p.X + z.X <= g1.X + 1 and p.Y + z.Y / 3 <= g1.Y + 1 then
++						seen += 1
++					end
++				end
++			end
++			assert(seen >= 1, "uigate: no decor cell shows under the Decor Index tabs on the " .. pool .. " page (#3931)")
++		end
++	end },
+ 	-- #3722: the Decor Index builds no cells at start-up; a page's cells are made the first time it shows
+ 	{ "DecorIndexLazy", function()
+ 		UI.setCatalog(catalogLikeTheGame())
+@@ -5727,6 +5817,29 @@ local SCENES = {
+ 	-- #1281: the Bag's Bait tab: the bowl foods the player has, each with its picture, grade badge and count, no Use
+ 	-- #3190 (Derek2: "... delays on using potions too fast"): two quick Use presses both count at once, the button never
+ 	-- reads "...", and the bag's count drops before the server answers
++	-- #3937 (Derek 2026-11-13: not "potion numbers for ones that cant be drank because already full"): the Potions
++	-- pill counts only what Use can drink, and hides when every potion is behind a Full timer
++	{ "HUDPotionCount", function()
++		local hud = UIShim.playerGui:FindFirstChild("CatCafeHUD")
++		assert(hud, "uigate: no HUD (#3937)")
++		local count: TextLabel? = nil
++		for _, piece in hud:GetDescendants() do
++			if piece.Name == "Potions" and piece:FindFirstChild("Count") then
++				count = piece:FindFirstChild("Count") :: TextLabel
++			end
++		end
++		assert(count, "uigate: no count on the Potions tile (#3937)")
++		count = count :: TextLabel
++		local full = game:GetService("Workspace"):GetServerTimeNow() + 1440 * 60 -- PotionMaxMinutes: no room for another
++		UI.update({ potions = { quick_bait_potion = 16, tip_potion = 2 }, buffs = { quick_bait_potion = full } } :: any)
++		UIShim.advance(0.1)
++		assert(count.Visible and count.Text == "2", "uigate: the Potions count reads " .. count.Text .. ", wanted 2 (#3937)")
++		UI.update({ potions = { quick_bait_potion = 16 }, buffs = { quick_bait_potion = full } } :: any)
++		UIShim.advance(0.1)
++		assert(not count.Visible, "uigate: the Potions count shows " .. count.Text .. " with every potion Full (#3937)")
++		UI.update({ potions = {}, buffs = {} } :: any)
++		UIShim.advance(0.1)
++	end },
+ 	{ "PotionsFastUse", function()
+ 		UI.update({ potions = { tip_potion = 3 }, buffs = {} })
+ 		UI.open("Potions")
+@@ -8924,6 +9037,63 @@ local SCENES = {
+ 		end
+ 		assert(pills >= 2, "uigate: the Yard Sale crate shows " .. pills .. " odds pills (#3953)")
+ 	end },
++	-- #3955: the Lost and Found's card with two finds waiting: the picture with its "2 WAITING" pill, what can turn
++	-- up with chances, and Claim; pressing Claim sends CollectCampExtra("lostFound"), and the answer's reveal shows the
++	-- find large on the card in place of a toast
++	{ "LostFound", function()
++		local extras = campExtras(0, false)
++		extras.lostFound = { open = true, held = 2 }
++		UI.campExtras.update(extras)
++		UI.campExtras.openLostFound()
++		task.wait(0.2)
++		assert(UI.isOpen() == "LostFound", "uigate: the Lost and Found card did not open (#3955)")
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local card = modals and modals:FindFirstChild("LostFound", true)
++		assert(card, "uigate: no Lost and Found card (#3955)")
++		local status = card:FindFirstChild("Status", true) :: TextLabel
++		assert(status and status.Text == "2 WAITING", "uigate: the Lost and Found pill reads " .. tostring(status and status.Text))
++		local finds = card:FindFirstChild("Finds", true) :: Instance
++		local tiles = 0
++		for _, tile in finds:GetChildren() do
++			if tile:IsA("Frame") then
++				tiles += 1
++			end
++		end
++		assert(tiles >= 5, "uigate: the Lost and Found shows " .. tiles .. " finds (#3955)")
++		local sent: string? = nil
++		local connection = UI.events.collectCampExtra:Connect(function(extraId: string)
++			sent = extraId
++		end)
++		press("LostFound", "Claim")
++		connection:Disconnect()
++		assert(sent == "lostFound", "uigate: Claim sent " .. tostring(sent) .. " (#3955)")
++	end },
++	{ "LostFoundReveal", function()
++		local extras = campExtras(0, false)
++		extras.lostFound = { open = true, held = 1 }
++		UI.campExtras.update(extras)
++		UI.campExtras.openLostFound()
++		task.wait(0.2)
++		UI.campExtras.collected("lostFound", { "+25 golden fish" }, { fish = 25 })
++		task.wait(0.1)
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local card = modals and modals:FindFirstChild("LostFound", true)
++		local reveal = card and card:FindFirstChild("Reveal", true) :: GuiObject
++		assert(reveal and reveal.Visible, "uigate: the Lost and Found find is not revealed on the card (#3955)")
++		local words = reveal:FindFirstChild("Words") :: TextLabel
++		assert(words and words.Text == "+25 golden fish", "uigate: the reveal reads " .. tostring(words and words.Text))
++	end },
++	{ "LostFoundWait", function()
++		local extras = campExtras(0, false)
++		extras.lostFound = { open = true, held = 0, nextAt = workspace:GetServerTimeNow() + 4800 }
++		UI.campExtras.update(extras)
++		UI.campExtras.openLostFound()
++		task.wait(0.2)
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local card = modals and modals:FindFirstChild("LostFound", true)
++		local title = card and card:FindFirstChild("Heading", true) :: TextLabel
++		assert(title and title.Text == "Nothing found yet", "uigate: the empty Lost and Found reads " .. tostring(title and title.Text))
++	end },
+ 	-- #3615: the Yard Sale card as the lucky pick (the `yardSaleRoll` switch): the board with one row per crate a
+ 	-- Tier 4 player can win, chances to one decimal, and the Lucky pick button
+ 	{ "YardSalePick", function()

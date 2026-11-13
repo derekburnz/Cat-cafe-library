@@ -1,0 +1,814 @@
+From 04fcf4a401fe049607b876c9328a708647757b1f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 15:15:00 +0000
+Subject: [PATCH] PC left side stays put: friend bonus only in Money boosts, no
+ Cat Arcade row in the Menu list, chat draws over the buttons (#3912)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |   4 +
+ .../src/client/UI/Components/BoostList.luau   |   4 +-
+ .../src/client/UI/Components/MenuFit.luau     |  30 ---
+ .../src/client/UI/Screens/BuffChips.luau      |   2 +-
+ games/cat-cafe/src/client/UI/Screens/HUD.luau | 186 ++----------------
+ .../src/client/UI/Screens/PalChip.luau        | 176 -----------------
+ games/cat-cafe/src/client/UI/init.luau        |   9 +-
+ .../cat-cafe/tests/specs/BoostList.spec.luau  |   2 +-
+ games/cat-cafe/tests/specs/MenuFit.spec.luau  |  39 ----
+ .../tools/cloudcheck/uigate-scenes.luau       |  87 +++-----
+ 10 files changed, 54 insertions(+), 485 deletions(-)
+ delete mode 100644 games/cat-cafe/src/client/UI/Components/MenuFit.luau
+ delete mode 100644 games/cat-cafe/src/client/UI/Screens/PalChip.luau
+ delete mode 100644 games/cat-cafe/tests/specs/MenuFit.spec.luau
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 43406d1c8..35113f6e8 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1137,3 +1137,7 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ ## 2026-11-13 The first bowl cat's card has one button (#3815, Design-Agent)
+ - **Why:** about 31% of players who put the first food in the bowl never pressed Tame or Let go, and that card ends the tutorial's step 4 (#3158). Derek's overnight blanket OK (2026-11-13 01:31 UTC) covers going with the recommendation.
+ - **What:** while the tutorial is on step 4 the bait card shows one wide glowing "Tame it!" with the tutorial arrow, and no X or Let go. Later bowl cats are unchanged. Spec: `docs/design/cat-cafe/first-hour.md` section 7.
++
++## 2026-11-13 The PC left side stays put: friend bonus only in Money boosts, no Arcade row, chat draws over the buttons (#3912, Design-Agent)
++- **Why:** Derek: "the ui broke for the side bar on pc ... the friend bonus is the reason maybe move that to just be in money breakdown area like this and don't put a line anywhere", "remove the old cat arcade icon from settings" and "when chat is open it also pushes the buttons down maybe make it so the chat doesn't effect it and just goes over top".
++- **What:** the pal chip is gone from the HUD on every device; the bonus is the Money boosts card's "Friend bonus (N)" row. The Menu list holds Settings and Invite friends only. The left column no longer moves or widens under Roblox's chat window (#3033 and #3686 are undone): the chat draws over it, and closing the chat gives the tiles back.
+diff --git a/games/cat-cafe/src/client/UI/Components/BoostList.luau b/games/cat-cafe/src/client/UI/Components/BoostList.luau
+index b13764b79..b5af38605 100644
+--- a/games/cat-cafe/src/client/UI/Components/BoostList.luau
++++ b/games/cat-cafe/src/client/UI/Components/BoostList.luau
+@@ -16,7 +16,7 @@
+ --                                 "Outfit passes x1.15" (#1624) when the split can't be told
+ --   Money pass            x2      the Money pass (passBoosts.money)
+ --   Money Potion          +25%    each running potion with `tips`, all together at most Config.TimedTipsMax
+---   Pals (2)              +15%    F92: shared Pals.bonus while pals are on the server (only then, so a solo player
++--   Friend bonus (2)      +15%    F92: shared Pals.bonus while pals are on the server (only then, so a solo player
+ --                                 never sees a missing bonus), added to the potions as Economy.tipMultiplier does
+ --   All together          x4.3    (1 + the cafe's percents) x tier x outfits x Money pass x (1 + potions + pals), as
+ --                                 the server's Economy.incomePerSecond multiplies them
+@@ -294,7 +294,7 @@ function BoostList.rows(
+ 	if palCount >= 1 then
+ 		local share: number = Pals.bonus(palCount)
+ 		tips += share
+-		add(rows, "pals", ("Pals (%d)"):format(palCount), share)
++		add(rows, "pals", ("Friend bonus (%d)"):format(palCount), share)
+ 	end
+ 
+ 	local total = cafe * tierTimes * math.max(staff, 1) * math.max(moneyPass, 1) * (1 + tips)
+diff --git a/games/cat-cafe/src/client/UI/Components/MenuFit.luau b/games/cat-cafe/src/client/UI/Components/MenuFit.luau
+deleted file mode 100644
+index 790bd6b9a..000000000
+--- a/games/cat-cafe/src/client/UI/Components/MenuFit.luau
++++ /dev/null
+@@ -1,30 +0,0 @@
+---!strict
+--- #3686: how many tiles a row the HUD's left menu takes when Roblox's chat window sits over it on a computer.
+--- The column goes under the chat window (#3033), and when it does not fit there as it is, it takes more tiles a row
+--- (so fewer rows) until it does. Pure, so the cloud spec runner checks it.
+---   underChat(top, bottom, columns, max, heightOf) -> number?
+---     top        where the column would start under the chat window
+---     bottom     the lowest it may reach (over the counters)
+---     columns    the tiles a row the layout picked without the chat
+---     max        the most tiles a row
+---     heightOf   the column's height with this many tiles a row
+---   The fewest tiles a row, `columns` or more, that fit between top and bottom; nil when none do.
+-
+-local MenuFit = {}
+-
+-function MenuFit.underChat(
+-	top: number,
+-	bottom: number,
+-	columns: number,
+-	max: number,
+-	heightOf: (columns: number) -> number
+-): number?
+-	for count = columns, math.max(columns, max) do
+-		if top + heightOf(count) <= bottom then
+-			return count
+-		end
+-	end
+-	return nil
+-end
+-
+-return MenuFit
+diff --git a/games/cat-cafe/src/client/UI/Screens/BuffChips.luau b/games/cat-cafe/src/client/UI/Screens/BuffChips.luau
+index 8e8166ca2..25cd2aa37 100644
+--- a/games/cat-cafe/src/client/UI/Screens/BuffChips.luau
++++ b/games/cat-cafe/src/client/UI/Screens/BuffChips.luau
+@@ -7,7 +7,7 @@
+ -- a second, and a chip goes when its time is up. Times come from ProfileSync `buffs` (endsAt in server time), so a
+ -- rejoin shows what is left.
+ -- `frame` is the row over the money and golden fish counters in the bottom left (beside the menu's arrow tab on a
+--- phone) that holds the HUD's Luck chip (F88, Screens/LuckChip) and pal chip (F92, Screens/PalChip); setLead keeps it
++-- phone) that holds the HUD's Luck chip (F88, Screens/LuckChip) (the pal chip, F92, is gone since 2026-11-13); setLead keeps it
+ -- up while either shows, under its own key.
+ -- #2090 (Derek2 11-07: "add an arrow to hide potion effects as if you drink a lot it's a lot of screen clutter"):
+ -- with potions running (two or more until #2396), an arrow tab sits at the row's left end. A tap folds the chips away into one
+diff --git a/games/cat-cafe/src/client/UI/Screens/HUD.luau b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+index 38d614b43..92df6cda3 100644
+--- a/games/cat-cafe/src/client/UI/Screens/HUD.luau
++++ b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+@@ -28,8 +28,8 @@
+ -- gold "New!" on its button for NEW_SECONDS.
+ -- Laid out in design pixels under one UIScale from Scale.bind.
+ --
+--- F92 (playing-together.md sections 2 and 5): the pal chip (Screens/PalChip) closes the potion timers' row while pals
+--- are on the server, the boosts card gets their "Pals (2)" row, Invite sends Roblox's invite with this player's name
++-- F92 (playing-together.md sections 2 and 5): while pals are on the server the boosts card gets their "Friend bonus
++-- (2)" row (no chip on the HUD since 2026-11-13), Invite sends Roblox's invite with this player's name
+ -- in its launch data (Components/Invite), and a joiner whose pal is out in an area sees "Sam is in the Park" over the
+ -- glowing Cannon (Screens/PalMarker).
+ --
+@@ -64,12 +64,10 @@ local IndexRewards = require(script.Parent.Parent.Components.IndexRewards)
+ local Invite = require(script.Parent.Parent.Components.Invite)
+ local LuckChip = require(script.Parent.LuckChip)
+ local LuckLogic = require(script.Parent.Parent.Components.LuckLogic)
+-local MenuFit = require(script.Parent.Parent.Components.MenuFit)
+ local MoneyFlash = require(script.Parent.Parent.Components.MoneyFlash)
+ local NightClock = require(script.Parent.Parent.Components.NightClock)
+ local Notices = require(script.Parent.Parent.Notices)
+ local Outline = require(script.Parent.Parent.Components.Outline)
+-local PalChip = require(script.Parent.PalChip)
+ local PalMarker = require(script.Parent.PalMarker)
+ local PassShop = require(script.Parent.Parent.Components.PassShop)
+ local PityLogic = require(script.Parent.Parent.Components.PityLogic)
+@@ -164,7 +162,6 @@ export type HUD = {
+ 	setDailyTreat: (self: HUD, shown: boolean, due: boolean) -> (),
+ 	setGiftLadder: (self: HUD, rows: { GiftLadderLogic.Row }?) -> (), -- #2791
+ 	setCozy: (self: HUD, line: string?, ready: boolean) -> (), -- #2798
+-	setArcade: (self: HUD, on: boolean) -> (), -- #3062: the Menu list's Arcade row
+ 	-- the gold Store tile at the top of the left menu, shown once init's Store block has its window (#1167)
+ 	setStore: (self: HUD, open: (() -> ())?) -> (),
+ 	setStoreNew: (self: HUD, shown: boolean) -> (),
+@@ -302,75 +299,9 @@ local function rowGap(foot: number): number
+ end
+ local ROW_GAP = rowGap(FOOT_REACH) -- between the rows (17 on a PC, 20 on touch)
+ local STORE_GAP = rowGap(GLOW_REACH + STORE_HOVER) -- under the wide Store tile, over the grid (23)
+--- #3033 (Laptop-Tester, live 494: "the chat window covers the top left Store tile"): the bottom of Roblox's chat
+--- window in pixels from the top of `root`, when it is on and reaches over the left column's first `columnW` pixels;
+--- nil otherwise (touch, no TextChatService window, or one placed elsewhere). Roblox terms: TextChatService's
+--- ChatWindowConfiguration reports where the chat window is drawn (AbsolutePosition, AbsoluteSize).
+-local function chatWindow(): Instance?
+-	local ok, service = pcall(function(): Instance?
+-		return game:GetService("TextChatService")
+-	end)
+-	if not ok or service == nil then
+-		return nil
+-	end
+-	return (service :: Instance):FindFirstChildOfClass("ChatWindowConfiguration")
+-end
+-
+--- #3686: the box under the chat window (TextChatService's ChatInputBarConfiguration)
+-local function chatInputBar(): Instance?
+-	local ok, service = pcall(function(): Instance?
+-		return game:GetService("TextChatService")
+-	end)
+-	if not ok or service == nil then
+-		return nil
+-	end
+-	return (service :: Instance):FindFirstChildOfClass("ChatInputBarConfiguration")
+-end
+-
+--- #3686: false once the player has closed the chat with the top bar's chat button (StarterGui's "ChatActive" core
+--- value); true when Roblox cannot say
+-local function chatActive(): boolean
+-	local ok, active = pcall(function(): any
+-		return game:GetService("StarterGui"):GetCore("ChatActive")
+-	end)
+-	return not (ok and active == false)
+-end
+-
+-local function chatBottom(root: GuiObject, columnW: number): number?
+-	local config: any = chatWindow()
+-	if config == nil or config.Enabled ~= true then
+-		return nil
+-	end
+-	local okPos, at = pcall(function(): Vector2
+-		return config.AbsolutePosition
+-	end)
+-	local okSize, size = pcall(function(): Vector2
+-		return config.AbsoluteSize
+-	end)
+-	if not okPos or not okSize or typeof(at) ~= "Vector2" or typeof(size) ~= "Vector2" then
+-		return nil
+-	end
+-	local left = (at :: Vector2).X - root.AbsolutePosition.X
+-	if size.X <= 0 or size.Y <= 0 or left > columnW then
+-		return nil
+-	end
+-	if not chatActive() then
+-		return nil -- #3686: the player closed the chat from Roblox's top bar
+-	end
+-	local bottom = (at :: Vector2).Y + (size :: Vector2).Y
+-	-- #3686 (Review-QA, Studio 11-12: the window ended at 208 px and the box under it at 253): the box the player
+-	-- types in sits under the window and takes clicks too
+-	local bar: any = chatInputBar()
+-	if bar ~= nil and bar.Enabled == true then
+-		local okBar, barBottom = pcall(function(): number
+-			return bar.AbsolutePosition.Y + bar.AbsoluteSize.Y
+-		end)
+-		if okBar and type(barBottom) == "number" then
+-			bottom = math.max(bottom, barBottom)
+-		end
+-	end
+-	return bottom - root.AbsolutePosition.Y
+-end
++-- #3033 and #3686 moved the column under Roblox's chat window on a computer. Derek 2026-11-13: "when chat is open it
++-- also pushes the buttons down maybe make it so the chat doesn't effect it and just goes over top": the column stays
++-- where it is and the chat draws over it.
+ 
+ local function menuWidth(columns: number): number
+ 	return columns * MENU_TILE + (columns - 1) * MENU_GAP
+@@ -2318,24 +2249,10 @@ function HUD.new(parent: Instance, callbacks: Callbacks): HUD
+ 			self:_hideBoosts()
+ 		end
+ 	)
+-	-- F92: the pal chip closes the potion timers' row; a tap opens the boosts card with the pals' row
+-	-- #3052 (Derek2 11-10: "sometimes ui still gets pushed down when friends join move the friend join bonuses and make
+-	-- it smaller"): on touch it is not in that row (a pal joining made the row too wide for the top bar, and the Luck
+-	-- chip, the money badge and the status banner all dropped a line). It is a small label in the clock's own line,
+-	-- left of the sun: the clock is right-aligned, so the chip grows into free space and nothing is laid out from it
++	-- F92: the pals' bonus is a row of the boosts card a tap on the money opens. Derek 2026-11-13 ("the friend bonus is
++	-- the reason maybe move that to just be in money breakdown area ... and don't put a line anywhere"): there is no
++	-- pal chip on the HUD any more (it widened the bottom row on a PC and broke the left side).
+ 	self._palIds = {} :: { number }
+-	self._pals = PalChip.new(
+-		if TOUCH then self._clock else self._buffs.frame,
+-		function(shown: boolean)
+-			if not TOUCH then
+-				self._buffs:setLead(shown, "pals")
+-			end
+-		end,
+-		function()
+-			self:_toggleBoosts()
+-		end,
+-		TOUCH
+-	)
+ 	self._palMarker = PalMarker.new()
+ 	-- #3052 (Derek2 11-10: "if 4x money is bought just add it to money breakdown no need for a symbol"): an owned money
+ 	-- pass has no chip or tag in the HUD (#1962's gold "💰 Cash x2" chip, #2447's small tag after the amount); its
+@@ -2360,39 +2277,6 @@ function HUD.new(parent: Instance, callbacks: Callbacks): HUD
+ 	-- pair; the layouts wait for this flag, then run once here
+ 	self._built = true
+ 	self:_layoutMenu()
+-	-- #3033: and Roblox's chat window, which can sit over the Store tile on a computer
+-	local chat: any = if TOUCH then nil else chatWindow()
+-	if chat ~= nil then
+-		-- #3686: and the box under it
+-		for _, config: any in { chat, chatInputBar() } do
+-			for _, property in { "AbsolutePosition", "AbsoluteSize", "Enabled" } do
+-				local okSignal, signal = pcall(function(): RBXScriptSignal
+-					return config:GetPropertyChangedSignal(property)
+-				end)
+-				if okSignal then
+-					table.insert(
+-						self._connections,
+-						signal:Connect(function()
+-							self:_layoutMenu()
+-						end)
+-					)
+-				end
+-			end
+-		end
+-		-- #3686: Roblox has no signal for the top bar's chat button, so the menu looks once a second and moves when
+-		-- the chat was opened or closed
+-		local was = chatActive()
+-		task.spawn(function()
+-			while not self._gone do
+-				task.wait(1)
+-				local now = chatActive()
+-				if now ~= was and not self._gone then
+-					was = now
+-					self:_layoutMenu()
+-				end
+-			end
+-		end)
+-	end
+ 	-- the left side follows the screen's size (a phone turned, a window resized)
+ 	table.insert(
+ 		self._connections,
+@@ -4406,10 +4290,11 @@ function HUD._tradeLockedNote(self: any)
+ 	end)
+ end
+ 
+--- The Menu tile's press: the list (Settings, the Cat Arcade, Invite) once Invite is unlocked or the arcade is on,
+--- else Settings at once.
++-- The Menu tile's press: the list (Settings, Invite) once Invite is unlocked, else Settings at once. Derek
++-- 2026-11-13 ("remove the old cat arcade icon from settings"): the list has no Cat Arcade row (#3062's); the arcade
++-- opens at its cabinet.
+ function HUD._pressMenu(self: any)
+-	if self:_open("invite") or self._arcadeOn ~= false then
++	if self:_open("invite") then
+ 		self:_togglePop("menu")
+ 	else
+ 		self._callbacks.openScreen("Settings")
+@@ -4475,17 +4360,6 @@ function HUD._popRowsFor(self: any, kind: string): { PopRow }
+ 				callbacks.openScreen("Settings")
+ 			end,
+ 		})
+-		-- #3062: the Cat Arcade from anywhere ("can play when bored"), unless its live switch is off
+-		if self._arcadeOn ~= false then
+-			table.insert(rows, {
+-				id = "Arcade",
+-				icon = "🕹️",
+-				style = "purple" :: Button.Style,
+-				press = function()
+-					callbacks.openScreen("Arcade")
+-				end,
+-			})
+-		end
+ 		if self:_open("invite") then
+ 			table.insert(rows, {
+ 				id = "Invite",
+@@ -4520,8 +4394,6 @@ function HUD._popText(self: any, id: string): string
+ 		return if row then GiftLadderLogic.line(row) else "Gift"
+ 	elseif id == "Invite" then
+ 		return "Invite friends"
+-	elseif id == "Arcade" then
+-		return "Cat Arcade"
+ 	end
+ 	return id
+ end
+@@ -4641,11 +4513,6 @@ end
+ -- The gold Store tile at the top of the left menu (Derek 2026-11-02: "store still needs to be added"): shown with
+ -- the function that opens the Store window, hidden with nil. init's Store block calls it as soon as the window exists,
+ -- passes on sale or not (#1167); hidden, the grid closes up (review N341: moved here).
+--- #3062: the `arcade` live switch, for the Menu list's Arcade row.
+-function HUD.setArcade(self: any, on: boolean)
+-	self._arcadeOn = on
+-end
+-
+ function HUD.setStore(self: any, open: (() -> ())?)
+ 	self._storeOpen = open
+ 	local tile: Button.Button = self._storeTile
+@@ -5163,28 +5030,6 @@ function HUD._layoutMenu(self: any)
+ 			columns += 1
+ 		end
+ 	end
+-	-- #3686 (Review-QA, Studio 11-12: "clicks on Store did nothing while the chat was open"): on a computer the chat
+-	-- window lies over the top of the column, and on most screens the column did not fit under it, so it stayed
+-	-- (#3033 only moved a column that fitted). Now a column that does not fit under the chat takes more tiles a
+-	-- row until it does, with the arrow tab beside it as on a short screen.
+-	local chatTop: number? = nil
+-	if not TOUCH and scale > 0 then
+-		local under = chatBottom(self._root, (MARGIN + MENU_W) * scale)
+-		if under ~= nil then
+-			chatTop = math.ceil(under / scale) + gap
+-		end
+-	end
+-	if chatTop ~= nil then
+-		local fitsAsIs = roomy
+-			and chatTop + gridH(columns) + foldUnder <= bandBottom - (buffsH + BUFFS_GAP)
+-		if not fitsAsIs then
+-			local wider = MenuFit.underChat(chatTop, bandBottom, columns, MENU_COLUMNS_MAX, gridH)
+-			if wider ~= nil then
+-				columns = wider
+-				roomy = false
+-			end
+-		end
+-	end
+ 	local rows = math.ceil(shown / columns)
+ 	local spaces = math.max(0, rows - 1)
+ 	self._menuLayout.FillDirectionMaxCells = columns
+@@ -5204,11 +5049,6 @@ function HUD._layoutMenu(self: any)
+ 	local block = storeH + menuH + (if roomy then foldUnder else 0)
+ 	-- a short screen (a phone) keeps the grid up at the top, clear of Roblox's thumbstick in the bottom left
+ 	self._menuTop = if roomy then MARGIN + math.max(0, math.floor((band - block) / 2)) else MARGIN
+-	-- #3033: on a computer, the column starts under Roblox's chat window when that covers it and the column still
+-	-- fits above the counters; else it stays where it was
+-	if chatTop ~= nil and chatTop > self._menuTop and chatTop + block <= bandBottom then
+-		self._menuTop = chatTop
+-	end
+ 	self._gridTop = self._menuTop + storeH
+ 	self._foldBeside = not roomy
+ 	-- the luck, potion and pal chips stay just over the counters on a short screen too, when they fit under the grid
+@@ -5367,7 +5207,6 @@ end
+ -- their faces and the bonus; an open boosts card gets their row; a marker for a pal who left goes.
+ function HUD.setPals(self: any, userIds: { number })
+ 	self._palIds = table.clone(userIds)
+-	self._pals:set(userIds)
+ 	if self._boosts.Visible then
+ 		self:_renderBoosts()
+ 	end
+@@ -5464,7 +5303,6 @@ function HUD.destroy(self: any)
+ 	self._goal:destroy()
+ 	self._luck:destroy()
+ 	self._palMarker:destroy()
+-	self._pals:destroy()
+ 	self._buffs:destroy()
+ 	self._scaleConnection:Disconnect()
+ 	Scale.unbind(self._uiScale)
+diff --git a/games/cat-cafe/src/client/UI/Screens/PalChip.luau b/games/cat-cafe/src/client/UI/Screens/PalChip.luau
+deleted file mode 100644
+index 6a7a273ba..000000000
+--- a/games/cat-cafe/src/client/UI/Screens/PalChip.luau
++++ /dev/null
+@@ -1,176 +0,0 @@
+---!strict
+--- The HUD's pal chip (F92, playing-together.md section 2): while pals are on your server, up to three round headshots
+--- that overlap, a "+2" tile for more, and "+10% with pals" (two or more: "+15% with pals") in outlined white, with no
+--- panel behind it. It shows nothing with no pals, so a solo player never sees a missing bonus. The list comes from
+--- PalsChanged through UI.pals (Components/PalsLogic cleans it).
+--- On a PC it closes the potion timers' row over the money (Screens/BuffChips), and a tap opens the money's boosts
+--- card, where "Pals (2)" has its row.
+--- #3052 (Derek2 11-10: "sometimes ui still gets pushed down when friends join move the friend join bonuses and make
+--- it smaller"): on touch it is out of that row, so a pal joining or leaving never changes what fits beside the money
+--- in Roblox's top bar. There it is a small plain label, one pal's face and "+10%", at the left end of the clock's line
+--- under the icon row (the clock is right-aligned, so nothing is laid out from the chip); it takes no taps (the
+--- money's card still has the pals' row) and shows with the clock.
+---
+--- Roblox terms: an "rbxthumb://" image is Roblox's own picture of a player's avatar head, loaded by user id.
+-
+-local Create = require(script.Parent.Parent.Components.Create)
+-local Outline = require(script.Parent.Parent.Components.Outline)
+-local PalsLogic = require(script.Parent.Parent.Components.PalsLogic)
+-local Scale = require(script.Parent.Parent.Scale)
+-local Theme = require(script.Parent.Parent.Theme)
+-local Tween = require(script.Parent.Parent.Components.Tween)
+-
+-export type PalChip = {
+-	chip: GuiObject, -- a button in the row; a plain frame when it floats
+-	set: (self: PalChip, userIds: { number }) -> (),
+-	count: (self: PalChip) -> number,
+-	destroy: (self: PalChip) -> (),
+-}
+-
+--- #3052: smaller than the potion chips' 28 px tile (18 px words); smaller again when it floats on touch
+-local ROW = { tile = 24, overlap = 15, text = 16, more = 13, height = 30, outline = 2 }
+-local FLOAT = { tile = 20, overlap = 13, text = 14, more = 13, height = 24, outline = 1.5 }
+-local FLOAT_FACES = 1 -- a floating chip shows one pal's face; the bonus says how many there are
+-local FLOAT_GAP = 8
+-
+-local PalChip = {}
+-PalChip.__index = PalChip
+-
+--- `parent`: the potion timers' row (BuffChips.frame), or with `float` the HUD's clock line; `onShown` hears when the
+--- chip shows or hides (the row stays up for it), `onTap` when a chip in the row is pressed.
+-function PalChip.new(
+-	parent: Instance,
+-	onShown: (shown: boolean) -> (),
+-	onTap: () -> (),
+-	float: boolean?
+-): PalChip
+-	local self = setmetatable({}, PalChip) :: any
+-	self._onShown = onShown
+-	self._ids = {} :: { number }
+-	self._said = ""
+-	self._float = float == true
+-	local look = if float then FLOAT else ROW
+-	self._look = look
+-
+-	local chip: GuiObject = Create(if float then "Frame" else "TextButton", {
+-		Name = "Pals",
+-		BackgroundTransparency = 1,
+-		Size = UDim2.fromOffset(0, if float then look.height else Scale.tapHeight(36)),
+-		AutomaticSize = Enum.AutomaticSize.X,
+-		LayoutOrder = if float then -1 else 100, -- before the clock's sun; after the Luck chip and potion timers
+-		Visible = false,
+-		Parent = parent,
+-	}, {
+-		-- (a floating chip keeps a little clear of the clock's sun)
+-		Create("UIPadding", { PaddingRight = UDim.new(0, if float then FLOAT_GAP else 0) }),
+-		Create("UIListLayout", {
+-			FillDirection = Enum.FillDirection.Horizontal,
+-			VerticalAlignment = Enum.VerticalAlignment.Center,
+-			Padding = UDim.new(0, 4),
+-			SortOrder = Enum.SortOrder.LayoutOrder,
+-		}),
+-	})
+-	self._faces = Create("Frame", {
+-		Name = "Faces",
+-		BackgroundTransparency = 1,
+-		Size = UDim2.fromOffset(look.tile, look.tile),
+-		LayoutOrder = 1,
+-		Parent = chip,
+-	}) :: Frame
+-	self._text = Create("TextLabel", {
+-		Name = "Bonus",
+-		BackgroundTransparency = 1,
+-		AutomaticSize = Enum.AutomaticSize.X,
+-		Size = UDim2.fromOffset(0, look.height),
+-		FontFace = Theme.fonts.display,
+-		TextSize = look.text,
+-		TextColor3 = Theme.colors.white,
+-		TextXAlignment = Enum.TextXAlignment.Left,
+-		Text = "",
+-		LayoutOrder = 2,
+-		Parent = chip,
+-	}) :: TextLabel
+-	Outline.text(self._text, look.outline)
+-	if chip:IsA("TextButton") then
+-		local button = chip :: TextButton
+-		button.Text = ""
+-		button.AutoButtonColor = false
+-		button.Activated:Connect(function()
+-			onTap()
+-		end)
+-	end
+-	self.chip = chip
+-	return self :: PalChip
+-end
+-
+-function PalChip.count(self: any): number
+-	return #self._ids
+-end
+-
+-function PalChip.set(self: any, userIds: { number })
+-	local words = PalsLogic.chip(#userIds, Scale.isTouch()) -- #2712: "+10%" alone on touch
+-	local key = table.concat(userIds, ",")
+-	if key == self._said then
+-		return
+-	end
+-	self._said = key
+-	local was = #self._ids > 0
+-	local look = self._look
+-	local tile, overlap = look.tile, look.overlap
+-	self._ids = table.clone(userIds)
+-	for _, child in self._faces:GetChildren() do
+-		child:Destroy()
+-	end
+-	local shown, more = PalsLogic.faces(userIds)
+-	if self._float then
+-		shown, more = table.move(shown, 1, math.min(#shown, FLOAT_FACES), 1, {}), 0
+-	end
+-	for index, userId in shown do
+-		local face: ImageLabel = Create("ImageLabel", {
+-			Name = "Face" .. index,
+-			BackgroundColor3 = Theme.colors.cream,
+-			BorderSizePixel = 0,
+-			Position = UDim2.fromOffset((index - 1) * overlap, 0),
+-			Size = UDim2.fromOffset(tile, tile),
+-			Image = PalsLogic.headshot(userId),
+-			ZIndex = 2 + #shown - index, -- the first pal's face on top, the "+2" tile under the last
+-			Parent = self._faces,
+-		}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+-		Outline.border(face, 2)
+-	end
+-	local tiles = #shown
+-	if more > 0 then
+-		-- "+2" in a dark round tile at the end of the stack, as one more face
+-		local count: TextLabel = Create("TextLabel", {
+-			Name = "More",
+-			BackgroundColor3 = Theme.hud.panel,
+-			BorderSizePixel = 0,
+-			Position = UDim2.fromOffset(#shown * overlap, 0),
+-			Size = UDim2.fromOffset(tile, tile),
+-			FontFace = Theme.fonts.display,
+-			TextSize = look.more,
+-			TextColor3 = Theme.colors.white,
+-			Text = "+" .. more,
+-			ZIndex = 1,
+-			Parent = self._faces,
+-		}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+-		Outline.border(count, 2)
+-		tiles += 1
+-	end
+-	self._faces.Size = UDim2.fromOffset(tile + math.max(0, tiles - 1) * overlap, tile)
+-	self._text.Text = words or ""
+-	local now = words ~= nil
+-	self.chip.Visible = now
+-	if now and not was then
+-		Tween.popIn(self.chip, 0.8)
+-	end
+-	if now ~= was then
+-		self._onShown(now)
+-	end
+-end
+-
+-function PalChip.destroy(self: any)
+-	self.chip:Destroy()
+-end
+-
+-return PalChip
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index 013b43f80..9c2375c42 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -2904,15 +2904,12 @@ function UI.arcade.state(view: any)
+ 	end
+ end
+ 
+--- The `arcade` live switch: off hides the Menu row and greys Play (a game running finishes).
+--- #3296: `row` is the Menu row alone, for when Circle Streak is vaulted (off) but Mouse Dash still opens from it.
+-function UI.arcade.setOn(on: boolean, row: boolean?)
++-- The `arcade` live switch: off greys Play (a game running finishes). `row` was the Settings list's Arcade row,
++-- gone since 2026-11-13 (Derek: "remove the old cat arcade icon from settings"); callers may still pass it.
++function UI.arcade.setOn(on: boolean, _row: boolean?)
+ 	if arcadeScreen then
+ 		arcadeScreen:setOn(on)
+ 	end
+-	if hud then
+-		hud:setArcade(if row ~= nil then row else on)
+-	end
+ end
+ 
+ -- ArcadeBlock, ArcadeJudged and ArcadeOver, straight to the window.
+diff --git a/games/cat-cafe/tests/specs/BoostList.spec.luau b/games/cat-cafe/tests/specs/BoostList.spec.luau
+index 811dd930a..7c0e564c7 100644
+--- a/games/cat-cafe/tests/specs/BoostList.spec.luau
++++ b/games/cat-cafe/tests/specs/BoostList.spec.luau
+@@ -137,7 +137,7 @@ return function()
+ 			expect(byKey(BoostList.rows(Catalog, state(), NOW, 0)).pals).to.equal(nil)
+ 			expect(byKey(BoostList.rows(Catalog, state(), NOW)).pals).to.equal(nil)
+ 			local one = byKey(BoostList.rows(Catalog, state(), NOW, 1))
+-			expect(one.pals.name).to.equal("Pals (1)")
++			expect(one.pals.name).to.equal("Friend bonus (1)")
+ 			expect(one.pals.value).to.equal("+10%")
+ 			expect(one.total.value).to.equal("x1.1")
+ 			-- a full potion share and two pals: the pals still add, as Economy.tipMultiplier adds them past the cap
+diff --git a/games/cat-cafe/tests/specs/MenuFit.spec.luau b/games/cat-cafe/tests/specs/MenuFit.spec.luau
+deleted file mode 100644
+index afeabe287..000000000
+--- a/games/cat-cafe/tests/specs/MenuFit.spec.luau
++++ /dev/null
+@@ -1,39 +0,0 @@
+---!strict
+--- UI/Components/MenuFit.luau: the left menu's tiles a row under Roblox's chat window (#3686).
+-return function()
+-	local Client =
+-		game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client")
+-	local MenuFit = require(
+-		Client:WaitForChild("UI"):WaitForChild("Components"):WaitForChild("MenuFit")
+-	) :: any
+-
+-	-- seven tiles under the Store: 91 for the Store, 87 a row, 17 between the rows (the HUD's numbers on a PC)
+-	local function heightOf(columns: number): number
+-		local rows = math.ceil(7 / columns)
+-		return 91 + rows * 87 + (rows - 1) * 17
+-	end
+-
+-	describe("MenuFit.underChat", function()
+-		it("keeps the layout's tiles a row when the column fits under the chat", function()
+-			expect(MenuFit.underChat(100, 700, 2, 4, heightOf)).to.equal(2)
+-		end)
+-
+-		it("takes more tiles a row until the column fits (a 1218 x 841 window)", function()
+-			-- two a row is 490 tall, three a row 386
+-			expect(MenuFit.underChat(273, 755, 2, 4, heightOf)).to.equal(3)
+-		end)
+-
+-		it("goes to four a row on a 720 tall window", function()
+-			expect(MenuFit.underChat(261, 598, 2, 4, heightOf)).to.equal(4)
+-		end)
+-
+-		it("is nil when even the widest grid does not fit", function()
+-			expect(MenuFit.underChat(400, 598, 2, 4, heightOf)).to.equal(nil)
+-		end)
+-
+-		it("never goes under the layout's own count", function()
+-			expect(MenuFit.underChat(0, 1000, 3, 4, heightOf)).to.equal(3)
+-			expect(MenuFit.underChat(0, 1000, 4, 4, heightOf)).to.equal(4)
+-		end)
+-	end)
+-end
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 5f689cbd1..708e3df42 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -6112,63 +6112,34 @@ local SCENES = {
+ 	{ "TeamRescue", function()
+ 		UI.teamRescue(4242, localUserId(), 1240)
+ 	end },
+-	-- F92: four pals on the server: three faces, "+1" and "+15% with pals" after the potion timer
+-	-- #3052: on touch the chip is not in that row; it floats small on the clock's line, left of the clock
++	-- F92: four pals on the server. Derek 2026-11-13 ("move that to just be in money breakdown area ... and don't put
++	-- a line anywhere"): no pal chip on the HUD; the boosts card a tap on the money opens has the "Friend bonus" row
+ 	{ "HUDPals", function()
+ 		local t = workspace:GetServerTimeNow()
+ 		UI.update({ buffs = { tip_potion = t + 492 } })
+-		-- the floating chip shows with the clock (Scenes.close clears it)
+-		local clock = Instance.new("Folder")
+-		clock.Name = "Clock"
+-		clock:SetAttribute("Phase", "day")
+-		clock:SetAttribute("PhaseEndsAt", workspace:GetServerTimeNow() + 190)
+-		clock:SetAttribute("AreasOpen", true)
+-		clock:SetAttribute("Day", 4)
+-		clock:SetAttribute("NextLuckyDay", 8)
+-		clock:SetAttribute("LuckyDay", false)
+-		UI.clock.bind(clock)
+ 		UI.pals({ 4242, 4343, 4444, 4545 })
+ 		UIShim.advance(0.1)
+ 		local hud = UIShim.playerGui:FindFirstChild("CatCafeHUD") :: ScreenGui
+-		local chip = hud:FindFirstChild("Pals", true) :: GuiObject
+-		local words = chip:FindFirstChild("Bonus") :: TextLabel
+-		assert(chip.Visible, "uigate: four pals show no chip (F92)")
+-		if UIShim.require("StarterPlayer.StarterPlayerScripts.Client.UI.Scale").isTouch() then
+-			local line = hud:FindFirstChild("Clock", true) :: GuiObject
+-			local sky = line:FindFirstChild("Sky") :: GuiObject
+-			assert(chip.Parent == line, "uigate: on touch the pal chip is not in the clock's line (#3052)")
+-			assert(not chip:IsA("GuiButton"), "uigate: the floating pal chip takes taps (#3052)")
+-			assert(words.Text:match("^%+%d+%%$"), "uigate: the pal chip reads " .. words.Text .. " (#2712)")
+-			assert(words.AbsolutePosition.X + words.AbsoluteSize.X <= sky.AbsolutePosition.X, "uigate: the pal chip runs into the clock's sun (#3052)")
+-			assert(chip:FindFirstChild("Face2", true) == nil and chip:FindFirstChild("More", true) == nil, "uigate: the floating pal chip shows more than one face (#3052)")
+-			-- clear of the money and golden fish, also at night (a longer clock line) with a long amount
+-			local counters = hud:FindFirstChild("Counters", true) :: GuiObject
+-			local before = UI.getState() :: any
+-			Scenes._stepState = { money = before.money, buffs = before.buffs }
+-			for _, case in { { "night", 987654321098 }, { "day", 1.23e9 } } do
+-				clock:SetAttribute("Phase", case[1])
+-				UI.update({ money = case[2] } :: any)
+-				UIShim.advance(0.3)
+-				local apart = chip.AbsolutePosition.X >= counters.AbsolutePosition.X + counters.AbsoluteSize.X
+-					or chip.AbsolutePosition.Y >= counters.AbsolutePosition.Y + counters.AbsoluteSize.Y
+-					or chip.AbsolutePosition.Y + chip.AbsoluteSize.Y <= counters.AbsolutePosition.Y
+-				assert(apart, ("uigate: at %s the pal chip (x %d) runs into the counters (to x %d) (#3052)"):format(case[1], chip.AbsolutePosition.X, counters.AbsolutePosition.X + counters.AbsoluteSize.X))
+-			end
+-			for _ = 1, 60 do
+-				UIShim.advance(0.1) -- the "Sunrise!" words leave before the picture
++		assert(hud:FindFirstChild("Pals", true) == nil, "uigate: the HUD still has a pal chip (2026-11-13)")
++		for _, piece in hud:GetDescendants() do
++			if piece:IsA("TextLabel") and (piece :: TextLabel).Visible then
++				assert(not (piece :: TextLabel).Text:find("with pals", 1, true), "uigate: the HUD shows " .. (piece :: TextLabel).Text .. " (2026-11-13)")
+ 			end
+-		else
+-			assert(words.Text:match("^%+%d+%% with pals$"), "uigate: the pal chip reads " .. words.Text .. " (F92)")
+ 		end
+-		-- smaller than it was (28 px faces, 18 px words)
+-		local scale = UIShim.require("StarterPlayer.StarterPlayerScripts.Client.UI.Scale").get()
+-		local face = chip:FindFirstChild("Face1", true) :: GuiObject
+-		assert(face.AbsoluteSize.X / scale <= 24.5, ("uigate: a pal's face is %d px wide (#3052)"):format(face.AbsoluteSize.X / scale))
+-		assert(words.TextSize <= 16, ("uigate: the pal chip's words are %d px (#3052)"):format(words.TextSize))
++		press("CatCafeHUD", "Counters.Money")
++		local card = hud:FindFirstChild("Boosts", true) :: GuiObject
++		assert(card and card.Visible, "uigate: the money did not open the boosts card (F92)")
++		local found = false
++		for _, piece in card:GetDescendants() do
++			if piece:IsA("TextLabel") and (piece :: TextLabel).Text == "Friend bonus (4)" then
++				found = true
++			end
++		end
++		assert(found, "uigate: the boosts card has no Friend bonus (4) row (F92)")
++		press("CatCafeHUD", "Counters.Money")
+ 	end },
+ 	-- #3052 (Derek2 11-10: "sometimes ui still gets pushed down when friends join"): on any device no piece of the HUD
+-	-- moves or changes size when pals join and leave, with the Luck chip up and a Lucky Day on, as in his screenshot;
+-	-- only the pal chip itself (and on a PC the row it closes) may change
++	-- moves or changes size when pals join and leave, with the Luck chip up and a Lucky Day on, as in his screenshot
+ 	{ "HUDPalsStay", function()
+ 		local hud = UIShim.playerGui:FindFirstChild("CatCafeHUD") :: ScreenGui
+ 		local root = hud:FindFirstChild("Root") :: Frame
+@@ -6176,7 +6147,6 @@ local SCENES = {
+ 		Scenes._stepState = { money = before.money, buffs = before.buffs }
+ 		local t = workspace:GetServerTimeNow()
+ 		UI.update({ money = 25.3e9, buffs = { lucky_potion = t + 300 } } :: any)
+-		-- the floating chip shows with the clock (Scenes.close clears it)
+ 		local clock = Instance.new("Folder")
+ 		clock.Name = "Clock"
+ 		clock:SetAttribute("Phase", "day")
+@@ -6189,12 +6159,11 @@ local SCENES = {
+ 		Scenes._palsClock = true
+ 		UI.pals({})
+ 		UIShim.advance(0.2)
+-		local chip = hud:FindFirstChild("Pals", true) :: GuiObject
+-		assert(not chip.Visible, "uigate: the pal chip shows with no pals (F92)")
+ 		local function shot(): { [string]: { Vector2 } }
+ 			local out = {}
+ 			for _, piece in root:GetDescendants() do
+-				if piece:IsA("GuiObject") and piece.Visible and not piece:FindFirstAncestor("Pals") and piece.Name ~= "Pals" then
++				-- (an open boosts card gains its Friend bonus row, which is where the bonus belongs)
++				if piece:IsA("GuiObject") and piece.Visible and not piece:FindFirstAncestor("Boosts") then
+ 					local path = piece:GetFullName()
+ 					if out[path] == nil then
+ 						out[path] = { piece.AbsolutePosition, piece.AbsoluteSize }
+@@ -6207,18 +6176,18 @@ local SCENES = {
+ 		for index, pals in { { 4242 }, { 4242, 4343 }, { 4242, 4343, 4444, 4545 }, { 4242 }, {} } do
+ 			UI.pals(pals)
+ 			UIShim.advance(0.2)
+-			assert(chip.Visible == (#pals > 0), ("uigate: with pals set %d the pal chip is %s (#3052)"):format(index, tostring(chip.Visible)))
+ 			local now = shot()
+ 			for path, was in base do
+ 				local is = now[path]
+-				-- (the clock's words tick; the row the chip closes on a PC grows sideways only)
+-				local row = path:find("%.Potions$") ~= nil
+-				if is ~= nil and not path:find("Clock", 1, true) then
++				if is ~= nil and not path:find("Clock", 1, true) then -- (the clock's words tick)
+ 					local moved = (is[1] - was[1]).Magnitude
+-					local grew = if row then math.abs(is[2].Y - was[2].Y) else (is[2] - was[2]).Magnitude
++					local grew = (is[2] - was[2]).Magnitude
+ 					assert(moved < 1 and grew < 1, ("uigate: with pals set %d, %s moved %d px and grew %d px (#3052)"):format(index, path, moved, grew))
+ 				end
+ 			end
++			for path in now do
++				assert(base[path] ~= nil or path:find("Clock", 1, true), ("uigate: with pals set %d, %s showed up (2026-11-13)"):format(index, path))
++			end
+ 		end
+ 	end },
+ 	-- #2712 (Derek2 11-09: "fix this reoccuring issue of currencys being shoved down on mobile"): the money keeps its
+@@ -9520,7 +9489,13 @@ local SCENES = {
+ 		press("CatCafeHUD", "Icons.Rewards")
+ 	end },
+ 	{ "HUDMenu", function()
++		UI.arcade.setOn(true, true)
+ 		press("CatCafeHUD", "Icons.Menu")
++		-- Derek 2026-11-13 ("remove the old cat arcade icon from settings"): no Cat Arcade row in the list
++		local pop = UIShim.playerGui:FindFirstChild("CatCafeHUD"):FindFirstChild("Pop", true)
++		if pop and pop.Visible then
++			assert(pop:FindFirstChild("Arcade") == nil, "uigate: the Menu list still has the Cat Arcade row (2026-11-13)")
++		end
+ 	end },
+ 	-- carrying a cat: the banner over the bottom row with the cat's head in its rarity circle (Derek 2026-11-03)
+ 	{ "HUDCarry", function()
+-- 
+2.43.0
+

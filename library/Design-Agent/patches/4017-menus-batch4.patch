@@ -1,0 +1,2214 @@
+diff --git a/games/cat-cafe/src/client/UI/Components/CatPickLogic.luau b/games/cat-cafe/src/client/UI/Components/CatPickLogic.luau
+index 996e5c8f3..e38bec11f 100644
+--- a/games/cat-cafe/src/client/UI/Components/CatPickLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/CatPickLogic.luau
+@@ -5,6 +5,9 @@
+ --   SORTS, sorted(cats, sort, flipped)   Money (the default since #3874), Rarity, Level or Name; `flipped` turns it
+ --   MENU_SORTS, menuSort(sort)           Money, Level, Rarity: the Filter pop-up's sorts (#3874)
+ --   FILTERS, match(cat, query, filter)   All, Resting, Working, No trait, Has trait, with the search words
++--   matchShown(cat, query, shown)        #3940: several Show chips at once (Working and No trait on top of each other)
++--   toggleShown, anyShown                a chip press ("All" turns every chip off) and whether any chip is on
++--   packShown, unpackShown               the chips that are on as the catPickShow setting ("Working,No trait")
+ --   rarity(cat), coatTag(cat)            "Mythical" and "GOLD" / "RAINBOW" for the row's tags
+ --   line(cat, rate)                      "Lv 37 · Working · +$410/s"
+ --   count(shown)                         "42 cats", "1 cat", "0 cats match"
+@@ -155,28 +158,116 @@ function CatPickLogic.sorted(cats: { [string]: any }?, sort: string?, flipped: b
+ 	return out
+ end
+ 
+--- Whether a cat shows under the search words and a filter chip. The words are found in the cat's own name, its coat
+--- or its breed, any case.
++-- #3940 (Derek 2026-11-13: "make the buttons in mystic be able to have multiple filters toggled on like working/no
++-- trait on top of eachother"): the Show chips in two groups. A cat shows when, in every group with a chip on, it fits
++-- one of the chips that are on. So Working with No trait lists working cats with no trait, and Working with Resting
++-- lists every cat. All is no chip on.
++CatPickLogic.SHOW_GROUPS = { { "Working", "Resting" }, { "No trait", "Has trait" } }
++CatPickLogic.SHOW_CHIPS = { "Working", "Resting", "No trait", "Has trait" } -- the order packShown writes them in
++
++export type Shown = { [string]: boolean }
++
++local function fits(cat: any, chip: string): boolean
++	if chip == "Working" then
++		return cat.spotId ~= nil
++	elseif chip == "Resting" then
++		return cat.spotId == nil
++	elseif chip == "No trait" then
++		return not hasTrait(cat)
++	elseif chip == "Has trait" then
++		return hasTrait(cat)
++	end
++	return true
++end
++
++local function words(cat: any, query: string?): boolean
++	local typed = string.lower(string.match(query or "", "^%s*(.-)%s*$") or "")
++	if typed == "" then
++		return true
++	end
++	local own = if type(cat.name) == "string" then cat.name else ""
++	local hay = string.lower(own .. " " .. coatWord(cat) .. breed(cat))
++	return string.find(hay, typed, 1, true) ~= nil
++end
++
++-- Whether a cat shows under the search words and one filter chip. The words are found in the cat's own name, its
++-- coat or its breed, any case.
+ function CatPickLogic.match(cat: any, query: string?, filter: string?): boolean
+-	if filter == "Resting" and cat.spotId ~= nil then
++	if filter ~= nil and filter ~= "All" and not fits(cat, filter) then
+ 		return false
+ 	end
+-	if filter == "Working" and cat.spotId == nil then
+-		return false
++	return words(cat, query)
++end
++
++function CatPickLogic.matchShown(cat: any, query: string?, shown: Shown?): boolean
++	if shown ~= nil then
++		for _, group in CatPickLogic.SHOW_GROUPS do
++			local any, fit = false, false
++			for _, chip in group do
++				if shown[chip] then
++					any = true
++					fit = fit or fits(cat, chip)
++				end
++			end
++			if any and not fit then
++				return false
++			end
++		end
+ 	end
+-	if filter == "No trait" and hasTrait(cat) then
+-		return false
++	return words(cat, query)
++end
++
++-- A press on a Show chip: All turns every chip off, any other chip turns itself on or off. A new table.
++function CatPickLogic.toggleShown(shown: Shown?, chip: string): Shown
++	local out: Shown = {}
++	if chip == "All" or table.find(CatPickLogic.SHOW_CHIPS, chip) == nil then
++		return out
+ 	end
+-	if filter == "Has trait" and not hasTrait(cat) then
+-		return false
++	for _, name in CatPickLogic.SHOW_CHIPS do
++		local on = shown ~= nil and shown[name] == true
++		if name == chip then
++			on = not on
++		end
++		if on then
++			out[name] = true
++		end
+ 	end
+-	local words = string.lower(string.match(query or "", "^%s*(.-)%s*$") or "")
+-	if words == "" then
+-		return true
++	return out
++end
++
++function CatPickLogic.anyShown(shown: Shown?): boolean
++	if shown ~= nil then
++		for _, name in CatPickLogic.SHOW_CHIPS do
++			if shown[name] then
++				return true
++			end
++		end
+ 	end
+-	local own = if type(cat.name) == "string" then cat.name else ""
+-	local hay = string.lower(own .. " " .. coatWord(cat) .. breed(cat))
+-	return string.find(hay, words, 1, true) ~= nil
++	return false
++end
++
++-- The chips that are on as the catPickShow setting: their names in SHOW_CHIPS order, joined by commas ("" for All).
++function CatPickLogic.packShown(shown: Shown?): string
++	local on: { string } = {}
++	for _, name in CatPickLogic.SHOW_CHIPS do
++		if shown ~= nil and shown[name] then
++			table.insert(on, name)
++		end
++	end
++	return table.concat(on, ",")
++end
++
++-- The setting back to chips; names it does not know are dropped, so an odd value reads as All.
++function CatPickLogic.unpackShown(text: unknown): Shown
++	local out: Shown = {}
++	if type(text) == "string" then
++		for name in string.gmatch(text, "[^,]+") do
++			if table.find(CatPickLogic.SHOW_CHIPS, name) ~= nil then
++				out[name] = true
++			end
++		end
++	end
++	return out
+ end
+ 
+ -- The count beside the chips.
+diff --git a/games/cat-cafe/src/client/UI/Components/GridFit.luau b/games/cat-cafe/src/client/UI/Components/GridFit.luau
+new file mode 100644
+index 000000000..f8f98b69c
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Components/GridFit.luau
+@@ -0,0 +1,46 @@
++--!strict
++-- #4007 (Derek 2026-11-13: "make the ui boxes in things like daycart slightly smaller so its easier to go through maybe
++-- 4 per row"): how many picture cards a shop grid shows a row. Four when each still gets `minCell` design pixels, else
++-- three, so a narrow window never cuts a card's words. Pure apart from the layout it sets.
++--   columns(width, minCell, gap)    4 or 3 for a grid `width` design pixels wide
++--   fit(grid, layout, minCell, gap, height)   sets the layout's CellSize now and on every resize
++
++local Scale = require(script.Parent.Parent.Scale)
++
++local GridFit = {}
++
++GridFit.MOST = 4
++GridFit.FEWEST = 3
++
++function GridFit.columns(width: number, minCell: number, gap: number): number
++	for columns = GridFit.MOST, GridFit.FEWEST + 1, -1 do
++		if width >= columns * minCell + (columns - 1) * gap then
++			return columns
++		end
++	end
++	return GridFit.FEWEST
++end
++
++-- The cell for `columns` across, each `height` tall, sharing the row's gaps.
++function GridFit.cell(columns: number, gap: number, height: number): UDim2
++	return UDim2.new(1 / columns, -math.ceil(gap * (columns - 1) / columns), 0, height)
++end
++
++-- Keeps `layout` at the columns `grid` has room for. `height` is read each time, so a card that grows still fits.
++function GridFit.fit(
++	grid: GuiObject,
++	layout: UIGridLayout,
++	minCell: number,
++	gap: number,
++	height: () -> number
++)
++	local function apply()
++		local scale = Scale.get()
++		local width = if scale > 0 then grid.AbsoluteSize.X / scale else 0
++		layout.CellSize = GridFit.cell(GridFit.columns(width, minCell, gap), gap, height())
++	end
++	grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(apply)
++	apply()
++end
++
++return GridFit
+diff --git a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+index 9e101fb9a..2434eceb6 100644
+--- a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+@@ -345,6 +345,18 @@ MysticPoolLogic.OFFER_TITLE = "More rolls with Trait Tokens"
+ MysticPoolLogic.OFFER_LINE =
+ 	"One Trait Token is one roll. A cat never gets worse: keep the old trait or take the new."
+ MysticPoolLogic.OFFER_NO = "No thanks"
++-- #4006: the side panel's words
++MysticPoolLogic.SIDE_TITLE = "More rolls"
++MysticPoolLogic.SIDE_LINE = "1 Trait Token = 1 roll"
++
++-- "Common 30% · Uncommon 25% · ...", every roll's odds on one wrapped line, then the equal line's short form.
++function MysticPoolLogic.oddsLine(): string
++	local parts: { string } = {}
++	for _, row in MysticPoolLogic.odds() do
++		table.insert(parts, string.format("%s %d%%", row.name, row.percent))
++	end
++	return "Roll odds: " .. table.concat(parts, " · ")
++end
+ 
+ -- #3948: `tokens` and `price` ("R$99") for the bundle's picture card, `rolls` its plain fact ("50 rolls")
+ export type Bundle = {
+diff --git a/games/cat-cafe/src/client/UI/Components/SettingsList.luau b/games/cat-cafe/src/client/UI/Components/SettingsList.luau
+index fbc55a564..dc40e6e72 100644
+--- a/games/cat-cafe/src/client/UI/Components/SettingsList.luau
++++ b/games/cat-cafe/src/client/UI/Components/SettingsList.luau
+@@ -81,7 +81,7 @@ SettingsList.SECTIONS = {
+ 				-- #1573 (Derek, 2026-11-05: "a lighter phone setting: reduce effects and shadows first, never hide the
+ 				-- cats you own"): the Low performance switch, named for what it does. Your own cats always show.
+ 				name = "Lighter graphics",
+-				detail = "Fewer effects, no shadows. For phones. Your cats still show",
++				detail = "Fewer effects, no shadows. Your cats still show",
+ 			},
+ 			{
+ 				key = "showOtherCats",
+@@ -165,6 +165,9 @@ SettingsList.OTHER_KEYS = {
+ 	roadmapOpen = true,
+ 	goalFolded = true, -- #2714: the goal card's fold tab and chip set it
+ 	shopAlerts = true, -- #3118: still saved, but its Fresh Catch alert is gone, so no row
++	catPickSort = true, -- #3940: the Mystic Pool's Filter pop-up sets these three
++	catPickFlipped = true,
++	catPickShow = true,
+ } :: { [string]: boolean }
+ 
+ -- Every row in screen order.
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatCollection.luau b/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
+index 7e483f36a..78f75922e 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
+@@ -262,6 +262,7 @@ function CatCollection.new(callbacks: Callbacks): CatCollection
+ 	-- tabs: Cats, Gold, Rainbow, Decor, then Claim all; tall enough for a finger on a phone and a 36 px face on
+ 	-- a mouse
+ 	local tabH = Scale.tapHeight(TAB_HEIGHT + 1, Theme.sizes.buttonDepth)
++	self._tabH = tabH
+ 	local tabs: Frame = Create("Frame", {
+ 		Name = "Tabs",
+ 		BackgroundTransparency = 1,
+@@ -316,6 +317,7 @@ function CatCollection.new(callbacks: Callbacks): CatCollection
+ 		end,
+ 	})
+ 	self._claimAll.instance.Visible = false
++	self:_fitTabs()
+ 
+ 	-- the forever bonuses, in the title bar right of the title and left of the X (F99: five tabs and Claim all fill
+ 	-- the tab row); shrinks to fit the room the title leaves on a narrow screen
+@@ -923,6 +925,7 @@ function CatCollection.setCatalog(self: any, catalog: Types.Catalog)
+ 		self._tab = "Index"
+ 		self:_paintTabs()
+ 	end
++	self:_fitTabs()
+ 	self._dirty = true
+ end
+ 
+@@ -1333,11 +1336,36 @@ function CatCollection._syncClaimAll(self: any)
+ 	local count: number = self._waitingAll or 0
+ 	local can = (Config :: any).IndexClaimAll == true and self._callbacks.claimAll ~= nil
+ 	local pending = os.clock() - self._claimAllAt < CLAIM_ALL_HOLD
+-	self._claimAll.instance.Visible = can and count >= 1
++	local shown = can and count >= 1
++	if shown ~= self._claimAll.instance.Visible then
++		self._claimAll.instance.Visible = shown
++		self:_fitTabs()
++	end
+ 	self._claimAll:setEnabled(not pending)
+ 	self._claimAll:setText(if pending then "Claiming" else ("Claim all (%d)"):format(count))
+ end
+ 
++-- #3961 (Derek 2026-11-13: "easy to navigate on phone and pc"): the shown tabs share the row left of Claim all, as
++-- the Bag's and Settings' do, at least TAB_W each; the row's own UIListLayout keeps them in order
++function CatCollection._fitTabs(self: any)
++	local tabs = { self._indexTab, self._goldTab, self._rainbowTab, self._decorTab }
++	local shown = 0
++	for _, tab in tabs do
++		if tab.instance.Visible then
++			shown += 1
++		end
++	end
++	if shown == 0 then
++		return
++	end
++	local gap = Theme.sizes.gap
++	local claimW = if self._claimAll.instance.Visible then CLAIM_ALL_W + gap else 0
++	local take = claimW + gap * (shown - 1)
++	for _, tab in tabs do
++		tab.instance.Size = UDim2.new(1 / shown, -math.ceil(take / shown), 0, self._tabH)
++	end
++end
++
+ function CatCollection._pressClaimAll(self: any)
+ 	local callbacks: Callbacks = self._callbacks
+ 	local claimAll = callbacks.claimAll
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+index cc9b43cdb..2bf79de6b 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+@@ -63,6 +63,7 @@ local Traits = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Tr
+ 
+ -- the dark window palette (#1028), in place of Theme.modal
+ local PAL = MenuFamily.pal
++local INK = MenuFamily.card -- #3961: what sits on a cream picture card (batch 4 mock)
+ 
+ export type Callbacks = {
+ 	placeCat: (uid: string, spotId: string) -> (),
+@@ -424,6 +425,13 @@ function CatRoom.new(parent: Frame, callbacks: Callbacks): CatRoom
+ 			self:_loadPortraits()
+ 		end)
+ 	)
++	-- #3961: the cards stretch to fill the grid's width, so no empty strip is left at its right
++	table.insert(
++		self._connections,
++		grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
++			self:_fitGrid()
++		end)
++	)
+ 	self._empty = text({
+ 		Name = "Empty",
+ 		Position = UDim2.fromOffset(0, bodyTop + 40),
+@@ -920,7 +928,8 @@ function CatRoom._makeCard(self: any, instance: Types.CatInstance)
+ 		Name = instance.uid,
+ 		Text = "",
+ 		AutoButtonColor = false,
+-		BackgroundColor3 = PAL.card,
++		-- #3961 (batch 4 mock, "My Cats"): a cream picture card with ink words, as every family window's cards
++		BackgroundColor3 = INK.card,
+ 		BorderSizePixel = 0,
+ 		Parent = self._grid,
+ 	}, {
+@@ -928,7 +937,7 @@ function CatRoom._makeCard(self: any, instance: Types.CatInstance)
+ 		-- the rarity colour washes up from the bottom, like the inventory cards in Pet Simulator 99
+ 		Create("UIGradient", {
+ 			Rotation = 90,
+-			Color = ColorSequence.new(PAL.card, PAL.card:Lerp(Theme.rarityColor(rarity), 0.45)),
++			Color = ColorSequence.new(INK.card, INK.card:Lerp(Theme.rarityColor(rarity), 0.3)),
+ 		}),
+ 	})
+ 	-- a gold cat's card has a thicker gold edge, a rainbow cat's a slowly turning rainbow one (F99); the picked card
+@@ -986,6 +995,7 @@ function CatRoom._makeCard(self: any, instance: Types.CatInstance)
+ 		Size = UDim2.new(1, -8, 0, 18),
+ 		FontFace = Theme.fonts.display,
+ 		TextSize = Theme.sizes.textSmall,
++		TextColor3 = INK.text,
+ 		TextXAlignment = Enum.TextXAlignment.Center,
+ 		ZIndex = 2,
+ 		Parent = button,
+@@ -998,7 +1008,7 @@ function CatRoom._makeCard(self: any, instance: Types.CatInstance)
+ 		Size = UDim2.new(1, -8, 0, 16),
+ 		FontFace = Theme.fonts.display,
+ 		TextScaled = true,
+-		TextColor3 = PAL.good,
++		TextColor3 = Theme.colors.goodDark,
+ 		TextXAlignment = Enum.TextXAlignment.Center,
+ 		ZIndex = 2,
+ 		Parent = button,
+@@ -1050,6 +1060,22 @@ function CatRoom._rateOf(self: any, instance: Types.CatInstance): (number, boole
+ end
+ 
+ -- The phone layout or the wide one, from the room the window has (design px, Scale.get()).
++-- #3961: as many CARD-wide columns as fit, each widened to share the leftover room (the outline padding stays).
++-- The window's own scale is read off the search box (SEARCH_W design px), since a window can be drawn smaller than
++-- Scale.get() when it fits a small screen.
++function CatRoom._fitGrid(self: any)
++	local grid: ScrollingFrame = self._grid
++	local layout = grid:FindFirstChildOfClass("UIGridLayout") :: UIGridLayout?
++	local search: TextBox = self._search
++	local scale = search.AbsoluteSize.X / SEARCH_W
++	if layout == nil or scale <= 0 or grid.AbsoluteSize.X <= 0 then
++		return
++	end
++	local width = grid.AbsoluteSize.X / scale - Outline.ROOM - 8 -- inside Outline.listPadding(8)
++	local columns = math.max(1, math.floor((width + GAP) / (CARD.X + GAP)))
++	layout.CellSize = UDim2.new(1 / columns, -math.ceil(GAP * (columns - 1) / columns), 0, CARD.Y)
++end
++
+ function CatRoom._layout(self: any)
+ 	local scale = Scale.get()
+ 	local height = self.frame.AbsoluteSize.Y / (if scale > 0 then scale else 1)
+diff --git a/games/cat-cafe/src/client/UI/Screens/CornerShop.luau b/games/cat-cafe/src/client/UI/Screens/CornerShop.luau
+index 4b14cd77a..b67da9a4e 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CornerShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CornerShop.luau
+@@ -19,6 +19,8 @@ local Button = require(script.Parent.Parent.Components.Button)
+ local BuyAllCard = require(script.Parent.Parent.Components.BuyAllCard)
+ local CornerShopLogic = require(script.Parent.Parent.Components.CornerShopLogic)
+ local Create = require(script.Parent.Parent.Components.Create)
++local FitText = require(script.Parent.Parent.Components.FitText)
++local GridFit = require(script.Parent.Parent.Components.GridFit)
+ local ItemIcon = require(script.Parent.Parent.Components.ItemIcon)
+ local MenuFamily = require(script.Parent.Parent.Components.MenuFamily)
+ local Outline = require(script.Parent.Parent.Components.Outline)
+@@ -99,7 +101,9 @@ local GAP = Theme.sizes.gap
+ local ALL_KINDS: { [string]: boolean } = { potion = true, food = true, bait = true }
+ local ALL_W = 110
+ -- #3961: the family look's picture cards (batch 1 mock), three across under each section's header
+-local CARD_PICTURE = 56
++local CARD_PICTURE = 46 -- #4007: a little smaller, four cards a row
++local EFFECT_H = 42 -- #4007: three short lines on the narrower card
++local MIN_CELL = 128 -- #4007: the narrowest card that still fits its name and Buy
+ local ALL_PENDING_SECONDS = 3
+ 
+ local CornerShop = {}
+@@ -551,6 +555,12 @@ end
+ 
+ -- #3961: a section's grid of picture cards, under its header
+ function CornerShop._grid(self: any, kind: string, order: number): Frame
++	local layout: UIGridLayout = Create("UIGridLayout", {
++		CellSize = GridFit.cell(GridFit.FEWEST, GAP, self:_cardHeight()),
++		CellPadding = UDim2.fromOffset(GAP, GAP),
++		HorizontalAlignment = Enum.HorizontalAlignment.Center,
++		SortOrder = Enum.SortOrder.LayoutOrder,
++	})
+ 	local grid: Frame = Create("Frame", {
+ 		Name = "Grid_" .. kind,
+ 		BackgroundTransparency = 1,
+@@ -559,20 +569,17 @@ function CornerShop._grid(self: any, kind: string, order: number): Frame
+ 		Visible = kind == self._tab,
+ 		LayoutOrder = order,
+ 		Parent = self._list,
+-	}, {
+-		Create("UIGridLayout", {
+-			CellSize = UDim2.new(1 / 3, -GAP, 0, self:_cardHeight()),
+-			CellPadding = UDim2.fromOffset(GAP, GAP),
+-			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+-			SortOrder = Enum.SortOrder.LayoutOrder,
+-		}),
+-	})
++	}, { layout :: Instance })
++	-- #4007: four a row where they fit, else three
++	GridFit.fit(grid, layout, MIN_CELL, GAP, function(): number
++		return self:_cardHeight()
++	end)
+ 	self._grids[kind] = grid
+ 	return grid
+ end
+ 
+ function CornerShop._cardHeight(self: any): number
+-	return 8 + CARD_PICTURE + 4 + 20 + 30 + 4 + self._buyH + 8
++	return 8 + CARD_PICTURE + 4 + 20 + EFFECT_H + 4 + self._buyH + 8
+ end
+ 
+ -- #1599: a section's header over its rows ("Potions").
+@@ -879,11 +886,12 @@ function CornerShop._pictureCard(
+ 		Text = if def then def.name else itemId,
+ 		Parent = frame,
+ 	})
++	FitText.shrink(name) -- #4007: a long name on a narrow card shrinks a little instead of cutting off
+ 	MenuFamily.outline(name, 1.5)
+ 	local effect = text({
+ 		Name = "Effect",
+ 		Position = UDim2.fromOffset(6, y + 20),
+-		Size = UDim2.new(1, -12, 0, 30),
++		Size = UDim2.new(1, -12, 0, EFFECT_H),
+ 		TextSize = Theme.sizes.textTiny,
+ 		TextColor3 = CARD.subtext,
+ 		TextXAlignment = Enum.TextXAlignment.Center,
+diff --git a/games/cat-cafe/src/client/UI/Screens/Dealer.luau b/games/cat-cafe/src/client/UI/Screens/Dealer.luau
+index 5fce239f9..920c407ca 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Dealer.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Dealer.luau
+@@ -29,6 +29,7 @@ local DealerRows = require(script.Parent.Parent.Components.DealerRows)
+ local FoodGrade = require(script.Parent.Parent.Components.FoodGrade)
+ local FoodOdds = require(script.Parent.Parent.Components.FoodOdds)
+ local Format = require(script.Parent.Parent.Components.Format)
++local GridFit = require(script.Parent.Parent.Components.GridFit)
+ local IndexRewards = require(script.Parent.Parent.Components.IndexRewards)
+ local ItemIcon = require(script.Parent.Parent.Components.ItemIcon)
+ local LuckLogic = require(script.Parent.Parent.Components.LuckLogic)
+@@ -83,8 +84,9 @@ local ALL_BUTTON = Vector2.new(124, 44)
+ -- #3961: the family look's picture cards (batch 2 mock): three across, the food's picture on top, its name, a
+ -- rarity chip, the stock line and the price; the odds open over the card from the small ? in its corner. Buy all
+ -- stays on the strip's right (the mock centres it under the cards, but a phone held sideways has no room for it)
+-local CARD_ICON = 64
+-local CARD_HINT = 36
++local CARD_ICON = 52 -- #4007: a little smaller, four cards a row
++local MIN_CELL = 150 -- #4007: the narrowest card that still fits its name, stock line and price
++local CARD_HINT = 36 -- #4007: a mouse tap size on the smaller card
+ local FAMILY_STRIP = 60 -- a slimmer strip, so a phone held sideways shows the whole card
+ 
+ local Dealer = {}
+@@ -229,7 +231,7 @@ function Dealer.new(callbacks: Callbacks): Dealer
+ 	self._content = panel.content
+ 	local layout: Instance = if family
+ 		then Create("UIGridLayout", {
+-			CellSize = UDim2.new(1 / 3, -Theme.sizes.gap, 0, self:_cardHeight()),
++			CellSize = GridFit.cell(GridFit.FEWEST, Theme.sizes.gap, self:_cardHeight()),
+ 			CellPadding = UDim2.fromOffset(Theme.sizes.gap, Theme.sizes.gap),
+ 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+ 			SortOrder = Enum.SortOrder.LayoutOrder,
+@@ -254,6 +256,18 @@ function Dealer.new(callbacks: Callbacks): Dealer
+ 		layout,
+ 		Outline.listPadding(10, 6), -- #2294: room for the cards' outlines
+ 	})
++	if family then
++		-- #4007: four cards a row where they fit, else three
++		GridFit.fit(
++			self._list,
++			layout :: UIGridLayout,
++			MIN_CELL,
++			Theme.sizes.gap,
++			function(): number
++				return self:_cardHeight()
++			end
++		)
++	end
+ 	-- before the first DealerStock arrives, or when every food in it is unknown (#3961: over the grid, not a cell of it)
+ 	self._empty = text({
+ 		Name = "Empty",
+diff --git a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+index 3151069a6..d6ec34f34 100644
+--- a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+@@ -682,9 +682,13 @@ function DecorShop._makeCard(self: any, index: number, decor: Types.DecorDef)
+ 	text({
+ 		Name = "Effect",
+ 		Position = UDim2.fromOffset(10, 114 + ART_LIFT),
+-		Size = UDim2.new(1, -20, 0, 18),
++		-- #3961: two lines, 6 px above the button, so "+12% money, cats stare at it" is not cut off on a card
++		Size = UDim2.new(1, -20, 0, 32),
+ 		TextSize = Theme.sizes.textTiny,
+ 		TextColor3 = CARD.subtext,
++		TextWrapped = true,
++		TextTruncate = Enum.TextTruncate.None,
++		TextYAlignment = Enum.TextYAlignment.Top,
+ 		-- #2006: never "+0%": a piece with no bonus yet says where it comes from instead
+ 		Text = if piece.kind and (decor.bonus or 0) > 0
+ 			then ("+%s money while in use"):format(Format.percent(decor.bonus or 0))
+diff --git a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+index 3a2f2580e..571e84c66 100644
+--- a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
++++ b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+@@ -14,8 +14,8 @@
+ -- is the next PlayerState: the buttons rest until it shows (MysticPoolLogic.stamp) or PENDING_SECONDS, then
+ -- `callbacks.play` (the pool's animation, Effects/MysticPool) runs with a tap to skip, and the card shows the
+ -- result. The server decides every roll and payment; this only asks. #3864: once the free rolls are used, the Trait
+--- Token bundles are offered once a session on a sheet of their own, with the roll's full odds and "No thanks"
+--- (MysticPoolLogic.bundles; only when the server's `bundles` says so); a pick opens Roblox's own purchase prompt.
++-- Token bundles sit on a slim panel beside the card (#4006) with the roll's full odds, while the card is open
++-- (MysticPoolLogic.bundles; only when the server's `bundles` says so); a pick opens Roblox's own prompt.
+ -- Words in Components/MysticPoolLogic.
+ 
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+@@ -58,6 +58,8 @@ export type Callbacks = {
+ 	shade: ((onTap: () -> (), canSkip: boolean) -> () -> ())?,
+ 	-- #3864: a bundle's Buy, with its developer product id (Roblox's purchase prompt); nil hides the offer
+ 	buy: ((productId: number) -> ())?,
++	-- #3940: a saved setting changed (catPickSort, catPickFlipped, catPickShow), sent as SetSetting
++	remember: ((key: string, value: any) -> ())?,
+ }
+ 
+ export type MysticPool = {
+@@ -116,7 +118,14 @@ local SEARCH_HINT = "🔍 Search"
+ -- #3874: on a short screen a row has two lines (name and trait on top, the tags under) and a slimmer Pick, so about
+ -- twice as many cats show at once
+ local SHORT_ROW_H = 54
+-local OFFER_PICTURE = 40 -- #3948: the Trait Token on a bundle's card
++-- #4006: the Trait Token side panel beside the card
++local SIDE_W = 176
++local SIDE_GAP = 10
++local SIDE_TOP = 56 -- below the window's header, beside its content
++local SIDE_PAD = 8
++local SIDE_TOKEN = 40
++local SIDE_EDGE = 8 -- px kept clear at the screen's edges
++local MIN_CARD_W = 380 -- the card never narrows past this to make room
+ local SHORT_FACE = 36
+ local SHORT_PICK_W = 72
+ local SHORT_PICK_H = 38 -- drawn; on a touch screen its pad still reaches a finger's 44 px (Button's Hit)
+@@ -136,7 +145,15 @@ MysticPool.__index = MysticPool
+ 
+ -- #3700: the list's order is remembered for the session
+ -- #3864: `offered`, once the token offer has shown this session (a "No thanks" holds for the session)
+-local remembered = { sort = CatPickLogic.DEFAULT_SORT, flipped = false, offered = false }
++-- #3940: the Show chips too, and all three ride the save (catPickSort, catPickFlipped, catPickShow): `seeded` once the
++-- saved values have come in, `saved` what the save holds, so only a change goes out
++local remembered = {
++	sort = CatPickLogic.DEFAULT_SORT,
++	flipped = false,
++	shown = {} :: CatPickLogic.Shown,
++	seeded = false,
++	saved = { sort = CatPickLogic.DEFAULT_SORT, flipped = false, show = "" },
++}
+ 
+ local function text(props: { [string]: any }, children: { Instance }?): TextLabel
+ 	local merged: { [string]: any } = {
+@@ -430,7 +447,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 	self._candidates = 0
+ 	self._buildToken = 0
+ 	self._query = ""
+-	self._filter = "All"
++	self._shown = {} :: CatPickLogic.Shown -- #3940: the Show chips that are on
+ 	self._sort = remembered.sort
+ 	self._flipped = remembered.flipped
+ 	self._searchToken = 0
+@@ -776,7 +793,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 			at,
+ 			width,
+ 			function()
+-				self:_setFilter(filter)
++				self:_toggleShown(filter)
+ 			end
+ 		)
+ 		at += width + TOOL_GAP
+@@ -974,92 +991,84 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		Parent = odds,
+ 	})
+ 
+-	-- #3864: the Trait Token offer, once the free rolls are used (MysticPoolLogic.bundles). #3948 (Derek: "this menu
+-	-- needs to look nicer and the purchase is missing an image"): the title and its line, the roll's odds as pills
+-	-- (monetization-policy: before anything is bought), then a picture card per bundle (the token, "20 Tokens", its
+-	-- rolls as a plain fact and a wide Buy with the price) and "No thanks" as big as Buy. No countdowns, no "best
+-	-- value", no struck-out prices.
+-	local offer = sheet("TokenOffer", content, 11)
+-	self._offerSheet = offer
++	-- #4006 (Derek 2026-11-13: "instead of making this the pop up when opening mystic pool have the back open up on the
++	-- side of screen prompting people to buy it until they click a small X"): the Trait Token offer is a slim cream
++	-- panel beside the card, never over it: the token, "More rolls", the roll's odds (monetization-policy 2.1: before
++	-- anything is bought) and a Buy per bundle with its price. Derek 20:12 UTC: "don't give them an X option", so it stays
++	-- while the card is open once the free rolls are used (MysticPoolLogic.bundles); the card moves left so the two sit
++	-- centred together and the panel never covers it.
++	-- No countdowns, no "best value", no struck-out prices.
++	local side: Frame = Create("Frame", {
++		Name = "TokenSide",
++		BackgroundColor3 = CARD.card,
++		BorderSizePixel = 0,
++		Position = UDim2.new(1, SIDE_GAP, 0, SIDE_TOP),
++		Size = UDim2.fromOffset(SIDE_W, 100),
++		AutomaticSize = Enum.AutomaticSize.Y,
++		Visible = false,
++		ZIndex = 4,
++		Parent = panel.frame,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius + 2) }),
++		Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.outline }),
++		Create("UIPadding", {
++			PaddingLeft = UDim.new(0, SIDE_PAD),
++			PaddingRight = UDim.new(0, SIDE_PAD),
++			PaddingTop = UDim.new(0, SIDE_PAD),
++			PaddingBottom = UDim.new(0, SIDE_PAD),
++		}),
++		Create("UIListLayout", {
++			Padding = UDim.new(0, 6),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++			HorizontalAlignment = Enum.HorizontalAlignment.Center,
++		}),
++	})
++	self._side = side
++	local head: Frame = Create("Frame", {
++		Name = "Head",
++		BackgroundTransparency = 1,
++		Size = UDim2.new(1, 0, 0, SIDE_TOKEN),
++		LayoutOrder = 1,
++		ZIndex = 5,
++		Parent = side,
++	})
++	tokenPicture(head, UDim2.fromOffset(0, 0), SIDE_TOKEN, 6)
+ 	text({
+ 		Name = "Title",
+-		Size = UDim2.new(1, 0, 0, 24),
++		Position = UDim2.fromOffset(SIDE_TOKEN + 6, 0),
++		Size = UDim2.new(1, -(SIDE_TOKEN + 6), 1, 0),
+ 		FontFace = Theme.fonts.display,
+-		TextSize = Theme.sizes.textBody + 2,
++		TextSize = Theme.sizes.textBody,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+-		Text = MysticPoolLogic.OFFER_TITLE,
+-		ZIndex = 12,
+-		TextColor3 = PAL.text,
+-		Parent = offer,
++		TextColor3 = CARD.text,
++		Text = MysticPoolLogic.SIDE_TITLE,
++		ZIndex = 6,
++		Parent = head,
+ 	})
+ 	text({
+-		Name = "Line",
+-		Position = UDim2.fromOffset(0, 24),
+-		Size = UDim2.new(1, 0, 0, 16),
++		Name = "Odds",
++		Size = UDim2.new(1, 0, 0, 0),
++		AutomaticSize = Enum.AutomaticSize.Y,
+ 		TextSize = Theme.sizes.textTiny,
++		TextWrapped = true,
++		TextTruncate = Enum.TextTruncate.None,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+-		Text = MysticPoolLogic.OFFER_LINE,
+-		ZIndex = 12,
+-		TextColor3 = PAL.subtext,
+-		Parent = offer,
++		TextColor3 = CARD.subtext,
++		Text = MysticPoolLogic.SIDE_LINE .. ". " .. MysticPoolLogic.oddsLine(),
++		LayoutOrder = 2,
++		ZIndex = 6,
++		Parent = side,
+ 	})
+-	oddsPills(offer, 44, 12) -- every roll's odds, before anything is bought (monetization-policy 2.1)
+-	local cardTop = 44 + 28 + GAP
+-	local cardH = OFFER_PICTURE + 4 + buttonH + 4
+ 	self._offerButtons = {} :: { Button.Button }
+-	self._offerCards = {} :: { { frame: Frame, heading: TextLabel, rolls: TextLabel } }
+ 	for index = 1, #Traits.BUNDLES do
+-		local card: Frame = Create("Frame", {
+-			Name = "Bundle" .. index .. "Card",
+-			BackgroundColor3 = CARD.card,
+-			BorderSizePixel = 0,
+-			Size = UDim2.new(1 / #Traits.BUNDLES, -GAP / 2, 0, cardH),
+-			Position = UDim2.new(
+-				(index - 1) / #Traits.BUNDLES,
+-				if index > 1 then GAP / 2 else 0,
+-				0,
+-				cardTop
+-			),
+-			ZIndex = 12,
+-			Parent = offer,
+-		}, {
+-			Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
+-			Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
+-		})
+-		tokenPicture(card, UDim2.fromOffset(6, 4), OFFER_PICTURE, 13)
+-		local heading = text({
+-			Name = "Heading",
+-			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 4),
+-			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 20),
+-			FontFace = Theme.fonts.display,
+-			TextSize = Theme.sizes.textBody + 2,
+-			TextXAlignment = Enum.TextXAlignment.Left,
+-			TextColor3 = CARD.text,
+-			ZIndex = 13,
+-			Parent = card,
+-		})
+-		local rolls = text({
+-			Name = "Rolls",
+-			-- #3989 (Review-QA): ends 6 px above the Buy button, not on its top edge
+-			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 24),
+-			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 14),
+-			FontFace = Theme.fonts.bodyBold,
+-			TextSize = Theme.sizes.textSmall,
+-			TextXAlignment = Enum.TextXAlignment.Left,
+-			TextColor3 = CARD.subtext,
+-			ZIndex = 13,
+-			Parent = card,
+-		})
+ 		local button = Button.new({
+ 			name = "Bundle" .. index,
+ 			text = "",
+ 			style = "primary",
+-			size = UDim2.new(1, -12, 0, buttonH),
+-			anchorPoint = Vector2.new(0.5, 1),
+-			position = UDim2.new(0.5, 0, 1, -4),
+-			textSize = Theme.sizes.textBody,
+-			parent = card,
+-			zIndex = 13,
++			size = UDim2.new(1, 0, 0, buttonH),
++			textSize = Theme.sizes.textSmall,
++			parent = side,
++			zIndex = 6,
+ 			onClick = function()
+ 				local pick = self._offerBundles and self._offerBundles[index]
+ 				local buy = callbacks.buy
+@@ -1068,23 +1077,11 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 				end
+ 			end,
+ 		})
++		button.instance.LayoutOrder = 2 + index
+ 		table.insert(self._offerButtons, button)
+-		table.insert(self._offerCards, { frame = card, heading = heading, rolls = rolls })
+ 	end
+ 	self._offerBundles = nil :: { MysticPoolLogic.Bundle }?
+-	Button.new({
+-		name = "NoThanks",
+-		text = MysticPoolLogic.OFFER_NO,
+-		style = "ghost",
+-		size = UDim2.new(1, 0, 0, buttonH),
+-		position = UDim2.fromOffset(0, cardTop + cardH + GAP),
+-		textSize = Theme.sizes.textBody,
+-		parent = offer,
+-		zIndex = 12,
+-		onClick = function()
+-			offer.Visible = false
+-		end,
+-	})
++	self._sideOn = false
+ 
+ 	-- while the pool's animation plays: a tap anywhere on the card skips to the result
+ 	local rolling = sheet("Rolling", content, 14)
+@@ -1281,7 +1278,7 @@ function MysticPool._fit(self: any, tall: boolean)
+ 			height = math.clamp(room, height, PICKER_TALL)
+ 		end
+ 	end
+-	limit.MaxSize = Vector2.new(MAX_WIDTH, height)
++	limit.MaxSize = Vector2.new(limit.MaxSize.X, height)
+ 	frame.Size = UDim2.new(1, 0, 0, height)
+ end
+ 
+@@ -1293,6 +1290,7 @@ function MysticPool._showPicker(self: any, show: boolean)
+ 	if not show then
+ 		self:_showMenu(false)
+ 		self:_clearRows()
++		self:_save()
+ 		return
+ 	end
+ 	self._search.Text = ""
+@@ -1300,7 +1298,7 @@ function MysticPool._showPicker(self: any, show: boolean)
+ 	self._searchToken += 1
+ 	self._sort = CatPickLogic.menuSort(self._sort)
+ 	self:_showMenu(false)
+-	self:_setFilter("All", true)
++	self:_setShown(remembered.shown, true)
+ 	self:_paintSorts()
+ 	self:_buildRows()
+ end
+@@ -1309,12 +1307,55 @@ end
+ function MysticPool._showMenu(self: any, show: boolean)
+ 	self._menu.Visible = show
+ 	self:_paintFilterButton()
++	if not show then
++		self:_save()
++	end
++end
++
++-- #3940: the Sort and Show chips go to the save once the pop-up or the list closes, only what changed (SetSetting is
++-- rate limited, so a run of chip taps sends one value each).
++function MysticPool._save(self: any)
++	local remember = (self._callbacks :: Callbacks).remember
++	if remember == nil or not remembered.seeded then
++		return
++	end
++	local saved = remembered.saved
++	local show = CatPickLogic.packShown(remembered.shown)
++	if saved.sort ~= remembered.sort then
++		saved.sort = remembered.sort
++		remember("catPickSort", remembered.sort)
++	end
++	if saved.flipped ~= remembered.flipped then
++		saved.flipped = remembered.flipped
++		remember("catPickFlipped", remembered.flipped)
++	end
++	if saved.show ~= show then
++		saved.show = show
++		remember("catPickShow", show)
++	end
++end
++
++-- #3940: the first settings to arrive set the list's Sort and Show chips; after that the player's own taps lead.
++function MysticPool._seed(self: any, settings: any)
++	if remembered.seeded or type(settings) ~= "table" then
++		return
++	end
++	remembered.seeded = true
++	local sort = CatPickLogic.menuSort(settings.catPickSort)
++	local flipped = settings.catPickFlipped == true
++	local shown = CatPickLogic.unpackShown(settings.catPickShow)
++	remembered.saved = { sort = sort, flipped = flipped, show = CatPickLogic.packShown(shown) }
++	remembered.sort, remembered.flipped, remembered.shown = sort, flipped, shown
++	if not self._picking then
++		self._sort, self._flipped = sort, flipped
++	end
+ end
+ 
+ -- Filter is gold while its pop-up is open or a Show chip other than All is on, so a hidden filter is never a mystery.
+ function MysticPool._paintFilterButton(self: any)
+-	local on = self._menu.Visible or self._filter ~= "All"
+-	local words = if self._filter ~= "All" then "Filter •" else "Filter"
++	local filtered = CatPickLogic.anyShown(self._shown)
++	local on = self._menu.Visible or filtered
++	local words = if filtered then "Filter •" else "Filter"
+ 	local button: Button.Button = self._filterButton
+ 	button:setStyle(if on then "gold" else "ghost")
+ 	if self._filterWords ~= words then
+@@ -1323,10 +1364,13 @@ function MysticPool._paintFilterButton(self: any)
+ 	end
+ end
+ 
+-function MysticPool._setFilter(self: any, filter: string, quiet: boolean?)
+-	self._filter = filter
++-- #3940: the Show chips that are on light gold (All when none is); kept for the session and, on close, the save.
++function MysticPool._setShown(self: any, shown: CatPickLogic.Shown, quiet: boolean?)
++	self._shown = table.clone(shown)
++	remembered.shown = table.clone(shown)
++	local none = not CatPickLogic.anyShown(shown)
+ 	for name, chip: Button.Button in self._chips do
+-		chip:setStyle(if name == filter then "gold" else "ghost")
++		chip:setStyle(if (name == "All" and none) or shown[name] then "gold" else "ghost")
+ 	end
+ 	self:_paintFilterButton()
+ 	if not quiet then
+@@ -1334,6 +1378,11 @@ function MysticPool._setFilter(self: any, filter: string, quiet: boolean?)
+ 	end
+ end
+ 
++-- A Show chip press: All clears every chip, the rest turn on and off on top of each other.
++function MysticPool._toggleShown(self: any, filter: string)
++	self:_setShown(CatPickLogic.toggleShown(self._shown, filter))
++end
++
+ -- The Sort chips: the one in use is gold and shows which way it runs.
+ function MysticPool._paintSorts(self: any)
+ 	for name, chip: Button.Button in self._sorts do
+@@ -1555,7 +1604,7 @@ function MysticPool._buildRows(self: any)
+ 	local function build(from: number, to: number)
+ 		for order = from, to do
+ 			local row = self:_row(order, cats[order])
+-			row.frame.Visible = CatPickLogic.match(row.cat, self._query, self._filter)
++			row.frame.Visible = CatPickLogic.matchShown(row.cat, self._query, self._shown)
+ 			table.insert(self._rows, row)
+ 		end
+ 	end
+@@ -1581,7 +1630,7 @@ end
+ function MysticPool._applyFilter(self: any)
+ 	local shown = 0
+ 	for _, row: Row in self._rows do
+-		local visible = CatPickLogic.match(row.cat, self._query, self._filter)
++		local visible = CatPickLogic.matchShown(row.cat, self._query, self._shown)
+ 		if row.frame.Visible ~= visible then
+ 			row.frame.Visible = visible
+ 		end
+@@ -1747,28 +1796,51 @@ function MysticPool._paint(self: any)
+ 		self._takeNew:setEnabled(not resting)
+ 	end
+ 
+-	-- #3864: the token offer, once a session, when the card is at rest with the free rolls used
+-	if not resting and self._callbacks.buy ~= nil and self._open then
+-		local bundles = MysticPoolLogic.bundles(view, Config.ProductIds, remembered.offered)
++	-- #4006: the token panel, once the free rolls are used; kept as it is while a press is out
++	if not resting then
++		local bundles: { MysticPoolLogic.Bundle }? = nil
++		if self._callbacks.buy ~= nil and self._open then
++			bundles = MysticPoolLogic.bundles(view, Config.ProductIds, false)
++		end
++		self._offerBundles = bundles
+ 		if bundles ~= nil then
+-			remembered.offered = true
+-			self._offerBundles = bundles
++			local list: { MysticPoolLogic.Bundle } = bundles
+ 			for index, button in self._offerButtons do
+-				local pick = bundles[index]
+-				local card = self._offerCards[index]
+-				card.frame.Visible = pick ~= nil
++				local pick = list[index]
+ 				button.instance.Visible = pick ~= nil
+ 				if pick ~= nil then
+-					button:setText("Buy · " .. pick.price)
+-					card.heading.Text = string.format("%d Tokens", pick.tokens)
+-					card.rolls.Text = pick.rolls
++					button:setText(pick.label)
+ 				end
+ 			end
+-			self._offerSheet.Visible = true
+ 		end
++		self:_showSide(bundles ~= nil)
+ 	end
+ end
+ 
++-- #4006: the token panel on or off. With it on, the card narrows if it must (never past MIN_CARD_W) and moves left so
++-- the two sit centred; with no room beside the card at all the panel stays hidden, so it never covers the card.
++function MysticPool._showSide(self: any, on: boolean)
++	local frame: Frame = self.frame
++	local holder = frame.Parent
++	local scale = Scale.get()
++	local width = MAX_WIDTH
++	if on and holder ~= nil and holder:IsA("GuiBase2d") and scale > 0 then
++		local room = holder.AbsoluteSize.X / scale - SIDE_W - SIDE_GAP - SIDE_EDGE * 2
++		if room < MIN_CARD_W then
++			on = false
++		else
++			width = math.min(MAX_WIDTH, room)
++		end
++	end
++	self._sideOn = on
++	self._side.Visible = on
++	local limit: UISizeConstraint = self._limit
++	limit.MaxSize = Vector2.new(width, limit.MaxSize.Y)
++	frame.Position = if on
++		then UDim2.new(0.5, -(SIDE_W + SIDE_GAP) / 2, 0.5, 0)
++		else UDim2.fromScale(0.5, 0.5)
++end
++
+ -- The cat the card shows (nil for none); one that is gone is dropped.
+ function MysticPool.pick(self: any, uid: string?)
+ 	self._uid = if uid ~= nil and self._cats[uid] ~= nil then uid else nil
+@@ -1776,6 +1848,7 @@ function MysticPool.pick(self: any, uid: string?)
+ end
+ 
+ function MysticPool.render(self: any, state: Types.PlayerState)
++	self:_seed((state :: any).settings)
+ 	local view: any = (state :: any).traits
+ 	self._view = if type(view) == "table" then view else nil
+ 	self._fish = state.goldenFish or 0
+@@ -1815,7 +1888,6 @@ function MysticPool.opened(self: any)
+ 	local tick = self._tick
+ 	self:_showPicker(false)
+ 	self._oddsSheet.Visible = false
+-	self._offerSheet.Visible = false
+ 	local waiting = MysticPoolLogic.pending(self._view, self._cats)
+ 	if waiting ~= nil and self._cats[waiting.uid] ~= nil then
+ 		self._uid = waiting.uid
+@@ -1846,7 +1918,7 @@ function MysticPool.closed(self: any)
+ 	self:_stopPlay()
+ 	self:_showPicker(false)
+ 	self._oddsSheet.Visible = false
+-	self._offerSheet.Visible = false
++	self:_showSide(false)
+ end
+ 
+ function MysticPool.destroy(self: any)
+diff --git a/games/cat-cafe/src/client/UI/Screens/Potions.luau b/games/cat-cafe/src/client/UI/Screens/Potions.luau
+index f1bc2bb58..904e7cdaf 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Potions.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Potions.luau
+@@ -81,13 +81,18 @@ export type Potions = {
+ 
+ local ROW_H = 76
+ local TILE = 56
+-local USE_W = 104
+ local TAB_H = 40
+ local ALL_W = 188 -- #3326: "Use all potions"
+ local ALL_H = 42 -- over the 36 px a mouse needs (the UI gate's tap check)
+ local ASK_H = 150 -- its confirm card
+-local TAB_W = 104 -- four tabs fit the small phone's window (136 while there were three)
++-- #3961 (Derek 2026-11-13: "easy to navigate on phone and pc"): the four tabs share the whole row, a bigger tap than
++-- the 104 px they had, and line up with the list under them
++local TAB_SIZE = UDim2.new(0.25, -math.ceil(Theme.sizes.gap * 3 / 4), 0, TAB_H - 4)
+ local EQUIP_W = 104 -- the Titles tab's Equip button
++-- #3961 (batch 4 mock, Bag): the potions as picture cards two to a row, the bottle at the left, the name and what it
++-- does beside it, and Use (and Use xN) along the bottom right with the time left at the bottom left
++local POTION_H = 124
++local POTION_USE_W = 84
+ local FOOD_W = 104 -- the Feed button
+ local PENDING_SECONDS = 3 -- a sent Use with no answer stops counting on its row after this long (#3190)
+ local SEND_GAP = 0.55 -- UsePotion is 2 a second on the server (Net.luau); queued presses go this far apart
+@@ -218,7 +223,7 @@ function Potions.new(callbacks: Callbacks): Potions
+ 			icon = Theme.icons.potion,
+ 			image = ShopIcons.hud("Potion"), -- #1771: the HUD's Potions picture; the glyph shows until it loads
+ 			style = "gold",
+-			size = UDim2.fromOffset(TAB_W, TAB_H - 4),
++			size = TAB_SIZE,
+ 			textSize = Theme.sizes.textBody,
+ 			layoutOrder = 1,
+ 			parent = tabs,
+@@ -233,7 +238,7 @@ function Potions.new(callbacks: Callbacks): Potions
+ 			icon = ShopIcons.SNACK_GLYPH,
+ 			image = ShopIcons.market("Treats"), -- #1771: the Fish Market's treat
+ 			style = "ghost",
+-			size = UDim2.fromOffset(TAB_W, TAB_H - 4),
++			size = TAB_SIZE,
+ 			textSize = Theme.sizes.textBody,
+ 			layoutOrder = 2,
+ 			parent = tabs,
+@@ -248,7 +253,7 @@ function Potions.new(callbacks: Callbacks): Potions
+ 			icon = Theme.icons.food,
+ 			image = ShopIcons.hud("Bowl"), -- #1771: the HUD's Bowl picture
+ 			style = "ghost",
+-			size = UDim2.fromOffset(TAB_W, TAB_H - 4),
++			size = TAB_SIZE,
+ 			textSize = Theme.sizes.textBody,
+ 			layoutOrder = 3,
+ 			parent = tabs,
+@@ -263,7 +268,7 @@ function Potions.new(callbacks: Callbacks): Potions
+ 			text = "Titles",
+ 			icon = Theme.icons.tag,
+ 			style = "ghost",
+-			size = UDim2.fromOffset(TAB_W, TAB_H - 4),
++			size = TAB_SIZE,
+ 			textSize = Theme.sizes.textBody,
+ 			layoutOrder = 4,
+ 			parent = tabs,
+@@ -396,6 +401,21 @@ function Potions.new(callbacks: Callbacks): Potions
+ 	})
+ 
+ 	-- with an empty bag, one line on where potions come from, under the rows
++	-- #3961: the potion cards' grid, under Use all potions
++	self._potionGrid = Create("Frame", {
++		Name = "PotionGrid",
++		BackgroundTransparency = 1,
++		Size = UDim2.new(1, 0, 0, 0),
++		AutomaticSize = Enum.AutomaticSize.Y,
++		LayoutOrder = 1,
++		Parent = self._list,
++	}, {
++		Create("UIGridLayout", {
++			CellSize = UDim2.new(0.5, -math.ceil(Theme.sizes.gap / 2), 0, POTION_H),
++			CellPadding = UDim2.fromOffset(Theme.sizes.gap, Theme.sizes.gap),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
++	})
+ 	self._hint = text({
+ 		Name = "Hint",
+ 		Size = UDim2.new(1, 0, 0, 40),
+@@ -1145,8 +1165,8 @@ function Potions._row(self: any, potionId: string): Row
+ 		Name = potionId,
+ 		BackgroundColor3 = CARD.card,
+ 		BorderSizePixel = 0,
+-		Size = UDim2.new(1, 0, 0, ROW_H),
+-		Parent = self._list,
++		Size = UDim2.new(1, 0, 0, POTION_H), -- the grid's cell
++		Parent = self._potionGrid,
+ 	}, {
+ 		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
+ 		Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
+@@ -1155,8 +1175,7 @@ function Potions._row(self: any, potionId: string): Row
+ 		Name = "Tile",
+ 		BackgroundColor3 = Theme.potionColor(potionId),
+ 		BorderSizePixel = 0,
+-		AnchorPoint = Vector2.new(0, 0.5),
+-		Position = UDim2.new(0, 10, 0.5, 0),
++		Position = UDim2.fromOffset(10, 10),
+ 		Size = UDim2.fromOffset(TILE, TILE),
+ 		Parent = frame,
+ 	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+@@ -1199,35 +1218,38 @@ function Potions._row(self: any, potionId: string): Row
+ 		PaddingRight = UDim.new(0, 6),
+ 		Parent = count,
+ 	})
+-	local textLeft = TILE + 24
+-	local textRight = USE_W + 20 -- _refresh widens it while Use all shows
++	local textLeft = TILE + 20
+ 	local name = text({
+ 		Name = "PotionName",
+-		Position = UDim2.fromOffset(textLeft, 12),
+-		Size = UDim2.new(1, -(textLeft + textRight), 0, 26),
++		Position = UDim2.fromOffset(textLeft, 10),
++		Size = UDim2.new(1, -(textLeft + 10), 0, 24),
+ 		FontFace = Theme.fonts.display,
+-		TextSize = Theme.sizes.textBody + 3,
++		TextSize = Theme.sizes.textBody + 2,
+ 		Parent = frame,
+ 	})
++	FitText.shrink(name)
++	-- what it does and for how long, on two lines in the card's half width ("Luck +50% and double gold on bait  ·
++	-- 10 min")
+ 	local effect = text({
+ 		Name = "Effect",
+-		Position = UDim2.fromOffset(textLeft, 40),
+-		Size = UDim2.new(1, -(textLeft + textRight), 0, 22),
+-		TextSize = Theme.sizes.textSmall + 1,
++		Position = UDim2.fromOffset(textLeft, 36),
++		Size = UDim2.new(1, -(textLeft + 10), 0, 34),
++		TextSize = Theme.sizes.textSmall,
+ 		TextColor3 = CARD.subtext,
++		TextWrapped = true,
++		TextTruncate = Enum.TextTruncate.None,
++		TextYAlignment = Enum.TextYAlignment.Top,
+ 		Parent = frame,
+ 	})
+-	FitText.shrink(effect) -- #2207: "Luck +50% and double gold on bait  ·  10 min" whole on a phone
+-	-- "8:12 left" over the Use button while it runs
++	-- "8:12 left" at the bottom left, level with the Use button, while it runs
+ 	local left = text({
+ 		Name = "Left",
+-		AnchorPoint = Vector2.new(1, 0),
+-		Position = UDim2.new(1, -10, 0, 4),
+-		Size = UDim2.fromOffset(USE_W, 18),
++		AnchorPoint = Vector2.new(0, 0.5),
++		Position = UDim2.new(0, 12, 1, -29),
++		Size = UDim2.new(1, -(POTION_USE_W + 32), 0, 18),
+ 		FontFace = Theme.fonts.bodyBold,
+ 		TextSize = Theme.sizes.textSmall,
+ 		TextColor3 = CARD.good,
+-		TextXAlignment = Enum.TextXAlignment.Center,
+ 		Visible = false,
+ 		Parent = frame,
+ 	})
+@@ -1239,7 +1261,7 @@ function Potions._row(self: any, potionId: string): Row
+ 		name = "Use",
+ 		text = "Use",
+ 		style = "primary",
+-		size = UDim2.fromOffset(USE_W, 38),
++		size = UDim2.fromOffset(POTION_USE_W, 38),
+ 		anchorPoint = Vector2.new(1, 1),
+ 		position = UDim2.new(1, -10, 1, -10),
+ 		textSize = Theme.sizes.textBody + 1,
+@@ -1252,9 +1274,9 @@ function Potions._row(self: any, potionId: string): Row
+ 		name = "UseAll",
+ 		text = "Use all",
+ 		style = "teal",
+-		size = UDim2.fromOffset(USE_W, 38),
++		size = UDim2.fromOffset(POTION_USE_W, 38),
+ 		anchorPoint = Vector2.new(1, 1),
+-		position = UDim2.new(1, -(USE_W + 18), 1, -10),
++		position = UDim2.new(1, -(POTION_USE_W + 16), 1, -10),
+ 		textSize = Theme.sizes.textBody + 1,
+ 		parent = frame,
+ 		onClick = function()
+@@ -1319,10 +1341,9 @@ function Potions._refresh(self: any)
+ 		row.useAll.instance.Visible = many
+ 		row.useAll:setText(("Use x%d"):format(view.fit))
+ 		row.useAll:setEnabled(many)
+-		local textRight = if many then 2 * USE_W + 28 else USE_W + 20
+-		local textLeft = TILE + 24
+-		row.name.Size = UDim2.new(1, -(textLeft + textRight), 0, 26)
+-		row.effect.Size = UDim2.new(1, -(textLeft + textRight), 0, 22)
++		-- the time left keeps clear of the buttons beside it
++		local buttonsW = if many then 2 * POTION_USE_W + 6 else POTION_USE_W
++		row.left.Size = UDim2.new(1, -(buttonsW + 32), 0, 18)
+ 		any = true
+ 	end
+ 	for id, row in self._rows do
+diff --git a/games/cat-cafe/src/client/UI/Screens/Quests.luau b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+index 03f9373b9..5748ce59e 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Quests.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+@@ -142,6 +142,10 @@ local CARD_CLAIM_H = Theme.sizes.touchMin -- a 39 px face, over the 36 a mouse n
+ local CARD_CHIP = 34
+ local GAP = Theme.sizes.gap
+ local PENDING_SECONDS = 2 -- ClaimQuest and ClaimAchievement take 2 a second, RerollQuest 1
++-- #4025 (Derek 2026-11-13: "ui with weekly the quests blend in and is hard to see", daily and achievements too): a
++-- claimed card stays a light card, a shade darker than the cream, so its ink title, count and prize words still read;
++-- the green "✓ Claimed" and its place at the bottom say it is done
++local CLAIMED_CARD = Color3.fromHex("E6DAC6")
+ local CLAIM_HOLD = 4 -- how long a claim shows as done with no sync before it goes back to Claim
+ local SYNC_GRACE = 0.5 -- a sync this soon after a press may predate it (one round trip)
+ local CLAIM_ALL_W = 150 -- fits right of the three tabs at the window's narrowest (636 px of tab row)
+@@ -829,7 +833,7 @@ function Quests._renderRow(
+ 		Tween.popIn(row.check, 0.6)
+ 	end
+ 	row.claimed = claimed
+-	row.frame.BackgroundColor3 = if claimed then PAL.panel else CREAM.card
++	row.frame.BackgroundColor3 = if claimed then CLAIMED_CARD else CREAM.card
+ 	row.frame.LayoutOrder = QuestLogic.rowOrder(slot, claimed)
+ end
+ 
+@@ -895,7 +899,7 @@ function Quests._renderAchievements(self: any, state: Types.PlayerState, look: P
+ 		end
+ 		entry.claimed = row.claimed
+ 		entry.frame.BackgroundColor3 = if row.claimed
+-			then PAL.panel
++			then CLAIMED_CARD
+ 			elseif row.ready then CREAM.goldCard
+ 			else CREAM.card
+ 		if row.ready then
+diff --git a/games/cat-cafe/src/client/UI/Screens/Settings.luau b/games/cat-cafe/src/client/UI/Screens/Settings.luau
+index c5a405cc0..533d123ed 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Settings.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Settings.luau
+@@ -26,6 +26,10 @@
+ -- sets in Studio and for the game's owner). Its Reset button swaps the list for a confirm card; the card's Reset
+ -- calls callbacks.resetSave once, and the row reads "Resetting your save..." with the button grey until the server
+ -- kicks the player to rejoin, or after RESET_HOLD_SECONDS when it refused (its toast says why).
++-- #3961 (Derek 2026-11-13: "make it easy to navigate on phone and pc"): one long list became four tabs over it,
++-- Sound, Screen, Help and Trading, so a phone shows a few rows at a time instead of a long scroll. Help holds
++-- Feedback, the tutorial rows, Show tips again, Show my name and the Testers rows. A tab with nothing to show (Trading
++-- before TradeService runs) has no button, and the others share the row.
+ 
+ local GuiService = game:GetService("GuiService")
+ local UserInputService = game:GetService("UserInputService")
+@@ -172,6 +176,19 @@ local RESET_WAIT = "Resetting your save..."
+ local RESET_HOLD_SECONDS = 5 -- the server kicks at once; still here after this, it refused and toasted why
+ local CONFIRM_W = 380 -- the reset confirm card's widest
+ local TIPS_DONE_SECONDS = 2 -- the button reads "Done" this long after a press
++-- #3961: the tabs over the list, a full tap tall
++local TAB_H = Scale.tapHeight(40, Theme.sizes.buttonDepth)
++local TAB_GAP = 6
++type TabDef = { id: string, icon: string, label: string }
++local TABS: { TabDef } = {
++	{ id = "sound", icon = "🔊", label = "Sound" },
++	{ id = "screen", icon = "🖥️", label = "Screen" },
++	{ id = "help", icon = "❓", label = "Help" },
++	{ id = "trading", icon = TradeLogic.ICON, label = "Trading" },
++}
++local SECTION_TABS: { [string]: string } = { Sound = "sound", Screen = "screen" }
++-- rows of a section that sit on the Help tab instead (the Tutorial and tips switch beside Replay tutorial)
++local HELP_KEYS: { [string]: boolean } = { [SettingsList.TUTORIAL_KEY] = true }
+ -- the rows hidden until the intro is live (F72)
+ local TUTORIAL_ROWS = { SettingsList.TUTORIAL_KEY, REPLAY_ROW.key }
+ 
+@@ -215,6 +232,11 @@ function Settings.new(callbacks: Callbacks): Settings
+ 	self._cards = {} :: { [string]: Frame }
+ 	self._connections = {} :: { RBXScriptConnection }
+ 	self._alive = true
++	self._tab = TABS[1].id
++	self._tabOf = {} :: { [GuiObject]: string } -- the tab each row and header sits on
++	self._allowed = {} :: { [GuiObject]: boolean } -- false: hidden on every tab (showTrading and the like)
++	self._tabButtons = {} :: { [string]: Button.Button }
++	self._buildTab = "help" -- the tab the next built row sits on
+ 
+ 	local panel = Panel.new({
+ 		dark = true, -- #1028
+@@ -230,11 +252,47 @@ function Settings.new(callbacks: Callbacks): Settings
+ 	self._panel = panel
+ 	self.frame = panel.frame
+ 
++	local tabs: Frame = Create("Frame", {
++		Name = "Tabs",
++		BackgroundTransparency = 1,
++		Size = UDim2.new(1, -8, 0, TAB_H),
++		Position = UDim2.fromOffset(2, 0),
++		Parent = panel.content,
++	}, {
++		Create("UIListLayout", {
++			FillDirection = Enum.FillDirection.Horizontal,
++			Padding = UDim.new(0, TAB_GAP),
++			SortOrder = Enum.SortOrder.LayoutOrder,
++		}),
++	})
++	self._tabsRow = tabs
++	for index, tab in TABS do
++		local id = tab.id
++		-- the Bag's, the Store's and the Market's tabs: gold while open, plain otherwise (#1771)
++		local button = Button.new({
++			name = tab.label,
++			text = tab.label,
++			icon = tab.icon,
++			style = if id == self._tab then "gold" else "ghost",
++			size = UDim2.new(1 / #TABS, 0, 1, 0),
++			textSize = Theme.sizes.textBody,
++			layoutOrder = index,
++			parent = tabs,
++			sound = "uiTab",
++			onClick = function()
++				self:_setTab(id)
++			end,
++		})
++		table.insert(self._buttons, button)
++		self._tabButtons[id] = button
++	end
++
+ 	local list: ScrollingFrame = Create("ScrollingFrame", {
+ 		Name = "List",
+ 		BackgroundTransparency = 1,
+ 		BorderSizePixel = 0,
+-		Size = UDim2.fromScale(1, 1),
++		Position = UDim2.fromOffset(0, TAB_H + 6),
++		Size = UDim2.new(1, 0, 1, -(TAB_H + 6)),
+ 		CanvasSize = UDim2.new(),
+ 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+ 		ScrollBarThickness = 6,
+@@ -261,22 +319,14 @@ function Settings.new(callbacks: Callbacks): Settings
+ 		order += 1
+ 		self:_buildButtonRow(FEEDBACK_ROW, order, openFeedback)
+ 	end
++	-- each section's rows on its own tab, which names it (no header over them)
+ 	for _, section in SettingsList.SECTIONS do
+-		order += 1
+-		text({
+-			Name = section.title,
+-			LayoutOrder = order,
+-			Size = UDim2.new(1, 0, 0, HEADER_HEIGHT),
+-			FontFace = Theme.fonts.display,
+-			TextSize = Theme.sizes.textLarge,
+-			TextColor3 = PAL.subtext,
+-			Text = section.title,
+-			Parent = list,
+-		})
++		self._buildTab = SECTION_TABS[section.title] or "screen"
+ 		for _, row in section.rows do
+ 			order += 1
+ 			self:_buildRow(row, order)
+ 		end
++		self._buildTab = "help"
+ 		local replayTutorial = callbacks.replayTutorial
+ 		if section.title == "Screen" and replayTutorial then
+ 			order += 1
+@@ -303,7 +353,9 @@ function Settings.new(callbacks: Callbacks): Settings
+ 	local setTradeRequests = callbacks.setTradeRequests
+ 	local openTrades = callbacks.openTrades
+ 	if setTradeRequests and openTrades then
++		self._buildTab = "trading"
+ 		order = self:_buildTrading(order, setTradeRequests, openTrades)
++		self._buildTab = "help"
+ 	end
+ 	local setHideCredit = callbacks.setHideCredit
+ 	if setHideCredit then
+@@ -381,6 +433,7 @@ function Settings._buildCard(self: any, key: string, icon: string, order: number
+ 		Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
+ 	})
+ 	self._cards[key] = card
++	self._tabOf[card] = if HELP_KEYS[key] then "help" else self._buildTab
+ 	local tile: Frame = Create("Frame", {
+ 		Name = "Icon",
+ 		BackgroundColor3 = TILE_COLORS[key] or Theme.colors.caramel,
+@@ -425,8 +478,8 @@ local function nameAndDetail(card: Frame, name: string, detail: string)
+ 	})
+ 	text({
+ 		Name = "Detail",
+-		Position = UDim2.fromOffset(TEXT_LEFT, 42),
+-		Size = UDim2.new(1, -TEXT_RIGHT, 0, 26),
++		Position = UDim2.fromOffset(TEXT_LEFT, 40),
++		Size = UDim2.new(1, -TEXT_RIGHT, 0, 34), -- #3961: room for two lines (Lighter graphics cut its second)
+ 		TextSize = Theme.sizes.textSmall,
+ 		TextColor3 = CARD.subtext,
+ 		TextWrapped = true,
+@@ -554,17 +607,6 @@ function Settings._buildTrading(
+ 	openTrades: () -> ()
+ ): number
+ 	local order = start + 1
+-	self._tradingHeader = text({
+-		Name = "Trading",
+-		LayoutOrder = order,
+-		Size = UDim2.new(1, 0, 0, HEADER_HEIGHT),
+-		FontFace = Theme.fonts.display,
+-		TextSize = Theme.sizes.textLarge,
+-		TextColor3 = PAL.subtext,
+-		Text = "Trading",
+-		Parent = self._list,
+-	})
+-	order += 1
+ 	local card = self:_buildCard("tradeRequests", TradeLogic.ICON, order)
+ 	local choiceH = Scale.tapHeight(44, Theme.sizes.buttonDepth)
+ 	card.Size = UDim2.new(1, 0, 0, 76 + choiceH + 12)
+@@ -624,23 +666,71 @@ function Settings._refreshTrading(self: any)
+ 	end
+ end
+ 
+--- The Trading section, hidden until TradeService runs (F102).
++-- The Trading tab, hidden until TradeService runs (F102).
+ function Settings.showTrading(self: any, shown: boolean)
+-	local header: TextLabel? = self._tradingHeader
+-	if header then
+-		header.Visible = shown
+-	end
+-	for _, key in { "tradeRequests", TRADES_ROW.key } do
++	self:_allow({ "tradeRequests", TRADES_ROW.key }, shown)
++end
++
++-- #3961: shows or hides rows on every tab (by key), then lays the tabs out again.
++function Settings._allow(self: any, keys: { string }, shown: boolean)
++	for _, key in keys do
+ 		local card: Frame? = self._cards[key]
+ 		if card then
+-			card.Visible = shown
++			self._allowed[card] = shown
++		end
++	end
++	self:_applyTab()
++end
++
++-- #3961: a tab pressed: its rows from the top.
++function Settings._setTab(self: any, id: string)
++	if self._tab == id then
++		return
++	end
++	self._tab = id
++	self:cancelReset()
++	self._list.CanvasPosition = Vector2.zero
++	self:_applyTab()
++end
++
++-- #3961: each row shows on its own tab while it is allowed; a tab with no row allowed loses its button, and the
++-- others share the row. The open tab is gold.
++function Settings._applyTab(self: any)
++	local has: { [string]: boolean } = {}
++	for instance, tab in self._tabOf do
++		if self._allowed[instance] ~= false then
++			has[tab] = true
+ 		end
+ 	end
++	if not has[self._tab] then
++		for _, tab in TABS do
++			if has[tab.id] then
++				self._tab = tab.id
++				break
++			end
++		end
++	end
++	for instance: GuiObject, tab in self._tabOf do
++		instance.Visible = self._allowed[instance] ~= false and tab == self._tab
++	end
++	local shown = 0
++	for _, tab in TABS do
++		if has[tab.id] then
++			shown += 1
++		end
++	end
++	shown = math.max(shown, 1)
++	for _, tab in TABS do
++		local button: Button.Button = self._tabButtons[tab.id]
++		button.instance.Visible = has[tab.id] == true
++		button.instance.Size = UDim2.new(1 / shown, -TAB_GAP * (shown - 1) / shown, 1, 0)
++		button:setStyle(if tab.id == self._tab then "gold" else "ghost")
++	end
+ end
+ 
+ -- The Testers section: its header, the Reset my save row and the confirm card its Reset opens over the list.
+ function Settings._buildTester(self: any, order: number, content: Instance, resetSave: () -> ())
+-	self._testerHeader = text({
++	local header = text({
+ 		Name = "Testers",
+ 		LayoutOrder = order,
+ 		Size = UDim2.new(1, 0, 0, HEADER_HEIGHT),
+@@ -650,6 +740,8 @@ function Settings._buildTester(self: any, order: number, content: Instance, rese
+ 		Text = "Testers",
+ 		Parent = self._list,
+ 	})
++	self._testerHeader = header
++	self._tabOf[header] = "help"
+ 	local rowButton = self:_buildButtonRow(RESET_ROW, order + 1, function()
+ 		self:_askReset()
+ 	end)
+@@ -731,6 +823,7 @@ function Settings._askReset(self: any)
+ 		return
+ 	end
+ 	self._list.Visible = false
++	self._tabsRow.Visible = false
+ 	self._resetConfirm.Visible = true
+ end
+ 
+@@ -762,15 +855,13 @@ function Settings.cancelReset(self: any)
+ 		card.Visible = false
+ 	end
+ 	self._list.Visible = true
++	self._tabsRow.Visible = true
+ end
+ 
+ -- The Testers section, shown while the Player attribute Tester is true.
+ -- #1083: the "Show my name" row, shown only while the player has a credit on the board (ThanksBoard's hasCredit).
+ function Settings.showCredit(self: any, shown: boolean)
+-	local card: Frame? = self._cards[CREDIT_ROW.key]
+-	if card then
+-		card.Visible = shown
+-	end
++	self:_allow({ CREDIT_ROW.key }, shown)
+ end
+ 
+ function Settings._refreshCredit(self: any)
+@@ -784,12 +875,9 @@ end
+ function Settings.showTester(self: any, shown: boolean)
+ 	local header: TextLabel? = self._testerHeader
+ 	if header then
+-		header.Visible = shown
+-	end
+-	local card: Frame? = self._cards[RESET_ROW.key]
+-	if card then
+-		card.Visible = shown
++		self._allowed[header] = shown
+ 	end
++	self:_allow({ RESET_ROW.key }, shown)
+ 	if not shown then
+ 		self:cancelReset()
+ 	end
+@@ -926,12 +1014,7 @@ end
+ 
+ -- The Tutorial button and Replay tutorial rows, hidden until the intro is live (F72).
+ function Settings.showTutorial(self: any, shown: boolean)
+-	for _, key in TUTORIAL_ROWS do
+-		local card: Frame? = self._cards[key]
+-		if card then
+-			card.Visible = shown
+-		end
+-	end
++	self:_allow(TUTORIAL_ROWS, shown)
+ end
+ 
+ -- after the hold, fall back to the saved value if the server never answered
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index 70497be56..660f8cac4 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -7728,6 +7728,10 @@ do
+ 						:PromptProductPurchase(game:GetService("Players").LocalPlayer, productId)
+ 				end)
+ 			end,
++			-- #3940: the list's Sort and Show chips, saved on the account
++			remember = function(key: string, value: any)
++				UI.events.setSetting:Fire(key, value)
++			end,
+ 			close = function()
+ 				if modalView:current() == MysticPoolLogic.WINDOW then
+ 					modalView:close()
+diff --git a/games/cat-cafe/src/server/Services/TraitService.luau b/games/cat-cafe/src/server/Services/TraitService.luau
+index e554d0379..95eb21eeb 100644
+--- a/games/cat-cafe/src/server/Services/TraitService.luau
++++ b/games/cat-cafe/src/server/Services/TraitService.luau
+@@ -4,7 +4,7 @@
+ -- Picnic Basket there). It opens from the walk-in circle and the Cannon menu alike, so there is no range check, as
+ -- for every other station (camp-extras.md section 3).
+ --   RollTrait(uid): the cat owned, no re-roll waiting, and a roll paid for (Traits.pay: a free starter roll, else a
+---     Trait Token, else 10 golden fish, checked and spent in one step before the roll). A cat with no trait takes
++--     Trait Token, else Traits.COST_FISH golden fish, checked and spent in one step before the roll). A cat with no trait takes
+ --     the roll at once; a cat with one keeps it and the roll waits in the save (`pending`) for ChooseTrait.
+ --   ChooseTrait(takeNew): the waiting re-roll goes on its cat (true) or is dropped (false), so a cat never gets worse.
+ --   CollectTraitTokens(): the station's free tokens (one each 12 h, holding 2) go to the bank.
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index 28e91155e..06d560aba 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -2811,11 +2811,11 @@ local ACHIEVEMENT_LINES: { [string]: AchievementLine } = {
+ 		M = { crates = { alley_crate = 1 } },
+ 		L = { crates = { alley_golden_crate = 1 } },
+ 	},
+-	-- the design's 1 and 3 Trait Tokens, paid as the golden fish they cost (Traits.COST_FISH 10 a roll) until a
+-	-- prize can carry tokens
++	-- the design's 1 and 3 Trait Tokens, paid as the golden fish they cost (Traits.COST_FISH 20 a roll since #4006)
++	-- until a prize can carry tokens
+ 	traitRolls = {
+-		M = { fish = 10 },
+-		L = { fish = 30 },
++		M = { fish = 20 },
++		L = { fish = 60 },
+ 	},
+ 	dashRuns = {
+ 		M = { spins = 2 },
+diff --git a/games/cat-cafe/src/shared/Remotes.luau b/games/cat-cafe/src/shared/Remotes.luau
+index 5ad9ec709..259a5510a 100644
+--- a/games/cat-cafe/src/shared/Remotes.luau
++++ b/games/cat-cafe/src/shared/Remotes.luau
+@@ -235,7 +235,7 @@ Remotes.ClientToServer = {
+ 	-- #3196 (trait-station.md, TraitService, shared/Traits): each refused while the `traits` switch is off or the tier
+ 	-- has not opened the Park's camp extra; no range check (it opens from the Cannon menu too); answered with one sync
+ 	"RollTrait", -- (uid: string)  the cat owned and no re-roll waiting; paid by a free starter roll, else a Trait Token,
+-	-- else 10 golden fish (none held in an open trade). A cat with no trait takes the roll; one with a trait keeps it
++	-- else Traits.COST_FISH golden fish (none held in an open trade). A cat with no trait takes the roll; one with a trait keeps it
+ 	-- and the roll waits (PlayerState.traits.pending) for ChooseTrait. 1 a second
+ 	"ChooseTrait", -- (takeNew: boolean)  the waiting re-roll goes on its cat (true) or is dropped; 1 a second
+ 	"CollectTraitTokens", -- ()  the station's free tokens (one each 12 h, holding 2) go to the bank; 1 a second
+diff --git a/games/cat-cafe/src/shared/Settings.luau b/games/cat-cafe/src/shared/Settings.luau
+index d4f9995cf..204f4b91c 100644
+--- a/games/cat-cafe/src/shared/Settings.luau
++++ b/games/cat-cafe/src/shared/Settings.luau
+@@ -37,11 +37,32 @@ Settings.kinds = {
+ 	-- #2714 (Derek2 11-09: "let you shrink down your goal so they have more screen space"): the HUD's goal card folded
+ 	-- into its one-line chip (touch only reads it). Off by default, so new players see their goal
+ 	goalFolded = "switch",
++	-- #3940 (Derek 2026-11-13: "mystic pool remembers your filter settings for working/etc and keeps them next time you
++	-- open"): the pick-a-cat list's Sort, its direction and the Show chips that are on (CatPickLogic.packShown)
++	catPickSort = "choice",
++	catPickFlipped = "switch",
++	catPickShow = "choice",
+ } :: { [string]: Kind }
+ 
++-- #3940: every way the four Show chips can be on, as CatPickLogic.packShown writes them (chip names in this order,
++-- joined by commas; "" for none, which is All)
++local SHOW_CHIPS = { "Working", "Resting", "No trait", "Has trait" }
++local showChoices: { string } = {}
++for mask = 0, 2 ^ #SHOW_CHIPS - 1 do
++	local on: { string } = {}
++	for index, chip in SHOW_CHIPS do
++		if bit32.btest(mask, 2 ^ (index - 1)) then
++			table.insert(on, chip)
++		end
++	end
++	table.insert(showChoices, table.concat(on, ","))
++end
++
+ -- A choice key -> the strings it takes, the default first.
+ Settings.choices = {
+ 	tradeRequests = { "everyone", "friends", "off" },
++	catPickSort = { "Money", "Level", "Rarity" }, -- CatPickLogic.MENU_SORTS, Money the default
++	catPickShow = showChoices,
+ } :: { [string]: { string } }
+ 
+ function Settings.defaults(): Types.Settings
+@@ -62,6 +83,9 @@ function Settings.defaults(): Types.Settings
+ 		autoEquip = true,
+ 		catIncome = true,
+ 		goalFolded = false,
++		catPickSort = "Money",
++		catPickFlipped = false,
++		catPickShow = "",
+ 	}
+ end
+ 
+diff --git a/games/cat-cafe/src/shared/Traits.luau b/games/cat-cafe/src/shared/Traits.luau
+index ca365bed0..a2259bea1 100644
+--- a/games/cat-cafe/src/shared/Traits.luau
++++ b/games/cat-cafe/src/shared/Traits.luau
+@@ -48,7 +48,9 @@ Traits.ROLL_RARITY_ATTRIBUTE = "BigRollRarity" -- the rolled trait's rarity id
+ Traits.ROLL_AT_ATTRIBUTE = "BigRollAt" -- server time, set last
+ Traits.PROMPT = "MysticPoolPrompt"
+ Traits.FREE_ROLLS = 5 -- Derek2 2026-11-11: once per player, used before tokens and fish
+-Traits.COST_FISH = 10 -- the first trait and every re-roll (Derek2 2026-11-10 23:59: "make re-rolls the same cost")
++-- the first trait and every re-roll (Derek2 2026-11-10 23:59: "make re-rolls the same cost"); #4006 (Derek 2026-11-13:
++-- "up the amount for trait rerolls to 20 or 25 gold fish per reroll"): 20, was 10
++Traits.COST_FISH = 20
+ Traits.COST_TOKENS = 1
+ Traits.TOKEN_EVERY_SECONDS = 12 * 3600 -- the station's free token, on its own timer
+ Traits.TOKEN_HOLD = 2
+diff --git a/games/cat-cafe/src/shared/Types.luau b/games/cat-cafe/src/shared/Types.luau
+index f1f68f75f..76279d073 100644
+--- a/games/cat-cafe/src/shared/Types.luau
++++ b/games/cat-cafe/src/shared/Types.luau
+@@ -1251,6 +1251,9 @@ export type Settings = {
+ 	autoEquip: boolean, -- #1955: Auto Equip, on for new accounts and off for saves from before it
+ 	catIncome: boolean, -- #2551: the rate tags over working cats (UI WorldTags), on by default
+ 	goalFolded: boolean, -- #2714: the HUD's goal card folded into its chip (touch), off by default
++	catPickSort: string, -- #3940: the pick-a-cat list's Sort ("Money", "Level" or "Rarity")
++	catPickFlipped: boolean, -- #3940: that Sort turned round
++	catPickShow: string, -- #3940: the Show chips that are on ("Working,No trait"; "" for All)
+ }
+ 
+ -- #1893 (first-hour.md 1c): the Grand Opening roadmap, milestone number -> true once done and paid, and finished
+diff --git a/games/cat-cafe/tests/specs/CatPickLogic.spec.luau b/games/cat-cafe/tests/specs/CatPickLogic.spec.luau
+index 1e3b1fd83..84f6e1d89 100644
+--- a/games/cat-cafe/tests/specs/CatPickLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/CatPickLogic.spec.luau
+@@ -66,14 +66,19 @@ return function()
+ 			expect(uids(Logic.sorted(cats, "Name"))).to.equal("a,b,c,d,e")
+ 		end)
+ 
+-		it("has Money, Level and Rarity in the Filter pop-up, and a Name sort falls back to Money (#3874)", function()
+-			expect(table.concat(Logic.MENU_SORTS, ",")).to.equal("Money,Level,Rarity")
+-			expect(table.concat(Logic.MENU_FILTERS, ",")).to.equal("All,Working,Resting,No trait,Has trait")
+-			expect(Logic.menuSort("Rarity")).to.equal("Rarity")
+-			expect(Logic.menuSort("Level")).to.equal("Level")
+-			expect(Logic.menuSort("Name")).to.equal("Money")
+-			expect(Logic.menuSort(nil)).to.equal("Money")
+-		end)
++		it(
++			"has Money, Level and Rarity in the Filter pop-up, and a Name sort falls back to Money (#3874)",
++			function()
++				expect(table.concat(Logic.MENU_SORTS, ",")).to.equal("Money,Level,Rarity")
++				expect(table.concat(Logic.MENU_FILTERS, ",")).to.equal(
++					"All,Working,Resting,No trait,Has trait"
++				)
++				expect(Logic.menuSort("Rarity")).to.equal("Rarity")
++				expect(Logic.menuSort("Level")).to.equal("Level")
++				expect(Logic.menuSort("Name")).to.equal("Money")
++				expect(Logic.menuSort(nil)).to.equal("Money")
++			end
++		)
+ 
+ 		it("turns each order round", function()
+ 			expect(uids(Logic.sorted(cats, "Rarity", true))).to.equal("a,e,c,b,d")
+@@ -99,6 +104,43 @@ return function()
+ 			expect(Logic.match(cats.d, "gold", "All")).to.equal(true)
+ 		end)
+ 
++		it("puts Show chips on top of each other, one group at a time (#3940)", function()
++			local function shown(...: string): { [string]: boolean }
++				local out = {}
++				for _, name in { ... } do
++					out[name] = true
++				end
++				return out
++			end
++			-- c works with no trait, a rests with no trait, e has a trait
++			expect(Logic.matchShown(cats.c, "", shown("Working", "No trait"))).to.equal(true)
++			expect(Logic.matchShown(cats.a, "", shown("Working", "No trait"))).to.equal(false)
++			expect(Logic.matchShown(cats.e, "", shown("No trait"))).to.equal(false)
++			expect(Logic.matchShown(cats.a, "", shown("Working", "Resting"))).to.equal(true)
++			expect(Logic.matchShown(cats.c, "", shown("Working", "Resting"))).to.equal(true)
++			expect(Logic.matchShown(cats.e, "", shown("No trait", "Has trait"))).to.equal(true)
++			expect(Logic.matchShown(cats.a, "", {})).to.equal(true)
++			expect(Logic.matchShown(cats.a, "zzz", {})).to.equal(false)
++			expect(Logic.matchShown(cats.a, "", nil)).to.equal(true)
++		end)
++
++		it("toggles a chip, clears on All and packs the chips for the save (#3940)", function()
++			local on = Logic.toggleShown({}, "Working")
++			expect(Logic.packShown(on)).to.equal("Working")
++			on = Logic.toggleShown(on, "No trait")
++			expect(Logic.packShown(on)).to.equal("Working,No trait")
++			expect(Logic.anyShown(on)).to.equal(true)
++			on = Logic.toggleShown(on, "Working")
++			expect(Logic.packShown(on)).to.equal("No trait")
++			expect(Logic.anyShown(Logic.toggleShown(on, "All"))).to.equal(false)
++			expect(Logic.packShown(Logic.toggleShown(on, "Nonsense"))).to.equal("")
++			expect(Logic.packShown(Logic.unpackShown("Has trait,Resting"))).to.equal(
++				"Resting,Has trait"
++			)
++			expect(Logic.anyShown(Logic.unpackShown("Bad,Words"))).to.equal(false)
++			expect(Logic.anyShown(Logic.unpackShown(7))).to.equal(false)
++		end)
++
+ 		it("words a row and the count", function()
+ 			expect(Logic.rarity(cats.b)).to.equal("Legendary")
+ 			expect(Logic.rarity({ uid = "q", catId = "none" })).to.equal("Common")
+diff --git a/games/cat-cafe/tests/specs/ProfileSchema.spec.luau b/games/cat-cafe/tests/specs/ProfileSchema.spec.luau
+index 19bac296a..0b51c0236 100644
+--- a/games/cat-cafe/tests/specs/ProfileSchema.spec.luau
++++ b/games/cat-cafe/tests/specs/ProfileSchema.spec.luau
+@@ -184,6 +184,9 @@ return function()
+ 				autoEquip = true, -- #1955: on for a new account
+ 				catIncome = true, -- #2551
+ 				goalFolded = false, -- #2714
++				catPickSort = "Money", -- #3940
++				catPickFlipped = false,
++				catPickShow = "",
+ 			})
+ 		end)
+ 
+@@ -645,6 +648,9 @@ return function()
+ 					autoEquip = false, -- #1955: a save from before Auto Equip
+ 					catIncome = true, -- #2551: on for a save from before it
+ 					goalFolded = false, -- #2714
++					catPickSort = "Money", -- #3940
++					catPickFlipped = false,
++					catPickShow = "",
+ 				})
+ 				-- Decor bought in v2 is kept even where v0.3 gates it behind Tier 2; only known and owned decor counts.
+ 				expect(profile.decorOwned :: any).to.deepEqual({ plants = true, rug = true })
+diff --git a/games/cat-cafe/tests/specs/Settings.spec.luau b/games/cat-cafe/tests/specs/Settings.spec.luau
+index b40e27841..85527bf13 100644
+--- a/games/cat-cafe/tests/specs/Settings.spec.luau
++++ b/games/cat-cafe/tests/specs/Settings.spec.luau
+@@ -26,6 +26,9 @@ return function()
+ 					autoEquip = true, -- #1955: on for a new account
+ 					catIncome = true, -- #2551: the rate tags show, as they always did
+ 					goalFolded = false, -- #2714
++					catPickSort = "Money", -- #3940
++					catPickFlipped = false,
++					catPickShow = "",
+ 				})
+ 				for key in pairs(Settings.defaults() :: any) do
+ 					expect(Settings.kinds[key]).to.be.ok()
+@@ -114,9 +117,29 @@ return function()
+ 				autoEquip = false, -- #1955: a save from before Auto Equip starts with it off
+ 				catIncome = true, -- #2551: a save from before Cat income has the tags on
+ 				goalFolded = false, -- #2714
++				catPickSort = "Money", -- #3940
++				catPickFlipped = false,
++				catPickShow = "",
+ 			})
+ 		end)
+ 
++		it("keeps the pick-a-cat Sort and Show chips as saved (#3940)", function()
++			expect(Settings.clean("catPickSort", "Level")).to.equal("Level")
++			expect(Settings.clean("catPickSort", "Name")).never.to.be.ok()
++			expect(Settings.clean("catPickFlipped", true)).to.equal(true)
++			expect(Settings.clean("catPickShow", "Working,No trait")).to.equal("Working,No trait")
++			expect(Settings.clean("catPickShow", "")).to.equal("")
++			expect(Settings.clean("catPickShow", "Working,Resting,No trait,Has trait")).to.equal(
++				"Working,Resting,No trait,Has trait"
++			)
++			expect(Settings.clean("catPickShow", "No trait,Working")).never.to.be.ok()
++			expect(Settings.clean("catPickShow", "Everything")).never.to.be.ok()
++			expect(#Settings.choices.catPickShow).to.equal(16)
++			expect(Settings.sanitize({ catPickShow = "Has trait" }).catPickShow).to.equal(
++				"Has trait"
++			)
++		end)
++
+ 		it("keeps Cat income as saved, a switch (#2551)", function()
+ 			expect(Settings.kinds.catIncome).to.equal("switch")
+ 			expect(Settings.sanitize({ catIncome = false }).catIncome).to.equal(false)
+diff --git a/games/cat-cafe/tests/specs/Traits.spec.luau b/games/cat-cafe/tests/specs/Traits.spec.luau
+index 1b0280414..d212d2d39 100644
+--- a/games/cat-cafe/tests/specs/Traits.spec.luau
++++ b/games/cat-cafe/tests/specs/Traits.spec.luau
+@@ -229,16 +229,16 @@ return function()
+ 
+ 	describe("paying for a roll", function()
+ 		it(
+-			"uses the 5 free starter rolls first, then a token, then 10 golden fish, else refuses",
++			"uses the 5 free starter rolls first, then a token, then 20 golden fish, else refuses",
+ 			function()
+ 				expect(Traits.FREE_ROLLS).to.equal(5)
+-				expect(Traits.COST_FISH).to.equal(10)
++				expect(Traits.COST_FISH).to.equal(20) -- #4006
+ 				expect(Traits.payment(0, 3, 100)).to.equal("free")
+ 				expect(Traits.payment(4, 0, 0)).to.equal("free")
+ 				expect(Traits.payment(5, 1, 100)).to.equal("token")
+-				expect(Traits.payment(5, 0, 10)).to.equal("fish")
+-				expect(Traits.payment(5, 0, 9)).to.equal(nil) -- QA check 5: 9 fish and no token is refused
+-				expect(Traits.payment(99, 0, 9)).to.equal(nil)
++				expect(Traits.payment(5, 0, 20)).to.equal("fish")
++				expect(Traits.payment(5, 0, 19)).to.equal(nil) -- QA check 5: one fish short and no token is refused
++				expect(Traits.payment(99, 0, 19)).to.equal(nil)
+ 			end
+ 		)
+ 
+@@ -246,7 +246,7 @@ return function()
+ 			expect(Traits.rollText(0, 0, false)).to.equal("Free roll (5 left)")
+ 			expect(Traits.rollText(4, 2, true)).to.equal("Free roll (1 left)")
+ 			expect(Traits.rollText(5, 2, false)).to.equal("Roll · 1 Trait Token")
+-			expect(Traits.rollText(5, 0, true)).to.equal("Re-roll · 10 golden fish")
++			expect(Traits.rollText(5, 0, true)).to.equal("Re-roll · 20 golden fish")
+ 			expect(Traits.freeLeft(7)).to.equal(0)
+ 			expect(Traits.freeLeft(-3)).to.equal(5)
+ 		end)
+@@ -355,14 +355,14 @@ return function()
+ 					expect(fish).to.equal(0)
+ 				end
+ 				expect(save.freeUsed).to.equal(5)
+-				expect((Traits.pay(save, 9))).to.equal(nil) -- QA check 5
++				expect((Traits.pay(save, Traits.COST_FISH - 1))).to.equal(nil) -- QA check 5
+ 				expect(save.freeUsed).to.equal(5)
+ 				Traits.give(save, 1)
+ 				expect((Traits.pay(save, 0))).to.equal("token")
+ 				expect(save.tokens).to.equal(0)
+-				local how, fish = Traits.pay(save, 10)
++				local how, fish = Traits.pay(save, Traits.COST_FISH)
+ 				expect(how).to.equal("fish")
+-				expect(fish).to.equal(10)
++				expect(fish).to.equal(Traits.COST_FISH)
+ 				Traits.refund(save, "token")
+ 				expect(save.tokens).to.equal(1)
+ 				Traits.refund(save, "free")
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 091445fe7..82a0236ea 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2754,6 +2754,58 @@ local SCENES = {
+ 			assert(chip.AbsolutePosition.X + chip.AbsoluteSize.X <= menu.AbsolutePosition.X + menu.AbsoluteSize.X, "uigate: " .. name .. " runs out of the pop-up (#3874)")
+ 		end
+ 	end },
++	-- #3940: Show chips stack (Working with No trait lists working cats with no trait), Filter stays gold with a dot,
++	-- and closing the pop-up saves the chips once; the list opens with them next time; All clears them
++	{ "MysticPoolCombine", function()
++		local window = mysticPool(nil, "gate_1")
++		press("MysticPool", "Change")
++		for _ = 1, 10 do
++			UIShim.advance(1 / 60)
++		end
++		local picker = window:FindFirstChild("Picker", true)
++		local list = picker:FindFirstChild("List")
++		local menu = picker:FindFirstChild("FilterMenu")
++		local cats = (UI.getState() :: any).cats
++		local function shownRows(): number
++			local shown = 0
++			for _, row in list:GetChildren() do
++				shown += if row:IsA("Frame") and row.Visible then 1 else 0
++			end
++			return shown
++		end
++		local want = 0
++		for _, cat in cats do
++			want += if cat.spotId ~= nil and cat.trait == nil then 1 else 0
++		end
++		assert(want >= 1, "uigate: no sample cat works with no trait (#3940)")
++		local sent: { [string]: any } = {}
++		local sends = 0
++		local connection = UI.events.setSetting:Connect(function(key, value)
++			sent[key] = value
++			sends += 1
++		end)
++		press("MysticPool", "Picker.Tools.Filter")
++		press("MysticPool", "Picker.FilterMenu.Working")
++		press("MysticPool", "Picker.FilterMenu.Notrait")
++		assert(shownRows() == want, ("uigate: Working with No trait shows %d cats, %d fit (#3940)"):format(shownRows(), want))
++		press("MysticPool", "Picker.FilterMenu.Close")
++		assert(sends == 1 and sent.catPickShow == "Working,No trait", ("uigate: closing sent %d settings, Show %s (#3940)"):format(sends, tostring(sent.catPickShow)))
++		local filterWords = picker.Tools:FindFirstChild("Filter"):FindFirstChildWhichIsA("TextLabel", true)
++		assert(filterWords.Text:find("•", 1, true), "uigate: Filter does not show its kept chips (#3940)")
++		-- back to the card and into the list again: the chips are still on
++		press("MysticPool", "Picker.Tools.Back")
++		press("MysticPool", "Change")
++		for _ = 1, 10 do
++			UIShim.advance(1 / 60)
++		end
++		assert(shownRows() == want, ("uigate: the list opened again with %d cats, the kept chips fit %d (#3940)"):format(shownRows(), want))
++		press("MysticPool", "Picker.Tools.Filter")
++		press("MysticPool", "Picker.FilterMenu.All")
++		press("MysticPool", "Picker.FilterMenu.Close")
++		connection:Disconnect()
++		assert(sent.catPickShow == "", "uigate: All did not save an empty Show (#3940)")
++		assert(not filterWords.Text:find("•", 1, true), "uigate: Filter still shows a dot after All (#3940)")
++	end },
+ 	-- #3196: a re-roll waiting: the old trait and the new one side by side, Keep old and Take new the same size and
+ 	-- style, the odds line on it; Take new sends ChooseTrait's event with true
+ 	{ "MysticPoolChoice", function()
+@@ -2784,37 +2836,42 @@ local SCENES = {
+ 	end },
+ 	-- #3864: the Trait Token offer once the free rolls are used: both bundles with their prices, the full odds, a
+ 	-- No thanks that hides it, and once a session only
++	-- #4006: the token panel left open beside the card, for the picture
++	{ "MysticPoolSide", function()
++		local window = mysticPool(nil, "gate_1", { tokens = 0, freeLeft = 0, held = 0, bundles = true })
++		local side = window:FindFirstChild("TokenSide")
++		assert(side and side.Visible, "uigate: the token panel did not show (#4006)")
++	end },
+ 	{ "MysticPoolOffer", function()
+ 		local window = mysticPool(nil, "gate_1", { tokens = 0, freeLeft = 0, held = 0, bundles = true })
+-		local offer = window:FindFirstChild("TokenOffer", true)
+-		assert(offer and offer.Visible, "uigate: the token offer did not show after the free rolls (#3864)")
+-		-- #3948: a picture card per bundle: the token, "20 Tokens", its rolls and Buy with the price
+-		local want = { { "20 Tokens", "Buy · R$99" }, { "50 Tokens", "Buy · R$199" } }
++		assert(window:FindFirstChild("TokenOffer", true) == nil, "uigate: the token offer still pops up over the card (#4006)")
++		local side = window:FindFirstChild("TokenSide")
++		assert(side and side.Visible, "uigate: the token panel did not show beside the card after the free rolls (#4006)")
++		-- beside the card, never over it, and inside the screen
++		local cardRight = window.AbsolutePosition.X + window.AbsoluteSize.X
++		assert(side.AbsolutePosition.X >= cardRight, ("uigate: the token panel overlaps the card by %d px (#4006)"):format(cardRight - side.AbsolutePosition.X))
++		local screen = window.Parent :: GuiObject
++		local screenRight = screen.AbsolutePosition.X + screen.AbsoluteSize.X
++		local screenBottom = screen.AbsolutePosition.Y + screen.AbsoluteSize.Y
++		local camera = workspace.CurrentCamera
++		local viewX = if camera then camera.ViewportSize.X else screenRight
++		assert(side.AbsolutePosition.X + side.AbsoluteSize.X <= viewX, "uigate: the token panel runs off the screen's right edge (#4006)")
++		assert(side.AbsolutePosition.Y + side.AbsoluteSize.Y <= screenBottom + 1, "uigate: the token panel runs below its room (#4006)")
++		local want = { "20 Tokens · R$99", "50 Tokens · R$199" }
+ 		for index, words in want do
+-			local card = offer:FindFirstChild("Bundle" .. index .. "Card", true)
+-			assert(card and card.Visible and card:FindFirstChild("Token"), "uigate: bundle " .. index .. " has no picture card (#3948)")
+-			assert(card:FindFirstChild("Heading").Text == words[1], "uigate: bundle " .. index .. " is headed " .. card:FindFirstChild("Heading").Text .. " (#3948)")
+-			local button = card:FindFirstChild("Bundle" .. index)
++			local button = side:FindFirstChild("Bundle" .. index)
+ 			local label = button and button:FindFirstChildWhichIsA("TextLabel", true)
+-			assert(button and button.Visible and label and label.Text == words[2], "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#3864)")
+-			assert(label.TextFits, "uigate: bundle " .. index .. "'s label does not fit (#3864)")
+-		end
+-		local odds = 0
+-		for _, piece in offer:GetDescendants() do
+-			if piece:IsA("TextLabel") and piece.Visible and piece.Text:find("%d+%%") then
+-				odds += 1
+-			end
+-		end
+-		assert(odds >= 1, "uigate: the token offer shows no odds before the buy buttons (#3864)")
+-		local no = offer:FindFirstChild("NoThanks", true)
+-		local buy = offer:FindFirstChild("Bundle1", true)
+-		assert(math.abs(no.AbsoluteSize.Y - buy.AbsoluteSize.Y) <= 1, "uigate: No thanks is not as big as Buy (#3948)")
+-		local bottom = offer.AbsolutePosition.Y + offer.AbsoluteSize.Y
+-		assert(no and no.AbsolutePosition.Y + no.AbsoluteSize.Y <= bottom + 1, "uigate: No thanks hangs below the offer (#3864)")
+-		press("MysticPool", "TokenOffer.NoThanks")
+-		assert(not offer.Visible, "uigate: No thanks did not hide the token offer (#3864)")
++			assert(button and button.Visible and label and label.Text == words, "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#4006)")
++			assert(label.TextFits, "uigate: bundle " .. index .. "'s label does not fit (#4006)")
++		end
++		local odds = side:FindFirstChild("Odds")
++		assert(odds and odds.Visible and odds.Text:find("Mythic 5%", 1, true) and odds.TextFits, "uigate: the token panel shows no roll odds before Buy (#4006)")
++		assert(odds.AbsolutePosition.Y < side:FindFirstChild("Bundle1").AbsolutePosition.Y, "uigate: the odds sit under Buy (#4006)")
++		local roll = window:FindFirstChild("Roll", true)
++		assert(roll == nil or not roll.Visible or roll.AbsolutePosition.X + roll.AbsoluteSize.X <= side.AbsolutePosition.X, "uigate: Roll sits under the token panel (#4006)")
++assert(side:FindFirstChild("Close", true) == nil, "uigate: the token panel has an X (Derek: no X, #4006)")
+ 		UI.update({ traits = { tokens = 0, freeLeft = 0, held = 0, bundles = true } } :: any)
+-		assert(not offer.Visible, "uigate: the token offer showed twice in one session (#3864)")
++		assert(side.Visible, "uigate: the token panel went away on the next update (#4006)")
+ 	end },
+ 	-- #2651 part 4 (late-stations.md section 2): the Relic Museum card on the Alleyway room, two exhibits given (one
+ 	-- gold), one that can be filled with its green "!", the rest silhouettes with "You have n"
+@@ -4196,15 +4253,17 @@ local SCENES = {
+ 		})
+ 		UI.dealer.open()
+ 		-- #2057: rarest first, Star Treat's row on top
+-		local tops: { [string]: number } = {}
++		-- #4007: on a grid row, first is the left
++		local at: { [string]: Vector2 } = {}
+ 		for _, d in game:GetService("Players").LocalPlayer.PlayerGui:GetDescendants() do
+ 			if d:IsA("Frame") and (d.Name == "star_treat" or d.Name == "sardines") and d.AbsoluteSize.Y > 40 then
+-				tops[d.Name] = d.AbsolutePosition.Y
++				at[d.Name] = d.AbsolutePosition
+ 			end
+ 		end
+-		local star, sardines = tops.star_treat, tops.sardines
++		local star, sardines = at.star_treat, at.sardines
+ 		assert(star and sardines, "uigate: the dealer drew no Star Treat or Sardines row (#2057)")
+-		assert(star < sardines, "uigate: the dealer lists Sardines above Star Treat, wants rarest first (#2057)")
++		local first = star.Y < sardines.Y - 1 or (math.abs(star.Y - sardines.Y) <= 1 and star.X < sardines.X)
++		assert(first, "uigate: the dealer lists Sardines before Star Treat, wants rarest first (#2057)")
+ 	end },
+ 	-- Review-QA's Studio pass 2026-11-13: a card's odds (its ?) open over the whole food grid, not inside the card
+ 	{ "DealerDetail", function()
+@@ -4273,6 +4332,30 @@ local SCENES = {
+ 	end },
+ 	{ "Settings", function()
+ 		UI.open("Settings")
++		press("Settings", "Tabs.Sound") -- #3961: the Sound tab, whichever tab a scene left open
++	end },
++	-- #3961: the Screen and Help tabs, each with its own rows only
++	{ "SettingsScreenTab", function()
++		UI.open("Settings")
++		press("Settings", "Tabs.Screen")
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local panel = modals and modals:FindFirstChild("Settings", true)
++		local list = panel and panel:FindFirstChild("List", true)
++		local shake = list and list:FindFirstChild("screenShake") :: GuiObject?
++		assert(shake and shake.Visible, "uigate: Screen shake is not on the Screen tab (#3961)")
++		local music = list and list:FindFirstChild("music") :: GuiObject?
++		assert(music and not music.Visible, "uigate: the Sound rows show on the Screen tab (#3961)")
++	end },
++	{ "SettingsHelpTab", function()
++		UI.open("Settings")
++		press("Settings", "Tabs.Help")
++		local modals = UIShim.playerGui:FindFirstChild("CatCafeModals")
++		local panel = modals and modals:FindFirstChild("Settings", true)
++		local list = panel and panel:FindFirstChild("List", true)
++		local feedback = list and list:FindFirstChild("feedback") :: GuiObject?
++		assert(feedback and feedback.Visible, "uigate: Feedback is not on the Help tab (#3961)")
++		local shake = list and list:FindFirstChild("screenShake") :: GuiObject?
++		assert(shake and not shake.Visible, "uigate: the Screen rows show on the Help tab (#3961)")
+ 	end },
+ 	{ "TipJar", function()
+ 		UI.tipJar.open()
+@@ -5957,6 +6040,7 @@ local SCENES = {
+ 	end },
+ 	{ "Potions", function()
+ 		UI.open("Potions")
++		press("Potions", "PotionsTab") -- #3961: BagTitles, earlier in the run, leaves the Titles tab open
+ 		-- #2588: the Bag window's corner badge is the HUD Bag tile's backpack, not a potion
+ 		assert(badgeDraws("Potions", "118552497512285"), "uigate: the Bag window's badge is not the backpack (#2588)")
+ 	end },
+@@ -5989,6 +6073,7 @@ local SCENES = {
+ 	{ "PotionsFastUse", function()
+ 		UI.update({ potions = { tip_potion = 3 }, buffs = {} })
+ 		UI.open("Potions")
++		press("Potions", "PotionsTab")
+ 		UIShim.advance(0.2)
+ 		local window = UIShim.playerGui:FindFirstChild("Potions", true) :: GuiObject
+ 		local function texts(): string
+@@ -6015,6 +6100,7 @@ local SCENES = {
+ 		UI.update({ potions = {}, buffs = {} })
+ 		UI.update({ potions = { tip_potion = 3, swift_potion = 2 }, buffs = {} })
+ 		UI.open("Potions")
++		press("Potions", "PotionsTab")
+ 		UIShim.advance(0.2)
+ 		local window = UIShim.playerGui:FindFirstChild("Potions", true) :: GuiObject
+ 		local row = window:FindFirstChild("UseAllRow", true) :: GuiObject
+@@ -6025,6 +6111,37 @@ local SCENES = {
+ 		local line = (ask:FindFirstChild("Line", true) :: TextLabel).Text
+ 		assert(line == "Money x3, Swift x2", "uigate: the confirm card reads " .. line)
+ 	end },
++	-- #3961 (batch 4 mock): the potions on picture cards two to a row, each with its Use inside its card
++	{ "PotionsCards", function()
++		UI.update({ potions = {}, buffs = {} })
++		UI.update({ potions = { tip_potion = 3, swift_potion = 2, lucky_potion = 1 }, buffs = {} })
++		UI.open("Potions")
++		press("Potions", "PotionsTab")
++		UIShim.advance(0.2)
++		local window = UIShim.playerGui:FindFirstChild("Potions", true) :: GuiObject
++		local grid = window:FindFirstChild("PotionGrid", true) :: GuiObject
++		assert(grid and grid.Visible, "uigate: no potion cards grid (#3961)")
++		local tip = grid:FindFirstChild("tip_potion") :: GuiObject
++		local swift = grid:FindFirstChild("swift_potion") :: GuiObject
++		assert(tip and swift, "uigate: a potion has no card (#3961)")
++		local rows: { [number]: number } = {}
++		local paired = false
++		for _, child in grid:GetChildren() do
++			if child:IsA("Frame") then
++				local y = math.floor(child.AbsolutePosition.Y + 0.5)
++				rows[y] = (rows[y] or 0) + 1
++				paired = paired or rows[y] >= 2
++			end
++		end
++		assert(paired, "uigate: no two potion cards sit side by side (#3961)")
++		for _, potion in { tip, swift } do
++			local use = potion:FindFirstChild("Use", true) :: GuiObject
++			assert(
++				use.AbsolutePosition.X + use.AbsoluteSize.X <= potion.AbsolutePosition.X + potion.AbsoluteSize.X + 1,
++				"uigate: a potion's Use runs out of its card (#3961)"
++			)
++		end
++	end },
+ 	{ "PotionsUseAllHidden", function()
+ 		UI.update({ potions = { tip_potion = 3 }, buffs = {} })
+ 		UI.open("Potions")
+@@ -6257,6 +6374,12 @@ local SCENES = {
+ 		UI.open("Quests")
+ 		press("Quests", "DailyTab")
+ 		press("Quests", "Daily.Quest2.Claim")
++		-- #4025 (Derek: "the quests blend in and is hard to see"): a claimed card stays light behind its ink words
++		local window = UIShim.playerGui:FindFirstChild("Quests", true)
++		local row = window:FindFirstChild("Quest2", true)
++		local c = row.BackgroundColor3
++		local light = 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B
++		assert(light >= 0.6, ("uigate: a claimed quest card is dark (%.2f) behind its ink words (#4025)"):format(light))
+ 	end },
+ 	-- Claim all on the Achievements tab (two met in the sample player)
+ 	{ "QuestsClaimAll", function()
+@@ -9334,6 +9457,26 @@ local SCENES = {
+ 			},
+ 		})
+ 		UI.cornerShop.open()
++		-- #4007 (Derek: "maybe 4 per row"): the cards in the open tab, four on a row where the window has room
++		local window = UIShim.playerGui:FindFirstChild("CornerShop", true)
++		local most = 0
++		for _, grid in window:GetDescendants() do
++			local layout = grid:IsA("Frame") and grid.Visible and grid.Name:find("Grid_", 1, true) and grid:FindFirstChildOfClass("UIGridLayout")
++			if layout then
++				local cell = layout.AbsoluteCellSize.X
++				most = math.max(most, math.floor((grid.AbsoluteSize.X + 2) / cell))
++				for _, card in grid:GetChildren() do
++					local name = card:IsA("Frame") and card.Visible and card:FindFirstChild("Name")
++					if name then
++						assert(name.TextFits, "uigate: " .. card.Name .. "'s name does not fit its card (#4007)")
++						local effect = card:FindFirstChild("Effect")
++						assert(effect == nil or effect.TextFits, "uigate: " .. card.Name .. "'s effect runs past its lines (#4007)")
++					end
++				end
++			end
++		end
++		print(("[CornerShop] %d cards a row"):format(most))
++		assert(most >= 4, ("uigate: the Day Cart grid has room for only %d cards a row (#4007)"):format(most))
+ 	end },
+ 	-- #1281: the three bait foods at the Corner Shop: their clean pictures and grade badges, "You have n" from the
+ 	-- player's lures, Salmon sold out
+@@ -10961,12 +11104,14 @@ local SCENES = {
+ 		settings.tradeRequests = "friends"
+ 		UI.update({ settings = settings })
+ 		UI.open("Settings")
++		press("Settings", "Tabs.Trading") -- #3961: the Trading tab
+ 		local modals = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("CatCafeModals")
+ 		local panel = modals and modals:FindFirstChild("Settings", true)
+ 		local list = panel and panel:FindFirstChild("List", true)
+-		if list and list:IsA("ScrollingFrame") then
+-			list.CanvasPosition = Vector2.new(0, 100000) -- scrolled to the end, where the section is
+-		end
++		local requests = list and list:FindFirstChild("tradeRequests") :: GuiObject?
++		assert(requests and requests.Visible, "uigate: Trade requests is not on the Trading tab (#3961)")
++		local music = list and list:FindFirstChild("music") :: GuiObject?
++		assert(music and not music.Visible, "uigate: the Sound rows show on the Trading tab (#3961)")
+ 	end },
+ 	-- F102 part 2: the Trades page: a trade 12 minutes ago, a gift yesterday, nine cats each way 4 days ago
+ 	{ "TradeLog", function()
+@@ -11041,6 +11186,7 @@ local SCENES = {
+ 	{ "SettingsTester", function()
+ 		game:GetService("Players").LocalPlayer:SetAttribute("Tester", true)
+ 		UI.open("Settings")
++		press("Settings", "Tabs.Help") -- #3961: Reset my save is on the Help tab
+ 		local modals = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("CatCafeModals")
+ 		local panel = modals and modals:FindFirstChild("Settings", true)
+ 		local list = panel and panel:FindFirstChild("List", true)
+@@ -11051,6 +11197,7 @@ local SCENES = {
+ 	{ "SettingsResetConfirm", function()
+ 		game:GetService("Players").LocalPlayer:SetAttribute("Tester", true)
+ 		UI.open("Settings")
++		press("Settings", "Tabs.Help")
+ 		press("Settings", "resetSave.Open")
+ 	end },
+ 	-- #3701: the cafe rest banner at the head of the toasts' stack, in its three states; in a 2x party no line

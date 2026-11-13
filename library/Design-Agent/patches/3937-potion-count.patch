@@ -1,0 +1,187 @@
+From b196436b0d7c74e5950bb5a76e170bb71677aecd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 15:54:43 +0000
+Subject: [PATCH] Potions button counts only potions that can be drunk now
+ (#3937)
+
+Derek 2026-11-13: the count should skip potions whose boost is already Full. PotionLogic.drinkable
+sums the rows whose Use is on; the HUD pill hides at none and rechecks every 5 s while some wait.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |  4 +++
+ .../src/client/UI/Components/PotionLogic.luau | 18 ++++++++++++
+ games/cat-cafe/src/client/UI/Screens/HUD.luau | 29 ++++++++++++++-----
+ .../tests/specs/PotionLogic.spec.luau         | 24 +++++++++++++++
+ .../tools/cloudcheck/uigate-scenes.luau       | 23 +++++++++++++++
+ 5 files changed, 91 insertions(+), 7 deletions(-)
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 43406d1c8..d28163849 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1137,3 +1137,7 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ ## 2026-11-13 The first bowl cat's card has one button (#3815, Design-Agent)
+ - **Why:** about 31% of players who put the first food in the bowl never pressed Tame or Let go, and that card ends the tutorial's step 4 (#3158). Derek's overnight blanket OK (2026-11-13 01:31 UTC) covers going with the recommendation.
+ - **What:** while the tutorial is on step 4 the bait card shows one wide glowing "Tame it!" with the tutorial arrow, and no X or Let go. Later bowl cats are unchanged. Spec: `docs/design/cat-cafe/first-hour.md` section 7.
++
++## 2026-11-13 The Potions button counts only potions that can be drunk (#3937, Design-Agent)
++- **Why:** Derek, 15:43 UTC, with a picture of 26 Quick Bait potions all reading Full: don't show "potion numbers for ones that cant be drank because already full".
++- **What:** the HUD Potions pill adds only the potions whose Use is on now (`PotionLogic.drinkable`, the rows' own canUse) and hides at none. While some wait behind a Full timer it looks again every 5 seconds. The rows keep their own counts.
+diff --git a/games/cat-cafe/src/client/UI/Components/PotionLogic.luau b/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
+index fdedc6f78..150d99164 100644
+--- a/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/PotionLogic.luau
+@@ -346,6 +346,24 @@ function PotionLogic.owned(catalog: Types.Catalog?, state: Types.PlayerState, no
+ 	return owned
+ end
+ 
++-- #3937 (Derek 2026-11-13: not "potion numbers for ones that cant be drank because already full"): the Potions
++-- button's count, the potions in the bag whose Use is on now (a row reading "Full" adds none), and how many the bag
++-- holds in all, so the HUD knows a Full one may come back as its timer runs down.
++function PotionLogic.drinkable(
++	catalog: Types.Catalog?,
++	state: Types.PlayerState,
++	now: number
++): (number, number)
++	local usable, held = 0, 0
++	for _, row in PotionLogic.rows(catalog, state, now) do
++		held += row.count
++		if row.canUse then
++			usable += row.count
++		end
++	end
++	return usable, held
++end
++
+ function PotionLogic.boosts(catalog: Types.Catalog?, state: Types.PlayerState, now: number): Boosts
+ 	local defs: { [string]: Types.PotionDef } = {}
+ 	local list: { Types.PotionDef } = if catalog and type(catalog.potions) == "table"
+diff --git a/games/cat-cafe/src/client/UI/Screens/HUD.luau b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+index 38d614b43..b437d8a3a 100644
+--- a/games/cat-cafe/src/client/UI/Screens/HUD.luau
++++ b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+@@ -73,6 +73,7 @@ local PalChip = require(script.Parent.PalChip)
+ local PalMarker = require(script.Parent.PalMarker)
+ local PassShop = require(script.Parent.Parent.Components.PassShop)
+ local PityLogic = require(script.Parent.Parent.Components.PityLogic)
++local PotionLogic = require(script.Parent.Parent.Components.PotionLogic)
+ local PromptKey = require(script.Parent.Parent.Components.PromptKey)
+ local QuestLogic = require(script.Parent.Parent.Components.QuestLogic)
+ local RankUp = require(script.Parent.RankUp)
+@@ -3021,14 +3022,8 @@ function HUD.render(self: any, state: Types.PlayerState)
+ 	if self._boosts.Visible then
+ 		self:_renderBoosts()
+ 	end
+-	local potions = 0
+-	local bag: { [string]: number } = state.potions or {}
+-	for _, count in bag do
+-		potions += math.max(0, count)
+-	end
+-	self._potionCount.Text = tostring(potions)
+-	self._potionCount.Visible = potions > 0
+ 	self._state = state
++	self:_renderPotionCount()
+ 	self._carryState = state.carrying ~= nil
+ 	self:setPacked(self._packed) -- #2731
+ 	self:_renderTravel()
+@@ -5434,6 +5429,26 @@ function HUD._startSecond(self: any)
+ 	self._secondRun = (self._secondRun or 0) + 1
+ end
+ 
++-- The Potions pill's count (#3937): only potions that can be drunk now, hidden at none. While some wait behind a Full
++-- timer it looks again every POTION_RECHECK seconds, since that timer running down makes them drinkable.
++local POTION_RECHECK = 5
++function HUD._renderPotionCount(self: any)
++	local state: Types.PlayerState? = self._state
++	if state == nil or self._potionCount.Parent == nil then
++		return
++	end
++	local usable, held = PotionLogic.drinkable(self._catalog, state, Workspace:GetServerTimeNow())
++	self._potionCount.Text = tostring(usable)
++	self._potionCount.Visible = usable > 0
++	if held > usable and not self._potionRecheck then
++		self._potionRecheck = true
++		task.delay(POTION_RECHECK, function()
++			self._potionRecheck = false
++			self:_renderPotionCount()
++		end)
++	end
++end
++
+ function HUD.destroy(self: any)
+ 	self._gone = true -- #3022: the second cat goal's timers stop here
+ 	self:_stopClock()
+diff --git a/games/cat-cafe/tests/specs/PotionLogic.spec.luau b/games/cat-cafe/tests/specs/PotionLogic.spec.luau
+index fc8a745f7..01cabc989 100644
+--- a/games/cat-cafe/tests/specs/PotionLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/PotionLogic.spec.luau
+@@ -91,6 +91,30 @@ return function()
+ 			expect(base.buffs.tip_potion).to.equal(NOW + 60)
+ 		end)
+ 
++		it("counts only potions Use can drink now for the Potions button (#3937)", function()
++			local max = PotionLogic.MAX_MINUTES * 60
++			local usable, held = PotionLogic.drinkable(
++				nil,
++				state({ tip_potion = 3, lucky_potion = 16, swift_potion = 0 }, {
++					tip_potion = NOW + max - 10 * 60, -- room for one more: Use is on for all 3
++					lucky_potion = NOW + max - 60, -- Full: none of the 16 count
++				}),
++				NOW
++			)
++			expect(usable).to.equal(3)
++			expect(held).to.equal(19)
++			usable, held = PotionLogic.drinkable(
++				nil,
++				state({ lucky_potion = 2 }, { lucky_potion = NOW + max }),
++				NOW
++			)
++			expect(usable).to.equal(0)
++			expect(held).to.equal(2)
++			usable, held = PotionLogic.drinkable(nil, state(nil, nil), NOW)
++			expect(usable).to.equal(0)
++			expect(held).to.equal(0)
++		end)
++
+ 		it("lets Use take a potion only with one in the bag and room under the cap", function()
+ 			local max = PotionLogic.MAX_MINUTES * 60
+ 			local rows = PotionLogic.rows(
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 5f689cbd1..baf3934a3 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -5550,6 +5550,29 @@ local SCENES = {
+ 	-- #1281: the Bag's Bait tab: the bowl foods the player has, each with its picture, grade badge and count, no Use
+ 	-- #3190 (Derek2: "... delays on using potions too fast"): two quick Use presses both count at once, the button never
+ 	-- reads "...", and the bag's count drops before the server answers
++	-- #3937 (Derek 2026-11-13: not "potion numbers for ones that cant be drank because already full"): the Potions
++	-- pill counts only what Use can drink, and hides when every potion is behind a Full timer
++	{ "HUDPotionCount", function()
++		local hud = UIShim.playerGui:FindFirstChild("CatCafeHUD")
++		assert(hud, "uigate: no HUD (#3937)")
++		local count: TextLabel? = nil
++		for _, piece in hud:GetDescendants() do
++			if piece.Name == "Potions" and piece:FindFirstChild("Count") then
++				count = piece:FindFirstChild("Count") :: TextLabel
++			end
++		end
++		assert(count, "uigate: no count on the Potions tile (#3937)")
++		count = count :: TextLabel
++		local full = game:GetService("Workspace"):GetServerTimeNow() + 1440 * 60 -- PotionMaxMinutes: no room for another
++		UI.update({ potions = { quick_bait_potion = 16, tip_potion = 2 }, buffs = { quick_bait_potion = full } } :: any)
++		UIShim.advance(0.1)
++		assert(count.Visible and count.Text == "2", "uigate: the Potions count reads " .. count.Text .. ", wanted 2 (#3937)")
++		UI.update({ potions = { quick_bait_potion = 16 }, buffs = { quick_bait_potion = full } } :: any)
++		UIShim.advance(0.1)
++		assert(not count.Visible, "uigate: the Potions count shows " .. count.Text .. " with every potion Full (#3937)")
++		UI.update({ potions = {}, buffs = {} } :: any)
++		UIShim.advance(0.1)
++	end },
+ 	{ "PotionsFastUse", function()
+ 		UI.update({ potions = { tip_potion = 3 }, buffs = {} })
+ 		UI.open("Potions")
+-- 
+2.43.0
+

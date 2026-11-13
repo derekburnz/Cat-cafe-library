@@ -1,0 +1,126 @@
+From 947b8b0bd8327aafca762432bb4ea180d57d1c76 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 11:34:38 +0000
+Subject: [PATCH] Mystic Pool: the whole card fits a short phone, Collect no
+ longer cut off (#3848)
+
+On a 705 x 338 phone the card ended 2 px above the screen's bottom, so the
+Collect button looked clipped. On short screens the line of what the player
+has moves beside Collect over the token line, the Roll row drops its extra
+4 px and the row spaces go from 4 to 2: 20 design px shorter. The MysticPool
+uigate scene now checks the card ends at least 8 px above the bottom.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../src/client/UI/Screens/MysticPool.luau     | 33 ++++++++++++-------
+ .../tools/cloudcheck/uigate-scenes.luau       |  4 +++
+ 2 files changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+index 77ddfbded..9936223cb 100644
+--- a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
++++ b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+@@ -85,6 +85,10 @@ local TILE_W = 150
+ local TILE_H = 100 -- the cat's tile and the trait's card
+ local ODDS_W = 84
+ local WORDS_H = 18 + 28 -- what the player has (or why Roll is grey), then the odds on two lines
++-- #3848 (Derek 2026-11-13: "the collect trait reroll button is cutoff a bit on mobile"): on a short screen the card
++-- reached the screen's bottom edge, so the line of what the player has moves beside Collect, over the token line, and
++-- the Roll row and the spaces between rows are a little shorter
++local SHORT_WORDS_H = 28
+ local PENDING_SECONDS = 4
+ local ROW_H = 68 -- #3700: three lines (name, rarity and level, trait)
+ local PICKER_TALL = 680 -- #3700: the card grows to at most this while the cat list shows, so about six rows fit
+@@ -267,7 +271,11 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 	self._buttonH = buttonH
+ 	-- the card is kept short (the smallest phone has about 320 px under Roblox's top bar): the cat and its trait,
+ 	-- one row of buttons, three lines of words and the token row
+-	local contentH = TILE_H + GAP + (buttonH + 4) + 4 + WORDS_H + 4 + buttonH
++	local short = Scale.isShort()
++	local wordsH = if short then SHORT_WORDS_H else WORDS_H
++	local rowH = if short then buttonH else buttonH + 4 -- the Roll row; short: no extra 4 px
++	local space = if short then 2 else 4 -- between the rows
++	local contentH = TILE_H + GAP + rowH + space + wordsH + space + buttonH
+ 	local height = contentH + CHROME
+ 
+ 	local panel = Panel.new({
+@@ -351,7 +359,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		name = "Change",
+ 		text = "Pick a cat",
+ 		style = "ghost",
+-		size = UDim2.fromOffset(TILE_W, buttonH + 4),
++		size = UDim2.fromOffset(TILE_W, rowH),
+ 		position = UDim2.fromOffset(0, rollTop),
+ 		textSize = Theme.sizes.textSmall + 1,
+ 		parent = content,
+@@ -366,7 +374,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		name = "Roll",
+ 		text = "Roll",
+ 		style = "primary",
+-		size = UDim2.new(1, -(TILE_W + ODDS_W + GAP * 2), 0, buttonH + 4),
++		size = UDim2.new(1, -(TILE_W + ODDS_W + GAP * 2), 0, rowH),
+ 		position = UDim2.fromOffset(TILE_W + GAP, rollTop),
+ 		textSize = Theme.sizes.textBody,
+ 		parent = content,
+@@ -379,7 +387,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		name = "Odds",
+ 		text = "Odds",
+ 		style = "ghost",
+-		size = UDim2.fromOffset(ODDS_W, buttonH + 4),
++		size = UDim2.fromOffset(ODDS_W, rowH),
+ 		anchorPoint = Vector2.new(1, 0),
+ 		position = UDim2.new(1, 0, 0, rollTop),
+ 		textSize = Theme.sizes.textSmall + 1,
+@@ -388,23 +396,26 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 			self._oddsSheet.Visible = true
+ 		end,
+ 	})
+-	local lineTop = rollTop + buttonH + 4 + 4
++	local lineTop = rollTop + rowH + space
++	local tokenTop = lineTop + wordsH + space
++	-- short: the two lines share the token row's left side, what the player has on top and the token line under
++	local half = math.floor(buttonH / 2)
+ 	self._why = text({
+ 		Name = "Why",
+-		Position = UDim2.fromOffset(0, lineTop),
+-		Size = UDim2.new(1, 0, 0, 18),
++		Position = UDim2.fromOffset(0, if short then tokenTop else lineTop),
++		Size = if short then UDim2.new(1, -(120 + GAP), 0, half) else UDim2.new(1, 0, 0, 18),
+ 		FontFace = Theme.fonts.bodyBold,
+ 		TextSize = Theme.sizes.textSmall,
++		TextXAlignment = if short then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center,
+ 		TextColor3 = PAL.text,
+ 		Parent = content,
+ 	})
+-	oddsLines(content, lineTop + 18, 1)
++	oddsLines(content, if short then lineTop else lineTop + 18, 1)
+ 	-- the station's free tokens
+-	local tokenTop = lineTop + WORDS_H + 4
+ 	self._tokens = text({
+ 		Name = "Tokens",
+-		Position = UDim2.fromOffset(0, tokenTop),
+-		Size = UDim2.new(1, -(120 + GAP), 0, buttonH),
++		Position = UDim2.fromOffset(0, if short then tokenTop + half else tokenTop),
++		Size = UDim2.new(1, -(120 + GAP), 0, if short then buttonH - half else buttonH),
+ 		TextSize = Theme.sizes.textSmall,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+ 		TextColor3 = PAL.text,
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index dc788cc16..2c2890d00 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2544,6 +2544,10 @@ local SCENES = {
+ 		assert(roll.Text == "Re-roll · 1 Trait Token", "uigate: Roll reads " .. roll.Text .. " (#3196)")
+ 		local tokens = window:FindFirstChild("Tokens", true)
+ 		assert(tokens.Text == "1 Trait Token ready", "uigate: the token line reads " .. tokens.Text .. " (#3196)")
++		-- #3848: the whole card, Collect included, sits on the screen with room under it
++		local _, screenH, inset = UIShim.screen()
++		local bottom = window.AbsolutePosition.Y + window.AbsoluteSize.Y + (inset or 0) -- the modals sit under the top bar
++		assert(bottom <= screenH - 8, ("uigate: the Mystic Pool card ends %d px from the screen's bottom (#3848)"):format(screenH - bottom))
+ 		local sent = nil
+ 		local connection = UI.events.rollTrait:Connect(function(uid)
+ 			sent = uid
+-- 
+2.43.0
+

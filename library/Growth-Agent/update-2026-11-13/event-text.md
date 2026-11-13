@@ -82,3 +82,7 @@ Tap Notify Me for a reminder!
 
 ## Group post DONE (2026-11-13 ~00:2x UTC)
 Posted with Claude in Chrome on Derek's OK: "2 UPDATES this Friday", Friday picture attached (image in Roblox review, shows grey until approved), notification sent to all members. Any older unsent draft of this post on the PC is a duplicate: do not publish it.
+
+## Menus card picture swapped (2026-11-13 11:00 UTC)
+Six chip picture (with Epic, odds 30/25/18/12/10/5) on card 4470282858327573133, media id 113019190608464. Upscaled from a 1227x690 capture.
+- Description first line trimmed 15:43 UTC Nov 13 to: NEXT UPDATE today 5 PM ET: Speed Shoes, Secret Cats and 3 free golden crates! Tap Notify Me on the event. (Typing works; execCommand into the textarea does not save.)

@@ -1,0 +1,319 @@
+From c1263becc2d81fa39ea6cd9d81e4d04c7db817fb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 15:44:22 +0000
+Subject: [PATCH] Red "!" over the Mystic Pool while the player has a roll to
+ use (#3936)
+
+Derek 2026-11-13: "show the exclamation marks above the trait portal when they have trait
+rerolls to use". The camp stations' "!" over the pool while a free roll, a banked Trait Token or
+free tokens at the station wait, hidden while a Keep old / Take new choice is open.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |   4 +
+ .../client/UI/Components/MysticPoolLogic.luau |   9 +
+ .../src/client/UI/Components/PoolBang.luau    | 183 ++++++++++++++++++
+ games/cat-cafe/src/client/UI/init.luau        |  14 +-
+ .../tests/specs/MysticPoolLogic.spec.luau     |  17 ++
+ 5 files changed, 226 insertions(+), 1 deletion(-)
+ create mode 100644 games/cat-cafe/src/client/UI/Components/PoolBang.luau
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 43406d1c8..08fc81824 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1137,3 +1137,7 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ ## 2026-11-13 The first bowl cat's card has one button (#3815, Design-Agent)
+ - **Why:** about 31% of players who put the first food in the bowl never pressed Tame or Let go, and that card ends the tutorial's step 4 (#3158). Derek's overnight blanket OK (2026-11-13 01:31 UTC) covers going with the recommendation.
+ - **What:** while the tutorial is on step 4 the bait card shows one wide glowing "Tame it!" with the tutorial arrow, and no X or Let go. Later bowl cats are unchanged. Spec: `docs/design/cat-cafe/first-hour.md` section 7.
++
++## 2026-11-13 A red "!" over the Mystic Pool while a roll waits (#3936, Design-Agent)
++- **Why:** Derek, 15:40 UTC: "show the exclamation marks above the trait portal when they have trait rerolls to use", with today's 10 free Trait Tokens.
++- **What:** the camp stations' red "!" hangs over the pool for this player while they have a free roll left, a Trait Token banked or free tokens waiting, and no Keep old / Take new choice open (`MysticPoolLogic.bangShows`, `Components/PoolBang`). Within 40 studs, bobbing unless Reduce Motion is on.
+diff --git a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+index 683455b8f..81101ac4b 100644
+--- a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+@@ -209,6 +209,15 @@ function MysticPoolLogic.pickerLine(
+ 	}
+ end
+ 
++-- #3936: whether the red "!" hangs over the pool (Components/PoolBang): a free roll left, a Trait Token banked or
++-- free tokens waiting at the station, and no Keep old / Take new choice waiting. False while the pool is shut.
++function MysticPoolLogic.bangShows(view: View?): boolean
++	if view == nil or view.pending ~= nil then
++		return false
++	end
++	return whole(view.freeLeft) > 0 or whole(view.tokens) > 0 or whole(view.held) > 0
++end
++
+ -- The station's free tokens: the line, and whether Collect has something to take. `now` is the server's time.
+ function MysticPoolLogic.tokens(view: View?, now: number): (string, boolean)
+ 	if view == nil then
+diff --git a/games/cat-cafe/src/client/UI/Components/PoolBang.luau b/games/cat-cafe/src/client/UI/Components/PoolBang.luau
+new file mode 100644
+index 000000000..16f2fb870
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Components/PoolBang.luau
+@@ -0,0 +1,183 @@
++--!strict
++-- #3936 (Derek 2026-11-13: "show the exclamation marks above the trait portal when they have trait rerolls to use"):
++-- the camp stations' red "!" (ReadyBang, the Rummage Bin's) over the Mystic Pool while this player has a roll to use:
++-- a free roll left, a Trait Token banked or free tokens waiting at the station (MysticPoolLogic.bangShows). Only this
++-- player sees it (the billboard lives in their PlayerGui), within RANGE studs, bobbing unless Reduce Motion is on.
++-- It hangs from the model's BangAnchor attachment when it has one, else LIFT studs over the model's top.
++--   PoolBang.new()          watches every model tagged Traits.TAG, including ones that stream in later
++--   :update(traitsView)     PlayerState.traits (false or nil while the `traits` switch is off)
++--   :destroy()
++
++local CollectionService = game:GetService("CollectionService")
++local GuiService = game:GetService("GuiService")
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local TweenService = game:GetService("TweenService")
++
++local Create = require(script.Parent.Create)
++local MysticPoolLogic = require(script.Parent.MysticPoolLogic)
++local Outline = require(script.Parent.Outline)
++local Scale = require(script.Parent.Parent.Scale)
++local Theme = require(script.Parent.Parent.Theme)
++
++local Traits = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Traits")) :: any
++
++local RANGE = 40 -- studs from the camera, as the camp stations' "!" (CampExtrasLogic.BANG_RANGE)
++local LIFT = 2 -- studs over the model's top, for a model with no ANCHOR
++local ANCHOR = "BangAnchor"
++local BOB_STUDS = 1
++local BOB_SECONDS = 2
++
++export type PoolBang = {
++	update: (self: PoolBang, view: unknown) -> (),
++	destroy: (self: PoolBang) -> (),
++}
++
++type Bang = { gui: BillboardGui, bob: Tween? }
++
++local PoolBang = {}
++PoolBang.__index = PoolBang
++
++function PoolBang.new(): PoolBang
++	local self = setmetatable({}, PoolBang) :: any
++	self._on = false
++	self._bangs = {} :: { [Instance]: Bang }
++	self._connections = {
++		CollectionService:GetInstanceAddedSignal(Traits.TAG):Connect(function(model: Instance)
++			self:_set(model)
++		end),
++		CollectionService:GetInstanceRemovedSignal(Traits.TAG):Connect(function(model: Instance)
++			self:_drop(model)
++		end),
++	} :: { RBXScriptConnection }
++	return self :: PoolBang
++end
++
++local function still(bang: Bang)
++	if bang.bob ~= nil then
++		bang.bob:Cancel()
++		bang.bob = nil
++	end
++	bang.gui.StudsOffset = Vector3.zero
++end
++
++function PoolBang._drop(self: any, model: Instance)
++	local bang: Bang? = self._bangs[model]
++	if bang ~= nil then
++		self._bangs[model] = nil
++		still(bang)
++		bang.gui:Destroy()
++	end
++end
++
++function PoolBang._make(self: any, model: Instance): Bang?
++	local found: Bang? = self._bangs[model]
++	if found ~= nil then
++		return found
++	end
++	if not model:IsA("Model") then
++		return nil
++	end
++	local part = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
++	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
++	if part == nil or playerGui == nil then
++		return nil
++	end
++	local anchor = model:FindFirstChild(ANCHOR, true)
++	local adornee: Instance = part
++	local lift = Vector3.zero
++	if anchor ~= nil and anchor:IsA("Attachment") then
++		adornee = anchor
++	else
++		local box, size = model:GetBoundingBox()
++		lift = Vector3.new(0, box.Position.Y + size.Y / 2 - (part :: BasePart).Position.Y + LIFT, 0)
++	end
++	local gui: BillboardGui = Create("BillboardGui", {
++		Name = "CatCafePoolBang",
++		Size = UDim2.new(
++			1.6 * Scale.phoneStuds(),
++			Scale.billboard(28),
++			1.6 * Scale.phoneStuds(),
++			Scale.billboard(28)
++		),
++		StudsOffsetWorldSpace = lift,
++		LightInfluence = 0,
++		AlwaysOnTop = false,
++		MaxDistance = RANGE,
++		DistanceLowerLimit = Scale.BUBBLE_NEAR,
++		ResetOnSpawn = false,
++		Enabled = false,
++		Adornee = adornee,
++		Parent = playerGui,
++	})
++	local dot: Frame = Create("Frame", {
++		Name = "Dot",
++		BackgroundColor3 = Theme.colors.red,
++		BorderSizePixel = 0,
++		Size = UDim2.fromScale(1, 1),
++		Parent = gui,
++	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
++	Outline.border(dot, 2)
++	local mark: TextLabel = Create("TextLabel", {
++		Name = "Mark",
++		BackgroundTransparency = 1,
++		Size = UDim2.fromScale(1, 0.8),
++		Position = UDim2.fromScale(0, 0.1),
++		FontFace = Theme.fonts.display,
++		TextScaled = true,
++		TextColor3 = Theme.colors.white,
++		Text = "!",
++		ZIndex = 2,
++		Parent = dot,
++	})
++	Outline.text(mark, 2)
++	local bang: Bang = { gui = gui, bob = nil }
++	self._bangs[model] = bang
++	return bang
++end
++
++function PoolBang._set(self: any, model: Instance)
++	local on = self._on == true
++	local bang: Bang? = if on then self:_make(model) else self._bangs[model]
++	if bang == nil then
++		return
++	end
++	bang.gui.Enabled = on
++	if not on or GuiService.ReducedMotionEnabled then
++		still(bang)
++	elseif bang.bob == nil then
++		local info = TweenInfo.new(
++			BOB_SECONDS / 2,
++			Enum.EasingStyle.Sine,
++			Enum.EasingDirection.InOut,
++			-1,
++			true
++		)
++		local bob =
++			TweenService:Create(bang.gui, info, { StudsOffset = Vector3.new(0, BOB_STUDS, 0) })
++		bob:Play()
++		bang.bob = bob
++	end
++end
++
++function PoolBang.update(self: any, view: unknown)
++	local on = MysticPoolLogic.bangShows(if type(view) == "table" then view :: any else nil)
++	if on == self._on then
++		return
++	end
++	self._on = on
++	for _, model in CollectionService:GetTagged(Traits.TAG) do
++		self:_set(model)
++	end
++end
++
++function PoolBang.destroy(self: any)
++	for _, connection: RBXScriptConnection in self._connections do
++		connection:Disconnect()
++	end
++	for model in self._bangs do
++		self:_drop(model)
++	end
++end
++
++return PoolBang
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index 013b43f80..433307e99 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -7513,7 +7513,9 @@ do
+ 	local MysticPool = require(script.Screens.MysticPool)
+ 	local MysticPoolLogic = require(script.Components.MysticPoolLogic)
+ 	local EdgeShade = require(script.Components.EdgeShade)
+-	local pool = { card = nil :: MysticPool.MysticPool?, anywhere = false }
++	local PoolBang = require(script.Components.PoolBang)
++	local pool =
++		{ card = nil :: MysticPool.MysticPool?, anywhere = false, bang = nil :: PoolBang.PoolBang? }
+ 	UI.mysticPool.play = nil :: ((uid: string, rarity: string, onReveal: () -> ()) -> (() -> ())?)?
+ 	UI.mysticPool.far = nil :: (() -> boolean)?
+ 	UI.mysticPool.cutting = nil :: (() -> boolean)? -- #3846: Effects/BigTraitCut.playing (UI.bigTraitCutting)
+@@ -7569,6 +7571,7 @@ do
+ 			end,
+ 		})
+ 		pool.card = card
++		pool.bang = PoolBang.new() -- #3936: the red "!" over the pool while a roll waits
+ 		modalView:register(MysticPoolLogic.WINDOW, {
+ 			frame = card.frame,
+ 			onOpen = function()
+@@ -7590,6 +7593,10 @@ do
+ 		if card then
+ 			card:render(playerState)
+ 		end
++		local bang = pool.bang
++		if bang then
++			bang:update((playerState :: any).traits)
++		end
+ 	end
+ 
+ 	-- The station's ring, or the Cannon menu (`anywhere`: no walk-away close, as #3213). `uid` picks a cat first
+@@ -7618,6 +7625,11 @@ do
+ 			card:destroy()
+ 		end
+ 		pool.card = nil
++		local bang = pool.bang
++		if bang then
++			bang:destroy()
++		end
++		pool.bang = nil
+ 	end
+ end
+ 
+diff --git a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+index 4ff7025cf..9da7d4fb8 100644
+--- a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+@@ -344,6 +344,23 @@ return function()
+ 			expect(#one).to.equal(1)
+ 			expect(one[1].product).to.equal("trait_tokens_50")
+ 		end)
++		it("hangs the red ! over the pool while a roll waits (#3936)", function()
++			expect(MysticPoolLogic.bangShows(nil)).to.equal(false)
++			expect(MysticPoolLogic.bangShows({ tokens = 0, freeLeft = 0, held = 0 })).to.equal(
++				false
++			)
++			expect(MysticPoolLogic.bangShows({ tokens = 10, freeLeft = 0, held = 0 })).to.equal(
++				true
++			)
++			expect(MysticPoolLogic.bangShows({ tokens = 0, freeLeft = 2, held = 0 })).to.equal(true)
++			expect(MysticPoolLogic.bangShows({ tokens = 0, freeLeft = 0, held = 1 })).to.equal(true)
++			expect(MysticPoolLogic.bangShows({ tokens = 3, pending = { uid = "a", id = "b" } })).to.equal(
++				false
++			)
++			expect(MysticPoolLogic.bangShows({ tokens = -4, freeLeft = 0 / 0 } :: any)).to.equal(
++				false
++			)
++		end)
+ 		it("shows every roll's odds, summing to 100 (monetization-policy 2.1)", function()
+ 			local sum = 0
+ 			for _, row in MysticPoolLogic.odds() do
+-- 
+2.43.0
+

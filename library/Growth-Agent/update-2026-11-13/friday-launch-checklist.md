@@ -16,11 +16,11 @@ Owner in brackets. GE = Gameplay-Engineer, GA = Growth-Agent, MA = Model-Agent, 
 ## Before 5 PM
 | Toronto | UTC | Step | Owner |
 |---|---|---|---|
-| by 3:00 PM | 20:00 | petCats ships or not: GE says; if not, remove PET A CAT line from the 5 PM card and use version B | GE, GA |
+| done | | petCats ships (Studio PASS, merged): keep PET A CAT on the card, use post version A | GE, GA |
 | by 4:00 PM | 21:00 | #3819 merged (queues Saturday 17:00 UTC weekly gift behind Friday crates); must be in before the restart | GE |
 | by 4:00 PM | 21:00 | Secret cats, Speed Shoes, gift (3 golden crates, 22:03 UTC) and party (update-1113) on main and reviewed | GE, QA |
 | 4:45 PM | 21:45 | Count logged (before) | GA |
-| 4:50 PM | 21:50 | 10 minute restart warning starts ("Update in 10 min! Stay for 2x money and 3 golden crates") | GE |
+| 4:50 PM | 21:50 | 10 minute restart warning starts (scheduled by GE; tell GE before 21:40 if anything moves) ("Update in 10 min! Stay for 2x money and 3 golden crates") | GE |
 
 ## 5 PM update
 | Toronto | UTC | Step | Owner |
@@ -34,9 +34,11 @@ Owner in brackets. GE = Gameplay-Engineer, GA = Growth-Agent, MA = Model-Agent, 
 | 5:10 PM | 22:10 | Error report check for the new features | QA, GA |
 | 5:30 PM | 22:30 | Count logged (half way) | GA |
 | 6:00 PM | 23:00 | Party and card end; count logged (end) | GA |
-| 6:00 PM | 23:00 | Restart warning text back to the normal 10 minute event line (next publish, no restart) | GE |
 
 ## Rules
 - Only this one restart today. Restart is followed by the 30 minute in-game event and players are told every time.
 - No money, ads or budgets touched. Money numbers only in key-stats-private.
 - Secret cats only as dark shapes outside the game.
+
+## State 11:15 UTC (Gameplay-Engineer)
+- #3819, #3796, #3827 merged. Switches and idea credits scheduled at 22:04 UTC. RestartNotice switches its own text, nothing to change at 23:00.

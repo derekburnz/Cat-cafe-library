@@ -110,3 +110,7 @@ The #2687 unlock perks for these areas (Warm Paws, Curator) come from the tier a
 5. **Museum, bonus:** finishing a room adds exactly +2% to tips forever, once. Rejoining doesn't add it again.
 6. **Exploits:** a fired `MuseumDonate` or `SpaPut` with another player's uid, a made-up uid or from out of range is refused.
 7. **Pace.spec:** tier times are unchanged. The spa opens at Tier 6, so check that Tier 6 → 7 doesn't drop below the #2683 band. If it does, raise `SpaSeconds`.
+
+## Late game stations for the three new areas (2026-11-13)
+- 22:39 UTC: Derek picked **Cat Fusion Observatory** for Snowy Mountain ("1 is good for snowy"). He asked for 3 other ideas each for the Water Park and the Castle (not Expeditions or Knight Academy).
+- Draft 3 (picture for-derek-2026-11-13/late-game-stations-draft3.png): Water Park 1 Lazy River (recommended), 2 Slide Race, 3 Ticket Booth; Castle 4 Dragon Keep (recommended), 5 Jousting Yard, 6 Royal Charter. Waiting on his picks.

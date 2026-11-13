@@ -1,0 +1,71 @@
+From 07dc4f5f8f377d845680d08271ef29c5243a6735 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 12:14:08 +0000
+Subject: [PATCH] Edge shade: a solid, ringed "Tap to skip" pill that reads
+ over any card (#3858)
+
+On a new save the see-through pill sat over the tutorial strip's Buy buttons
+and a gift card's Close during the Mystic Pool animation and was hard to
+read. It is now nearly solid (0.08), bold at 20, 34 px tall, with a 2 px
+white ring. Place and tap are unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../cat-cafe/src/client/UI/Components/EdgeShade.luau  | 11 ++++++++---
+ .../src/client/UI/Components/EdgeShadeLogic.luau      |  7 +++++--
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/EdgeShade.luau b/games/cat-cafe/src/client/UI/Components/EdgeShade.luau
+index 9253ddcc2..e4793b599 100644
+--- a/games/cat-cafe/src/client/UI/Components/EdgeShade.luau
++++ b/games/cat-cafe/src/client/UI/Components/EdgeShade.luau
+@@ -62,18 +62,23 @@ function EdgeShade.show(parent: Instance, hint: string?, onTap: (() -> ())?): ()
+ 			Name = "Hint",
+ 			AnchorPoint = Vector2.new(0.5, 0.5),
+ 			Position = UDim2.fromScale(0.5, EdgeShadeLogic.HINT_AT),
+-			Size = UDim2.fromOffset(0, 30),
++			Size = UDim2.fromOffset(0, 34),
+ 			AutomaticSize = Enum.AutomaticSize.X,
+ 			BackgroundColor3 = Color3.new(0, 0, 0),
+ 			BackgroundTransparency = EdgeShadeLogic.HINT_FILL,
+-			FontFace = Theme.fonts.body,
++			FontFace = Theme.fonts.bodyBold,
+ 			TextSize = EdgeShadeLogic.HINT_SIZE,
+ 			TextColor3 = Color3.new(1, 1, 1),
+ 			Text = hint,
+ 			Parent = gui,
+ 		}, {
+ 			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+-			Create("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }),
++			Create("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }),
++			Create("UIStroke", {
++				Color = Color3.new(1, 1, 1),
++				Thickness = EdgeShadeLogic.HINT_RING,
++				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
++			}),
+ 		})
+ 	end
+ 	local lifted = false
+diff --git a/games/cat-cafe/src/client/UI/Components/EdgeShadeLogic.luau b/games/cat-cafe/src/client/UI/Components/EdgeShadeLogic.luau
+index f59494309..a49b5df9e 100644
+--- a/games/cat-cafe/src/client/UI/Components/EdgeShadeLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/EdgeShadeLogic.luau
+@@ -13,9 +13,12 @@ EdgeShadeLogic.DISPLAY_ORDER = 21 -- just over the modal layer (20), under toast
+ -- The hint ("Tap to skip") is a small dark pill, so it reads over anything, and sits HINT_AT of the way down the
+ -- screen: under the animation in the middle and above the HUD's bottom row of tiles, where it was drawn over
+ -- their labels at first (Review-QA's Studio look at #3708).
+-EdgeShadeLogic.HINT_SIZE = 18
++-- #3858 (Review-QA's Studio look at #3849): on a new save the see-through pill sat over the tutorial strip's Buy
++-- buttons and a gift card's Close and was hard to read, so it is now nearly solid, bold and ringed in white.
++EdgeShadeLogic.HINT_SIZE = 20
+ EdgeShadeLogic.HINT_AT = 0.74
+-EdgeShadeLogic.HINT_FILL = 0.35 -- the pill's transparency
++EdgeShadeLogic.HINT_FILL = 0.08 -- the pill's transparency
++EdgeShadeLogic.HINT_RING = 2 -- the white ring's thickness
+ 
+ export type Edge = { name: string, anchor: Vector2, size: Vector2, rotation: number }
+ 
+-- 
+2.43.0
+

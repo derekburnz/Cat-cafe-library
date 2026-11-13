@@ -1,0 +1,27 @@
+# Weekend updates, Sat Nov 14 and Sun Nov 15 (draft for Derek's yes)
+
+Goal: two update moments on the busiest days, each with a Notify Me event, a group ping and a 30 minute party, so returning players and session length go up for home recommendations.
+
+## Saturday 5 PM ET (22:00 UTC): Cat Outfit Packs
+- Ships: four outfit packs at 99 Robux each, new Store Packs tab.
+- Restart at 5 PM, then the 30 minute Update Party with 2x money (restart rule).
+- Event card: already public. Group post: already sent tonight.
+- Saturday 11 AM ET: description and in-game card already point to it. No extra post.
+
+## Sunday 1 PM ET (18:00 UTC): Rift Run
+- Ships: Rift Run cinematic for Mythic and Secret trait rolls, colour edit for Speed Shoes and Backpack, merged UI fixes. Secret trait only if built and reviewed by Sun 7 AM ET.
+- Restart at 1 PM, then a 30 minute Lucky Pool party (2x money) and 10 free trait rerolls for everyone who joins Sunday.
+- Event card: new, made after Derek's yes. Title "Rift Run!" (Sun 1 to 2 PM ET).
+- Group post with notify: Saturday 6 PM ET, right after the packs party ends, pointing to Sunday.
+- Title tag stays [UPDATE] all weekend. Description line swaps to Sunday after Saturday's party.
+
+## Tracking
+- Player counts every 15 min around both updates, table to Derek after each.
+- Monday read: return rate of Saturday players, session length, Notify Me counts.
+
+## Readiness (Gameplay-Engineer, Nov 13 23:24 UTC)
+- Rift Run code live on new servers about 23:45 UTC Nov 13, switch riftRun held off; GE flips it Sun 18:00 UTC with flags.yml.
+- Colour edit (#4053): code review passed, auto-merge armed; lands tonight or Sat morning.
+- Secret trait (#3908): GE starts Saturday after the packs; ships behind a switch, left off Sunday if review is not done.
+- Packs: four passes on sale by Sat 21:00 UTC; #4054 waits on #4032 and one flaky test.
+- Sunday extras: wonderCafe badge (free) and the trait reroll gift through the existing join gift path, no new code.

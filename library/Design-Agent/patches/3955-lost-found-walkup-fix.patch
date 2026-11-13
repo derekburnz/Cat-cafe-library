@@ -1,0 +1,93 @@
+commit 944b2d7d1f767e61e86b81197074d0b9fbcf965d
+Merge: e65c991dd 5b92f7c42
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Nov 13 17:14:40 2026 +0000
+
+    Merge origin/main into batch2; Lost and Found ring opens only its own card (#3955)
+    
+    walkUp returns lostCard for the Lost and Found so CampExtrasController no longer
+    opens its StationInfo card while WalkUpController opens the Lost and Found card.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+
+diff --git a/games/cat-cafe/src/shared/CampExtras.luau b/games/cat-cafe/src/shared/CampExtras.luau
+index ad2804b21..abf5f1b63 100644
+--- a/games/cat-cafe/src/shared/CampExtras.luau
++++ b/games/cat-cafe/src/shared/CampExtras.luau
+@@ -623,6 +623,28 @@ function CampExtras.autoClaim(extraId: string, view: Types.CampExtraView): (stri
+ 	return nil, nil
+ end
+ 
++-- #3938 (Derek 2026-11-13: "the squares don't open menus if item not ready"): what stepping into an extra's ring
++-- does. "collect" and "yard" (with the free crate's id) claim as autoClaim does; "treats" opens the Picnic Treats
++-- pick card, "yardCard" the Yard Sale's card, ready or not, and "lostCard" the Lost and Found's card, open or shut
++-- (#3955: WalkUpController opens those three); "info" opens the station's card with its timer when
++-- nothing waits (or the extra is still shut). Walking up never spends a lucky pick or picks a treat.
++function CampExtras.walkUp(extraId: string, view: Types.CampExtraView): (string, string?)
++	local how, crateId = CampExtras.autoClaim(extraId, view)
++	if how ~= nil then
++		return how, crateId
++	end
++	if view.open and view.treats ~= nil then
++		return "treats", nil
++	end
++	if extraId == CampExtras.YARD_SALE then
++		return if view.open then "yardCard" else "info", nil
++	end
++	if extraId == "lostFound" then
++		return "lostCard", nil
++	end
++	return "info", nil
++end
++
+ local function plural(count: number, one: string, many: string): string
+ 	return string.format("%d %s", count, if count == 1 then one else many)
+ end
+diff --git a/games/cat-cafe/tests/specs/CampExtras.spec.luau b/games/cat-cafe/tests/specs/CampExtras.spec.luau
+index fb4b14f24..761104b4a 100644
+--- a/games/cat-cafe/tests/specs/CampExtras.spec.luau
++++ b/games/cat-cafe/tests/specs/CampExtras.spec.luau
+@@ -112,6 +112,7 @@ return function()
+ 				local save = emptied(2)
+ 				local ready = treatsAt(save, 2, T + 5 * HOUR)
+ 				expect(CampExtras.autoClaim("picnic", ready.picnic)).to.equal(nil)
++				expect((CampExtras.walkUp("picnic", ready.picnic))).to.equal("treats") -- #3938: its pick card
+ 				local name, action = CampExtras.promptText("picnic", ready.picnic, T + 5 * HOUR)
+ 				expect(name).to.equal("Picnic Treats")
+ 				expect(action).to.equal("Pick one treat")
+@@ -608,6 +609,34 @@ return function()
+ 			pick.pick = { { crateId = "classic_crate", chance = 100 } }
+ 			expect((CampExtras.autoClaim(CampExtras.YARD_SALE, pick))).to.equal(nil)
+ 		end)
++
++		it("opens the station's card when nothing waits, or it is shut (#3938)", function()
++			local fresh = at(CampExtras.fresh(T), 5, T)
++			for _, id in CampExtras.COLLECT do
++				-- #3955: the Lost and Found's ring opens its own card, full or empty
++				local want = if id == "lostFound" then "lostCard" else "collect"
++				expect((CampExtras.walkUp(id, (fresh :: any)[id]))).to.equal(want)
++			end
++			local empty = CampExtras.view(emptied(5), 5, T)
++			for _, id in CampExtras.COLLECT do
++				local want = if id == "lostFound" then "lostCard" else "info"
++				expect((CampExtras.walkUp(id, (empty :: any)[id]))).to.equal(want)
++			end
++			local shut = at(CampExtras.fresh(T), 1, T)
++			expect((CampExtras.walkUp("pond", shut.pond))).to.equal("info")
++			expect((CampExtras.walkUp(CampExtras.YARD_SALE, shut.yardSale))).to.equal("info")
++			-- the Yard Sale: its free crate as before, else its own card (a lucky pick is pressed there)
++			local yard = at(CampExtras.fresh(T), 3, T).yardSale
++			local how, crateId = CampExtras.walkUp(CampExtras.YARD_SALE, yard)
++			expect(how).to.equal("yard")
++			expect(crateId).to.equal((CampExtras.nextYardCrate(yard) :: any).crateId)
++			local taken = table.clone(yard)
++			taken.held = 0
++			expect((CampExtras.walkUp(CampExtras.YARD_SALE, taken))).to.equal("yardCard")
++			local pick = table.clone(yard) :: any
++			pick.pick = { { crateId = "classic_crate", chance = 100 } }
++			expect((CampExtras.walkUp(CampExtras.YARD_SALE, pick))).to.equal("yardCard")
++		end)
+ 	end)
+ 
+ 	describe("lines (section 3)", function()

@@ -1,0 +1,906 @@
+diff --git a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+index 9e5d43536..9e101fb9a 100644
+--- a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+@@ -346,7 +346,19 @@ MysticPoolLogic.OFFER_LINE =
+ 	"One Trait Token is one roll. A cat never gets worse: keep the old trait or take the new."
+ MysticPoolLogic.OFFER_NO = "No thanks"
+ 
+-export type Bundle = { product: string, id: number, label: string }
++-- #3948: `tokens` and `price` ("R$99") for the bundle's picture card, `rolls` its plain fact ("50 rolls")
++export type Bundle = {
++	product: string,
++	id: number,
++	label: string,
++	tokens: number,
++	price: string,
++	rolls: string,
++}
++
++-- #3948: the Trait Token picture's uploaded image (docs/growth/store-art/trait-tokens/trait-token-alpha.png, uploaded
++-- 2026-11-13 as an Image, not the Decal); nil would draw the token in code
++MysticPoolLogic.TOKEN_IMAGE = "rbxassetid://127573010759024" :: string?
+ 
+ -- The bundles to offer now, or nil: `view` the card's numbers, `ids` Config.ProductIds, `seen` true once the offer
+ -- has shown (or been declined) this session. Only made products (an id) are offered.
+@@ -365,6 +377,9 @@ function MysticPoolLogic.bundles(view: View?, ids: { [string]: any }?, seen: boo
+ 				product = bundle.product,
+ 				id = id,
+ 				label = string.format("%d Tokens · R$%d", bundle.tokens, bundle.robux),
++				tokens = bundle.tokens,
++				price = string.format("R$%d", bundle.robux),
++				rolls = string.format("%d rolls", bundle.tokens),
+ 			})
+ 		end
+ 	end
+diff --git a/games/cat-cafe/src/client/UI/Components/TradeLogic.luau b/games/cat-cafe/src/client/UI/Components/TradeLogic.luau
+index 29ff5b527..4e5199be0 100644
+--- a/games/cat-cafe/src/client/UI/Components/TradeLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/TradeLogic.luau
+@@ -402,6 +402,28 @@ function TradeLogic.myCats(
+ end
+ 
+ -- What a press on a cat in the list does not do, and why; nil when it goes into the offer.
++-- #3932 (Derek: "in trade the search bar is missing"): whether a card matches the search over the list, as the cat
++-- room's Search does: any of `words` (name, rarity, trait) holds the query, case and outer spaces ignored; an empty
++-- query matches everything.
++function TradeLogic.matches(query: string?, words: { string? }): boolean
++	local needle = string.lower((query or ""):match("^%s*(.-)%s*$") or "")
++	if needle == "" then
++		return true
++	end
++	for index = 1, #words do
++		local word = words[index]
++		if word ~= nil and string.find(string.lower(word), needle, 1, true) then
++			return true
++		end
++	end
++	return false
++end
++
++-- #3932: the list's empty line while a search hides every card
++function TradeLogic.noMatch(query: string): string
++	return string.format('Nothing matches "%s"', (query:match("^%s*(.-)%s*$") or query))
++end
++
+ function TradeLogic.pickHint(pick: Pick, full: boolean): string?
+ 	if pick.status == "locked" then
+ 		return "Unlock it on its card to trade"
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+index 01726c152..ea98f4e72 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+@@ -1497,6 +1497,19 @@ function CatRoom._placeFeed(self: any)
+ 		)
+ 		else BUFFS_H
+ 	local top: number = self._favTop + used + 6
++	-- #3982 (Review-QA, a 667 x 375 window with a mouse): where the open food row would run under the actions row,
++	-- it takes the buff chips' place while it shows (they come back when Feed closes), and failing that it sits right
++	-- on top of the actions row
++	local body = self._feedRow.Parent :: GuiObject
++	local bodyH = body.AbsoluteSize.Y / (if scale > 0 then scale else 1)
++	local actionsTop = bodyH - 10 - (self._actionsH or 0) - 4
++	local squeezed = self._feedRow.Visible and bodyH > 0 and top + FEED_H > actionsTop
++	if squeezed then
++		top = math.max(0, math.min(self._favTop, actionsTop - FEED_H))
++		-- _renderDetail shows them again on the next refresh (closing Feed is one)
++		self._detailBuffs.Visible = false
++		self._detailInfo.Visible = false
++	end
+ 	self._feedRow.Position = UDim2.fromOffset(10, top)
+ 	local descTop = top + (if self._feedRow.Visible then FEED_H + 6 else 0)
+ 	-- #3717: the trait row, then the description under it
+diff --git a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+index 2da9e49a7..4f99a80be 100644
+--- a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
++++ b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+@@ -116,6 +116,7 @@ local SEARCH_HINT = "🔍 Search"
+ -- #3874: on a short screen a row has two lines (name and trait on top, the tags under) and a slimmer Pick, so about
+ -- twice as many cats show at once
+ local SHORT_ROW_H = 54
++local OFFER_PICTURE = 40 -- #3948: the Trait Token on a bundle's card
+ local SHORT_FACE = 36
+ local SHORT_PICK_W = 72
+ local SHORT_PICK_H = 38 -- drawn; on a touch screen its pad still reaches a finger's 44 px (Button's Hit)
+@@ -187,6 +188,65 @@ local function sheet(name: string, parent: Instance, z: number): Frame
+ 	})
+ end
+ 
++-- #3948: the Trait Token's picture, `size` square at `position`: its uploaded image once MysticPoolLogic.TOKEN_IMAGE
++-- has one, else drawn as the store art draws it (a violet coin with a light ring and a cream star)
++local TOKEN_VIOLET = Color3.fromHex("9B6BFF")
++local TOKEN_EDGE = Color3.fromHex("2E1A47")
++local TOKEN_STAR = Color3.fromHex("FFF6D0")
++local function tokenPicture(parent: Instance, position: UDim2, size: number, z: number): GuiObject
++	local image = MysticPoolLogic.TOKEN_IMAGE
++	if image ~= nil then
++		return Create("ImageLabel", {
++			Name = "Token",
++			BackgroundTransparency = 1,
++			Image = image,
++			Position = position,
++			Size = UDim2.fromOffset(size, size),
++			ZIndex = z,
++			Parent = parent,
++		})
++	end
++	local coin: Frame = Create("Frame", {
++		Name = "Token",
++		BackgroundColor3 = TOKEN_VIOLET,
++		BorderSizePixel = 0,
++		Position = position,
++		Size = UDim2.fromOffset(size, size),
++		ZIndex = z,
++		Parent = parent,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIStroke", { Color = TOKEN_EDGE, Thickness = 2 }),
++	})
++	Create("Frame", {
++		Name = "Ring",
++		BackgroundTransparency = 1,
++		AnchorPoint = Vector2.new(0.5, 0.5),
++		Position = UDim2.fromScale(0.5, 0.5),
++		Size = UDim2.fromScale(0.74, 0.74),
++		ZIndex = z,
++		Parent = coin,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIStroke", { Color = Color3.fromHex("D9C8FF"), Thickness = 1.5 }),
++	})
++	-- the star: two thin diamonds crossed
++	for _, turn in { 0, 90 } do
++		Create("Frame", {
++			Name = "Star" .. turn,
++			BackgroundColor3 = TOKEN_STAR,
++			BorderSizePixel = 0,
++			AnchorPoint = Vector2.new(0.5, 0.5),
++			Position = UDim2.fromScale(0.5, 0.5),
++			Size = UDim2.fromScale(0.16, 0.5),
++			Rotation = turn,
++			ZIndex = z + 1,
++			Parent = coin,
++		}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
++	end
++	return coin
++end
++
+ -- A trait's card: a small heading ("Trait", "Now", "New"), the name in the rarity's colour, the rarity and a line
+ -- per effect.
+ local function traitCard(
+@@ -914,12 +974,16 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		Parent = odds,
+ 	})
+ 
+-	-- #3864: the Trait Token offer, once the free rolls are used (MysticPoolLogic.bundles)
++	-- #3864: the Trait Token offer, once the free rolls are used (MysticPoolLogic.bundles). #3948 (Derek: "this menu
++	-- needs to look nicer and the purchase is missing an image"): the title and its line, the roll's odds as pills
++	-- (monetization-policy: before anything is bought), then a picture card per bundle (the token, "20 Tokens", its
++	-- rolls as a plain fact and a wide Buy with the price) and "No thanks" as big as Buy. No countdowns, no "best
++	-- value", no struck-out prices.
+ 	local offer = sheet("TokenOffer", content, 11)
+ 	self._offerSheet = offer
+ 	text({
+ 		Name = "Title",
+-		Size = UDim2.new(1, 0, 0, 30),
++		Size = UDim2.new(1, 0, 0, 24),
+ 		FontFace = Theme.fonts.display,
+ 		TextSize = Theme.sizes.textBody + 2,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+@@ -930,35 +994,71 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 	})
+ 	text({
+ 		Name = "Line",
+-		Position = UDim2.fromOffset(0, 30),
+-		Size = UDim2.new(1, 0, 0, 34),
+-		TextSize = Theme.sizes.textSmall,
++		Position = UDim2.fromOffset(0, 24),
++		Size = UDim2.new(1, 0, 0, 16),
++		TextSize = Theme.sizes.textTiny,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+-		TextWrapped = true,
+-		TextTruncate = Enum.TextTruncate.None,
+ 		Text = MysticPoolLogic.OFFER_LINE,
+ 		ZIndex = 12,
+-		TextColor3 = PAL.text,
++		TextColor3 = PAL.subtext,
+ 		Parent = offer,
+ 	})
+-	oddsLines(offer, 30 + 34 + 2, 12) -- every roll's odds, before anything is bought (monetization-policy 2.1)
+-	local buyTop = 30 + 34 + 2 + 28 + GAP
++	oddsPills(offer, 44, 12) -- every roll's odds, before anything is bought (monetization-policy 2.1)
++	local cardTop = 44 + 28 + GAP
++	local cardH = OFFER_PICTURE + 4 + buttonH + 4
+ 	self._offerButtons = {} :: { Button.Button }
++	self._offerCards = {} :: { { frame: Frame, heading: TextLabel, rolls: TextLabel } }
+ 	for index = 1, #Traits.BUNDLES do
+-		local button = Button.new({
+-			name = "Bundle" .. index,
+-			text = "",
+-			style = "primary",
+-			size = UDim2.new(1 / #Traits.BUNDLES, -GAP / 2, 0, buttonH + 4),
+-			position = UDim2.new(
++		local card: Frame = Create("Frame", {
++			Name = "Bundle" .. index .. "Card",
++			BackgroundColor3 = CARD.card,
++			BorderSizePixel = 0,
++			Size = UDim2.new(1 / #Traits.BUNDLES, -GAP / 2, 0, cardH),
++			Position = UDim2.new(
+ 				(index - 1) / #Traits.BUNDLES,
+ 				if index > 1 then GAP / 2 else 0,
+ 				0,
+-				buyTop
++				cardTop
+ 			),
++			ZIndex = 12,
++			Parent = offer,
++		}, {
++			Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
++			Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
++		})
++		tokenPicture(card, UDim2.fromOffset(6, 4), OFFER_PICTURE, 13)
++		local heading = text({
++			Name = "Heading",
++			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 6),
++			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 22),
++			FontFace = Theme.fonts.display,
++			TextSize = Theme.sizes.textBody + 2,
++			TextXAlignment = Enum.TextXAlignment.Left,
++			TextColor3 = CARD.text,
++			ZIndex = 13,
++			Parent = card,
++		})
++		local rolls = text({
++			Name = "Rolls",
++			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 28),
++			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 16),
++			FontFace = Theme.fonts.bodyBold,
++			TextSize = Theme.sizes.textSmall,
++			TextXAlignment = Enum.TextXAlignment.Left,
++			TextColor3 = CARD.subtext,
++			ZIndex = 13,
++			Parent = card,
++		})
++		local button = Button.new({
++			name = "Bundle" .. index,
++			text = "",
++			style = "primary",
++			size = UDim2.new(1, -12, 0, buttonH),
++			anchorPoint = Vector2.new(0.5, 1),
++			position = UDim2.new(0.5, 0, 1, -4),
+ 			textSize = Theme.sizes.textBody,
+-			parent = offer,
+-			zIndex = 12,
++			parent = card,
++			zIndex = 13,
+ 			onClick = function()
+ 				local pick = self._offerBundles and self._offerBundles[index]
+ 				local buy = callbacks.buy
+@@ -968,6 +1068,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 			end,
+ 		})
+ 		table.insert(self._offerButtons, button)
++		table.insert(self._offerCards, { frame = card, heading = heading, rolls = rolls })
+ 	end
+ 	self._offerBundles = nil :: { MysticPoolLogic.Bundle }?
+ 	Button.new({
+@@ -975,8 +1076,8 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		text = MysticPoolLogic.OFFER_NO,
+ 		style = "ghost",
+ 		size = UDim2.new(1, 0, 0, buttonH),
+-		position = UDim2.fromOffset(0, buyTop + buttonH + 4 + GAP),
+-		textSize = Theme.sizes.textSmall + 1,
++		position = UDim2.fromOffset(0, cardTop + cardH + GAP),
++		textSize = Theme.sizes.textBody,
+ 		parent = offer,
+ 		zIndex = 12,
+ 		onClick = function()
+@@ -1653,9 +1754,13 @@ function MysticPool._paint(self: any)
+ 			self._offerBundles = bundles
+ 			for index, button in self._offerButtons do
+ 				local pick = bundles[index]
++				local card = self._offerCards[index]
++				card.frame.Visible = pick ~= nil
+ 				button.instance.Visible = pick ~= nil
+ 				if pick ~= nil then
+-					button:setText(pick.label)
++					button:setText("Buy · " .. pick.price)
++					card.heading.Text = string.format("%d Tokens", pick.tokens)
++					card.rolls.Text = pick.rolls
+ 				end
+ 			end
+ 			self._offerSheet.Visible = true
+diff --git a/games/cat-cafe/src/client/UI/Screens/RelicMuseum.luau b/games/cat-cafe/src/client/UI/Screens/RelicMuseum.luau
+index 09f943937..ad8ec97d7 100644
+--- a/games/cat-cafe/src/client/UI/Screens/RelicMuseum.luau
++++ b/games/cat-cafe/src/client/UI/Screens/RelicMuseum.luau
+@@ -69,14 +69,16 @@ type Tile = {
+ 	connection: RBXScriptConnection,
+ }
+ 
+-local MAX_SIZE = Vector2.new(600, 430)
++local MAX_SIZE = Vector2.new(600, 386) -- #3961: two full rows of TILE_H and the one line footer, no gap under them
+ local COLUMNS = 5
+ local TILE_H = 112
+ local PICTURE = 60
+ local PENDING_SECONDS = 2.5
+ local SEND_GAP = 1.1 -- #3124: the server's MuseumDonate limit is one a second
+ local FILL_GAP = 2.1 -- #3130: MuseumFill's is one per 2 s
+-local FOOT_H = 62
++local FOOT_H = 22 -- #3961: one line (the note, else what a finished hall gives); the count sits under the hall's name
++local NAME_H = 16
++local LINE_H = 14
+ local FILL_W = 104
+ local ROW_H = 52
+ local GAP = Theme.sizes.gap
+@@ -102,6 +104,13 @@ end
+ 
+ -- A page over the card's content (a list, a question): a little past its edges, so the tiles' outlines don't show.
+ -- `z` lifts a question over a list.
++-- #3961: a cat's name as big as its tile allows (Garbage Bag Cat was cut to "arbage Bag Ca" on a phone): the bold
++-- font runs a little over half its size a letter
++local function nameSize(name: string, width: number): number
++	local fit = math.floor(width / (math.max(1, utf8.len(name) or #name) * 0.56))
++	return math.clamp(fit, Theme.sizes.textTiny, Theme.sizes.textSmall)
++end
++
+ local function sheet(name: string, parent: Instance, z: number?): Frame
+ 	return Create("Frame", {
+ 		Name = name,
+@@ -200,31 +209,38 @@ function RelicMuseum.new(callbacks: Callbacks): RelicMuseum
+ 			self:_askFill()
+ 		end,
+ 	})
++	-- #3961: the hall's name with the museum's count under it, so the footer is one line and both rows fit
+ 	self._title = text({
+ 		Name = "Room",
+ 		Position = UDim2.fromOffset(64, 0),
+-		Size = UDim2.new(1, -(128 + FILL_W + 8), 0, buttonH),
++		Size = UDim2.new(1, -(128 + FILL_W + 8), 0, math.floor(buttonH * 0.6)),
+ 		FontFace = Theme.fonts.display,
+ 		TextSize = Theme.sizes.textLarge,
+ 		TextColor3 = PAL.text,
+ 		Parent = content,
+ 	})
++	self._count = text({
++		Name = "Count",
++		Position = UDim2.fromOffset(64, math.floor(buttonH * 0.6)),
++		Size = UDim2.new(1, -(128 + FILL_W + 8), 0, buttonH - math.floor(buttonH * 0.6)),
++		FontFace = Theme.fonts.bodyBold,
++		TextSize = Theme.sizes.textTiny,
++		TextColor3 = PAL.subtext,
++		Parent = content,
++	})
+ 
+ 	-- #3123: two rows of five placed by hand (a UIGridLayout's five cells and four gaps could round past the width
+-	-- and wrap at four), in a scroller between the arrows and the footer
+-	local grid: ScrollingFrame = Create("ScrollingFrame", {
++	-- and wrap at four). #3961 (Derek: cells cut off on a phone): the two rows share the room between the arrows and
++	-- the footer, each half of it (up to TILE_H), and the pictures shrink to fit, so nothing scrolls or is cut
++	local grid: Frame = Create("Frame", {
+ 		Name = "Exhibits",
+ 		BackgroundTransparency = 1,
+ 		BorderSizePixel = 0,
+ 		Position = UDim2.fromOffset(0, buttonH + GAP),
+ 		Size = UDim2.new(1, 0, 1, -(buttonH + GAP * 2 + FOOT_H)),
+-		CanvasSize = UDim2.fromOffset(0, TILE_H * 2 + GAP + 8),
+-		ScrollBarThickness = 6,
+-		ScrollBarImageColor3 = PAL.caramel,
+-		ScrollingDirection = Enum.ScrollingDirection.Y,
+-		VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
+ 		Parent = content,
+ 	}, {
++		Create("UISizeConstraint", { MaxSize = Vector2.new(math.huge, TILE_H * 2 + GAP + 6) }),
+ 		-- room for the tiles' outlines inside the scroller's clip
+ 		Create("UIPadding", {
+ 			PaddingLeft = UDim.new(0, 3),
+@@ -241,12 +257,12 @@ function RelicMuseum.new(callbacks: Callbacks): RelicMuseum
+ 			AutoButtonColor = false,
+ 			BackgroundColor3 = CARD.card,
+ 			BorderSizePixel = 0,
+-			Size = UDim2.new(1 / COLUMNS, -GAP * (COLUMNS - 1) / COLUMNS, 0, TILE_H),
++			Size = UDim2.new(1 / COLUMNS, -GAP * (COLUMNS - 1) / COLUMNS, 0.5, -GAP / 2),
+ 			Position = UDim2.new(
+ 				((index - 1) % COLUMNS) / COLUMNS,
+ 				((index - 1) % COLUMNS) * GAP / COLUMNS,
+-				0,
+-				(math.ceil(index / COLUMNS) - 1) * (TILE_H + GAP)
++				(math.ceil(index / COLUMNS) - 1) * 0.5,
++				(math.ceil(index / COLUMNS) - 1) * GAP / 2
+ 			),
+ 			Parent = grid,
+ 		}, { Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }) })
+@@ -256,25 +272,31 @@ function RelicMuseum.new(callbacks: Callbacks): RelicMuseum
+ 			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+ 			Parent = frame,
+ 		})
++		-- the picture takes what the two lines under it leave, square and at most PICTURE
+ 		local portrait = CatPortrait.new({
+ 			parent = frame,
+-			size = UDim2.fromOffset(PICTURE, PICTURE),
++			size = UDim2.new(1, -8, 1, -(NAME_H + LINE_H + 10)),
+ 			anchorPoint = Vector2.new(0.5, 0),
+-			position = UDim2.new(0.5, 0, 0, 6),
++			position = UDim2.new(0.5, 0, 0, 4),
+ 			still = true,
+ 		})
++		Create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = portrait.frame })
++		Create(
++			"UISizeConstraint",
++			{ MaxSize = Vector2.new(PICTURE, PICTURE), Parent = portrait.frame }
++		)
+ 		local name = text({
+ 			Name = "Name",
+-			Position = UDim2.fromOffset(4, PICTURE + 10),
+-			Size = UDim2.new(1, -8, 0, 18),
++			Position = UDim2.new(0, 3, 1, -(NAME_H + LINE_H + 4)),
++			Size = UDim2.new(1, -6, 0, NAME_H),
+ 			FontFace = Theme.fonts.bodyBold,
+ 			TextSize = Theme.sizes.textSmall,
+ 			Parent = frame,
+ 		})
+ 		local line = text({
+ 			Name = "Line",
+-			Position = UDim2.fromOffset(4, PICTURE + 28),
+-			Size = UDim2.new(1, -8, 0, 16),
++			Position = UDim2.new(0, 3, 1, -(LINE_H + 4)),
++			Size = UDim2.new(1, -6, 0, LINE_H),
+ 			TextSize = Theme.sizes.textTiny,
+ 			TextColor3 = CARD.subtext,
+ 			Parent = frame,
+@@ -318,29 +340,11 @@ function RelicMuseum.new(callbacks: Callbacks): RelicMuseum
+ 	self._noteLabel = text({
+ 		Name = "Note",
+ 		Position = UDim2.new(0, 0, 1, -FOOT_H),
+-		Size = UDim2.new(1, 0, 0, 18),
++		Size = UDim2.new(1, 0, 0, FOOT_H),
+ 		TextSize = Theme.sizes.textSmall,
+ 		TextColor3 = PAL.subtext,
+ 		Parent = content,
+ 	})
+-	self._count = text({
+-		Name = "Count",
+-		Position = UDim2.new(0, 0, 1, -FOOT_H + 20),
+-		Size = UDim2.new(1, 0, 0, 22),
+-		FontFace = Theme.fonts.bodyBold,
+-		TextSize = Theme.sizes.textBody,
+-		TextColor3 = PAL.text,
+-		Parent = content,
+-	})
+-	text({
+-		Name = "RoomBonus",
+-		Position = UDim2.new(0, 0, 1, -FOOT_H + 42),
+-		Size = UDim2.new(1, 0, 0, 18),
+-		TextSize = Theme.sizes.textTiny,
+-		TextColor3 = PAL.gold,
+-		Text = LateStationsLogic.roomBonusText(),
+-		Parent = content,
+-	})
+ 
+ 	-- the copies to give
+ 	local give = sheet("Give", content)
+@@ -742,6 +746,7 @@ function RelicMuseum._paint(self: any)
+ 		-- a cat found at least once is named, as in the Index; its picture stays a silhouette until given
+ 		local found = exhibit.coat ~= nil or exhibit.have > 0 or self._found[exhibit.catId] ~= nil
+ 		tile.name.Text = if found then exhibit.name else "???"
++		tile.name.TextSize = nameSize(tile.name.Text, tile.name.AbsoluteSize.X)
+ 		tile.line.Text = exhibit.line
+ 		local canGive = exhibit.coat == nil and #exhibit.give > 0
+ 		tile.line.TextColor3 = if exhibit.coat ~= nil
+@@ -767,11 +772,14 @@ function RelicMuseum._paint(self: any)
+ 		total,
+ 		LateStationsLogic.bonusText(if museum ~= nil then museum.bonus else 0)
+ 	)
+-	self._noteLabel.Text = if self._pending
++	-- #3961: one footer line: the note, else the hint while a copy can be given, else what a finished hall gives
++	local note = if self._pending
+ 		then "Giving..."
+ 		else (self._note or if room.canFill > 0
+ 			then "Tap an exhibit with a ! to give a copy"
+-			else "Give a copy of a cat to fill its exhibit")
++			else nil)
++	self._noteLabel.Text = note or LateStationsLogic.roomBonusText()
++	self._noteLabel.TextColor3 = if note ~= nil then PAL.subtext else PAL.gold
+ 	self._prev:setEnabled(not self._pending)
+ 	self._next:setEnabled(not self._pending)
+ 	self._fillButton.instance.Visible = (self._callbacks :: Callbacks).fill ~= nil
+diff --git a/games/cat-cafe/src/client/UI/Screens/TipJar.luau b/games/cat-cafe/src/client/UI/Screens/TipJar.luau
+index 62df64948..f71f9b13d 100644
+--- a/games/cat-cafe/src/client/UI/Screens/TipJar.luau
++++ b/games/cat-cafe/src/client/UI/Screens/TipJar.luau
+@@ -51,6 +51,12 @@ local CARD = Vector2.new(150, 132)
+ local GAP = Theme.sizes.gap + 4
+ local ICON = 52
+ local BIG_ICON = 46 -- the pictures on a big gift's card
++-- #3961 (phone first): on a short screen (a phone held sideways) the cards are slimmer so two full rows show
++-- under the strip, where the second row was cut to its top line
++local SHORT_CARD_H = 86
++local SHORT_ICON = 28
++local SHORT_BIG_ICON = 28
++local SHORT_GAP = 8
+ local BIG_FILL = CREAM.goldCard
+ local STRIP_HEIGHT = 52
+ -- A pressed Claim reads "Claiming" until TipJarState answers, or this long, then it can be pressed again. The
+@@ -237,6 +243,13 @@ function TipJar._build(self: any)
+ 	end
+ 	table.clear(self._cards)
+ 	local catalog: Types.Catalog? = self._catalog
++	local short = Scale.isShort()
++	local cardH = if short then SHORT_CARD_H else CARD.Y
++	local gap = if short then SHORT_GAP else GAP
++	local layout = self._grid:FindFirstChildOfClass("UIListLayout")
++	if layout ~= nil then
++		layout.Padding = UDim.new(0, gap)
++	end
+ 	for _, row: TipJarLogic.Row in self._rows do
+ 		local prize = TipJarLogic.prize(row)
+ 		local size = TipJarLogic.size(prize)
+@@ -255,9 +268,9 @@ function TipJar._build(self: any)
+ 			Name = "Gift" .. row.step,
+ 			BackgroundTransparency = 1,
+ 			Size = if size == "full"
+-				then UDim2.new(1, 0, 0, CARD.Y + GAP)
+-				elseif big then UDim2.fromOffset(CARD.X * 2 + GAP, CARD.Y + GAP)
+-				else UDim2.fromOffset(CARD.X, CARD.Y + GAP),
++				then UDim2.new(1, 0, 0, cardH + gap)
++				elseif big then UDim2.fromOffset(CARD.X * 2 + gap, cardH + gap)
++				else UDim2.fromOffset(CARD.X, cardH + gap),
+ 			LayoutOrder = row.step,
+ 			Parent = self._grid,
+ 		})
+@@ -265,7 +278,7 @@ function TipJar._build(self: any)
+ 			Name = "Card",
+ 			BackgroundColor3 = if big then BIG_FILL else CREAM.card,
+ 			BorderSizePixel = 0,
+-			Size = UDim2.new(1, 0, 0, CARD.Y),
++			Size = UDim2.new(1, 0, 0, cardH),
+ 			Parent = cell,
+ 		}, {
+ 			Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
+@@ -278,8 +291,8 @@ function TipJar._build(self: any)
+ 		local minutes = ("%d min"):format(row.minutes)
+ 		local when = text({
+ 			Name = "When",
+-			Position = UDim2.fromOffset(6, 4),
+-			Size = UDim2.new(1, -12, 0, 18),
++			Position = UDim2.fromOffset(6, if short then 2 else 4),
++			Size = UDim2.new(1, -12, 0, if short then 16 else 18),
+ 			FontFace = if big then Theme.fonts.display else Theme.fonts.bodyBold,
+ 			TextSize = Theme.sizes.textSmall,
+ 			TextColor3 = if big then CREAM.gold else CREAM.subtext,
+@@ -296,10 +309,12 @@ function TipJar._build(self: any)
+ 		local chips = PrizeChips.new({
+ 			textColor = CREAM.text, -- light words on the dark window (#1028)
+ 			parent = frame,
+-			tile = if big then BIG_ICON else ICON,
++			tile = if short
++				then (if big then SHORT_BIG_ICON else SHORT_ICON)
++				else (if big then BIG_ICON else ICON),
+ 			textSize = Theme.sizes.textBody,
+ 			name = "Prize",
+-			position = UDim2.new(0.5, 0, 0, 24),
++			position = UDim2.new(0.5, 0, 0, if short then 19 else 24),
+ 			anchorPoint = Vector2.new(0.5, 0),
+ 			fitTo = frame,
+ 			fitPad = 12,
+@@ -345,7 +360,7 @@ function TipJar._build(self: any)
+ 			style = "primary",
+ 			size = UDim2.new(1, -16, 0, 36), -- 36: the gate's mouse tap height
+ 			anchorPoint = Vector2.new(0.5, 1),
+-			position = UDim2.new(0.5, 0, 1, -6),
++			position = UDim2.new(0.5, 0, 1, if short then -4 else -6),
+ 			textSize = Theme.sizes.textBody + 1,
+ 			parent = frame,
+ 			onClick = function()
+diff --git a/games/cat-cafe/src/client/UI/Screens/Trade.luau b/games/cat-cafe/src/client/UI/Screens/Trade.luau
+index 7ef70b4bc..ede64c36d 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Trade.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Trade.luau
+@@ -112,6 +112,7 @@ local TABS: { { id: Tab, label: string, icon: string } } = {
+ 	{ id = "crates", label = "Crates", icon = "📦" }, -- #2745: shown while the server's cratesOn says so
+ }
+ local TAB_W = 96 -- #3350: room for the symbol (70 with the name alone)
++local SEARCH_MIN_W = 96 -- #3932: the search box beside the tabs; under this the tabs drop to their symbols
+ local PIECE_ORDER = 100 -- pieces follow the cats in a grid or a confirm row
+ local CRATE_ORDER = 150 -- #2745: crates follow the pieces
+ local FISH_ORDER = 190 -- #2745: then the golden fish
+@@ -197,6 +198,7 @@ function Trade.new(callbacks: Callbacks): Trade
+ 	self._pieceTiles = {} :: { [string]: TradeItemTile.TradeItemTile } -- #1574: the Decor tab's pieces by id
+ 	self._pieces = {} :: { TradeLogic.PiecePick }
+ 	self._tab = "cats" :: Tab
++	self._query = "" -- #3932: the search over the list on the right
+ 	self._tabH = Scale.tapHeight(36) -- taller than the grids' titles: a full tap with a mouse or a thumb
+ 	self._tabButtons = {} :: { [Tab]: TextButton }
+ 	self._crateById = {} :: { [string]: TradeLogic.CrateInfo } -- #2745: Catalog.crates by id
+@@ -436,7 +438,12 @@ function Trade._buildOffer(self: any, content: Frame)
+ 			Name = name,
+ 			BackgroundTransparency = 1,
+ 			Position = UDim2.fromOffset(x, 0),
+-			Size = UDim2.new(0, math.max(COLUMN_W, gridW), 1, 0),
++			Size = UDim2.new(
++				0,
++				if Scale.isShort() then gridW + 8 else math.max(COLUMN_W, gridW),
++				1,
++				0
++			),
+ 			Parent = offer,
+ 		})
+ 		local header: Frame = Create("Frame", {
+@@ -499,7 +506,9 @@ function Trade._buildOffer(self: any, content: Frame)
+ 		})
+ 		return frame, label, ready, changed, grid, total
+ 	end
+-	local columnW = math.max(COLUMN_W, gridW)
++	-- #3932 (Derek: "a lot is cut off"): on a short screen the two grids' columns hug their grids, so the list on the
++	-- right gets a fourth card a row
++	local columnW = if Scale.isShort() then gridW + 8 else math.max(COLUMN_W, gridW)
+ 	local _mine, mineTitle, mineReady, mineChanged, mineGrid, mineTotal =
+ 		column("Mine", 0, "You give")
+ 	local _theirs, theirsTitle, theirsReady, theirsChanged, theirsGrid, theirsTotal =
+@@ -608,6 +617,36 @@ function Trade._buildOffer(self: any, content: Frame)
+ 		end)
+ 		self._tabButtons[id] = button
+ 	end
++	-- #3932: the search, in the rest of the tabs' row (sized in _layoutTabs as the Crates tab comes and goes)
++	local search: TextBox = Create("TextBox", {
++		Name = "Search",
++		BackgroundColor3 = PAL.card,
++		BorderSizePixel = 0,
++		Size = UDim2.new(0, SEARCH_MIN_W, 1, 0),
++		LayoutOrder = #TABS + 1,
++		ClearTextOnFocus = false,
++		FontFace = Theme.fonts.body,
++		TextSize = Theme.sizes.textSmall + 1,
++		TextColor3 = PAL.text,
++		PlaceholderColor3 = PAL.subtext,
++		PlaceholderText = "🔍 Search",
++		TextXAlignment = Enum.TextXAlignment.Left,
++		TextTruncate = Enum.TextTruncate.AtEnd,
++		Text = "",
++		Parent = tabs,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 8) }),
++	})
++	self._search = search
++	self._tabsRow = tabs
++	self._searchConnection = search:GetPropertyChangedSignal("Text"):Connect(function()
++		self._query = search.Text
++		if self._picksList ~= nil then
++			self._picksList.CanvasPosition = Vector2.zero
++		end
++		self:_renderPicks()
++	end)
+ 	local scroll: ScrollingFrame = Create("ScrollingFrame", {
+ 		Name = "List",
+ 		BackgroundColor3 = PAL.card,
+@@ -1373,6 +1412,40 @@ function Trade._setTab(self: any, tab: Tab)
+ 	self:_tick()
+ end
+ 
++-- #3932: the tabs and the search share the row over the list: each tab with its symbol and name while the search
++-- keeps SEARCH_MIN_W, else the symbols alone (a phone with the Crates tab), and the search takes the rest.
++function Trade._layoutTabs(self: any)
++	local row: Frame? = self._tabsRow
++	if row == nil then
++		return
++	end
++	local shown = 0
++	for _, tab in TABS do
++		local button = self._tabButtons[tab.id]
++		if button ~= nil and button.Visible then
++			shown += 1
++		end
++	end
++	-- the row's width in our own pixels: the screen's UIScale is read off the Cats tab, whose width is ours
++	local cats: TextButton? = self._tabButtons.cats
++	local scale = if cats ~= nil
++			and cats.Size.X.Offset > 0
++			and cats.AbsoluteSize.X > 0
++		then cats.AbsoluteSize.X / cats.Size.X.Offset
++		else 1
++	local width = row.AbsoluteSize.X / scale
++	local small = width > 0 and width - shown * (TAB_W + 4) < SEARCH_MIN_W
++	local tabW = if small then self._tabH else TAB_W
++	for _, tab in TABS do
++		local button = self._tabButtons[tab.id]
++		if button ~= nil then
++			button.Size = UDim2.new(0, tabW, 1, 0)
++			button.Text = if small then tab.icon else tab.icon .. " " .. tab.label
++		end
++	end
++	self._search.Size = UDim2.new(1, -shown * (tabW + 4), 1, 0)
++end
++
+ -- #1574: the Decor tab's pieces: every owned crate decor and lawn piece that can be traded.
+ function Trade._renderPieces(self: any, show: boolean): number
+ 	local trade: Types.TradeState? = self._trade
+@@ -1392,6 +1465,13 @@ function Trade._renderPieces(self: any, show: boolean): number
+ 			self:_offeredPieces(),
+ 			trade.theyHave
+ 		)
++		local kept: { TradeLogic.PiecePick } = {}
++		for _, pick in pieces do
++			if TradeLogic.matches(self._query, { pick.name, pick.rarity }) then
++				table.insert(kept, pick)
++			end
++		end
++		pieces = kept
+ 	end
+ 	self._pieces = pieces
+ 	local seen: { [string]: boolean } = {}
+@@ -1460,6 +1540,22 @@ function Trade._renderPicks(self: any)
+ 	local picks: { TradeLogic.Pick } = if catsTab
+ 		then TradeLogic.myCats(if state then state.cats :: any else nil, defOf, self:_offered())
+ 		else {}
++	-- #3932: the search keeps the cards whose name, rarity or trait holds it
++	local query = self._query
++	if query ~= "" then
++		local kept: { TradeLogic.Pick } = {}
++		for _, pick in picks do
++			if
++				TradeLogic.matches(
++					query,
++					{ pick.name, pick.rarity, pick.trait and pick.trait.name }
++				)
++			then
++				table.insert(kept, pick)
++			end
++		end
++		picks = kept
++	end
+ 	self._picks = picks
+ 	local seen: { [string]: boolean } = {}
+ 	for index, pick in picks do
+@@ -1503,8 +1599,10 @@ function Trade._renderPicks(self: any)
+ 	end
+ 	local pieces = self:_renderPieces(self._tab == "decor")
+ 	local crates = self:_renderCrates(self._tab == "crates")
+-	self._picksEmpty.Text = if catsTab
+-		then "No cats to trade yet"
++	self:_layoutTabs()
++	self._picksEmpty.Text = if self._query ~= "" and string.find(self._query, "%S") ~= nil
++		then TradeLogic.noMatch(self._query)
++		elseif catsTab then "No cats to trade yet"
+ 		elseif self._tab == "decor" then "No decor to trade yet"
+ 		else "No crates to trade yet"
+ 	self._picksEmpty.Visible = if catsTab
+@@ -1535,6 +1633,13 @@ function Trade._renderCrates(self: any, show: boolean): number
+ 		crates = TradeLogic.myCrates(state.crates, function(id: string): TradeLogic.CrateInfo?
+ 			return self._crateById[id]
+ 		end, self:_offeredCrates(), (trade :: any).crateBlocked)
++		local kept: { TradeLogic.CratePick } = {}
++		for _, pick in crates do
++			if TradeLogic.matches(self._query, { pick.name }) then
++				table.insert(kept, pick)
++			end
++		end
++		crates = kept
+ 	end
+ 	self._crates = crates
+ 	local seen: { [string]: boolean } = {}
+@@ -1996,6 +2101,7 @@ end
+ 
+ function Trade.destroy(self: any)
+ 	self._alive = false
++	self._searchConnection:Disconnect()
+ 	for _, tile in self._pickTiles do
+ 		tile:destroy()
+ 	end
+diff --git a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+index 997aab416..477a33054 100644
+--- a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+@@ -310,6 +310,10 @@ return function()
+ 			expect(list[1].id).to.equal(11)
+ 			expect(list[1].label).to.equal("20 Tokens · R$99")
+ 			expect(list[2].label).to.equal("50 Tokens · R$199")
++			-- #3948: the picture cards' words
++			expect(list[1].tokens).to.equal(20)
++			expect(list[1].price).to.equal("R$99")
++			expect(list[2].rolls).to.equal("50 rolls")
+ 		end)
+ 		it(
+ 			"offers nothing while free rolls are left, a choice waits, or it was seen this session",
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index f2a2b22a3..a54e1100a 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2042,6 +2042,14 @@ local SCENES = {
+ 			tiles += 1
+ 		end
+ 		assert(tiles == 3, "uigate: food tiles " .. tiles)
++		-- #3982 (Review-QA, a short window with a mouse): the tiles sit above the Equip / Feed / Lock row, whole
++		local actions = card:FindFirstChild("Actions") :: GuiObject?
++		if actions ~= nil then
++			for _, id in { "small_cat_snack", "cat_snack", "big_cat_snack" } do
++				local tile = row:FindFirstChild(id) :: GuiObject
++				assert(tile.AbsolutePosition.Y + tile.AbsoluteSize.Y <= actions.AbsolutePosition.Y + 1, "uigate: the " .. id .. " tile runs under the actions row (#3982)")
++			end
++		end
+ 		local count = row:FindFirstChild("cat_snack"):FindFirstChild("Count") :: TextLabel
+ 		assert(count.Text == "x3", "uigate: the cat_snack tile counts " .. count.Text .. " (#2418)")
+ 		local fed: { string } = {}
+@@ -2770,11 +2778,15 @@ local SCENES = {
+ 		local window = mysticPool(nil, "gate_1", { tokens = 0, freeLeft = 0, held = 0, bundles = true })
+ 		local offer = window:FindFirstChild("TokenOffer", true)
+ 		assert(offer and offer.Visible, "uigate: the token offer did not show after the free rolls (#3864)")
+-		local want = { "20 Tokens · R$99", "50 Tokens · R$199" }
++		-- #3948: a picture card per bundle: the token, "20 Tokens", its rolls and Buy with the price
++		local want = { { "20 Tokens", "Buy · R$99" }, { "50 Tokens", "Buy · R$199" } }
+ 		for index, words in want do
+-			local button = offer:FindFirstChild("Bundle" .. index, true)
++			local card = offer:FindFirstChild("Bundle" .. index .. "Card", true)
++			assert(card and card.Visible and card:FindFirstChild("Token"), "uigate: bundle " .. index .. " has no picture card (#3948)")
++			assert(card:FindFirstChild("Heading").Text == words[1], "uigate: bundle " .. index .. " is headed " .. card:FindFirstChild("Heading").Text .. " (#3948)")
++			local button = card:FindFirstChild("Bundle" .. index)
+ 			local label = button and button:FindFirstChildWhichIsA("TextLabel", true)
+-			assert(button and button.Visible and label and label.Text == words, "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#3864)")
++			assert(button and button.Visible and label and label.Text == words[2], "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#3864)")
+ 			assert(label.TextFits, "uigate: bundle " .. index .. "'s label does not fit (#3864)")
+ 		end
+ 		local odds = 0
+@@ -2785,6 +2797,8 @@ local SCENES = {
+ 		end
+ 		assert(odds >= 1, "uigate: the token offer shows no odds before the buy buttons (#3864)")
+ 		local no = offer:FindFirstChild("NoThanks", true)
++		local buy = offer:FindFirstChild("Bundle1", true)
++		assert(math.abs(no.AbsoluteSize.Y - buy.AbsoluteSize.Y) <= 1, "uigate: No thanks is not as big as Buy (#3948)")
+ 		local bottom = offer.AbsolutePosition.Y + offer.AbsoluteSize.Y
+ 		assert(no and no.AbsolutePosition.Y + no.AbsoluteSize.Y <= bottom + 1, "uigate: No thanks hangs below the offer (#3864)")
+ 		press("MysticPool", "TokenOffer.NoThanks")
+@@ -2810,6 +2824,16 @@ local SCENES = {
+ 		end
+ 		-- #3123: a cat's only copy can be given too, so every owned cat of the room shows one, gate_4's among them
+ 		assert(dots >= 1, "uigate: " .. dots .. " exhibits show a ! (#2651)")
++		-- #3961 (Derek: names clipped, cells cut off): both rows sit whole above the footer, nothing scrolls
++		local note = window:FindFirstChild("Note", true)
++		for index = 1, 10 do
++			local cell = window:FindFirstChild("Exhibit" .. index, true)
++			if cell ~= nil and cell.Visible then
++				local bottom = cell.AbsolutePosition.Y + cell.AbsoluteSize.Y
++				assert(bottom <= note.AbsolutePosition.Y + 1, "uigate: exhibit " .. index .. " runs under the footer (#3961)")
++				assert(cell.AbsoluteSize.Y >= 60, "uigate: exhibit " .. index .. " is " .. cell.AbsoluteSize.Y .. " px tall (#3961)")
++			end
++		end
+ 	end },
+ 	-- #2651 part 4: tapping the exhibit with a ! lists its copies weakest first; the gold copy asks first
+ 	{ "RelicMuseumGive", function()
+@@ -10566,6 +10590,37 @@ local SCENES = {
+ 		assert(shown["Golden Whiskers"], "uigate: my cat's trait is not on its trade tile (#3710)")
+ 		assert(shown["Big Tipper"], "uigate: Sam's cat's trait is not on its trade tile (#3710)")
+ 	end },
++	-- #3932 (Derek: "in trade the search bar is missing"): the search over the list keeps the matching cards, and says
++	-- so when none match; the list shows a fourth card a row on a phone
++	{ "TradeSearch", function()
++		UI.trade.state(tradeState())
++		local window = UIShim.playerGui:FindFirstChild("CatCafeModals").Root.Container:FindFirstChild("Trade")
++		local picks = window:FindFirstChild("Picks", true)
++		local search = picks:FindFirstChild("Search", true)
++		local list = picks:FindFirstChild("List")
++		assert(search and search:IsA("TextBox") and search.Visible, "uigate: the Trade list has no search (#3932)")
++		local function shown(): number
++			local count = 0
++			for _, card in list:GetChildren() do
++				if card:IsA("GuiObject") and card.Visible then
++					count += 1
++				end
++			end
++			return count
++		end
++		local all = shown()
++		search.Text = "zzzz"
++		assert(shown() == 0, "uigate: a search for nothing still shows " .. shown() .. " cards (#3932)")
++		local empty = list.Parent:FindFirstChild("Empty")
++		assert(empty.Visible and empty.Text == 'Nothing matches "zzzz"', "uigate: the empty search reads " .. empty.Text .. " (#3932)")
++		search.Text = "  LEGENDARY "
++		local legendary = shown()
++		search.Text = "common"
++		local common = shown()
++		assert(legendary + common >= 1 and legendary < all and common < all, "uigate: the rarity search shows " .. legendary .. " and " .. common .. " of " .. all .. " cards (#3932)")
++		search.Text = ""
++		assert(shown() == all, "uigate: clearing the search did not bring every card back (#3932)")
++	end },
+ 	-- F102: Sam just added a cat: "Changed!" over Sam's side, the new tile flashing, both Ready cleared
+ 	{ "TradeChanged", function()
+ 		local state = tradeState()

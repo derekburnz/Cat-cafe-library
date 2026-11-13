@@ -1,0 +1,324 @@
+From e1e832801ba7db83271e5210453b5eeed1847273 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 17:42:27 +0000
+Subject: [PATCH] Mystic Pool token offer: a picture card per bundle (#3948)
+
+Each bundle gets a cream card with the Trait Token, "20 Tokens", its rolls as a
+plain fact and a wide Buy with the price. The roll's odds show as rarity pills
+above them, and No thanks is as big as Buy. No countdowns or struck-out prices.
+MysticPoolLogic.TOKEN_IMAGE takes the uploaded token picture once it has an id.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../client/UI/Components/MysticPoolLogic.luau |  17 +-
+ .../src/client/UI/Screens/MysticPool.luau     | 149 +++++++++++++++---
+ .../tests/specs/MysticPoolLogic.spec.luau     |   4 +
+ .../tools/cloudcheck/uigate-scenes.luau       |  12 +-
+ 4 files changed, 156 insertions(+), 26 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+index 9e5d43536..56613ffbe 100644
+--- a/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/MysticPoolLogic.luau
+@@ -346,7 +346,19 @@ MysticPoolLogic.OFFER_LINE =
+ 	"One Trait Token is one roll. A cat never gets worse: keep the old trait or take the new."
+ MysticPoolLogic.OFFER_NO = "No thanks"
+ 
+-export type Bundle = { product: string, id: number, label: string }
++-- #3948: `tokens` and `price` ("R$99") for the bundle's picture card, `rolls` its plain fact ("50 rolls")
++export type Bundle = {
++	product: string,
++	id: number,
++	label: string,
++	tokens: number,
++	price: string,
++	rolls: string,
++}
++
++-- #3948: the Trait Token picture's uploaded image (docs/growth/store-art/trait-tokens/trait-token-alpha.png) once it
++-- has an asset id; nil draws the token in code
++MysticPoolLogic.TOKEN_IMAGE = nil :: string?
+ 
+ -- The bundles to offer now, or nil: `view` the card's numbers, `ids` Config.ProductIds, `seen` true once the offer
+ -- has shown (or been declined) this session. Only made products (an id) are offered.
+@@ -365,6 +377,9 @@ function MysticPoolLogic.bundles(view: View?, ids: { [string]: any }?, seen: boo
+ 				product = bundle.product,
+ 				id = id,
+ 				label = string.format("%d Tokens · R$%d", bundle.tokens, bundle.robux),
++				tokens = bundle.tokens,
++				price = string.format("R$%d", bundle.robux),
++				rolls = string.format("%d rolls", bundle.tokens),
+ 			})
+ 		end
+ 	end
+diff --git a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+index 2da9e49a7..4f99a80be 100644
+--- a/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
++++ b/games/cat-cafe/src/client/UI/Screens/MysticPool.luau
+@@ -116,6 +116,7 @@ local SEARCH_HINT = "🔍 Search"
+ -- #3874: on a short screen a row has two lines (name and trait on top, the tags under) and a slimmer Pick, so about
+ -- twice as many cats show at once
+ local SHORT_ROW_H = 54
++local OFFER_PICTURE = 40 -- #3948: the Trait Token on a bundle's card
+ local SHORT_FACE = 36
+ local SHORT_PICK_W = 72
+ local SHORT_PICK_H = 38 -- drawn; on a touch screen its pad still reaches a finger's 44 px (Button's Hit)
+@@ -187,6 +188,65 @@ local function sheet(name: string, parent: Instance, z: number): Frame
+ 	})
+ end
+ 
++-- #3948: the Trait Token's picture, `size` square at `position`: its uploaded image once MysticPoolLogic.TOKEN_IMAGE
++-- has one, else drawn as the store art draws it (a violet coin with a light ring and a cream star)
++local TOKEN_VIOLET = Color3.fromHex("9B6BFF")
++local TOKEN_EDGE = Color3.fromHex("2E1A47")
++local TOKEN_STAR = Color3.fromHex("FFF6D0")
++local function tokenPicture(parent: Instance, position: UDim2, size: number, z: number): GuiObject
++	local image = MysticPoolLogic.TOKEN_IMAGE
++	if image ~= nil then
++		return Create("ImageLabel", {
++			Name = "Token",
++			BackgroundTransparency = 1,
++			Image = image,
++			Position = position,
++			Size = UDim2.fromOffset(size, size),
++			ZIndex = z,
++			Parent = parent,
++		})
++	end
++	local coin: Frame = Create("Frame", {
++		Name = "Token",
++		BackgroundColor3 = TOKEN_VIOLET,
++		BorderSizePixel = 0,
++		Position = position,
++		Size = UDim2.fromOffset(size, size),
++		ZIndex = z,
++		Parent = parent,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIStroke", { Color = TOKEN_EDGE, Thickness = 2 }),
++	})
++	Create("Frame", {
++		Name = "Ring",
++		BackgroundTransparency = 1,
++		AnchorPoint = Vector2.new(0.5, 0.5),
++		Position = UDim2.fromScale(0.5, 0.5),
++		Size = UDim2.fromScale(0.74, 0.74),
++		ZIndex = z,
++		Parent = coin,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
++		Create("UIStroke", { Color = Color3.fromHex("D9C8FF"), Thickness = 1.5 }),
++	})
++	-- the star: two thin diamonds crossed
++	for _, turn in { 0, 90 } do
++		Create("Frame", {
++			Name = "Star" .. turn,
++			BackgroundColor3 = TOKEN_STAR,
++			BorderSizePixel = 0,
++			AnchorPoint = Vector2.new(0.5, 0.5),
++			Position = UDim2.fromScale(0.5, 0.5),
++			Size = UDim2.fromScale(0.16, 0.5),
++			Rotation = turn,
++			ZIndex = z + 1,
++			Parent = coin,
++		}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
++	end
++	return coin
++end
++
+ -- A trait's card: a small heading ("Trait", "Now", "New"), the name in the rarity's colour, the rarity and a line
+ -- per effect.
+ local function traitCard(
+@@ -914,12 +974,16 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		Parent = odds,
+ 	})
+ 
+-	-- #3864: the Trait Token offer, once the free rolls are used (MysticPoolLogic.bundles)
++	-- #3864: the Trait Token offer, once the free rolls are used (MysticPoolLogic.bundles). #3948 (Derek: "this menu
++	-- needs to look nicer and the purchase is missing an image"): the title and its line, the roll's odds as pills
++	-- (monetization-policy: before anything is bought), then a picture card per bundle (the token, "20 Tokens", its
++	-- rolls as a plain fact and a wide Buy with the price) and "No thanks" as big as Buy. No countdowns, no "best
++	-- value", no struck-out prices.
+ 	local offer = sheet("TokenOffer", content, 11)
+ 	self._offerSheet = offer
+ 	text({
+ 		Name = "Title",
+-		Size = UDim2.new(1, 0, 0, 30),
++		Size = UDim2.new(1, 0, 0, 24),
+ 		FontFace = Theme.fonts.display,
+ 		TextSize = Theme.sizes.textBody + 2,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+@@ -930,35 +994,71 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 	})
+ 	text({
+ 		Name = "Line",
+-		Position = UDim2.fromOffset(0, 30),
+-		Size = UDim2.new(1, 0, 0, 34),
+-		TextSize = Theme.sizes.textSmall,
++		Position = UDim2.fromOffset(0, 24),
++		Size = UDim2.new(1, 0, 0, 16),
++		TextSize = Theme.sizes.textTiny,
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+-		TextWrapped = true,
+-		TextTruncate = Enum.TextTruncate.None,
+ 		Text = MysticPoolLogic.OFFER_LINE,
+ 		ZIndex = 12,
+-		TextColor3 = PAL.text,
++		TextColor3 = PAL.subtext,
+ 		Parent = offer,
+ 	})
+-	oddsLines(offer, 30 + 34 + 2, 12) -- every roll's odds, before anything is bought (monetization-policy 2.1)
+-	local buyTop = 30 + 34 + 2 + 28 + GAP
++	oddsPills(offer, 44, 12) -- every roll's odds, before anything is bought (monetization-policy 2.1)
++	local cardTop = 44 + 28 + GAP
++	local cardH = OFFER_PICTURE + 4 + buttonH + 4
+ 	self._offerButtons = {} :: { Button.Button }
++	self._offerCards = {} :: { { frame: Frame, heading: TextLabel, rolls: TextLabel } }
+ 	for index = 1, #Traits.BUNDLES do
+-		local button = Button.new({
+-			name = "Bundle" .. index,
+-			text = "",
+-			style = "primary",
+-			size = UDim2.new(1 / #Traits.BUNDLES, -GAP / 2, 0, buttonH + 4),
+-			position = UDim2.new(
++		local card: Frame = Create("Frame", {
++			Name = "Bundle" .. index .. "Card",
++			BackgroundColor3 = CARD.card,
++			BorderSizePixel = 0,
++			Size = UDim2.new(1 / #Traits.BUNDLES, -GAP / 2, 0, cardH),
++			Position = UDim2.new(
+ 				(index - 1) / #Traits.BUNDLES,
+ 				if index > 1 then GAP / 2 else 0,
+ 				0,
+-				buyTop
++				cardTop
+ 			),
++			ZIndex = 12,
++			Parent = offer,
++		}, {
++			Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
++			Create("UIStroke", { Color = CARD.cardStroke, Thickness = Theme.sizes.stroke }),
++		})
++		tokenPicture(card, UDim2.fromOffset(6, 4), OFFER_PICTURE, 13)
++		local heading = text({
++			Name = "Heading",
++			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 6),
++			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 22),
++			FontFace = Theme.fonts.display,
++			TextSize = Theme.sizes.textBody + 2,
++			TextXAlignment = Enum.TextXAlignment.Left,
++			TextColor3 = CARD.text,
++			ZIndex = 13,
++			Parent = card,
++		})
++		local rolls = text({
++			Name = "Rolls",
++			Position = UDim2.fromOffset(OFFER_PICTURE + 12, 28),
++			Size = UDim2.new(1, -(OFFER_PICTURE + 16), 0, 16),
++			FontFace = Theme.fonts.bodyBold,
++			TextSize = Theme.sizes.textSmall,
++			TextXAlignment = Enum.TextXAlignment.Left,
++			TextColor3 = CARD.subtext,
++			ZIndex = 13,
++			Parent = card,
++		})
++		local button = Button.new({
++			name = "Bundle" .. index,
++			text = "",
++			style = "primary",
++			size = UDim2.new(1, -12, 0, buttonH),
++			anchorPoint = Vector2.new(0.5, 1),
++			position = UDim2.new(0.5, 0, 1, -4),
+ 			textSize = Theme.sizes.textBody,
+-			parent = offer,
+-			zIndex = 12,
++			parent = card,
++			zIndex = 13,
+ 			onClick = function()
+ 				local pick = self._offerBundles and self._offerBundles[index]
+ 				local buy = callbacks.buy
+@@ -968,6 +1068,7 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 			end,
+ 		})
+ 		table.insert(self._offerButtons, button)
++		table.insert(self._offerCards, { frame = card, heading = heading, rolls = rolls })
+ 	end
+ 	self._offerBundles = nil :: { MysticPoolLogic.Bundle }?
+ 	Button.new({
+@@ -975,8 +1076,8 @@ function MysticPool.new(callbacks: Callbacks): MysticPool
+ 		text = MysticPoolLogic.OFFER_NO,
+ 		style = "ghost",
+ 		size = UDim2.new(1, 0, 0, buttonH),
+-		position = UDim2.fromOffset(0, buyTop + buttonH + 4 + GAP),
+-		textSize = Theme.sizes.textSmall + 1,
++		position = UDim2.fromOffset(0, cardTop + cardH + GAP),
++		textSize = Theme.sizes.textBody,
+ 		parent = offer,
+ 		zIndex = 12,
+ 		onClick = function()
+@@ -1653,9 +1754,13 @@ function MysticPool._paint(self: any)
+ 			self._offerBundles = bundles
+ 			for index, button in self._offerButtons do
+ 				local pick = bundles[index]
++				local card = self._offerCards[index]
++				card.frame.Visible = pick ~= nil
+ 				button.instance.Visible = pick ~= nil
+ 				if pick ~= nil then
+-					button:setText(pick.label)
++					button:setText("Buy · " .. pick.price)
++					card.heading.Text = string.format("%d Tokens", pick.tokens)
++					card.rolls.Text = pick.rolls
+ 				end
+ 			end
+ 			self._offerSheet.Visible = true
+diff --git a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+index 997aab416..477a33054 100644
+--- a/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/MysticPoolLogic.spec.luau
+@@ -310,6 +310,10 @@ return function()
+ 			expect(list[1].id).to.equal(11)
+ 			expect(list[1].label).to.equal("20 Tokens · R$99")
+ 			expect(list[2].label).to.equal("50 Tokens · R$199")
++			-- #3948: the picture cards' words
++			expect(list[1].tokens).to.equal(20)
++			expect(list[1].price).to.equal("R$99")
++			expect(list[2].rolls).to.equal("50 rolls")
+ 		end)
+ 		it(
+ 			"offers nothing while free rolls are left, a choice waits, or it was seen this session",
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 561745928..b9e5f7b64 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -2770,11 +2770,15 @@ local SCENES = {
+ 		local window = mysticPool(nil, "gate_1", { tokens = 0, freeLeft = 0, held = 0, bundles = true })
+ 		local offer = window:FindFirstChild("TokenOffer", true)
+ 		assert(offer and offer.Visible, "uigate: the token offer did not show after the free rolls (#3864)")
+-		local want = { "20 Tokens · R$99", "50 Tokens · R$199" }
++		-- #3948: a picture card per bundle: the token, "20 Tokens", its rolls and Buy with the price
++		local want = { { "20 Tokens", "Buy · R$99" }, { "50 Tokens", "Buy · R$199" } }
+ 		for index, words in want do
+-			local button = offer:FindFirstChild("Bundle" .. index, true)
++			local card = offer:FindFirstChild("Bundle" .. index .. "Card", true)
++			assert(card and card.Visible and card:FindFirstChild("Token"), "uigate: bundle " .. index .. " has no picture card (#3948)")
++			assert(card:FindFirstChild("Heading").Text == words[1], "uigate: bundle " .. index .. " is headed " .. card:FindFirstChild("Heading").Text .. " (#3948)")
++			local button = card:FindFirstChild("Bundle" .. index)
+ 			local label = button and button:FindFirstChildWhichIsA("TextLabel", true)
+-			assert(button and button.Visible and label and label.Text == words, "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#3864)")
++			assert(button and button.Visible and label and label.Text == words[2], "uigate: bundle " .. index .. " reads " .. tostring(label and label.Text) .. " (#3864)")
+ 			assert(label.TextFits, "uigate: bundle " .. index .. "'s label does not fit (#3864)")
+ 		end
+ 		local odds = 0
+@@ -2785,6 +2789,8 @@ local SCENES = {
+ 		end
+ 		assert(odds >= 1, "uigate: the token offer shows no odds before the buy buttons (#3864)")
+ 		local no = offer:FindFirstChild("NoThanks", true)
++		local buy = offer:FindFirstChild("Bundle1", true)
++		assert(math.abs(no.AbsoluteSize.Y - buy.AbsoluteSize.Y) <= 1, "uigate: No thanks is not as big as Buy (#3948)")
+ 		local bottom = offer.AbsolutePosition.Y + offer.AbsoluteSize.Y
+ 		assert(no and no.AbsolutePosition.Y + no.AbsoluteSize.Y <= bottom + 1, "uigate: No thanks hangs below the offer (#3864)")
+ 		press("MysticPool", "TokenOffer.NoThanks")
+-- 
+2.43.0
+

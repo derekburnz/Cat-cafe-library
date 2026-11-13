@@ -35,3 +35,10 @@ A second PNG goes out with every stats update: each funnel step by step, before 
 
 ## Baseline (Derek2 2026-11-10 14:29)
 `baseline/` holds the 14:15 pair (dashboard and funnels, data to the end of Nov 9 UTC: 85 onboarding_v6 players, 80 first_hour_v2). Every later stats update compares against it, with ▲▼ change markers measured from the baseline. Watch above all: first_circle_hit on phone (27 of 35, 77%), second_cat (41 of 52 after the first customer), first_bait_resolved over first_bait (22 of 34), 5 min survival (35%), Tier 2 (20%). The circle stop (#2922, v482), the bait cutscene (#2957/#2958, v483) and the 18+ ad tests all land after it.
+
+## v7 and playtime funnels (from Nov 13, 2026)
+`python3 -I v7-funnels.py <parse.py output> funnels-<stamp>.json [older v7 funnels json]`, fill headline, asOf, window,
+sampleNote, good and todo by hand, then `node render-funnels.js funnels-<stamp>.json` (copy render-funnels.js and
+funnels.html to a scratch folder first if you do not want fdata.js rewritten here). analytics.yml leaves today out, so
+the first onboarding_v7 and playtime_v1 day (Nov 13 UTC, from the 02:42 restart) shows in the run on Nov 14.
+Tested on a renamed v6 run on Nov 13 05:10 UTC; the real header format matches.

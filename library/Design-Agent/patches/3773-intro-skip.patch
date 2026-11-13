@@ -1,0 +1,390 @@
+From 1ae0c679141a59d00ca243e77ad8cd03506449a3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:03:13 +0000
+Subject: [PATCH 1/3] Intro Skip: a solid gold pill, 1.5 times bigger and 48 px
+ on touch, and intro_skip logs the seconds watched (#3773)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |  1 +
+ docs/design/cat-cafe/intro-cutscene.md        |  1 +
+ .../client/Controllers/IntroController.luau   |  5 ++-
+ .../src/client/UI/Components/IntroLogic.luau  |  7 ++--
+ .../cat-cafe/src/client/UI/Screens/Intro.luau | 34 +++++++++++--------
+ .../src/server/Services/IntroService.luau     | 16 +++++++--
+ .../src/server/Services/Telemetry.luau        |  1 +
+ games/cat-cafe/src/shared/Remotes.luau        |  5 +--
+ .../cat-cafe/tests/specs/IntroLogic.spec.luau | 22 +++++++-----
+ 9 files changed, 61 insertions(+), 31 deletions(-)
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 223781876..ee967d0a7 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1122,3 +1122,4 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ - 2026-11-12 (badge order, #3618): Derek, 15:12 UTC, asked for badges in an order that makes sense. Design-Agent's list: 28 badges, first steps (6), tiers 1 to 7 named after the tiers (7), catching (6), collecting (5), with other players (4). Six are new (Home Sweet Home, Fixing Up, Liftoff, Corner Cafe, Sunstone Cafe, Wonder Cafe), made over two days inside the free 5 a day. `badges-order.md`.
+ - 2026-11-12 (slow start-up, #3722): the Cat Index no longer builds its 160 odd tiles while the game starts. A quiet build lays 4 tiles a frame from 3 seconds after the catalog arrives, and opening the Index first finishes the rest at once.
+ - 2026-11-13 (achievements, #3694): built the lower targets and the 15 new steps (59 achievements), with names picked by Design-Agent, and play time counted in hours. The per-line prizes and the new feature counters come in a later PR. `achievements-v2.md` 2a.
++- 2026-11-13 (intro Skip, #3773): Derek, 01:35 UTC, asked for a more obvious Skip so players who just want to play skip the intro rather than leave. Skip is now a solid gold pill with dark words, 1.5 times its old size and at least 48 real px tall on touch, pressable from the first second as since #3168, and a skipped first play logs `intro_skip` with the seconds watched. It changes the intro_on half of the #3666 test from when it goes live, so the two halves are read before and after that time. `intro-cutscene.md` section 4.
+diff --git a/docs/design/cat-cafe/intro-cutscene.md b/docs/design/cat-cafe/intro-cutscene.md
+index dcc095808..45b6544f6 100644
+--- a/docs/design/cat-cafe/intro-cutscene.md
++++ b/docs/design/cat-cafe/intro-cutscene.md
+@@ -85,6 +85,7 @@ Derek2: "add the rare customers chance to the tutorial scene like rich customer
+ ## 4. UI-Engineer
+ 
+ - `Screens/Intro.luau`: letterbox bars (9% of the screen height each, black at about 92%), one caption line bottom centre above the lower bar in FredokaOne with the dark outline (pops from 0.9 to full size in 0.2 s on each shot, at most about 45 characters), eight shot dots on the top bar with the current one gold (the count from `Intro.SHOTS`, not a fixed number), the shot 3 demo ring drawn with the catch circle look at the stray's screen position, the shot 5 job card, and the Skip pill.
++- **Skip, bright from the first second** (#3773, Derek 2026-11-13 01:35 UTC: players who leave before their first move may be leaving in the intro, so make Skip obvious for those who just want to play). Since #3168 the bar is full at once on every play (`Intro.SKIP_AFTER = 0`). Now the pill is drawn solid: gold fill, a 3 px dark outline and "Skip »" in dark FredokaOne at 30 with a thin cream edge, 174 x 60 design px (1.5 times the old 116 x 40), and on touch at least 48 real px tall (`IntroLogic.SKIP_TOUCH_MIN`); a taller pill widens by the same amount. Next keeps its own 116 wide outlined look so Skip is the one that stands out. A first play that is skipped logs `intro_skip` (value: whole seconds watched, 0 to 600; fields: version:shot and device), sent as a third `IntroDone` argument. The Settings "Show tips" switch already turns the tutorial tips off, and the tackling lesson after the intro ends on the same Skip, so no new Settings row was added. The paragraph below is the 2026-10-28 design, kept for the record.
+ - **Skip with its bar** (Derek, 2026-10-28). The small outlined "Skip »" pill on the lower bar at the right, at least 44 px tall on touch, is on screen from the start of a first play, its label and outline dimmed to about half. A gold bar fills the pill from left to right over `skipAfter` (5.0 s on the first play), steadily. When it is full the pill brightens to full, pops to 1.1 and back in 0.2 s, and from then a tap, a click or gamepad ButtonB skips. A press before then only gives the pill a small shake. On a replay (`skipAfter` 0) it starts full.
+ - **The job card** (shot 5): a small card beside the waiter spot's screen position, where the cat sits from 0.2 s (the controller passes `waiter_1`'s world point), with the Collection's four role buttons in miniature (barista, waiter, greeter, entertainer). The given role lights up with a tap 0.25 s after it shows, and the card goes by 0.9 s, as the outfit pops on.
+ - **The destination card** (shot 2): the name card a real flight shows over the clouds, "To the Alleyway!", from 0.7 to 1.1 s, through the same call a real flight uses.
+diff --git a/games/cat-cafe/src/client/Controllers/IntroController.luau b/games/cat-cafe/src/client/Controllers/IntroController.luau
+index 2ea90a1e2..3a6575cc6 100644
+--- a/games/cat-cafe/src/client/Controllers/IntroController.luau
++++ b/games/cat-cafe/src/client/Controllers/IntroController.luau
+@@ -135,6 +135,7 @@ type TownCannon = {
+ 
+ type Run = {
+ 	replay: boolean,
++	started: number, -- os.clock() when the play began, for IntroDone's seconds watched (#3773)
+ 	shotStarted: number, -- os.clock() when the showing shot began (#2182: each shot runs for its hold, or to Next)
+ 	shots: { Intro.Shot },
+ 	plot: Intro.Plot,
+@@ -1668,7 +1669,8 @@ finish = function(finished: boolean)
+ 	Net.fire(
+ 		"IntroDone",
+ 		if finished then 0 else (if showing ~= nil then showing.index else 1),
+-		r.replay
++		r.replay,
++		math.floor(os.clock() - r.started) -- #3773: whole seconds watched, for intro_skip
+ 	)
+ 	run = nil
+ 	local tailShow = Tail.show
+@@ -2191,6 +2193,7 @@ function IntroController.play(replay: boolean)
+ 	local camera = Workspace.CurrentCamera
+ 	local r: Run = {
+ 		replay = replay,
++		started = os.clock(),
+ 		shotStarted = os.clock(),
+ 		shots = Intro.shots(plot, hasCodesCat(), alleyStreamed),
+ 		plot = plot,
+diff --git a/games/cat-cafe/src/client/UI/Components/IntroLogic.luau b/games/cat-cafe/src/client/UI/Components/IntroLogic.luau
+index 2b3d75a61..5e1bcd2ae 100644
+--- a/games/cat-cafe/src/client/UI/Components/IntroLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/IntroLogic.luau
+@@ -29,8 +29,11 @@ IntroLogic.OUT_SECONDS = 0.45 -- the bars slide out this long at the end while t
+ -- replay starts full
+ IntroLogic.FIRST_SKIP = 0 -- #3168: Skip from the first second (was 5.0)
+ IntroLogic.MAX_CAPTION = 45 -- characters a caption fits on one line at full size; a longer one shrinks to fit
+-IntroLogic.SKIP_HEIGHT = 40 -- the Skip pill, in design pixels
++-- #3773 (Derek 2026-11-13: make Skip more obvious so players who just want to play skip instead of leaving): the
++-- Skip pill, in design pixels, 1.5 times its old 40, and at least SKIP_TOUCH_MIN real pixels tall on touch
++IntroLogic.SKIP_HEIGHT = 60
+ IntroLogic.TOUCH_MIN = 44 -- real pixels a finger needs (Theme.sizes.touchMin)
++IntroLogic.SKIP_TOUCH_MIN = 48
+ IntroLogic.SKIP_FALLBACK = 1.5 -- after a Skip, the screen ends itself if the controller has not called finish
+ -- shot 2's demo ring: the circle closes onto its ring in CLOSE seconds, PERFECT pops then, the sparkle runs to END
+ IntroLogic.RING_RADIUS = 46 -- as Screens/CatchCircles draws the real ones
+@@ -94,7 +97,7 @@ function IntroLogic.skipPlace(
+ ): (number, number)
+ 	local height = IntroLogic.SKIP_HEIGHT
+ 	if touch and scale > 0 then
+-		height = math.max(height, math.ceil(IntroLogic.TOUCH_MIN / scale))
++		height = math.max(height, math.ceil(IntroLogic.SKIP_TOUCH_MIN / scale))
+ 	end
+ 	if noBar then
+ 		return height, IntroLogic.NO_BAR_EDGE
+diff --git a/games/cat-cafe/src/client/UI/Screens/Intro.luau b/games/cat-cafe/src/client/UI/Screens/Intro.luau
+index 922de6cc8..e3f64a418 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Intro.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Intro.luau
+@@ -10,9 +10,10 @@
+ --   job card         shot 4's four role buttons in miniature beside the cat; the given role lights with a tap
+ --   tip pop          #2242: the rich visitor shot's big gold "+$1,234" over the tip bag your copy grabs, rising and
+ --                    fading out
+---   Skip             an outlined "Skip »" pill on the lower bar at the right, on screen from the start and dimmed,
+---                    with a gold bar filling it over skipAfter (Derek 2026-10-28: "show a bar loading it's ability
+---                    to be pressed make it 5 seconds"). Full, it brightens and pops; a tap, a click or gamepad B
++--   Skip             a solid gold "Skip »" pill with dark words on the lower bar at the right (#3773: 1.5 times
++--                    bigger and bright, pressable from the first second since #3168), with a gold bar filling it
++--                    over skipAfter, now 0 (Derek 2026-10-28 had asked for 5 seconds). Full, it pops; a tap, a
++--                    click or gamepad B
+ --                    then fires callbacks.skip(shot) once, and the controller ends the intro and calls finish. An
+ --                    early press only shakes it. A replay starts full.
+ --   Next             #2182 (intro-cutscene.md 2b): a "Next ›" pill of the same size just left of Skip, shown from the
+@@ -106,7 +107,8 @@ local CAPTION_TEXT = 30
+ local DOT = 10
+ local DOT_NOW = 14
+ local DOT_GAP = 8
+-local SKIP_WIDTH = 116
++local SKIP_WIDTH = 174 -- #3773: 1.5 times the old 116
++local NEXT_WIDTH = 116
+ local SKIP_ACTION = "CatCafeIntroSkip"
+ local NEXT_ACTION = "CatCafeIntroNext" -- #2182: Space, Enter and gamepad A
+ local SKIP_DIM = 0.5 -- Skip's label and outline while its bar fills
+@@ -347,13 +349,14 @@ function Intro.new(parent: Instance, callbacks: Callbacks): Intro
+ 	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+ 	self._readTween = nil :: Tween?
+ 
+-	-- Skip: a dark pill with a light outline on the lower bar at the right, and a gold bar filling it
++	-- Skip: #3773, a solid gold pill with dark words and a dark outline on the lower bar at the right, the brightest
++	-- thing on screen (it was a dim dark pill). The gold bar inside still fills over a wait, which is 0 now.
+ 	local skip: TextButton = Create("TextButton", {
+ 		Name = "Skip",
+ 		Text = "",
+ 		AutoButtonColor = false,
+-		BackgroundColor3 = Theme.colors.ink,
+-		BackgroundTransparency = 0.35,
++		BackgroundColor3 = Theme.colors.gold,
++		BackgroundTransparency = 0,
+ 		BorderSizePixel = 0,
+ 		AnchorPoint = Vector2.new(1, 1),
+ 		ClipsDescendants = true,
+@@ -361,7 +364,7 @@ function Intro.new(parent: Instance, callbacks: Callbacks): Intro
+ 		Visible = false,
+ 		Parent = root,
+ 	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+-	self._skipStroke = Outline.border(skip, 2, Theme.colors.paper)
++	self._skipStroke = Outline.border(skip, 3, Theme.colors.ink)
+ 	self._skipScale = Create("UIScale", { Parent = skip })
+ 	self._skipFill = Create("Frame", {
+ 		Name = "Fill",
+@@ -376,13 +379,13 @@ function Intro.new(parent: Instance, callbacks: Callbacks): Intro
+ 		BackgroundTransparency = 1,
+ 		Size = UDim2.fromScale(1, 1),
+ 		FontFace = Theme.fonts.display,
+-		TextSize = 20,
+-		TextColor3 = Theme.colors.white,
++		TextSize = 30,
++		TextColor3 = Theme.colors.ink,
+ 		Text = "Skip »",
+ 		ZIndex = 2,
+ 		Parent = skip,
+ 	})
+-	self._skipLabelStroke = Outline.text(skipLabel, 2)
++	self._skipLabelStroke = Outline.text(skipLabel, 1, Theme.colors.paper)
+ 	self._skipButton = skip
+ 	self._skipLabel = skipLabel
+ 	table.insert(
+@@ -401,7 +404,7 @@ function Intro.new(parent: Instance, callbacks: Callbacks): Intro
+ 		BackgroundTransparency = 0.35,
+ 		BorderSizePixel = 0,
+ 		AnchorPoint = Vector2.new(1, 1),
+-		Size = UDim2.fromOffset(SKIP_WIDTH, IntroLogic.SKIP_HEIGHT),
++		Size = UDim2.fromOffset(NEXT_WIDTH, IntroLogic.SKIP_HEIGHT),
+ 		Visible = false,
+ 		Parent = root,
+ 	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+@@ -634,11 +637,12 @@ function Intro._layout(self: any)
+ 		self._captionLabel.Position = UDim2.new(0.5, 0, 1, -(pillTop + 10))
+ 		self._read.Position = UDim2.new(0.5, 0, 1, -(pillTop + 4))
+ 	end
+-	local width = SKIP_WIDTH + height - IntroLogic.SKIP_HEIGHT
++	local grow = height - IntroLogic.SKIP_HEIGHT
++	local width = SKIP_WIDTH + grow
+ 	self._skipButton.Size = UDim2.fromOffset(width, height)
+ 	self._skipButton.Position = UDim2.new(1, -SIDE, 1, -below)
+-	-- #2182: Next the same size, just left of Skip
+-	self._nextButton.Size = UDim2.fromOffset(width, height)
++	-- #2182: Next as tall as Skip and narrower (#3773: Skip is the big one), just left of it
++	self._nextButton.Size = UDim2.fromOffset(NEXT_WIDTH + grow, height)
+ 	self._nextButton.Position = UDim2.new(1, -(SIDE + width + IntroLogic.NEXT_GAP), 1, -below)
+ end
+ 
+diff --git a/games/cat-cafe/src/server/Services/IntroService.luau b/games/cat-cafe/src/server/Services/IntroService.luau
+index 0f8818879..d7e94ac08 100644
+--- a/games/cat-cafe/src/server/Services/IntroService.luau
++++ b/games/cat-cafe/src/server/Services/IntroService.luau
+@@ -21,14 +21,18 @@ local IntroService = {}
+ local MAX_EVENTS = 20
+ local events: { [Player]: number } = {}
+ 
+-local function onIntroDone(player: Player, rawShot: unknown, rawReplay: unknown)
++-- #3773: the most seconds an intro_skip reports; a longer number is a paused or stuck client, so it is dropped
++local SKIP_SECONDS_MAX = 600
++
++local function onIntroDone(player: Player, rawShot: unknown, rawReplay: unknown, rawSeconds: unknown)
+ 	local shot = Guard.int(rawShot, 0, Intro.SHOTS)
+ 	local replay = Guard.bool(rawReplay)
+ 	local profile = DataService.get(player)
+ 	if shot == nil or replay == nil or profile == nil then
+ 		return
+ 	end
+-	if not replay and not profile.introSeen then
++	local firstSeen = not replay and not profile.introSeen
++	if firstSeen then
+ 		profile.introSeen = true
+ 		CafeService.sync(player)
+ 	end
+@@ -44,6 +48,14 @@ local function onIntroDone(player: Player, rawShot: unknown, rawReplay: unknown)
+ 			if replay then "replay" else "first",
+ 		})
+ 	end
++	-- #3773: how long a first play ran before Skip, once a save (introSeen is set just above)
++	local seconds = Guard.int(rawSeconds, 0, SKIP_SECONDS_MAX)
++	if firstSeen and shot ~= 0 and seconds ~= nil then
++		Telemetry.custom(player, "intro_skip", seconds, {
++			tostring(Intro.VERSION) .. ":" .. tostring(shot),
++			Telemetry.device(player) or "unknown",
++		})
++	end
+ end
+ 
+ function IntroService.start()
+diff --git a/games/cat-cafe/src/server/Services/Telemetry.luau b/games/cat-cafe/src/server/Services/Telemetry.luau
+index 7a896e1a2..ddef3f096 100644
+--- a/games/cat-cafe/src/server/Services/Telemetry.luau
++++ b/games/cat-cafe/src/server/Services/Telemetry.luau
+@@ -163,6 +163,7 @@ export type CustomEvent =
+ 	| "mystery_buy" -- #2565: value fish before; item, week slot, tier
+ 	| "code_redeemed"
+ 	| "intro_cutscene" -- F72: "finished" or "skipped", version:shot ("2:4"), "first" or "replay"
++	| "intro_skip" -- #3773: a first play skipped; value the whole seconds watched; version:shot, device
+ 	| "potion_used" -- F64: potion id, tier
+ 	| "mystery_gift" -- F64: "opened" or "missed", kind:id ("potion:tip_potion", "spin"), tier; the value is the count
+ 	| "collector_visit" -- F63: "arrived", "traded", "declined", "timeout" or "withdrawn", catId:variant, offer value
+diff --git a/games/cat-cafe/src/shared/Remotes.luau b/games/cat-cafe/src/shared/Remotes.luau
+index 17c63c494..dda0ef735 100644
+--- a/games/cat-cafe/src/shared/Remotes.luau
++++ b/games/cat-cafe/src/shared/Remotes.luau
+@@ -96,8 +96,9 @@ Remotes.ClientToServer = {
+ 	"ClaimStarterCat", -- ()  F96 (starter-cat.md section 4): within StarterCatRangeStuds of a BellhopStand, the
+ 	-- Bellhop Cat not yet claimed, and the first goals done (GroupId 0) or the player in GroupId; 1 per 2 s, answered
+ 	-- with StarterCatResult
+-	"IntroDone", -- (shot: number, replay: boolean)  integer 0 to 10: 0 when the intro cutscene played to the end, else
+-	-- the shot showing at Skip (F72, shared/Intro); 1 a second. The first non-replay call sets introSeen
++	"IntroDone", -- (shot: number, replay: boolean, seconds: number?)  integer 0 to 10: 0 when the intro cutscene played
++	-- to the end, else the shot showing at Skip (F72, shared/Intro); seconds watched, whole, 0 to 600 (#3773, optional
++	-- so an old client still counts); 1 a second. The first non-replay call sets introSeen
+ 	"UsePotion", -- (potionId: string, count: number?)  F64: a known potion in the bag whose minutes fit under
+ 	-- PotionMaxMinutes with the time it has left, else a "Full" toast and nothing used; answered with a ProfileSync.
+ 	-- #1600: count (whole, 1 to 1000; nil is 1) drinks up to that many, cut to the bag's count and to what fits
+diff --git a/games/cat-cafe/tests/specs/IntroLogic.spec.luau b/games/cat-cafe/tests/specs/IntroLogic.spec.luau
+index 3a953a892..29e4fce08 100644
+--- a/games/cat-cafe/tests/specs/IntroLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/IntroLogic.spec.luau
+@@ -49,18 +49,22 @@ return function()
+ 	end)
+ 
+ 	describe("IntroLogic.skipPlace", function()
+-		it("centres a 40 px pill on a desktop's lower bar", function()
+-			-- 720 px tall at scale 1: the bar is 64.8 px, so 12.4 px of bar shows under the pill
+-			local height, below = IntroLogic.skipPlace(720, 1, false)
+-			expect(height).to.equal(40)
+-			expect(math.abs(below - 12.4) < 1e-9).to.equal(true)
++		it("centres a 60 px pill on a desktop's lower bar (#3773)", function()
++			-- 1080 px tall at scale 1: the bar is 97.2 px, so 18.6 px of bar shows under the pill
++			local height, below = IntroLogic.skipPlace(1080, 1, false)
++			expect(height).to.equal(60)
++			expect(math.abs(below - 18.6) < 1e-9).to.equal(true)
++			-- 720 px tall: the 64.8 px bar is barely taller than the pill, so it keeps 4 off the edge
++			local _, low = IntroLogic.skipPlace(720, 1, false)
++			expect(low).to.equal(4)
+ 		end)
+ 
+-		it("is at least 44 real pixels tall on touch", function()
++		it("is at least 48 real pixels tall on touch (#3773)", function()
+ 			local height = IntroLogic.skipPlace(390, 0.75, true)
+-			expect(height * 0.75 >= 44).to.equal(true)
++			expect(height * 0.75 >= IntroLogic.SKIP_TOUCH_MIN).to.equal(true)
++			expect(IntroLogic.SKIP_TOUCH_MIN >= 48).to.equal(true)
+ 			local tall = IntroLogic.skipPlace(1080, 1.3, true)
+-			expect(tall).to.equal(40)
++			expect(tall).to.equal(60)
+ 		end)
+ 
+ 		it("stays 4 above the bottom edge when the bar is shorter than the pill", function()
+@@ -74,7 +78,7 @@ return function()
+ 			expect(IntroLogic.lowerBar(true)).to.equal(false)
+ 			expect(IntroLogic.lowerBar(false)).to.equal(true)
+ 			local height, below = IntroLogic.skipPlace(390, 0.75, true, true)
+-			expect(height * 0.75 >= 44).to.equal(true)
++			expect(height * 0.75 >= 48).to.equal(true)
+ 			expect(below).to.equal(IntroLogic.NO_BAR_EDGE)
+ 		end)
+ 
+-- 
+2.43.0
+
+
+From 5797c8cbca2a1eed6ee8a4e7a8fd4ca74eeff479 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:04:03 +0000
+Subject: [PATCH 2/3] IntroService: StyLua layout
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/src/server/Services/IntroService.luau | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/games/cat-cafe/src/server/Services/IntroService.luau b/games/cat-cafe/src/server/Services/IntroService.luau
+index d7e94ac08..bf8cc3cfd 100644
+--- a/games/cat-cafe/src/server/Services/IntroService.luau
++++ b/games/cat-cafe/src/server/Services/IntroService.luau
+@@ -24,7 +24,12 @@ local events: { [Player]: number } = {}
+ -- #3773: the most seconds an intro_skip reports; a longer number is a paused or stuck client, so it is dropped
+ local SKIP_SECONDS_MAX = 600
+ 
+-local function onIntroDone(player: Player, rawShot: unknown, rawReplay: unknown, rawSeconds: unknown)
++local function onIntroDone(
++	player: Player,
++	rawShot: unknown,
++	rawReplay: unknown,
++	rawSeconds: unknown
++)
+ 	local shot = Guard.int(rawShot, 0, Intro.SHOTS)
+ 	local replay = Guard.bool(rawReplay)
+ 	local profile = DataService.get(player)
+-- 
+2.43.0
+
+
+From 874bb90cd3b6b412833b8fcf80417729276a3729 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:07:07 +0000
+Subject: [PATCH 3/3] Intro Skip: pop to 1.05 so the bigger pill clears Next
+ (#3773)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/src/client/UI/Screens/Intro.luau | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/Intro.luau b/games/cat-cafe/src/client/UI/Screens/Intro.luau
+index e3f64a418..8bc054f2f 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Intro.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Intro.luau
+@@ -112,7 +112,8 @@ local NEXT_WIDTH = 116
+ local SKIP_ACTION = "CatCafeIntroSkip"
+ local NEXT_ACTION = "CatCafeIntroNext" -- #2182: Space, Enter and gamepad A
+ local SKIP_DIM = 0.5 -- Skip's label and outline while its bar fills
+-local SKIP_POP = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true) -- to 1.1 and back
++-- to 1.05 and back (#3773: at 1.1 the bigger pill touched Next for the pop)
++local SKIP_POP = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true)
+ -- #2702: Skip's one flash as it turns ready, and the gold ring spreading SKIP_RING_GROW px out from it
+ local SKIP_FLASH = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+ local SKIP_RING = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+@@ -1367,7 +1368,7 @@ function Intro._showSkip(self: any, wait: number)
+ 	)
+ end
+ 
+--- Skip's look: dimmed while its bar fills (false), full once ready (true pops it to 1.1 and back; nil, a
++-- Skip's look: dimmed while its bar fills (false), full once ready (true pops it to 1.05 and back; nil, a
+ -- replay's, does not).
+ function Intro._readySkip(self: any, ready: boolean?)
+ 	self._skipReady = ready ~= false
+@@ -1377,7 +1378,7 @@ function Intro._readySkip(self: any, ready: boolean?)
+ 	self._skipLabelStroke.Transparency = alpha
+ 	if ready == true then
+ 		self._skipFill.Size = UDim2.fromScale(1, 1)
+-		Tween.to(self._skipScale, SKIP_POP, { Scale = 1.1 })
++		Tween.to(self._skipScale, SKIP_POP, { Scale = 1.05 })
+ 	end
+ 	if ready ~= false then
+ 		self:_flashSkip()
+-- 
+2.43.0
+

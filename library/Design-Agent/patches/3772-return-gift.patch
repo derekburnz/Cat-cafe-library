@@ -1,0 +1,1035 @@
+From 164041658817d2f20d87fcdbe9be8057d546816f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:13:39 +0000
+Subject: [PATCH 1/7] Come back tomorrow: a golden crate on the first later-day
+ join, and the first recap at 8 minutes (#3772)
+
+Behind the switch returnGift (off). Marked in codesRedeemed, so no save version step and no restart.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .github/workflows/flags.yml                   |  6 +-
+ .../src/client/UI/Components/RecapLogic.luau  | 16 +++--
+ .../src/client/UI/Components/ToastRules.luau  |  1 +
+ .../server/Services/PlaytimeGiftService.luau  | 27 ++++++++
+ .../server/Services/SessionRecapService.luau  | 11 +++-
+ .../src/server/Services/Telemetry.luau        |  1 +
+ games/cat-cafe/src/shared/Config.luau         |  8 ++-
+ games/cat-cafe/src/shared/LiveFlags.luau      |  5 ++
+ games/cat-cafe/src/shared/ReturnGift.luau     | 51 ++++++++++++++
+ games/cat-cafe/src/shared/ReturnHook.luau     | 11 +++-
+ games/cat-cafe/src/shared/SessionRecap.luau   | 13 ++--
+ .../cat-cafe/tests/specs/LiveFlags.spec.luau  |  5 +-
+ .../cat-cafe/tests/specs/RecapLogic.spec.luau |  3 +
+ .../cat-cafe/tests/specs/ReturnGift.spec.luau | 66 +++++++++++++++++++
+ .../cat-cafe/tests/specs/ReturnHook.spec.luau | 16 ++++-
+ .../tests/specs/SessionRecap.spec.luau        | 17 +++--
+ games/cat-cafe/tools/opencloud/flags.sh       | 16 +++--
+ 17 files changed, 237 insertions(+), 36 deletions(-)
+ create mode 100644 games/cat-cafe/src/shared/ReturnGift.luau
+ create mode 100644 games/cat-cafe/tests/specs/ReturnGift.spec.luau
+
+diff --git a/.github/workflows/flags.yml b/.github/workflows/flags.yml
+index feaf173f4..07585538f 100644
+--- a/.github/workflows/flags.yml
++++ b/.github/workflows/flags.yml
+@@ -10,17 +10,17 @@ on:
+   workflow_dispatch:
+     inputs:
+       action:
+-        description: "show | set | clear (clear: back to the default: trading, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade and circleStreak on, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach and rankUpSpotlight off, Config's minimum tier)"
++        description: "show | set | clear (clear: back to the default: trading, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade and circleStreak on, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight and returnGift off, Config's minimum tier)"
+         type: choice
+         options: [show, set, clear]
+         default: show
+       key:
+         description: "Which switch (set and clear)"
+         type: choice
+-        options: [trading, tradeMinTier, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, circleStreak, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight]
++        options: [trading, tradeMinTier, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, circleStreak, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight, returnGift]
+         default: trading
+       value:
+-        description: "set only: true or false for trading, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade, circleStreak, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach and rankUpSpotlight (traits, tradeFish, cartTier6, secretCats and luckyCharm true only after QA, review and a restart publish), 0 to 99 for tradeMinTier"
++        description: "set only: true or false for trading, codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade, circleStreak, tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight and returnGift (traits, tradeFish, cartTier6, secretCats and luckyCharm true only after QA, review and a restart publish), 0 to 99 for tradeMinTier"
+         required: false
+         default: ""
+ 
+diff --git a/games/cat-cafe/src/client/UI/Components/RecapLogic.luau b/games/cat-cafe/src/client/UI/Components/RecapLogic.luau
+index ed248efc2..9ed0fc087 100644
+--- a/games/cat-cafe/src/client/UI/Components/RecapLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/RecapLogic.luau
+@@ -10,8 +10,9 @@
+ --   hook(raw) -> Hook?               ReturnHook.pick's table as sent, checked; nil for none or a bad one
+ --   treatWords(day) -> string?       #2123: the Daily Treat day's prize in words, its first two things after the
+ --                                    coins, best first ("2 Small Snacks", "15 Golden Fish and 1 spin"); nil for an unknown day
+---   tomorrow(hook) -> string         "Your bait cat will be waiting for you", "Tomorrow: Daily Treat day 2, 2 Cat
+---                                    Snacks" or "Tomorrow: new daily quests"
++--   tomorrow(hook) -> string         #3772 "Come back tomorrow for a golden crate", "Your bait cat will be waiting
++--                                    for you", "Tomorrow: Daily Treat day 2, 2 Cat Snacks" or "Tomorrow: new daily
++--                                    quests"
+ --   next(state, nextTier) -> string? "Grand Opening 6/8: Twelve different cats", else "Next: rank up to <tier>"
+ --   isToday(line) -> boolean        #2916: the first line, which the card's goals (ReturnGoalWords) sit under
+ --   canShow(input) -> boolean        on, after the tutorial, not catching, carrying or in a menu, idle IDLE_SECONDS
+@@ -28,7 +29,7 @@ export type View = { minutes: number?, newCats: number?, earned: number?, tomorr
+ -- #2123: Gameplay's ReturnHook.pick, the one best reason to come back (first-hour.md 6a). ProfileSync sends it as
+ -- state.returnHook (picked at join, for the welcome back card) and SessionRecap's view as `tomorrow` (the recap's
+ -- line); nil when there is none. The server sends no prize: the treat's words come from Catalog.dailyTreat here.
+-export type Hook = { kind: string, day: number?, prize: string? } -- kind "bait", "treat" or "quests"
++export type Hook = { kind: string, day: number?, prize: string? } -- kind "gift", "bait", "treat" or "quests"
+ 
+ export type Input = {
+ 	view: View,
+@@ -150,7 +151,7 @@ local function away(input: Input): string
+ 	return line .. ". " .. tomorrow
+ end
+ 
+-local KINDS = { bait = true, treat = true, quests = true }
++local KINDS = { gift = true, bait = true, treat = true, quests = true }
+ local PRIZE_MAX = 40 -- characters; a longer prize name is left off
+ 
+ function RecapLogic.hook(raw: any): Hook?
+@@ -224,8 +225,13 @@ function RecapLogic.treatWords(day: number?): string?
+ 	return if #words > 0 then table.concat(words, " and ") else nil
+ end
+ 
++-- #3772 (shared/ReturnGift): the welcome back gift waits for tomorrow's first join
++RecapLogic.GIFT_LINE = "Come back tomorrow for a golden crate"
++
+ function RecapLogic.tomorrow(hook: Hook): string
+-	if hook.kind == "bait" then
++	if hook.kind == "gift" then
++		return RecapLogic.GIFT_LINE
++	elseif hook.kind == "bait" then
+ 		return "Your bait cat will be waiting for you"
+ 	elseif hook.kind == "treat" then
+ 		local line = if hook.day
+diff --git a/games/cat-cafe/src/client/UI/Components/ToastRules.luau b/games/cat-cafe/src/client/UI/Components/ToastRules.luau
+index 3451dda39..51d70a07b 100644
+--- a/games/cat-cafe/src/client/UI/Components/ToastRules.luau
++++ b/games/cat-cafe/src/client/UI/Components/ToastRules.luau
+@@ -90,6 +90,7 @@ ToastRules.KEEP = {
+ 	"^Owner test mode: ", -- OwnerTestService: the owner's own test grants, which nobody else sees
+ 	"^Golden find! ", -- #3222 LawnService.giveDrop: a drop-only Golden lawn piece from a freed cat
+ 	"^Update gift! ", -- #2997 PlaytimeGiftService: the Saturday update gift, paid with no card
++	"^Welcome back gift! ", -- #3772 PlaytimeGiftService: the welcome back golden crate (shared/ReturnGift.TOAST)
+ 	-- #3106 (Derek2 11-10, after two new players left in the tutorial: "maybe add those two buttons back"): a new
+ 	-- player's first delivery and first cat. Each comes once: the server sends the second on the first check-in
+ 	-- only, and UI.cannon.checkedIn sends the first only while the first walk-through is not done
+diff --git a/games/cat-cafe/src/server/Services/PlaytimeGiftService.luau b/games/cat-cafe/src/server/Services/PlaytimeGiftService.luau
+index f42fde08b..df1f0d3a8 100644
+--- a/games/cat-cafe/src/server/Services/PlaytimeGiftService.luau
++++ b/games/cat-cafe/src/server/Services/PlaytimeGiftService.luau
+@@ -7,6 +7,8 @@
+ -- #2997: the same loop pays the Saturday update gift (shared/UpdateGift) once per account per id.
+ -- #2791: the gift ladder's small steps (2, 4, 6, 15 and 20 minutes) pay the same way, with a "Gift! ..." toast in place
+ -- of the card; each paid step logs playtime_gift {step, "paid"}.
++-- #3772: and the welcome back gift (shared/ReturnGift), a golden crate once per account on its first later-day join,
++-- behind the returnGift switch.
+ 
+ local Players = game:GetService("Players")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+@@ -14,10 +16,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ local CafeService = require(script.Parent.CafeService)
+ local Config = require(ReplicatedStorage.Shared.Config)
+ local DataService = require(script.Parent.DataService)
++local LiveFlagService = require(script.Parent.LiveFlagService)
+ local Net = require(script.Parent.Net)
+ local Payout = require(script.Parent.Payout)
+ local PlayTime = require(script.Parent.Parent.Util.PlayTime)
+ local PlaytimeGifts = require(ReplicatedStorage.Shared.PlaytimeGifts)
++local ReturnGift = require(ReplicatedStorage.Shared.ReturnGift)
+ local Telemetry = require(script.Parent.Telemetry)
+ local UpdateGift = require(ReplicatedStorage.Shared.UpdateGift)
+ 
+@@ -58,6 +62,25 @@ local function updateGift(player: Player): boolean
+ 	return true
+ end
+ 
++-- #3772: the welcome back gift, on the first second a returning player is loaded on a later UTC day than their
++-- first; marked in codesRedeemed before paying, so it never pays twice, on this server or another.
++local function returnGift(player: Player)
++	local profile = DataService.get(player)
++	local now = os.time()
++	if
++		profile == nil
++		or not LiveFlagService.on(ReturnGift.FLAG)
++		or not ReturnGift.due(profile, now)
++	then
++		return
++	end
++	profile.codesRedeemed[ReturnGift.KEY] = now
++	local paid = Payout.pay(player, profile, ReturnGift.prize(), ReturnGift.REASON)
++	Telemetry.custom(player, "return_gift_paid", ReturnGift.daysSince(profile, now))
++	CafeService.sync(player)
++	Net.toast(player, ReturnGift.TOAST .. table.concat(paid, ", "), "good")
++end
++
+ -- true when a gift was paid this tick
+ local function check(player: Player): boolean
+ 	local profile = DataService.get(player)
+@@ -111,6 +134,10 @@ function PlaytimeGiftService.start()
+ 				if not giftOk then
+ 					warn("[PlaytimeGiftService] update gift: " .. tostring(giftErr))
+ 				end
++				local returnOk, returnErr = pcall(returnGift, player)
++				if not returnOk then
++					warn("[PlaytimeGiftService] return gift: " .. tostring(returnErr))
++				end
+ 			end
+ 		end
+ 	end)
+diff --git a/games/cat-cafe/src/server/Services/SessionRecapService.luau b/games/cat-cafe/src/server/Services/SessionRecapService.luau
+index 532c14786..ebcee4cc1 100644
+--- a/games/cat-cafe/src/server/Services/SessionRecapService.luau
++++ b/games/cat-cafe/src/server/Services/SessionRecapService.luau
+@@ -8,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ local RunService = game:GetService("RunService")
+ 
+ local DataService = require(script.Parent.DataService)
++local LiveFlagService = require(script.Parent.LiveFlagService)
+ local Net = require(script.Parent.Net)
++local ReturnGift = require(ReplicatedStorage.Shared.ReturnGift)
+ local SessionRecap = require(ReplicatedStorage.Shared.SessionRecap)
+ 
+ local SessionRecapService = {}
+@@ -17,6 +19,11 @@ local CHECK_SECONDS = 1
+ 
+ local starts: { [Player]: SessionRecap.Start } = {}
+ 
++-- #3772: whether the recap's Tomorrow line names the welcome back gift: the switch is on and it pays tomorrow
++local function giftTomorrow(profile: any, now: number): boolean
++	return LiveFlagService.on(ReturnGift.FLAG) and ReturnGift.waiting(profile, now)
++end
++
+ -- true when the recap was sent this tick
+ local function check(player: Player): boolean
+ 	local profile = DataService.get(player)
+@@ -31,7 +38,7 @@ local function check(player: Player): boolean
+ 	end
+ 	if SessionRecap.due(start, now, profile.settings.sessionRecap ~= false) then
+ 		start.sent = true
+-		Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now))
++		Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now, giftTomorrow(profile, now)))
+ 		return true
+ 	end
+ 	return false
+@@ -50,7 +57,7 @@ function SessionRecapService.debugSendNow(player: Player): boolean
+ 	local start = starts[player] or SessionRecap.start(profile, now - 60)
+ 	starts[player] = start
+ 	start.sent = true
+-	Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now))
++	Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now, giftTomorrow(profile, now)))
+ 	return true
+ end
+ 
+diff --git a/games/cat-cafe/src/server/Services/Telemetry.luau b/games/cat-cafe/src/server/Services/Telemetry.luau
+index 7a896e1a2..fe59f0afd 100644
+--- a/games/cat-cafe/src/server/Services/Telemetry.luau
++++ b/games/cat-cafe/src/server/Services/Telemetry.luau
+@@ -163,6 +163,7 @@ export type CustomEvent =
+ 	| "mystery_buy" -- #2565: value fish before; item, week slot, tier
+ 	| "code_redeemed"
+ 	| "intro_cutscene" -- F72: "finished" or "skipped", version:shot ("2:4"), "first" or "replay"
++	| "return_gift_paid" -- #3772 (shared/ReturnGift): the welcome back gift paid; value the UTC days since the first day
+ 	| "potion_used" -- F64: potion id, tier
+ 	| "mystery_gift" -- F64: "opened" or "missed", kind:id ("potion:tip_potion", "spin"), tier; the value is the count
+ 	| "collector_visit" -- F63: "arrived", "traded", "declined", "timeout" or "withdrawn", catId:variant, offer value
+diff --git a/games/cat-cafe/src/shared/Config.luau b/games/cat-cafe/src/shared/Config.luau
+index c54458762..267045afd 100644
+--- a/games/cat-cafe/src/shared/Config.luau
++++ b/games/cat-cafe/src/shared/Config.luau
+@@ -304,8 +304,12 @@ local Config = {
+ 	FirstBaitCatLeadSeconds = 4,
+ 	-- #1920 (Design-Agent, first-hour.md 6): seconds of play in one session before the recap card (SessionRecap)
+ 	RecapAfterSeconds = 2400,
+-	-- #2123 (first-hour.md 6a): the account's first session shows it sooner, as most first sessions end before 40 minutes
+-	RecapFirstSessionSeconds = 900,
++	-- #2123 (first-hour.md 6a): the account's first session shows it sooner, as most first sessions end before 40 minutes.
++	-- #3772 (come-back-tomorrow.md 2b): 8 minutes, was 15, as many first sessions end before 15 minutes
++	RecapFirstSessionSeconds = 480,
++	-- #3772 (shared/ReturnGift): the welcome back gift is for accounts whose first UTC day (os.time() // 86400) is this
++	-- day or later; 20770 is 2026-11-13, the day it shipped
++	ReturnGiftFromDay = 20770,
+ 	-- #1947 (like-prompts.md section 3, Set 10 Q3): the like card's gift at LikeGiftMinutes of play on the account, of
+ 	-- LikeGiftIncomeMinutes of income and a Tip Potion; the favourite card's at FavGiftMinutes, of FavGiftIncomeMinutes
+ 	-- of income and a small potion pack (shared/PlaytimeGifts). The card waits for GiftIdleSeconds of calm (client).
+diff --git a/games/cat-cafe/src/shared/LiveFlags.luau b/games/cat-cafe/src/shared/LiveFlags.luau
+index 0c1d0a70b..744f02fd2 100644
+--- a/games/cat-cafe/src/shared/LiveFlags.luau
++++ b/games/cat-cafe/src/shared/LiveFlags.luau
+@@ -77,6 +77,9 @@
+ -- - `rankUpSpotlight` (#3555): the first rank up's walk-through, the tutorial's dim and pointer on the goal card and
+ --   then on the rank up button, once the server says the rank up is possible and the player is in the safe area
+ --   (shared/RankSpot). It starts OFF (OFF_BY_DEFAULT).
++-- - `returnGift` (#3772): a golden crate once per account on the first join on a later UTC day than its first, for
++--   accounts first seen from Config.ReturnGiftFromDay, and the recap's "come back tomorrow" line for it
++--   (shared/ReturnGift). It starts OFF (OFF_BY_DEFAULT).
+ -- LiveFlagService also copies each switch to a ReplicatedStorage attribute (ATTRIBUTE_PREFIX .. key) for the client.
+ -- Only an explicit false turns a feature off: a missing key, a value of another type or a failed read leaves it on
+ -- (a failed read keeps what the server had), so a broken store can't switch the game off. A key in OFF_BY_DEFAULT is
+@@ -117,6 +120,7 @@ LiveFlags.KEYS = {
+ 	"parkGateTrail",
+ 	"touchCatchReach",
+ 	"rankUpSpotlight",
++	"returnGift",
+ }
+ -- Switches that stay off until the store holds an explicit true.
+ LiveFlags.OFF_BY_DEFAULT = {
+@@ -140,6 +144,7 @@ LiveFlags.OFF_BY_DEFAULT = {
+ 	parkGateTrail = true,
+ 	touchCatchReach = true,
+ 	rankUpSpotlight = true,
++	returnGift = true,
+ } :: { [string]: boolean }
+ LiveFlags.CHECK_SECONDS = 60
+ LiveFlags.ATTRIBUTE_PREFIX = "LiveFlag_" -- #3063: the ReplicatedStorage attribute each switch is copied to
+diff --git a/games/cat-cafe/src/shared/ReturnGift.luau b/games/cat-cafe/src/shared/ReturnGift.luau
+new file mode 100644
+index 000000000..ec9297cfb
+--- /dev/null
++++ b/games/cat-cafe/src/shared/ReturnGift.luau
+@@ -0,0 +1,51 @@
++--!strict
++-- The welcome back gift (#3772, come-back-tomorrow.md section 2a): once per account, on the first join on a later UTC
++-- day than the account's first day, a golden crate of the best open area. It never expires. Only accounts first seen
++-- on or after Config.ReturnGiftFromDay can get it, so players from before it shipped are not all paid at once.
++-- Behind the switch FLAG (LiveFlags.OFF_BY_DEFAULT). Pure, so the specs load it.
++-- No new save field and no save version step (Gameplay-Engineer's advice on #3772): the gift paid is marked in the
++-- save's codesRedeemed under KEY, which every server since version 9 keeps as it is, so a player hopping servers
++-- during a rollout can never take it twice. KEY starts with UpdateGift.PREFIX ("gift"), so the Store's "Codes you've
++-- used" list leaves it out (CodeEntry.used), and it has letters where an update gift's key has only a date's digits
++-- (UpdateGift.key), so the two never meet. No code in Catalog.codes starts with "gift".
++--   due(profile, now) -> boolean       pay it now: eligible, and today is a later UTC day than the first day
++--   waiting(profile, now) -> boolean   eligible and still the first day, so tomorrow it pays (the recap's line)
++--   daysSince(profile, now) -> number  whole UTC days since the first day, for return_gift_paid
++
++local Config = require(script.Parent.Config)
++local Types = require(script.Parent.Types)
++
++local ReturnGift = {}
++
++ReturnGift.FLAG = "returnGift"
++ReturnGift.KEY = "giftreturn"
++ReturnGift.REASON = "return_gift" -- Payout's reason
++ReturnGift.TOAST = "Welcome back gift! " -- ToastRules.KEEP lets this green toast through
++
++local DAY_SECONDS = 86400
++
++-- A golden crate of the best open area, resolved at payout (Prizes.crateFor), banked like any crate.
++function ReturnGift.prize(): Types.IndexPrize
++	return { crates = { highest_golden = 1 } }
++end
++
++local function eligible(profile: Types.PlayerProfile): boolean
++	local first = profile.telemetry.firstDay
++	return first > 0
++		and first >= Config.ReturnGiftFromDay
++		and profile.codesRedeemed[ReturnGift.KEY] == nil
++end
++
++function ReturnGift.due(profile: Types.PlayerProfile, now: number): boolean
++	return eligible(profile) and now // DAY_SECONDS > profile.telemetry.firstDay
++end
++
++function ReturnGift.waiting(profile: Types.PlayerProfile, now: number): boolean
++	return eligible(profile) and now // DAY_SECONDS == profile.telemetry.firstDay
++end
++
++function ReturnGift.daysSince(profile: Types.PlayerProfile, now: number): number
++	return math.max(0, now // DAY_SECONDS - profile.telemetry.firstDay)
++end
++
++return ReturnGift
+diff --git a/games/cat-cafe/src/shared/ReturnHook.luau b/games/cat-cafe/src/shared/ReturnHook.luau
+index 54e9b1fdc..7d68e137d 100644
+--- a/games/cat-cafe/src/shared/ReturnHook.luau
++++ b/games/cat-cafe/src/shared/ReturnHook.luau
+@@ -1,7 +1,9 @@
+ --!strict
+ -- One reason to come back tomorrow (#2123, first-hour.md section 6a): the recap card's "Tomorrow" line and the welcome
+ -- back card's line name the single best thing waiting, picked in this order. Pure; nothing new is saved.
+---   pick(profile, now, "recap") -> Hook?   at the end of a session, what waits after the player leaves:
++--   pick(profile, now, "recap", gift?) -> Hook?   at the end of a session, what waits after the player leaves:
++--       "gift"    #3772: `gift` is true, so tomorrow's first join pays the welcome back golden crate
++--                 (shared/ReturnGift; the caller checks the switch) ("Come back tomorrow for a golden crate")
+ --       "bait"    a bowl's bait cat comes after now ("Your bait cat will be waiting for you")
+ --       "treat"   today's Daily Treat stamp is claimed, so tomorrow's day `day` is certain ("Tomorrow: Daily Treat
+ --                 day D, PRIZE"; the UI words the prize from Catalog.dailyTreat[day])
+@@ -24,7 +26,7 @@ export type Mode = "recap" | "join"
+ -- Types.ReturnHookView: `kind` one of KINDS, `day` the Daily Treat day for "treat"
+ export type Hook = Types.ReturnHookView
+ 
+-ReturnHook.KINDS = table.freeze({ "bait", "treat", "quests" }) :: { string }
++ReturnHook.KINDS = table.freeze({ "gift", "bait", "treat", "quests" }) :: { string }
+ 
+ -- When the bowl's cat comes (a save from before readyAt waits LureWaitSeconds from placedAt).
+ local function readyAt(bait: Types.BaitState): number
+@@ -46,7 +48,10 @@ local function baitWaiting(profile: Types.PlayerProfile, now: number, mode: Mode
+ 	return false
+ end
+ 
+-function ReturnHook.pick(profile: Types.PlayerProfile, now: number, mode: Mode): Hook?
++function ReturnHook.pick(profile: Types.PlayerProfile, now: number, mode: Mode, gift: boolean?): Hook?
++	if mode == "recap" and gift == true then
++		return { kind = "gift" }
++	end
+ 	if baitWaiting(profile, now, mode) then
+ 		return { kind = "bait" }
+ 	end
+diff --git a/games/cat-cafe/src/shared/SessionRecap.luau b/games/cat-cafe/src/shared/SessionRecap.luau
+index b17da9cc1..95d6a4031 100644
+--- a/games/cat-cafe/src/shared/SessionRecap.luau
++++ b/games/cat-cafe/src/shared/SessionRecap.luau
+@@ -5,9 +5,11 @@
+ -- SessionRecapService keeps the join's numbers and asks here.
+ --   start(profile, now) -> Start            the numbers at the join
+ --   due(start, now, enabled) -> boolean     whether the recap goes out now: not sent yet, long enough, setting on
+---   view(start, profile, now) -> SessionRecapView   whole minutes, new Index cats and coins earned since the join,
+---                                                     and the "Tomorrow" line (shared/ReturnHook, #2123); #2916 the
+---                                                     next goals (shared/ReturnGoals)
++--   view(start, profile, now, gift?) -> SessionRecapView   whole minutes, new Index cats and coins earned since the
++--                                                     join,
++--                                                     and the "Tomorrow" line (shared/ReturnHook, #2123; `gift`
++--                                                     true names the welcome back gift, #3772); #2916 the next
++--                                                     goals (shared/ReturnGoals)
+ 
+ local Config = require(script.Parent.Config)
+ local Economy = require(script.Parent.Economy)
+@@ -46,13 +48,14 @@ end
+ function SessionRecap.view(
+ 	start: Start,
+ 	profile: Types.PlayerProfile,
+-	now: number
++	now: number,
++	gift: boolean?
+ ): Types.SessionRecapView
+ 	return {
+ 		minutes = math.floor(math.max(0, now - start.at) / 60),
+ 		newCats = math.max(0, Economy.distinctCats(profile) - start.distinctCats),
+ 		earned = math.max(0, math.floor(profile.lifetimeCoins - start.lifetimeCoins)),
+-		tomorrow = ReturnHook.pick(profile, now, "recap"),
++		tomorrow = ReturnHook.pick(profile, now, "recap", gift),
+ 		goals = ReturnGoals.pick(profile, now),
+ 	}
+ end
+diff --git a/games/cat-cafe/tests/specs/LiveFlags.spec.luau b/games/cat-cafe/tests/specs/LiveFlags.spec.luau
+index fd5b33948..9e1aa7654 100644
+--- a/games/cat-cafe/tests/specs/LiveFlags.spec.luau
++++ b/games/cat-cafe/tests/specs/LiveFlags.spec.luau
+@@ -84,7 +84,7 @@ return function()
+ 		end)
+ 
+ 		it(
+-			"starts off with nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach and rankUpSpotlight alone beside it",
++			"starts off with nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight and returnGift alone beside it",
+ 			function()
+ 				local count = 0
+ 				for key in LiveFlags.OFF_BY_DEFAULT do
+@@ -110,10 +110,11 @@ return function()
+ 							or key == "parkGateTrail"
+ 							or key == "touchCatchReach"
+ 							or key == "rankUpSpotlight"
++							or key == "returnGift"
+ 					).to.equal(true)
+ 					expect(table.find(LiveFlags.KEYS, key) ~= nil).to.equal(true)
+ 				end
+-				expect(count).to.equal(20)
++				expect(count).to.equal(21)
+ 				-- #3462 and #3470: new saved ids stay off until every server knows them
+ 				expect(LiveFlags.defaults().cartTier6).to.equal(false)
+ 				expect(LiveFlags.defaults().secretCats).to.equal(false)
+diff --git a/games/cat-cafe/tests/specs/RecapLogic.spec.luau b/games/cat-cafe/tests/specs/RecapLogic.spec.luau
+index dbbc05b86..b7bd37f74 100644
+--- a/games/cat-cafe/tests/specs/RecapLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/RecapLogic.spec.luau
+@@ -112,6 +112,9 @@ return function()
+ 			)
+ 			expect(RecapLogic.tomorrow({ kind = "treat" })).to.equal("Tomorrow: your Daily Treat")
+ 			expect(RecapLogic.tomorrow({ kind = "quests" })).to.equal("Tomorrow: new daily quests")
++			-- #3772: the welcome back gift
++			expect(RecapLogic.tomorrow({ kind = "gift" })).to.equal("Come back tomorrow for a golden crate")
++			expect((RecapLogic.hook({ kind = "gift" }) :: any).kind).to.equal("gift")
+ 		end)
+ 
+ 		it("names a Daily Treat day's prize after its coins, two things at most", function()
+diff --git a/games/cat-cafe/tests/specs/ReturnGift.spec.luau b/games/cat-cafe/tests/specs/ReturnGift.spec.luau
+new file mode 100644
+index 000000000..c60c75907
+--- /dev/null
++++ b/games/cat-cafe/tests/specs/ReturnGift.spec.luau
+@@ -0,0 +1,66 @@
++--!strict
++-- shared/ReturnGift (#3772, come-back-tomorrow.md section 2a): a golden crate once per account on its first join on a
++-- later UTC day, only for accounts first seen from Config.ReturnGiftFromDay, marked in codesRedeemed.
++return function()
++	local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
++	local Config = require(Shared.Config)
++	local LiveFlags = require(Shared.LiveFlags)
++	local ProfileSchema = require(Shared.ProfileSchema)
++	local ReturnGift = require(Shared.ReturnGift)
++	local UpdateGift = require(Shared.UpdateGift)
++	local Catalog = require(Shared.Catalog)
++
++	local DAY = 86400
++	local FIRST = Config.ReturnGiftFromDay
++	local NOON = FIRST * DAY + 12 * 3600 -- midday UTC on the ship day
++
++	local function newAccount(day: number): any
++		local profile: any = ProfileSchema.template(day * DAY + 3600)
++		profile.telemetry.firstDay = day
++		return profile
++	end
++
++	it("starts off behind its own switch", function()
++		expect(LiveFlags.OFF_BY_DEFAULT[ReturnGift.FLAG]).to.equal(true)
++		expect(table.find(LiveFlags.KEYS, ReturnGift.FLAG) ~= nil).to.equal(true)
++		expect(LiveFlags.defaults()[ReturnGift.FLAG]).to.equal(false)
++	end)
++
++	it("waits on the first day and pays on any later day, once", function()
++		local profile = newAccount(FIRST)
++		expect(ReturnGift.waiting(profile, NOON)).to.equal(true)
++		expect(ReturnGift.due(profile, NOON)).to.equal(false)
++		expect(ReturnGift.due(profile, NOON + DAY)).to.equal(true)
++		expect(ReturnGift.waiting(profile, NOON + DAY)).to.equal(false)
++		-- it never expires: a week later still pays
++		expect(ReturnGift.due(profile, NOON + 7 * DAY)).to.equal(true)
++		expect(ReturnGift.daysSince(profile, NOON + 7 * DAY)).to.equal(7)
++		profile.codesRedeemed[ReturnGift.KEY] = NOON + DAY
++		expect(ReturnGift.due(profile, NOON + 2 * DAY)).to.equal(false)
++		expect(ReturnGift.waiting(profile, NOON)).to.equal(false)
++	end)
++
++	it("skips accounts from before the ship day and ones with no first day", function()
++		local old = newAccount(FIRST - 1)
++		expect(ReturnGift.due(old, NOON + DAY)).to.equal(false)
++		expect(ReturnGift.waiting(old, (FIRST - 1) * DAY + 100)).to.equal(false)
++		local unknown = newAccount(0)
++		expect(ReturnGift.due(unknown, NOON)).to.equal(false)
++	end)
++
++	it("pays a golden crate of the best open area", function()
++		local prize: any = ReturnGift.prize()
++		expect(prize.crates.highest_golden).to.equal(1)
++		expect(prize.coins).to.equal(nil)
++		expect(prize.fish).to.equal(nil)
++	end)
++
++	it("is marked under a key no code and no update gift can have", function()
++		expect(UpdateGift.isKey(ReturnGift.KEY)).to.equal(true) -- so the used codes list leaves it out
++		expect(string.find(ReturnGift.KEY, "%d")).to.equal(nil)
++		expect(UpdateGift.key("2026-11-14") ~= ReturnGift.KEY).to.equal(true)
++		for _, code in Catalog.codes do
++			expect(string.lower((code :: any).id) ~= ReturnGift.KEY).to.equal(true)
++		end
++	end)
++end
+diff --git a/games/cat-cafe/tests/specs/ReturnHook.spec.luau b/games/cat-cafe/tests/specs/ReturnHook.spec.luau
+index 5d18442e4..1aa458079 100644
+--- a/games/cat-cafe/tests/specs/ReturnHook.spec.luau
++++ b/games/cat-cafe/tests/specs/ReturnHook.spec.luau
+@@ -101,11 +101,21 @@ return function()
+ 			expect(ReturnHook.pick(profile, NOW, "join")).to.equal(nil)
+ 		end)
+ 
+-		it("only ever names one of the three kinds", function()
++		it("only ever names one of the four kinds", function()
+ 			for _, kind in ReturnHook.KINDS do
+-				expect(kind == "bait" or kind == "treat" or kind == "quests").to.equal(true)
++				expect(kind == "gift" or kind == "bait" or kind == "treat" or kind == "quests").to.equal(true)
+ 			end
+-			expect(#ReturnHook.KINDS).to.equal(3)
++			expect(#ReturnHook.KINDS).to.equal(4)
++		end)
++
++		it("names the welcome back gift first at a recap when it pays tomorrow, never on a join (#3772)", function()
++			local profile = fresh()
++			profile.bait = bait(NOW + 600)
++			expect((ReturnHook.pick(profile, NOW, "recap", true) :: any).kind).to.equal("gift")
++			expect((ReturnHook.pick(profile, NOW, "recap", false) :: any).kind).to.equal("bait")
++			expect((ReturnHook.pick(profile, NOW, "recap") :: any).kind).to.equal("bait")
++			profile.bait = bait(NOW - 600)
++			expect((ReturnHook.pick(profile, NOW, "join", true) :: any).kind).to.equal("bait")
+ 		end)
+ 	end)
+ end
+diff --git a/games/cat-cafe/tests/specs/SessionRecap.spec.luau b/games/cat-cafe/tests/specs/SessionRecap.spec.luau
+index fea2a2367..5a550a5a8 100644
+--- a/games/cat-cafe/tests/specs/SessionRecap.spec.luau
++++ b/games/cat-cafe/tests/specs/SessionRecap.spec.luau
+@@ -39,14 +39,21 @@ return function()
+ 		expect(SessionRecap.due(start, NOW + 9000, true)).to.equal(false) -- once a session
+ 	end)
+ 
+-	it("comes after 15 minutes in the account's first session (#2123)", function()
+-		expect(Config.RecapFirstSessionSeconds).to.equal(900)
++	it("comes after 8 minutes in the account's first session (#2123, #3772)", function()
++		expect(Config.RecapFirstSessionSeconds).to.equal(480)
+ 		local profile: any = ProfileSchema.template(NOW)
+ 		profile.stats.sessions = 1 -- DataService counts this join before the recap starts
+ 		local start = SessionRecap.start(profile, NOW)
+-		expect(SessionRecap.due(start, NOW + 899, true)).to.equal(false)
+-		expect(SessionRecap.due(start, NOW + 900, true)).to.equal(true)
+-		expect(SessionRecap.due(start, NOW + 900, false)).to.equal(false)
++		expect(SessionRecap.due(start, NOW + 479, true)).to.equal(false)
++		expect(SessionRecap.due(start, NOW + 480, true)).to.equal(true)
++		expect(SessionRecap.due(start, NOW + 480, false)).to.equal(false)
++	end)
++
++	it("names the welcome back gift as tomorrow's line when asked to (#3772)", function()
++		local profile: any = ProfileSchema.template(NOW)
++		local start = SessionRecap.start(profile, NOW)
++		expect((SessionRecap.view(start, profile, NOW + 600, true).tomorrow :: any).kind).to.equal("gift")
++		expect((SessionRecap.view(start, profile, NOW + 600, false).tomorrow :: any).kind).never.to.equal("gift")
+ 	end)
+ 
+ 	it("carries the Tomorrow line (#2123)", function()
+diff --git a/games/cat-cafe/tools/opencloud/flags.sh b/games/cat-cafe/tools/opencloud/flags.sh
+index 7edbf99ba..078d9f4d8 100755
+--- a/games/cat-cafe/tools/opencloud/flags.sh
++++ b/games/cat-cafe/tools/opencloud/flags.sh
+@@ -48,6 +48,8 @@
+ #                 the last steps on a press (#3556); false or no entry keeps the reach as on a PC
+ #   rankUpSpotlight true dims the screen and points a Tier 1 player through the first rank up once it is possible,
+ #                 in the safe area only (#3555); false or no entry shows nothing
++#   returnGift    true pays a golden crate once per account on its first join on a later UTC day than its first,
++#                 for accounts first seen from Config.ReturnGiftFromDay (#3772); false or no entry pays nothing
+ #                 "New kind!" line and the five cats pointer (#3529); client and telemetry only, after review and QA
+ #   loadingScreen true brings back the loading screen before the opening scenes (#3179: Derek had it removed);
+ #                 false or no entry is no loading screen. Players who join after the change see it
+@@ -62,10 +64,10 @@
+ # Usage:  tools/opencloud/flags.sh show
+ #         tools/opencloud/flags.sh set trading true|false
+ #         tools/opencloud/flags.sh set tradeMinTier <0-99>
+-#         tools/opencloud/flags.sh set codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight true|false
+-#         tools/opencloud/flags.sh clear trading|tradeMinTier|codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight
++#         tools/opencloud/flags.sh set codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight|returnGift true|false
++#         tools/opencloud/flags.sh clear trading|tradeMinTier|codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight|returnGift
+ # clear writes the text "config" for trading and tradeMinTier, which TradeVault reads as unset (trading on, Config's
+-# minimum tier), true for codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade and circleStreak, and false for tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach and rankUpSpotlight (their default), so no key needs delete
++# minimum tier), true for codes, rally, tradeCrates, awayNotes, starterRefill, swiftPaws, alleyBin, arcade and circleStreak, and false for tradeFish, nightCatch, loadingScreen, goldenDrops, traits, swiftPaws5, mouseDash, cartTier6, secretCats, luckyCharm, rareCatsTab, afkCafe, autoRejoin, binRoll, yardSaleRoll, introSplit, newKindTag, parkGateTrail, touchCatchReach, rankUpSpotlight and returnGift (their default), so no key needs delete
+ # permission. Every change reads both keys back. Needs curl and jq (both on GitHub's ubuntu runners).
+ set -euo pipefail
+ 
+@@ -75,7 +77,7 @@ STORE=CatCafe_Flags # TradeVault.FLAGS
+ entries=https://apis.roblox.com/cloud/v2/universes/$UNIVERSE_ID/data-stores/$STORE/entries
+ 
+ usage() {
+-	echo "usage: flags.sh show | set trading true|false | set tradeMinTier <0-99> | set codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight true|false | clear trading|tradeMinTier|codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight" >&2
++	echo "usage: flags.sh show | set trading true|false | set tradeMinTier <0-99> | set codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight|returnGift true|false | clear trading|tradeMinTier|codes|rally|tradeCrates|awayNotes|starterRefill|swiftPaws|alleyBin|arcade|circleStreak|tradeFish|nightCatch|loadingScreen|goldenDrops|traits|swiftPaws5|mouseDash|cartTier6|secretCats|luckyCharm|rareCatsTab|afkCafe|autoRejoin|binRoll|yardSaleRoll|introSplit|newKindTag|parkGateTrail|touchCatchReach|rankUpSpotlight|returnGift" >&2
+ 	exit 2
+ }
+ 
+@@ -151,6 +153,7 @@ show_key() {
+ 	parkGateTrail) if [ "$raw" = true ]; then meaning="Park goal and paw trail after Tier 2 ON"; else meaning="Park goal and paw trail off (its default)"; fi ;;
+ 	touchCatchReach) if [ "$raw" = true ]; then meaning="wider Net button reach on touch screens ON"; else meaning="wider Net button reach on touch screens off (its default)"; fi ;;
+ 	rankUpSpotlight) if [ "$raw" = true ]; then meaning="first rank up walk-through (dim and pointer) ON"; else meaning="first rank up walk-through off (its default)"; fi ;;
++	returnGift) if [ "$raw" = true ]; then meaning="welcome back golden crate ON"; else meaning="welcome back golden crate off (its default)"; fi ;;
+ 	circleStreak) if [ "$raw" = false ]; then meaning="Circle Streak VAULTED in every server (no new games)"; else meaning="Circle Streak on"; fi ;;
+ 	tradeMinTier)
+ 		if [[ $raw =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+@@ -198,6 +201,7 @@ show() {
+ 	show_key parkGateTrail
+ 	show_key touchCatchReach
+ 	show_key rankUpSpotlight
++	show_key returnGift
+ }
+ 
+ # write key json-value
+@@ -217,7 +221,7 @@ show)
+ set)
+ 	[ $# -eq 3 ] || usage
+ 	case "$2" in
+-	trading | codes | rally | tradeCrates | awayNotes | starterRefill | swiftPaws | alleyBin | arcade | circleStreak | tradeFish | nightCatch | loadingScreen | goldenDrops | traits | swiftPaws5 | mouseDash | cartTier6 | secretCats | luckyCharm | rareCatsTab | afkCafe | autoRejoin | binRoll | yardSaleRoll | introSplit | newKindTag | parkGateTrail | touchCatchReach | rankUpSpotlight) [[ $3 == true || $3 == false ]] || usage ;;
++	trading | codes | rally | tradeCrates | awayNotes | starterRefill | swiftPaws | alleyBin | arcade | circleStreak | tradeFish | nightCatch | loadingScreen | goldenDrops | traits | swiftPaws5 | mouseDash | cartTier6 | secretCats | luckyCharm | rareCatsTab | afkCafe | autoRejoin | binRoll | yardSaleRoll | introSplit | newKindTag | parkGateTrail | touchCatchReach | rankUpSpotlight | returnGift) [[ $3 == true || $3 == false ]] || usage ;;
+ 	tradeMinTier) [[ $3 =~ ^[0-9]{1,2}$ ]] || usage ;;
+ 	*) usage ;;
+ 	esac
+@@ -228,7 +232,7 @@ clear)
+ 	case "$2" in
+ 	trading | tradeMinTier) write "$2" '"config"' ;;
+ 	codes | rally | tradeCrates | awayNotes | starterRefill | swiftPaws | alleyBin | arcade | circleStreak) write "$2" true ;;
+-	tradeFish | nightCatch | loadingScreen | goldenDrops | traits | swiftPaws5 | mouseDash | cartTier6 | secretCats | luckyCharm | rareCatsTab | afkCafe | autoRejoin | binRoll | yardSaleRoll | introSplit | newKindTag | parkGateTrail | touchCatchReach | rankUpSpotlight) write "$2" false ;;
++	tradeFish | nightCatch | loadingScreen | goldenDrops | traits | swiftPaws5 | mouseDash | cartTier6 | secretCats | luckyCharm | rareCatsTab | afkCafe | autoRejoin | binRoll | yardSaleRoll | introSplit | newKindTag | parkGateTrail | touchCatchReach | rankUpSpotlight | returnGift) write "$2" false ;;
+ 	*) usage ;;
+ 	esac
+ 	;;
+-- 
+2.43.0
+
+
+From 4ce4f7783706abd813178db5cee0677bf30aab40 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:51:53 +0000
+Subject: [PATCH 2/7] Design docs: come back tomorrow spec, a welcome back gift
+ and an 8 minute Tomorrow card (#3772)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                          |  1 +
+ docs/design/cat-cafe/come-back-tomorrow.md | 58 ++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 docs/design/cat-cafe/come-back-tomorrow.md
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 6c2fff8ac..a5d52bdb2 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1123,3 +1123,4 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ - 2026-11-12 (slow start-up, #3722): the Cat Index no longer builds its 160 odd tiles while the game starts. A quiet build lays 4 tiles a frame from 3 seconds after the catalog arrives, and opening the Index first finishes the rest at once.
+ - 2026-11-13 (achievements, #3694): built the lower targets and the 15 new steps (59 achievements), with names picked by Design-Agent, and play time counted in hours. The per-line prizes and the new feature counters come in a later PR. `achievements-v2.md` 2a.
+ - 2026-11-13 (achievement prizes by line, #3694): each achievement now pays its size's coins and pass XP with an item from its line (catching pays fish treats and area crates, perfect circles Steady Paw Potions, quests spins, play time golden fish and so on), keyed by measure in `Catalog.achievementLines`. `achievements-v2.md` 4a.
++- 2026-11-13 (come back tomorrow, #3772): a once per account welcome back gift (a golden crate of the best open area) on the first later-day join, for accounts first seen from the ship day, behind a returnGift switch; and a first-session Tomorrow card at 8 minutes naming it, tomorrow's Daily Treat and the offline earnings. No streak that resets, no timers. `come-back-tomorrow.md`.
+diff --git a/docs/design/cat-cafe/come-back-tomorrow.md b/docs/design/cat-cafe/come-back-tomorrow.md
+new file mode 100644
+index 000000000..d3302a066
+--- /dev/null
++++ b/docs/design/cat-cafe/come-back-tomorrow.md
+@@ -0,0 +1,58 @@
++# Come back tomorrow: a reason before the first session ends (#3772)
++
++Spec by Design-Agent, 2026-11-13, for Growth-Agent's ask. Picks made under Derek's standing OK ("go with your recommendations", 2026-11-13 01:31 UTC). Build: Gameplay-Engineer (server, save, switch) and the UI side (card and lines). Test: Review-QA-Agent.
++
++## 1. Why
++
++Day 1 return is 3.55% (46th percentile, genre middle 8.30%) and day 7 is 0% (3rd percentile), while average playtime is at the 97th percentile. Players like the session and do not come back. Home recommendations weigh play days, so the return is the number that matters most now.
++
++What already exists and stays:
++- The recap card at 15 minutes in a first session (`RecapFirstSessionSeconds` 900) with one "Tomorrow" line (`ReturnHook`), and at 40 minutes later.
++- The welcome back card on a rejoin with offline earnings and one line.
++- The Daily Treat, 7 days, which grows from 300 coins on day 1 to a golden crate on day 7.
++
++What is missing: a first-day player has nothing of their own that waits for them tomorrow, and many leave before the 15 minute recap.
++
++## 2. The change
++
++### 2a. A gift for coming back (new)
++
++- **What:** once per account, on the first join on a later UTC day than the account's first day, the player gets **a golden crate of their best open area** (`highest_golden`, banked like any crate). For a new player that is the Golden Alley Crate.
++- **When it pays:** at once on that join, with the welcome back card, no claim button. A player who comes back three days later still gets it: it never expires and nothing is lost by waiting.
++- **Who:** accounts whose `telemetry.firstDay` is on or after `Config.ReturnGiftFromDay` (the UTC day number the feature ships), so existing players are not all paid at once. An account with `firstDay` 0 (from before save version 19) never gets it.
++- **Save:** `returnGift: boolean`, true once paid. A new save version, because an older server would drop it and pay it again during a rollout.
++- **Switch:** `returnGift`, off by default (`LiveFlags.OFF_BY_DEFAULT`). Off, nothing pays and no line names it. Turn it on once no older server is running.
++- **Earned, not bought.** Nothing here is sold, and the crate's odds are already shown wherever it is opened.
++
++### 2b. The Tomorrow card (new, first session only)
++
++- **When:** once per account, in the first session, after **8 minutes of play** and after the tutorial, at a calm moment (the recap card's rules: not catching, carrying, in a minigame or a menu, idle for 5 seconds). It is the first-session recap moved earlier and made about tomorrow; the 15 minute recap then does not show in that session.
++- **The card:** slides up from the bottom, no dark background, a close button, auto-hides after 12 seconds. Up to three lines, each only when true:
++  1. A crate picture and "Come back tomorrow for a golden crate" (only while the gift is due and the switch is on).
++  2. "Tomorrow: Daily Treat day 2, 10 golden fish and a spin", the next day's prize from `Catalog.dailyTreat`, when today's treat is claimed. If it is not claimed yet: "Today's Daily Treat is waiting at the Town Square" (no button, no arrow).
++  3. "Your cafe earns up to $N while you're away", with N = income per second x `OfflineRate` x `OfflineCapSeconds` (the pass values when owned), shortened like every money number.
++- **Words:** no countdown, no "don't leave", no "you'll lose", no store link. Settings' "Session recap" toggle hides it too.
++
++### 2c. Lines that already exist
++
++- **Recap card, later sessions:** unchanged.
++- **ReturnHook order:** "gift" goes first while the gift is due: recap "Tomorrow: a golden crate for coming back"; join "Welcome back gift: a golden crate!". Then bait, treat and quests as today.
++
++## 3. Not doing (and why)
++
++- **A bigger day 2 Daily Treat:** the ladder already grows to day 7, and making day 2 bigger moves value without telling anyone. The card in 2b tells them instead.
++- **Notifications or a login streak that resets:** a streak that breaks is loss framing for a young audience.
++- **A timer to the next day:** no countdown pressure.
++
++## 4. Funnel and measure
++
++- `tomorrow_card` with the lines shown (`gift`, `treat`, `offline`) and how long it was up; `return_gift_paid` with the days since the first join.
++- Read `returned_next_day` (#3695) and Creator Hub day 1 retention by device for 7 days before and after the switch goes on. Read over at least 300 new players.
++
++## 5. QA
++
++- A fresh account sees the Tomorrow card once at about 8 minutes, after the tutorial and only when idle, and not the 15 minute recap that session.
++- Each line shows only when true; the offline number matches Config and the pass.
++- Next UTC day: the welcome back card says "Welcome back gift: a golden crate!" and the crate is banked once. A second join that day pays nothing. Two servers during a rollout pay once.
++- An account from before `ReturnGiftFromDay` gets no gift and no gift line.
++- With `returnGift` off nothing pays and no line names the gift; the card still shows lines 2 and 3.
+-- 
+2.43.0
+
+
+From e6daa99e8f59de0613a4a562c3d681fcd29fb345 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:52:00 +0000
+Subject: [PATCH 3/7] come-back-tomorrow.md: crate wording
+
+---
+ docs/design/cat-cafe/come-back-tomorrow.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/docs/design/cat-cafe/come-back-tomorrow.md b/docs/design/cat-cafe/come-back-tomorrow.md
+index d3302a066..dfcb8df98 100644
+--- a/docs/design/cat-cafe/come-back-tomorrow.md
++++ b/docs/design/cat-cafe/come-back-tomorrow.md
+@@ -17,7 +17,7 @@ What is missing: a first-day player has nothing of their own that waits for them
+ 
+ ### 2a. A gift for coming back (new)
+ 
+-- **What:** once per account, on the first join on a later UTC day than the account's first day, the player gets **a golden crate of their best open area** (`highest_golden`, banked like any crate). For a new player that is the Golden Alley Crate.
++- **What:** once per account, on the first join on a later UTC day than the account's first day, the player gets **a golden crate of their best open area** (`highest_golden`, as `Prizes.crateFor` resolves it, banked like any crate).
+ - **When it pays:** at once on that join, with the welcome back card, no claim button. A player who comes back three days later still gets it: it never expires and nothing is lost by waiting.
+ - **Who:** accounts whose `telemetry.firstDay` is on or after `Config.ReturnGiftFromDay` (the UTC day number the feature ships), so existing players are not all paid at once. An account with `firstDay` 0 (from before save version 19) never gets it.
+ - **Save:** `returnGift: boolean`, true once paid. A new save version, because an older server would drop it and pay it again during a rollout.
+@@ -29,7 +29,7 @@ What is missing: a first-day player has nothing of their own that waits for them
+ - **When:** once per account, in the first session, after **8 minutes of play** and after the tutorial, at a calm moment (the recap card's rules: not catching, carrying, in a minigame or a menu, idle for 5 seconds). It is the first-session recap moved earlier and made about tomorrow; the 15 minute recap then does not show in that session.
+ - **The card:** slides up from the bottom, no dark background, a close button, auto-hides after 12 seconds. Up to three lines, each only when true:
+   1. A crate picture and "Come back tomorrow for a golden crate" (only while the gift is due and the switch is on).
+-  2. "Tomorrow: Daily Treat day 2, 10 golden fish and a spin", the next day's prize from `Catalog.dailyTreat`, when today's treat is claimed. If it is not claimed yet: "Today's Daily Treat is waiting at the Town Square" (no button, no arrow).
++  2. "Tomorrow: Daily Treat day 2, 10 golden fish and a spin", the next day's prize from `Catalog.dailyTreat`, when today's treat is claimed. If it is not claimed yet: "Today's Daily Treat is waiting for you" (no button, no arrow).
+   3. "Your cafe earns up to $N while you're away", with N = income per second x `OfflineRate` x `OfflineCapSeconds` (the pass values when owned), shortened like every money number.
+ - **Words:** no countdown, no "don't leave", no "you'll lose", no store link. Settings' "Session recap" toggle hides it too.
+ 
+-- 
+2.43.0
+
+
+From aaae50070e9ab3de9c25d40baf4b1876875210c0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:13:55 +0000
+Subject: [PATCH 4/7] Design docs: come back tomorrow as built (#3772)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/design/cat-cafe/come-back-tomorrow.md | 8 ++++++++
+ docs/design/cat-cafe/first-hour.md         | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/docs/design/cat-cafe/come-back-tomorrow.md b/docs/design/cat-cafe/come-back-tomorrow.md
+index dfcb8df98..6492eb2a0 100644
+--- a/docs/design/cat-cafe/come-back-tomorrow.md
++++ b/docs/design/cat-cafe/come-back-tomorrow.md
+@@ -56,3 +56,11 @@ What is missing: a first-day player has nothing of their own that waits for them
+ - Next UTC day: the welcome back card says "Welcome back gift: a golden crate!" and the crate is banked once. A second join that day pays nothing. Two servers during a rollout pay once.
+ - An account from before `ReturnGiftFromDay` gets no gift and no gift line.
+ - With `returnGift` off nothing pays and no line names the gift; the card still shows lines 2 and 3.
++
++## 6. As built (2026-11-13, Design-Agent)
++
++- **Gift:** `shared/ReturnGift.luau` and `PlaytimeGiftService`. On the first second a returning player is loaded on a later UTC day than `telemetry.firstDay`, with the switch on and `firstDay >= Config.ReturnGiftFromDay` (20770, 2026-11-13), it marks `codesRedeemed.giftreturn` and then pays `{ crates = { highest_golden = 1 } }` through Payout, with the toast "Welcome back gift! ..." (on `ToastRules.KEEP`) and `return_gift_paid` (value: days since the first day).
++- **No save version step** (Gameplay-Engineer's advice): the mark lives in `codesRedeemed`, which every server keeps as it is, as the Saturday update gift's does, so hopping servers during a rollout cannot pay it twice and no restart is needed. The key starts with "gift", so the Store's used codes list leaves it out, and it has no digits, so no update gift key can match it. The switch can go on as soon as the build is live; an older server simply does not pay it.
++- **Tomorrow card:** built as the first session's recap card moved from 15 to 8 minutes (`RecapFirstSessionSeconds` 480), with the same calm-moment rules, toggle and auto-hide. Its Tomorrow line reads "Come back tomorrow for a golden crate" while the gift pays tomorrow (`ReturnHook.pick(..., "recap", gift)`, the switch checked in SessionRecapService), and the offline share line is already on the card. Not built: the separate "Today's Daily Treat is waiting for you" line and a `tomorrow_card` event (the recap's own close event already logs it).
++- **Join line:** the welcome back card keeps its line; the gift's own toast says what was paid.
++
+diff --git a/docs/design/cat-cafe/first-hour.md b/docs/design/cat-cafe/first-hour.md
+index 8a334811f..69c7fe4d4 100644
+--- a/docs/design/cat-cafe/first-hour.md
++++ b/docs/design/cat-cafe/first-hour.md
+@@ -134,7 +134,7 @@ After the §4c re-fit, the coin buys land at about 11.7 (Tier 2), 22.6 (Tables 5
+ ### 6a. One reason to come back tomorrow (2026-11-07, Derek2's pick of item 11)
+ The D1 return rate is the launch number, and Home recommendations follow it (release.md). Two small changes, using lines and screens that already exist, with no new systems:
+ 
+-- **A first-session recap at 15 minutes.** Most first sessions end before 40 minutes, so a player's first session shows the recap card after 15 minutes (`RecapFirstSessionSeconds` 900). Later sessions keep `RecapAfterSeconds` 2400. The calm-moment rules, once per session, the toggle and the 12 s auto-hide are unchanged.
++- **A first-session recap at 15 minutes.** Most first sessions end before 40 minutes, so a player's first session shows the recap card after 15 minutes (`RecapFirstSessionSeconds` 900). Since #3772 (2026-11-13) it comes at 8 minutes (480), and names the welcome back gift as its Tomorrow line while that pays tomorrow ([come-back-tomorrow.md](come-back-tomorrow.md)). Later sessions keep `RecapAfterSeconds` 2400. The calm-moment rules, once per session, the toggle and the 12 s auto-hide are unchanged.
+ - **One "Tomorrow" line, picked in this order:** line 4 of the card names the single best thing waiting:
+   1. "Your bait cat will be waiting for you", if bait is cooking and will be ready after the player leaves.
+   2. "Tomorrow: Daily Treat day D, PRIZE", naming the next day's prize from the Daily Treat table (for example "2 Cat Snacks"), if tomorrow's treat isn't claimed yet.
+-- 
+2.43.0
+
+
+From 436bc2afe41f6bed84e974d48571d990519cab48 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:15:23 +0000
+Subject: [PATCH 5/7] Come back tomorrow: StyLua layout
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../server/Services/SessionRecapService.luau  | 12 +++++++--
+ games/cat-cafe/src/shared/ReturnHook.luau     |  7 +++++-
+ .../cat-cafe/tests/specs/RecapLogic.spec.luau |  4 ++-
+ .../cat-cafe/tests/specs/ReturnHook.spec.luau | 25 +++++++++++--------
+ .../tests/specs/SessionRecap.spec.luau        |  8 ++++--
+ 5 files changed, 40 insertions(+), 16 deletions(-)
+
+diff --git a/games/cat-cafe/src/server/Services/SessionRecapService.luau b/games/cat-cafe/src/server/Services/SessionRecapService.luau
+index ebcee4cc1..4949ca7ae 100644
+--- a/games/cat-cafe/src/server/Services/SessionRecapService.luau
++++ b/games/cat-cafe/src/server/Services/SessionRecapService.luau
+@@ -38,7 +38,11 @@ local function check(player: Player): boolean
+ 	end
+ 	if SessionRecap.due(start, now, profile.settings.sessionRecap ~= false) then
+ 		start.sent = true
+-		Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now, giftTomorrow(profile, now)))
++		Net.fire(
++			player,
++			"SessionRecap",
++			SessionRecap.view(start, profile, now, giftTomorrow(profile, now))
++		)
+ 		return true
+ 	end
+ 	return false
+@@ -57,7 +61,11 @@ function SessionRecapService.debugSendNow(player: Player): boolean
+ 	local start = starts[player] or SessionRecap.start(profile, now - 60)
+ 	starts[player] = start
+ 	start.sent = true
+-	Net.fire(player, "SessionRecap", SessionRecap.view(start, profile, now, giftTomorrow(profile, now)))
++	Net.fire(
++		player,
++		"SessionRecap",
++		SessionRecap.view(start, profile, now, giftTomorrow(profile, now))
++	)
+ 	return true
+ end
+ 
+diff --git a/games/cat-cafe/src/shared/ReturnHook.luau b/games/cat-cafe/src/shared/ReturnHook.luau
+index 7d68e137d..ef3953138 100644
+--- a/games/cat-cafe/src/shared/ReturnHook.luau
++++ b/games/cat-cafe/src/shared/ReturnHook.luau
+@@ -48,7 +48,12 @@ local function baitWaiting(profile: Types.PlayerProfile, now: number, mode: Mode
+ 	return false
+ end
+ 
+-function ReturnHook.pick(profile: Types.PlayerProfile, now: number, mode: Mode, gift: boolean?): Hook?
++function ReturnHook.pick(
++	profile: Types.PlayerProfile,
++	now: number,
++	mode: Mode,
++	gift: boolean?
++): Hook?
+ 	if mode == "recap" and gift == true then
+ 		return { kind = "gift" }
+ 	end
+diff --git a/games/cat-cafe/tests/specs/RecapLogic.spec.luau b/games/cat-cafe/tests/specs/RecapLogic.spec.luau
+index b7bd37f74..e17c6191c 100644
+--- a/games/cat-cafe/tests/specs/RecapLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/RecapLogic.spec.luau
+@@ -113,7 +113,9 @@ return function()
+ 			expect(RecapLogic.tomorrow({ kind = "treat" })).to.equal("Tomorrow: your Daily Treat")
+ 			expect(RecapLogic.tomorrow({ kind = "quests" })).to.equal("Tomorrow: new daily quests")
+ 			-- #3772: the welcome back gift
+-			expect(RecapLogic.tomorrow({ kind = "gift" })).to.equal("Come back tomorrow for a golden crate")
++			expect(RecapLogic.tomorrow({ kind = "gift" })).to.equal(
++				"Come back tomorrow for a golden crate"
++			)
+ 			expect((RecapLogic.hook({ kind = "gift" }) :: any).kind).to.equal("gift")
+ 		end)
+ 
+diff --git a/games/cat-cafe/tests/specs/ReturnHook.spec.luau b/games/cat-cafe/tests/specs/ReturnHook.spec.luau
+index 1aa458079..a4e749880 100644
+--- a/games/cat-cafe/tests/specs/ReturnHook.spec.luau
++++ b/games/cat-cafe/tests/specs/ReturnHook.spec.luau
+@@ -103,19 +103,24 @@ return function()
+ 
+ 		it("only ever names one of the four kinds", function()
+ 			for _, kind in ReturnHook.KINDS do
+-				expect(kind == "gift" or kind == "bait" or kind == "treat" or kind == "quests").to.equal(true)
++				expect(kind == "gift" or kind == "bait" or kind == "treat" or kind == "quests").to.equal(
++					true
++				)
+ 			end
+ 			expect(#ReturnHook.KINDS).to.equal(4)
+ 		end)
+ 
+-		it("names the welcome back gift first at a recap when it pays tomorrow, never on a join (#3772)", function()
+-			local profile = fresh()
+-			profile.bait = bait(NOW + 600)
+-			expect((ReturnHook.pick(profile, NOW, "recap", true) :: any).kind).to.equal("gift")
+-			expect((ReturnHook.pick(profile, NOW, "recap", false) :: any).kind).to.equal("bait")
+-			expect((ReturnHook.pick(profile, NOW, "recap") :: any).kind).to.equal("bait")
+-			profile.bait = bait(NOW - 600)
+-			expect((ReturnHook.pick(profile, NOW, "join", true) :: any).kind).to.equal("bait")
+-		end)
++		it(
++			"names the welcome back gift first at a recap when it pays tomorrow, never on a join (#3772)",
++			function()
++				local profile = fresh()
++				profile.bait = bait(NOW + 600)
++				expect((ReturnHook.pick(profile, NOW, "recap", true) :: any).kind).to.equal("gift")
++				expect((ReturnHook.pick(profile, NOW, "recap", false) :: any).kind).to.equal("bait")
++				expect((ReturnHook.pick(profile, NOW, "recap") :: any).kind).to.equal("bait")
++				profile.bait = bait(NOW - 600)
++				expect((ReturnHook.pick(profile, NOW, "join", true) :: any).kind).to.equal("bait")
++			end
++		)
+ 	end)
+ end
+diff --git a/games/cat-cafe/tests/specs/SessionRecap.spec.luau b/games/cat-cafe/tests/specs/SessionRecap.spec.luau
+index 5a550a5a8..b324184cf 100644
+--- a/games/cat-cafe/tests/specs/SessionRecap.spec.luau
++++ b/games/cat-cafe/tests/specs/SessionRecap.spec.luau
+@@ -52,8 +52,12 @@ return function()
+ 	it("names the welcome back gift as tomorrow's line when asked to (#3772)", function()
+ 		local profile: any = ProfileSchema.template(NOW)
+ 		local start = SessionRecap.start(profile, NOW)
+-		expect((SessionRecap.view(start, profile, NOW + 600, true).tomorrow :: any).kind).to.equal("gift")
+-		expect((SessionRecap.view(start, profile, NOW + 600, false).tomorrow :: any).kind).never.to.equal("gift")
++		expect((SessionRecap.view(start, profile, NOW + 600, true).tomorrow :: any).kind).to.equal(
++			"gift"
++		)
++		expect((SessionRecap.view(start, profile, NOW + 600, false).tomorrow :: any).kind).never.to.equal(
++			"gift"
++		)
+ 	end)
+ 
+ 	it("carries the Tomorrow line (#2123)", function()
+-- 
+2.43.0
+
+
+From 8b1a0e3884b60bba956e06d448f7c11b5567b622 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:15:37 +0000
+Subject: [PATCH 6/7] come-back-tomorrow.md: alt accounts and the recap timing
+ outside the switch
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/design/cat-cafe/come-back-tomorrow.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/design/cat-cafe/come-back-tomorrow.md b/docs/design/cat-cafe/come-back-tomorrow.md
+index 6492eb2a0..741f419e6 100644
+--- a/docs/design/cat-cafe/come-back-tomorrow.md
++++ b/docs/design/cat-cafe/come-back-tomorrow.md
+@@ -63,4 +63,6 @@ What is missing: a first-day player has nothing of their own that waits for them
+ - **No save version step** (Gameplay-Engineer's advice): the mark lives in `codesRedeemed`, which every server keeps as it is, as the Saturday update gift's does, so hopping servers during a rollout cannot pay it twice and no restart is needed. The key starts with "gift", so the Store's used codes list leaves it out, and it has no digits, so no update gift key can match it. The switch can go on as soon as the build is live; an older server simply does not pay it.
+ - **Tomorrow card:** built as the first session's recap card moved from 15 to 8 minutes (`RecapFirstSessionSeconds` 480), with the same calm-moment rules, toggle and auto-hide. Its Tomorrow line reads "Come back tomorrow for a golden crate" while the gift pays tomorrow (`ReturnHook.pick(..., "recap", gift)`, the switch checked in SessionRecapService), and the offline share line is already on the card. Not built: the separate "Today's Daily Treat is waiting for you" line and a `tomorrow_card` event (the recap's own close event already logs it).
+ - **Join line:** the welcome back card keeps its line; the gift's own toast says what was paid.
++- **Alt accounts** could each take one golden crate on their second day. Crates trade only from Tier 3 (`TradeMinTier`), so moving them to a main account takes play on each alt, which keeps it small.
++- **Recap timing is not behind the switch:** the 8 minute first-session recap applies to every new account from the build's restart, switch or not.
+ 
+-- 
+2.43.0
+
+
+From f76ed8647446181831a5d474b1cb7b4607768a62 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:25:17 +0000
+Subject: [PATCH 7/7] Config spec: the 8 minute first recap and
+ ReturnGiftFromDay (#3772)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/tests/specs/Config.spec.luau | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/games/cat-cafe/tests/specs/Config.spec.luau b/games/cat-cafe/tests/specs/Config.spec.luau
+index 21505aa63..55032ebab 100644
+--- a/games/cat-cafe/tests/specs/Config.spec.luau
++++ b/games/cat-cafe/tests/specs/Config.spec.luau
+@@ -230,7 +230,7 @@ return function()
+ 		FirstBaitWaitSeconds = 5, -- #1895: the account's first bait; #3161: was 1 (#2946), 45 (#2774), 120 before
+ 		FirstBaitCatLeadSeconds = 4, -- #3161: the first bait's cat stands at the bowl this long before its timer ends
+ 		RecapAfterSeconds = 2400, -- #1920: seconds of play before the session recap card
+-		RecapFirstSessionSeconds = 900, -- #2123: sooner in the account's first session
++		RecapFirstSessionSeconds = 480, -- #2123: sooner in the account's first session; #3772: 8 minutes
+ 		LikeGiftMinutes = 10, -- #1947 (like-prompts.md section 3): the like card's play time
+ 		LikeGiftIncomeMinutes = 15, -- #1947 (Set 10 Q3): minutes of income in the like gift
+ 		FavGiftMinutes = 30, -- #1947: the favourite card's play time
+@@ -630,6 +630,7 @@ return function()
+ 				AfkCafeMoney = true, -- #3573: checked in AfkCafe.spec
+ 				YardSaleRollHours = true, -- #3614: checked in YardPick.spec
+ 				YardSaleTable = true, -- #3614: a table, checked in YardPick.spec
++				ReturnGiftFromDay = true, -- #3772: checked in ReturnGift.spec
+ 			}
+ 			for name, value in pairs(Config :: any) do
+ 				if expected[name] == nil and not known[name] then
+-- 
+2.43.0
+

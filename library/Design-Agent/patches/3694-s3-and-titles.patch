@@ -1,0 +1,1357 @@
+From 711e490da358a20e5da766df065945b04e999d8d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:35:56 +0000
+Subject: [PATCH 1/6] Achievements: ten for the newer features, each hidden
+ while its switch is off (#3694)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |   1 +
+ docs/design/cat-cafe/achievements-v2.md       |  19 ++-
+ .../src/client/UI/Components/QuestLogic.luau  |   7 +-
+ .../src/client/UI/Screens/Quests.luau         |   8 ++
+ games/cat-cafe/src/client/UI/Types.luau       |   1 +
+ .../src/server/Services/AfkCafeService.luau   |   1 +
+ .../src/server/Services/BinService.luau       |   1 +
+ .../src/server/Services/CafeService.luau      |   4 +
+ .../src/server/Services/CampExtraService.luau |   1 +
+ .../server/Services/FishMarketService.luau    |   3 +
+ .../src/server/Services/MouseDashService.luau |   4 +
+ .../src/server/Services/TraitService.luau     |   1 +
+ games/cat-cafe/src/shared/Catalog.luau        | 111 +++++++++++++++++
+ games/cat-cafe/src/shared/ProfileSchema.luau  |   8 ++
+ games/cat-cafe/src/shared/Quests.luau         |  33 +++++-
+ games/cat-cafe/src/shared/Types.luau          |   9 ++
+ .../cat-cafe/tests/specs/QuestLogic.spec.luau |  21 +++-
+ games/cat-cafe/tests/specs/Quests.spec.luau   | 112 +++++++++++++++++-
+ 18 files changed, 337 insertions(+), 8 deletions(-)
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 6c2fff8ac..97c7d2b39 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1123,3 +1123,4 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ - 2026-11-12 (slow start-up, #3722): the Cat Index no longer builds its 160 odd tiles while the game starts. A quiet build lays 4 tiles a frame from 3 seconds after the catalog arrives, and opening the Index first finishes the rest at once.
+ - 2026-11-13 (achievements, #3694): built the lower targets and the 15 new steps (59 achievements), with names picked by Design-Agent, and play time counted in hours. The per-line prizes and the new feature counters come in a later PR. `achievements-v2.md` 2a.
+ - 2026-11-13 (achievement prizes by line, #3694): each achievement now pays its size's coins and pass XP with an item from its line (catching pays fish treats and area crates, perfect circles Steady Paw Potions, quests spins, play time golden fish and so on), keyed by measure in `Catalog.achievementLines`. `achievements-v2.md` 4a.
++- 2026-11-13 (achievements for the newer features, #3694 section 3): ten new achievements for the Rummage Bin, Yard Sale picks, Mystic Pool rolls, Mouse Dash, Secret cats, resting in the cafe and golden crates (69 in total). Each one behind a feature switch stays hidden and unclaimable until that switch is on. Six new counters in the save's stats, with no save version bump. The Trait Token prizes are paid as their golden fish cost until a prize can carry tokens, and Pet your cats waits for the pet a cat server build. `achievements-v2.md` 3a.
+diff --git a/docs/design/cat-cafe/achievements-v2.md b/docs/design/cat-cafe/achievements-v2.md
+index 4890892c0..201857cab 100644
+--- a/docs/design/cat-cafe/achievements-v2.md
++++ b/docs/design/cat-cafe/achievements-v2.md
+@@ -1,6 +1,6 @@
+ # Achievements: easier targets, more steps, a prize of its own kind per line (#3694)
+ 
+-Status 2026-11-13: sections 1, 2 and 4 and the Devoted fault built by Design-Agent (names of the new steps in 2a, prize notes in 4a); section 3 and the titles not built yet. Asked by Derek at 20:39 UTC: "lower the difficuilty of these achievements add some more and make the rewards slightly more unique/diff". Build: Gameplay-Engineer. Test: Review-QA-Agent. The issue holds the checklist.
++Status 2026-11-13: sections 1 to 4 and the Devoted fault built by Design-Agent (names of the new steps in 2a, the new ones in 3a, prize notes in 4a), except `a_pet25`, which waits for the pet a cat server build; the titles not built yet. Asked by Derek at 20:39 UTC: "lower the difficuilty of these achievements add some more and make the rewards slightly more unique/diff". Build: Gameplay-Engineer. Test: Review-QA-Agent. The issue holds the checklist.
+ 
+ ## Rules for the change
+ 
+@@ -71,6 +71,23 @@ Cat Spotter (`a_catch25`), Cat Herder (`a_catch250`), Cat Tamer (`a_catch1000`),
+ 
+ An achievement whose feature switch is off is hidden until the switch is on, and does not count in "x of y claimed" until then. With everything on the page holds 70 (44 now, 15 steps, 11 new).
+ 
++### 3a. As built
++
++| Id | Name | Counter (save `stats`, or measure) | Switch |
++|---|---|---|---|
++| `a_bin10`, `a_bin50` | Bin Diver, Treasure Hunter | `binWins` | `alleyBin` |
++| `a_yard10` | Lucky Picker | `yardPicks` | `yardSaleRoll` |
++| `a_traits10`, `a_traits50` | Pool Regular, Pool Wizard | `traitRolls` (every roll, a first or a re-roll) | `traits` |
++| `a_dash10` | Mouse Chaser | `dashRuns` (every game played to its end or quit) | `mouseDash` |
++| `a_secret1`, `a_secret3` | Secret Spotter, Secret Keeper | `secretCats` (Secret kinds in the collection) | `secretCats` |
++| `a_rest1h` | Cozy Napper | `restSeconds` (added when a rest ends or the player leaves), shown in hours | `afkCafe` |
++| `a_goldcrate5` | Golden Opener | `goldenCratesOpened` | none |
++
++- The six counters are new `stats` fields with no save version bump, as #1934 did: an older server drops them, which only loses those counts. They start at 0 on the day they ship, except Secret cats, which reads the collection.
++- `flag` on the achievement names the live switch. While it is off the server leaves the achievement out of the view, refuses its claim ("Not open yet") and Claim all skips it; the window shows a row with a `flag` only once its view arrives, and "x of y claimed" counts the rows shown. With every switch on the page holds 69.
++- `a_pet25` is left out until the pet a cat server part (#3651, switch `petCats`) is built; it then needs a `pets` counter and the same `flag`.
++- Prizes (section 4's table): Rummage Bin and Yard Sale pay an Alley Crate (M) and a Golden Alley Crate (L); Mouse Dash 2 spins; Secret cats the finding line; resting the play time line; golden crates by size. The Mystic Pool's 1 and 3 Trait Tokens are paid as the golden fish they cost (10 and 30, `Traits.COST_FISH` a roll), since a prize cannot carry tokens yet.
++
+ ## 4. Rewards: each line pays its own kind of thing
+ 
+ Today the prize depends only on the size: S a spin, M a Money Potion, L a Classic Crate, XL a Golden Classic Crate and a Big Money Potion, each with money and pass XP. New rule: the money and the Cafe Pass XP by size stay exactly as they are, and the **item** comes from the achievement's line. `Types.AchievementDef` gains an optional `prize` that replaces the size's item; without it the size's item is used as today.
+diff --git a/games/cat-cafe/src/client/UI/Components/QuestLogic.luau b/games/cat-cafe/src/client/UI/Components/QuestLogic.luau
+index af0fdbece..f953d4113 100644
+--- a/games/cat-cafe/src/client/UI/Components/QuestLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/QuestLogic.luau
+@@ -14,7 +14,7 @@
+ --   swapFree(quests, used) -> boolean            a free swap waits on an unfinished quest (the Weekly tab's dot)
+ --   achievementRows(catalog, views) -> rows      ready to claim first, then the closest to done, claimed last
+ --   claimedCount(catalog, views) -> number       achievements claimed ("12 of 44")
+---   hoursText(def, progress) -> string?          #3694: a play time achievement's count in whole hours ("27/50
++--   hoursText(def, progress) -> string?          #3694: a play time or resting count in whole hours ("27/50
+ --                                                hours"); nil for every other measure
+ -- Pure: no Theme, Format or CFrame, so the cloud test runner checks it.
+ 
+@@ -193,6 +193,9 @@ function QuestLogic.achievementRows(
+ 		else {}
+ 	for index, def in defs do
+ 		local view = if views then views[def.id] else nil
++		if def.flag ~= nil and view == nil then
++			continue -- #3694 section 3: its feature switch is off, so the server left it out
++		end
+ 		local needs = math.max(1, number(def.needs))
+ 		local progress = math.clamp(number(if view then view.progress else 0), 0, needs)
+ 		local claimed = view ~= nil and view.claimed == true
+@@ -246,7 +249,7 @@ end
+ -- the bar never says done early.
+ local HOUR = 3600
+ function QuestLogic.hoursText(def: Types.AchievementDef, progress: number): string?
+-	if def.measure ~= "playtimeSeconds" then
++	if def.measure ~= "playtimeSeconds" and def.measure ~= "restSeconds" then
+ 		return nil
+ 	end
+ 	local needs = math.max(1, math.floor(def.needs / HOUR + 0.5))
+diff --git a/games/cat-cafe/src/client/UI/Screens/Quests.luau b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+index 6033367fb..44551c168 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Quests.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+@@ -852,6 +852,14 @@ function Quests._renderAchievements(self: any, state: Types.PlayerState, look: P
+ 	local big: PrizeChips.Look = table.clone(look)
+ 	big.maxPictures = 3
+ 	local ready = 0
++	-- #3694 section 3: a card whose achievement is not in the rows (its feature switch is off) stays hidden
++	local listed: { [string]: boolean } = {}
++	for _, row in rows do
++		listed[row.def.id] = true
++	end
++	for id, entry in self._cards do
++		entry.frame.Visible = listed[id] == true
++	end
+ 	for order, row in rows do
+ 		local entry: Card? = self._cards[row.def.id]
+ 		if entry == nil then
+diff --git a/games/cat-cafe/src/client/UI/Types.luau b/games/cat-cafe/src/client/UI/Types.luau
+index d7f7c668c..f44b600a9 100644
+--- a/games/cat-cafe/src/client/UI/Types.luau
++++ b/games/cat-cafe/src/client/UI/Types.luau
+@@ -93,6 +93,7 @@ export type AchievementDef = {
+ 	measure: string?,
+ 	needs: number,
+ 	size: string, -- "S", "M", "L" or "XL", the Catalog.achievementPrizes key
++	flag: string?, -- #3694 section 3: a feature switch; the row shows only once the server sends its view
+ }
+ export type QuestView = {
+ 	id: string,
+diff --git a/games/cat-cafe/src/server/Services/AfkCafeService.luau b/games/cat-cafe/src/server/Services/AfkCafeService.luau
+index 6c2fa1657..77ad21692 100644
+--- a/games/cat-cafe/src/server/Services/AfkCafeService.luau
++++ b/games/cat-cafe/src/server/Services/AfkCafeService.luau
+@@ -93,6 +93,7 @@ local function stop(player: Player, watch: Watch)
+ 	end
+ 	Economy.settle(profile, os.time(), ClockService.epoch())
+ 	Economy.setResting(profile, false)
++	profile.stats.restSeconds += math.floor(os.clock() - since) -- #3694 section 3: the resting achievement
+ 	local earned = math.floor(Economy.takeRestEarned(profile))
+ 	Telemetry.custom(player, "afk_end", math.floor(os.clock() - since))
+ 	Telemetry.custom(player, "afk_pay", earned)
+diff --git a/games/cat-cafe/src/server/Services/BinService.luau b/games/cat-cafe/src/server/Services/BinService.luau
+index 60be81a46..80feac56d 100644
+--- a/games/cat-cafe/src/server/Services/BinService.luau
++++ b/games/cat-cafe/src/server/Services/BinService.luau
+@@ -266,6 +266,7 @@ local function finish(player: Player, run: Run, reason: string?)
+ 		bin.prize = nil
+ 		save(player, bin)
+ 		Payout.pay(player, profile, RummageBin.prize(row), "rummage_bin")
++		profile.stats.binWins += 1 -- #3694 section 3: the Rummage Bin achievements
+ 		Telemetry.custom(player, "bin_play", 1, { row.id, tostring(math.min(bin.uses, 10)) })
+ 		if first then
+ 			Telemetry.stepTime(player, profile, "first_bin")
+diff --git a/games/cat-cafe/src/server/Services/CafeService.luau b/games/cat-cafe/src/server/Services/CafeService.luau
+index ae41b544d..768a5fffc 100644
+--- a/games/cat-cafe/src/server/Services/CafeService.luau
++++ b/games/cat-cafe/src/server/Services/CafeService.luau
+@@ -77,6 +77,10 @@ type Profile = Types.PlayerProfile
+ 
+ local CafeService = {}
+ 
++-- #3694 section 3: the achievements behind a feature switch read the live switches (here, since this file sends
++-- the achievements view; QuestService and Claim all reach Quests through it)
++Quests.setFlagReader(LiveFlagService.on)
++
+ -- #2697: the tutorial moved forward (player, from step, to step), from the server or the client's TutorialAdvance
+ CafeService.tutorialStepped = Signal.new() :: Signal.Signal<Player, number, number>
+ 
+diff --git a/games/cat-cafe/src/server/Services/CampExtraService.luau b/games/cat-cafe/src/server/Services/CampExtraService.luau
+index 6ee1e90c7..d06f5d019 100644
+--- a/games/cat-cafe/src/server/Services/CampExtraService.luau
++++ b/games/cat-cafe/src/server/Services/CampExtraService.luau
+@@ -338,6 +338,7 @@ local function onYardSalePick(player: Player)
+ 	local yard = profile.campExtras.yardSale
+ 	yard.lastClaimAt = now -- the next pick is YardSaleRollHours from now
+ 	yard.claims += 1
++	profile.stats.yardPicks += 1 -- #3694 section 3
+ 	Telemetry.custom(player, "yard_pick", 1, { row.crateId, tostring(tier) })
+ 	local won: Types.IndexPrize = { crates = { [row.crateId] = 1 } }
+ 	Net.fire(player, "YardSalePicked", index, row.crateId, row.tier)
+diff --git a/games/cat-cafe/src/server/Services/FishMarketService.luau b/games/cat-cafe/src/server/Services/FishMarketService.luau
+index 8bf699b12..5196495fe 100644
+--- a/games/cat-cafe/src/server/Services/FishMarketService.luau
++++ b/games/cat-cafe/src/server/Services/FishMarketService.luau
+@@ -120,6 +120,9 @@ local function open(
+ 	end
+ 	setCount(profile.crateLuck, crate.area, Crates.luckAfter(luck, rarity))
+ 	profile.stats.cratesOpened += 1
++	if crate.golden then
++		profile.stats.goldenCratesOpened += 1 -- #3694 section 3
++	end
+ 
+ 	local duplicate = profile.decorOwned[decorId] == true
+ 	local refund = 0
+diff --git a/games/cat-cafe/src/server/Services/MouseDashService.luau b/games/cat-cafe/src/server/Services/MouseDashService.luau
+index 54df0e0be..680adc748 100644
+--- a/games/cat-cafe/src/server/Services/MouseDashService.luau
++++ b/games/cat-cafe/src/server/Services/MouseDashService.luau
+@@ -242,6 +242,10 @@ local function finish(player: Player, run: Run, reason: MouseDash.Reason, tell:
+ 		end
+ 	end
+ 	ArcadeService.noteMouseDash(player, state.points, seconds)
++	local played = DataService.get(player)
++	if played ~= nil then
++		played.stats.dashRuns += 1 -- #3694 section 3: every game played to its end or quit
++	end
+ 	local win = state.points >= Config.ArcadeMaxPoints
+ 	if win then
+ 		ArcadeService.grantLegend(player)
+diff --git a/games/cat-cafe/src/server/Services/TraitService.luau b/games/cat-cafe/src/server/Services/TraitService.luau
+index 3ba82621d..c371a4148 100644
+--- a/games/cat-cafe/src/server/Services/TraitService.luau
++++ b/games/cat-cafe/src/server/Services/TraitService.luau
+@@ -107,6 +107,7 @@ local function onRoll(player: Player, rawUid: unknown)
+ 	local rolled = Traits.roll(function(n: number): number
+ 		return rng:NextInteger(1, n)
+ 	end)
++	profile.stats.traitRolls += 1 -- #3694 section 3: every roll, a first or a re-roll
+ 	local reroll = cat.trait ~= nil
+ 	if reroll then
+ 		save.pending = { uid = uid, id = rolled.id, paid = how :: string }
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index 54cd57b37..9fd3ca3da 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -2631,6 +2631,97 @@ Catalog.achievements = {
+ 		needs = 50,
+ 		size = "XL",
+ 	},
++	-- #3694 section 3: the newer features. `flag` is the feature's live switch: while it is off the achievement is
++	-- hidden and not counted (Quests.achievementShown). Pet your cats (a_pet25) waits for the petCats server build.
++	{
++		id = "a_bin10",
++		name = "Bin Diver",
++		text = "Win 10 rummages at the Rummage Bin",
++		measure = "binWins",
++		needs = 10,
++		size = "M",
++		flag = "alleyBin",
++	},
++	{
++		id = "a_bin50",
++		name = "Treasure Hunter",
++		text = "Win 50 rummages at the Rummage Bin",
++		measure = "binWins",
++		needs = 50,
++		size = "L",
++		flag = "alleyBin",
++	},
++	{
++		id = "a_yard10",
++		name = "Lucky Picker",
++		text = "Take 10 Yard Sale lucky picks",
++		measure = "yardPicks",
++		needs = 10,
++		size = "M",
++		flag = "yardSaleRoll",
++	},
++	{
++		id = "a_traits10",
++		name = "Pool Regular",
++		text = "Roll 10 traits at the Mystic Pool",
++		measure = "traitRolls",
++		needs = 10,
++		size = "M",
++		flag = "traits",
++	},
++	{
++		id = "a_traits50",
++		name = "Pool Wizard",
++		text = "Roll 50 traits at the Mystic Pool",
++		measure = "traitRolls",
++		needs = 50,
++		size = "L",
++		flag = "traits",
++	},
++	{
++		id = "a_dash10",
++		name = "Mouse Chaser",
++		text = "Play 10 games of Mouse Dash",
++		measure = "dashRuns",
++		needs = 10,
++		size = "M",
++		flag = "mouseDash",
++	},
++	{
++		id = "a_secret1",
++		name = "Secret Spotter",
++		text = "Find a Secret cat",
++		measure = "secretCats",
++		needs = 1,
++		size = "L",
++		flag = "secretCats",
++	},
++	{
++		id = "a_secret3",
++		name = "Secret Keeper",
++		text = "Find all three Secret cats",
++		measure = "secretCats",
++		needs = 3,
++		size = "XL",
++		flag = "secretCats",
++	},
++	{
++		id = "a_rest1h",
++		name = "Cozy Napper",
++		text = "Rest in your cafe for 1 hour in total",
++		measure = "restSeconds",
++		needs = 3600,
++		size = "M",
++		flag = "afkCafe",
++	},
++	{
++		id = "a_goldcrate5",
++		name = "Golden Opener",
++		text = "Open 5 golden crates",
++		measure = "goldenCratesOpened",
++		needs = 5,
++		size = "L",
++	},
+ } :: { Types.AchievementDef }
+ 
+ -- An achievement's prize by its size; coins scale with the day rate when claimed. F94 (rewards-and-shops.md section
+@@ -2709,6 +2800,26 @@ local ACHIEVEMENT_LINES: { [string]: AchievementLine } = {
+ 	dailyQuestsDone = QUESTS,
+ 	weeklySetsDone = QUESTS,
+ 	playtimeSeconds = PLAYING,
++	restSeconds = PLAYING, -- #3694 section 3: resting counts as play time
++	secretCats = FINDING,
++	-- #3694 section 3: the Rummage Bin and the Yard Sale pay Alley crates
++	binWins = {
++		M = { crates = { alley_crate = 1 } },
++		L = { crates = { alley_golden_crate = 1 } },
++	},
++	yardPicks = {
++		M = { crates = { alley_crate = 1 } },
++		L = { crates = { alley_golden_crate = 1 } },
++	},
++	-- the design's 1 and 3 Trait Tokens, paid as the golden fish they cost (Traits.COST_FISH 10 a roll) until a
++	-- prize can carry tokens
++	traitRolls = {
++		M = { fish = 10 },
++		L = { fish = 30 },
++	},
++	dashRuns = {
++		M = { spins = 2 },
++	},
+ 	topCatLevel = {
+ 		M = { potions = { tip_potion = 1 } },
+ 		L = { potions = { tip_potion = 2 } },
+diff --git a/games/cat-cafe/src/shared/ProfileSchema.luau b/games/cat-cafe/src/shared/ProfileSchema.luau
+index 4f7483739..735cc5784 100644
+--- a/games/cat-cafe/src/shared/ProfileSchema.luau
++++ b/games/cat-cafe/src/shared/ProfileSchema.luau
+@@ -141,6 +141,8 @@ local ProfileSchema = {}
+ -- #1934 (no new version): stats.purrfectCatches, purrfectStreak, bestPurrfectStreak and teamRescuesHelped, for the
+ -- Roblox badges (shared/Badges). An older server drops them, which only loses those counts: a badge already awarded
+ -- stays on the player's Roblox account.
++-- #3694 section 3 (no new version): stats.binWins, yardPicks, traitRolls, dashRuns, goldenCratesOpened and
++-- restSeconds, for the newer features' achievements. An older server drops them, which only loses those counts.
+ -- Version 42 (#1947, like-prompts.md section 2) adds likeGift and favGift, the two once-per-account gifts for play
+ -- time: an older server would drop them and pay each gift again. A save from before it gets them by its play time:
+ -- one past 10 or 30 minutes already is paid on its next join.
+@@ -236,6 +238,12 @@ local function newStats(): Types.Stats
+ 		purrfectStreak = 0,
+ 		bestPurrfectStreak = 0,
+ 		teamRescuesHelped = 0,
++		binWins = 0, -- #3694 section 3
++		yardPicks = 0,
++		traitRolls = 0,
++		dashRuns = 0,
++		goldenCratesOpened = 0,
++		restSeconds = 0,
+ 	}
+ end
+ 
+diff --git a/games/cat-cafe/src/shared/Quests.luau b/games/cat-cafe/src/shared/Quests.luau
+index 972359c89..a08187e8e 100644
+--- a/games/cat-cafe/src/shared/Quests.luau
++++ b/games/cat-cafe/src/shared/Quests.luau
+@@ -8,10 +8,27 @@
+ local Catalog = require(script.Parent.Catalog)
+ local Config = require(script.Parent.Config)
+ local Economy = require(script.Parent.Economy)
++local LiveFlags = require(script.Parent.LiveFlags)
+ local Types = require(script.Parent.Types)
+ 
+ local Quests = {}
+ 
++-- #3694 section 3: whether a live switch is on. Until QuestService hands over LiveFlagService.on, each switch reads
++-- as its default (LiveFlags.OFF_BY_DEFAULT), so a gated achievement stays hidden on a server that never set one.
++local flagOn: (string) -> boolean = function(key: string): boolean
++	return LiveFlags.OFF_BY_DEFAULT[key] ~= true
++end
++
++function Quests.setFlagReader(reader: (string) -> boolean)
++	flagOn = reader
++end
++
++-- Whether the achievement is on the page: one with no `flag`, or one whose feature switch is on. A hidden one is not
++-- sent, not counted in "x of y" and cannot be claimed.
++function Quests.achievementShown(def: Types.AchievementDef): boolean
++	return def.flag == nil or flagOn(def.flag :: string)
++end
++
+ -- Each slot's pool, in slot order: two Streets quests (never the same counter twice), a Cafe one, an Extra one and
+ -- the Big Request; one from each weekly pool.
+ Quests.DAILY_POOLS = { "streets", "streets", "cafe", "extra", "big" }
+@@ -321,7 +338,7 @@ function Quests.allClaimed(list: { Types.QuestEntry }, slots: number): boolean
+ end
+ 
+ -- An achievement's measure now (quests.md section 6): a Stats key, "lifetimeCoins", "tier", "distinctCats",
+--- "goldCats", "mythicalCats", "decorOwned", "topCatLevel" or "upgrade:<id>".
++-- "goldCats", "mythicalCats", "secretCats", "decorOwned", "topCatLevel" or "upgrade:<id>".
+ function Quests.measure(profile: Types.PlayerProfile, measure: string): number
+ 	if string.sub(measure, 1, 8) == "upgrade:" then
+ 		return Economy.level(profile, string.sub(measure, 9))
+@@ -343,6 +360,15 @@ function Quests.measure(profile: Types.PlayerProfile, measure: string): number
+ 			end
+ 		end
+ 		return n
++	elseif measure == "secretCats" then
++		-- #3694 section 3: the Secret kinds found (Catalog.secretCats)
++		local n = 0
++		for _, def in Catalog.secretCats do
++			if (profile.collection[def.id] or 0) > 0 then
++				n += 1
++			end
++		end
++		return n
+ 	elseif measure == "decorOwned" then
+ 		local n = 0
+ 		for decorId, owned in profile.decorOwned do
+@@ -374,6 +400,8 @@ function Quests.achievementBlocker(profile: Types.PlayerProfile, achievementId:
+ 	local def = Catalog.getAchievement(achievementId)
+ 	if def == nil then
+ 		return "Unknown"
++	elseif not Quests.achievementShown(def) then
++		return "Not open yet"
+ 	elseif profile.achievements[achievementId] == true then
+ 		return "Already claimed"
+ 	elseif Quests.achievementProgress(profile, def) < def.needs then
+@@ -420,6 +448,9 @@ end
+ function Quests.achievementsView(profile: Types.PlayerProfile): { [string]: Types.AchievementView }
+ 	local out: { [string]: Types.AchievementView } = {}
+ 	for _, def in Catalog.achievements do
++		if not Quests.achievementShown(def) then
++			continue -- #3694 section 3: the client shows a gated achievement only once it is sent
++		end
+ 		out[def.id] = {
+ 			progress = Quests.achievementProgress(profile, def),
+ 			claimed = profile.achievements[def.id] == true,
+diff --git a/games/cat-cafe/src/shared/Types.luau b/games/cat-cafe/src/shared/Types.luau
+index 06a9e1fb3..7edda30c6 100644
+--- a/games/cat-cafe/src/shared/Types.luau
++++ b/games/cat-cafe/src/shared/Types.luau
+@@ -673,6 +673,14 @@ export type Stats = {
+ 	purrfectStreak: number,
+ 	bestPurrfectStreak: number,
+ 	teamRescuesHelped: number,
++	-- #3694 section 3 (no new version): counters for the newer features' achievements: Rummage Bin wins, Yard Sale
++	-- lucky picks, Mystic Pool rolls, Mouse Dash games played, golden crates opened and seconds rested in the cafe
++	binWins: number,
++	yardPicks: number,
++	traitRolls: number,
++	dashRuns: number,
++	goldenCratesOpened: number,
++	restSeconds: number,
+ }
+ 
+ export type WeekPlay = { week: number, seconds: number }
+@@ -819,6 +827,7 @@ export type AchievementDef = {
+ 	measure: string,
+ 	needs: number,
+ 	size: AchievementSize,
++	flag: string?, -- #3694 section 3: a LiveFlags key; while that switch is off the achievement is hidden
+ }
+ -- ProfileSync's quests: each slot's text, progress and claim, the reset times (os.time()) and what is spent.
+ export type QuestView = {
+diff --git a/games/cat-cafe/tests/specs/QuestLogic.spec.luau b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+index 559c642b0..3405548bb 100644
+--- a/games/cat-cafe/tests/specs/QuestLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+@@ -148,6 +148,19 @@ return function()
+ 			expect(rows[1].progress).to.equal(0)
+ 			expect(rows[1].ready).to.equal(false)
+ 		end)
++
++		it("leaves out one behind a switch until the server sends it (#3694 section 3)", function()
++			local gated: any = table.clone(catalog :: any)
++			gated.achievements = table.clone(gated.achievements)
++			table.insert(
++				gated.achievements,
++				{ id = "a_traits10", name = "Pool Regular", needs = 10, size = "M", flag = "traits" }
++			)
++			expect(#QuestLogic.achievementRows(gated, nil)).to.equal(4)
++			expect(#QuestLogic.achievementRows(gated, { a_rare1 = { progress = 1, claimed = false } })).to.equal(4)
++			local rows = QuestLogic.achievementRows(gated, { a_traits10 = { progress = 3, claimed = false } })
++			expect(#rows).to.equal(5)
++		end)
+ 	end)
+ 
+ 	describe("QuestLogic.claimAllCount", function()
+@@ -173,6 +186,12 @@ return function()
+ 			expect(QuestLogic.hoursText(first, 3600)).to.equal("1/1 hour")
+ 		end)
+ 
++		it("counts resting time in hours too", function()
++			local napper: any = { id = "a_rest1h", measure = "restSeconds", needs = 3600, size = "M" }
++			expect(QuestLogic.hoursText(napper, 1800)).to.equal("0/1 hour")
++			expect(QuestLogic.hoursText(napper, 3700)).to.equal("1/1 hour")
++		end)
++
+ 		it("leaves every other count alone", function()
+ 			local catches: any = { id = "a_catch100", measure = "catsCaught", needs = 100, size = "M" }
+ 			expect(QuestLogic.hoursText(catches, 40)).to.equal(nil)
+@@ -214,7 +233,7 @@ return function()
+ 			end
+ 			table.sort(catches)
+ 			expect(table.concat(catches, ",")).to.equal("1,25,100,250,500,1000,2500")
+-			expect(#Catalog.achievements).to.equal(59)
++			expect(#Catalog.achievements).to.equal(69) -- #3694 section 3: ten for the newer features
+ 		end)
+ 	end)
+ 	end)
+diff --git a/games/cat-cafe/tests/specs/Quests.spec.luau b/games/cat-cafe/tests/specs/Quests.spec.luau
+index 96ed47cd4..d1eb8e902 100644
+--- a/games/cat-cafe/tests/specs/Quests.spec.luau
++++ b/games/cat-cafe/tests/specs/Quests.spec.luau
+@@ -148,9 +148,9 @@ return function()
+ 		)
+ 
+ 		it(
+-			"has 59 achievements (#3694: 44 and 15 steps), each measuring something real, with a prize for its size",
++			"has 69 achievements (#3694: 44, 15 steps and 10 for newer features), each measuring something real",
+ 			function()
+-				expect(#Catalog.achievements).to.equal(59)
++				expect(#Catalog.achievements).to.equal(69)
+ 				local stats = ProfileSchema.template(0).stats :: any
+ 				local special = {
+ 					lifetimeCoins = true,
+@@ -158,6 +158,7 @@ return function()
+ 					distinctCats = true,
+ 					goldCats = true,
+ 					mythicalCats = true,
++					secretCats = true,
+ 					decorOwned = true,
+ 					topCatLevel = true,
+ 				}
+@@ -307,6 +308,109 @@ return function()
+ 		end)
+ 	end)
+ 
++	describe("achievements behind a switch (#3694 section 3)", function()
++		local LiveFlags = require(Shared.LiveFlags)
++		local ClaimAll = require(Shared.ClaimAll)
++		local function reader(on: boolean): (string) -> boolean
++			return function(): boolean
++				return on
++			end
++		end
++		local function default(key: string): boolean
++			return LiveFlags.OFF_BY_DEFAULT[key] ~= true
++		end
++
++		it("names only real switches", function()
++			local keys: { [string]: boolean } = {}
++			for _, key in LiveFlags.KEYS do
++				keys[key] = true
++			end
++			for _, def in Catalog.achievements do
++				if def.flag ~= nil then
++					expect(keys[def.flag :: string]).to.equal(true)
++				end
++			end
++		end)
++
++		it("hides one whose switch is off: not sent, not claimable, not in Claim all", function()
++			local p = fresh()
++			p.stats.traitRolls = 50
++			Quests.setFlagReader(reader(false))
++			local ok, problem = pcall(function()
++				local def = Catalog.getAchievement("a_traits10") :: any
++				expect(Quests.achievementShown(def)).to.equal(false)
++				expect(Quests.achievementsView(p).a_traits10).to.equal(nil)
++				expect(Quests.achievementBlocker(p, "a_traits10")).to.equal("Not open yet")
++				expect(table.find(ClaimAll.achievements(p), "a_traits10")).to.equal(nil)
++				-- one with no switch is not touched
++				expect(Quests.achievementsView(p).a_first_catch ~= nil).to.equal(true)
++				local n = 0
++				for _ in Quests.achievementsView(p) do
++					n += 1
++				end
++				expect(n).to.equal(60) -- the 59 and golden crates
++			end)
++			Quests.setFlagReader(default)
++			if not ok then
++				error(problem)
++			end
++		end)
++
++		it("shows and pays one whose switch is on", function()
++			local p = fresh()
++			p.stats.traitRolls = 12
++			Quests.setFlagReader(reader(true))
++			local ok, problem = pcall(function()
++				local view = Quests.achievementsView(p)
++				local n = 0
++				for _ in view do
++					n += 1
++				end
++				expect(n).to.equal(69)
++				expect(view.a_traits10.progress).to.equal(10)
++				expect(view.a_traits50.progress).to.equal(12)
++				expect(Quests.achievementBlocker(p, "a_traits10")).to.equal(nil)
++				expect(Quests.achievementBlocker(p, "a_traits50")).to.equal("Not there yet")
++				expect(table.find(ClaimAll.achievements(p), "a_traits10") ~= nil).to.equal(true)
++			end)
++			Quests.setFlagReader(default)
++			if not ok then
++				error(problem)
++			end
++		end)
++
++		it("counts the new measures from the save", function()
++			local p = fresh()
++			p.stats.binWins = 3
++			p.stats.yardPicks = 4
++			p.stats.dashRuns = 5
++			p.stats.goldenCratesOpened = 6
++			p.stats.restSeconds = 700
++			expect(Quests.measure(p, "binWins")).to.equal(3)
++			expect(Quests.measure(p, "yardPicks")).to.equal(4)
++			expect(Quests.measure(p, "dashRuns")).to.equal(5)
++			expect(Quests.measure(p, "goldenCratesOpened")).to.equal(6)
++			expect(Quests.measure(p, "restSeconds")).to.equal(700)
++			expect(Quests.measure(p, "secretCats")).to.equal(0)
++			local secrets = Catalog.secretCats
++			p.collection[secrets[1].id] = 1
++			p.collection[secrets[2].id] = 2
++			expect(Quests.measure(p, "secretCats")).to.equal(2)
++			-- a Secret also counts as a Mythical or better, as before
++			expect(Quests.measure(p, "mythicalCats") >= 2).to.equal(true)
++			expect((Catalog.getAchievement("a_secret3") :: any).needs).to.equal(#secrets)
++		end)
++
++		it("keeps the new counters through a save and load", function()
++			local p = fresh()
++			p.stats.binWins = 7
++			p.stats.restSeconds = 1234
++			local loaded = ProfileSchema.migrate(p, 1000) :: any
++			expect(loaded.stats.binWins).to.equal(7)
++			expect(loaded.stats.restSeconds).to.equal(1234)
++		end)
++	end)
++
+ 	describe("needs, progress and done", function()
+ 		it("scales a coins quest with the day rate, never under its minimum", function()
+ 			local coins = Catalog.getQuest("d_coins") :: any
+@@ -625,7 +729,9 @@ return function()
+ 				expect(row.claimed).to.equal(id == first.id)
+ 				expect(row.progress <= (Catalog.getAchievement(id) :: any).needs).to.equal(true)
+ 			end
+-			expect(n).to.equal(59)
++			-- every switch at its default: the Rummage Bin's two (alleyBin is on by default) and the golden crates
++			-- one join the 59; the five whose switch starts off stay out
++			expect(n).to.equal(62)
+ 		end)
+ 	end)
+ 
+-- 
+2.43.0
+
+
+From fa25d053a87263166bdd1a2a84285a341302ba57 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:36:55 +0000
+Subject: [PATCH 2/6] Quests specs: StyLua line wraps
+
+---
+ .../cat-cafe/tests/specs/QuestLogic.spec.luau | 129 ++++++++++--------
+ games/cat-cafe/tests/specs/Quests.spec.luau   |   3 +-
+ 2 files changed, 76 insertions(+), 56 deletions(-)
+
+diff --git a/games/cat-cafe/tests/specs/QuestLogic.spec.luau b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+index 3405548bb..005926354 100644
+--- a/games/cat-cafe/tests/specs/QuestLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+@@ -154,11 +154,22 @@ return function()
+ 			gated.achievements = table.clone(gated.achievements)
+ 			table.insert(
+ 				gated.achievements,
+-				{ id = "a_traits10", name = "Pool Regular", needs = 10, size = "M", flag = "traits" }
++				{
++					id = "a_traits10",
++					name = "Pool Regular",
++					needs = 10,
++					size = "M",
++					flag = "traits",
++				}
+ 			)
+ 			expect(#QuestLogic.achievementRows(gated, nil)).to.equal(4)
+-			expect(#QuestLogic.achievementRows(gated, { a_rare1 = { progress = 1, claimed = false } })).to.equal(4)
+-			local rows = QuestLogic.achievementRows(gated, { a_traits10 = { progress = 3, claimed = false } })
++			expect(
++				#QuestLogic.achievementRows(gated, { a_rare1 = { progress = 1, claimed = false } })
++			).to.equal(4)
++			local rows = QuestLogic.achievementRows(
++				gated,
++				{ a_traits10 = { progress = 3, claimed = false } }
++			)
+ 			expect(#rows).to.equal(5)
+ 		end)
+ 	end)
+@@ -175,66 +186,74 @@ return function()
+ 			expect(count(nil)).to.equal(0)
+ 		end)
+ 
+-	describe("QuestLogic.hoursText (#3694)", function()
+-		it("counts play time in whole hours, rounded down", function()
+-			local devoted: any = { id = "a_hours100", measure = "playtimeSeconds", needs = 180000, size = "XL" }
+-			expect(QuestLogic.hoursText(devoted, 97153)).to.equal("26/50 hours")
+-			expect(QuestLogic.hoursText(devoted, 0)).to.equal("0/50 hours")
+-			expect(QuestLogic.hoursText(devoted, 999999)).to.equal("50/50 hours")
+-			local first: any = { id = "a_hours1", measure = "playtimeSeconds", needs = 3600, size = "S" }
+-			expect(QuestLogic.hoursText(first, 3599)).to.equal("0/1 hour")
+-			expect(QuestLogic.hoursText(first, 3600)).to.equal("1/1 hour")
+-		end)
++		describe("QuestLogic.hoursText (#3694)", function()
++			it("counts play time in whole hours, rounded down", function()
++				local devoted: any =
++					{ id = "a_hours100", measure = "playtimeSeconds", needs = 180000, size = "XL" }
++				expect(QuestLogic.hoursText(devoted, 97153)).to.equal("26/50 hours")
++				expect(QuestLogic.hoursText(devoted, 0)).to.equal("0/50 hours")
++				expect(QuestLogic.hoursText(devoted, 999999)).to.equal("50/50 hours")
++				local first: any =
++					{ id = "a_hours1", measure = "playtimeSeconds", needs = 3600, size = "S" }
++				expect(QuestLogic.hoursText(first, 3599)).to.equal("0/1 hour")
++				expect(QuestLogic.hoursText(first, 3600)).to.equal("1/1 hour")
++			end)
+ 
+-		it("counts resting time in hours too", function()
+-			local napper: any = { id = "a_rest1h", measure = "restSeconds", needs = 3600, size = "M" }
+-			expect(QuestLogic.hoursText(napper, 1800)).to.equal("0/1 hour")
+-			expect(QuestLogic.hoursText(napper, 3700)).to.equal("1/1 hour")
+-		end)
++			it("counts resting time in hours too", function()
++				local napper: any =
++					{ id = "a_rest1h", measure = "restSeconds", needs = 3600, size = "M" }
++				expect(QuestLogic.hoursText(napper, 1800)).to.equal("0/1 hour")
++				expect(QuestLogic.hoursText(napper, 3700)).to.equal("1/1 hour")
++			end)
+ 
+-		it("leaves every other count alone", function()
+-			local catches: any = { id = "a_catch100", measure = "catsCaught", needs = 100, size = "M" }
+-			expect(QuestLogic.hoursText(catches, 40)).to.equal(nil)
++			it("leaves every other count alone", function()
++				local catches: any =
++					{ id = "a_catch100", measure = "catsCaught", needs = 100, size = "M" }
++				expect(QuestLogic.hoursText(catches, 40)).to.equal(nil)
++			end)
+ 		end)
+-	end)
+ 
+-	describe("the achievement list (#3694)", function()
+-		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+-		local Catalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
+-		local function find(id: string): any
+-			for _, def in Catalog.achievements do
+-				if def.id == id then
+-					return def
++		describe("the achievement list (#3694)", function()
++			local ReplicatedStorage = game:GetService("ReplicatedStorage")
++			local Catalog =
++				require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
++			local function find(id: string): any
++				for _, def in Catalog.achievements do
++					if def.id == id then
++						return def
++					end
+ 				end
++				return nil
+ 			end
+-			return nil
+-		end
+-
+-		it("keeps every old id and lowers the big targets", function()
+-			expect(find("a_catch1k").needs).to.equal(500)
+-			expect(find("a_catch10k").needs).to.equal(2500)
+-			expect(find("a_perfect5k").needs).to.equal(2000)
+-			expect(find("a_rescue250").needs).to.equal(100)
+-			expect(find("a_quests100").needs).to.equal(60)
+-			expect(find("a_week10").needs).to.equal(5)
+-			expect(find("a_hours100").needs).to.equal(50 * 3600)
+-		end)
+ 
+-		it("has a step on every catch count from 1 to 2,500, with unique ids and names", function()
+-			local catches = {}
+-			local ids, names = {}, {}
+-			for _, def in Catalog.achievements do
+-				expect(ids[def.id]).to.equal(nil)
+-				expect(names[def.name]).to.equal(nil)
+-				ids[def.id], names[def.name] = true, true
+-				if def.measure == "catsCaught" then
+-					table.insert(catches, def.needs)
++			it("keeps every old id and lowers the big targets", function()
++				expect(find("a_catch1k").needs).to.equal(500)
++				expect(find("a_catch10k").needs).to.equal(2500)
++				expect(find("a_perfect5k").needs).to.equal(2000)
++				expect(find("a_rescue250").needs).to.equal(100)
++				expect(find("a_quests100").needs).to.equal(60)
++				expect(find("a_week10").needs).to.equal(5)
++				expect(find("a_hours100").needs).to.equal(50 * 3600)
++			end)
++
++			it(
++				"has a step on every catch count from 1 to 2,500, with unique ids and names",
++				function()
++					local catches = {}
++					local ids, names = {}, {}
++					for _, def in Catalog.achievements do
++						expect(ids[def.id]).to.equal(nil)
++						expect(names[def.name]).to.equal(nil)
++						ids[def.id], names[def.name] = true, true
++						if def.measure == "catsCaught" then
++							table.insert(catches, def.needs)
++						end
++					end
++					table.sort(catches)
++					expect(table.concat(catches, ",")).to.equal("1,25,100,250,500,1000,2500")
++					expect(#Catalog.achievements).to.equal(69) -- #3694 section 3: ten for the newer features
+ 				end
+-			end
+-			table.sort(catches)
+-			expect(table.concat(catches, ",")).to.equal("1,25,100,250,500,1000,2500")
+-			expect(#Catalog.achievements).to.equal(69) -- #3694 section 3: ten for the newer features
++			)
+ 		end)
+ 	end)
+-	end)
+ end
+diff --git a/games/cat-cafe/tests/specs/Quests.spec.luau b/games/cat-cafe/tests/specs/Quests.spec.luau
+index d1eb8e902..4745d7961 100644
+--- a/games/cat-cafe/tests/specs/Quests.spec.luau
++++ b/games/cat-cafe/tests/specs/Quests.spec.luau
+@@ -269,7 +269,8 @@ return function()
+ 			expect(prize.passXp).to.equal(L.passXp)
+ 			expect(prize.crates.highest).to.equal(1)
+ 			expect(prize.crates.classic_crate).to.equal(nil)
+-			local devoted = Quests.achievementPrize(Catalog.getAchievement("a_hours100") :: any) :: any
++			local devoted =
++				Quests.achievementPrize(Catalog.getAchievement("a_hours100") :: any) :: any
+ 			expect(devoted.fish).to.equal(50)
+ 			expect(devoted.potions.big_tip_potion).to.equal(1)
+ 			expect(devoted.crates).to.equal(nil)
+-- 
+2.43.0
+
+
+From e237279a7d3c6cb4cb664ae703a3c1399b8244a5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:37:37 +0000
+Subject: [PATCH 3/6] QuestLogic spec: close the Claim all block before the
+ hours and list blocks
+
+---
+ .../cat-cafe/tests/specs/QuestLogic.spec.luau | 112 ++++++++----------
+ 1 file changed, 52 insertions(+), 60 deletions(-)
+
+diff --git a/games/cat-cafe/tests/specs/QuestLogic.spec.luau b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+index 005926354..f912a00e7 100644
+--- a/games/cat-cafe/tests/specs/QuestLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/QuestLogic.spec.luau
+@@ -185,75 +185,67 @@ return function()
+ 			expect(count({})).to.equal(0)
+ 			expect(count(nil)).to.equal(0)
+ 		end)
++	end)
+ 
+-		describe("QuestLogic.hoursText (#3694)", function()
+-			it("counts play time in whole hours, rounded down", function()
+-				local devoted: any =
+-					{ id = "a_hours100", measure = "playtimeSeconds", needs = 180000, size = "XL" }
+-				expect(QuestLogic.hoursText(devoted, 97153)).to.equal("26/50 hours")
+-				expect(QuestLogic.hoursText(devoted, 0)).to.equal("0/50 hours")
+-				expect(QuestLogic.hoursText(devoted, 999999)).to.equal("50/50 hours")
+-				local first: any =
+-					{ id = "a_hours1", measure = "playtimeSeconds", needs = 3600, size = "S" }
+-				expect(QuestLogic.hoursText(first, 3599)).to.equal("0/1 hour")
+-				expect(QuestLogic.hoursText(first, 3600)).to.equal("1/1 hour")
+-			end)
++	describe("QuestLogic.hoursText (#3694)", function()
++		it("counts play time in whole hours, rounded down", function()
++			local devoted: any = { id = "a_hours100", measure = "playtimeSeconds", needs = 180000, size = "XL" }
++			expect(QuestLogic.hoursText(devoted, 97153)).to.equal("26/50 hours")
++			expect(QuestLogic.hoursText(devoted, 0)).to.equal("0/50 hours")
++			expect(QuestLogic.hoursText(devoted, 999999)).to.equal("50/50 hours")
++			local first: any = { id = "a_hours1", measure = "playtimeSeconds", needs = 3600, size = "S" }
++			expect(QuestLogic.hoursText(first, 3599)).to.equal("0/1 hour")
++			expect(QuestLogic.hoursText(first, 3600)).to.equal("1/1 hour")
++		end)
+ 
+-			it("counts resting time in hours too", function()
+-				local napper: any =
+-					{ id = "a_rest1h", measure = "restSeconds", needs = 3600, size = "M" }
+-				expect(QuestLogic.hoursText(napper, 1800)).to.equal("0/1 hour")
+-				expect(QuestLogic.hoursText(napper, 3700)).to.equal("1/1 hour")
+-			end)
++		it("counts resting time in hours too", function()
++			local napper: any = { id = "a_rest1h", measure = "restSeconds", needs = 3600, size = "M" }
++			expect(QuestLogic.hoursText(napper, 1800)).to.equal("0/1 hour")
++			expect(QuestLogic.hoursText(napper, 3700)).to.equal("1/1 hour")
++		end)
+ 
+-			it("leaves every other count alone", function()
+-				local catches: any =
+-					{ id = "a_catch100", measure = "catsCaught", needs = 100, size = "M" }
+-				expect(QuestLogic.hoursText(catches, 40)).to.equal(nil)
+-			end)
++		it("leaves every other count alone", function()
++			local catches: any = { id = "a_catch100", measure = "catsCaught", needs = 100, size = "M" }
++			expect(QuestLogic.hoursText(catches, 40)).to.equal(nil)
+ 		end)
++	end)
+ 
+-		describe("the achievement list (#3694)", function()
+-			local ReplicatedStorage = game:GetService("ReplicatedStorage")
+-			local Catalog =
+-				require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
+-			local function find(id: string): any
+-				for _, def in Catalog.achievements do
+-					if def.id == id then
+-						return def
+-					end
++	describe("the achievement list (#3694)", function()
++		local ReplicatedStorage = game:GetService("ReplicatedStorage")
++		local Catalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
++		local function find(id: string): any
++			for _, def in Catalog.achievements do
++				if def.id == id then
++					return def
+ 				end
+-				return nil
+ 			end
++			return nil
++		end
++
++		it("keeps every old id and lowers the big targets", function()
++			expect(find("a_catch1k").needs).to.equal(500)
++			expect(find("a_catch10k").needs).to.equal(2500)
++			expect(find("a_perfect5k").needs).to.equal(2000)
++			expect(find("a_rescue250").needs).to.equal(100)
++			expect(find("a_quests100").needs).to.equal(60)
++			expect(find("a_week10").needs).to.equal(5)
++			expect(find("a_hours100").needs).to.equal(50 * 3600)
++		end)
+ 
+-			it("keeps every old id and lowers the big targets", function()
+-				expect(find("a_catch1k").needs).to.equal(500)
+-				expect(find("a_catch10k").needs).to.equal(2500)
+-				expect(find("a_perfect5k").needs).to.equal(2000)
+-				expect(find("a_rescue250").needs).to.equal(100)
+-				expect(find("a_quests100").needs).to.equal(60)
+-				expect(find("a_week10").needs).to.equal(5)
+-				expect(find("a_hours100").needs).to.equal(50 * 3600)
+-			end)
+-
+-			it(
+-				"has a step on every catch count from 1 to 2,500, with unique ids and names",
+-				function()
+-					local catches = {}
+-					local ids, names = {}, {}
+-					for _, def in Catalog.achievements do
+-						expect(ids[def.id]).to.equal(nil)
+-						expect(names[def.name]).to.equal(nil)
+-						ids[def.id], names[def.name] = true, true
+-						if def.measure == "catsCaught" then
+-							table.insert(catches, def.needs)
+-						end
+-					end
+-					table.sort(catches)
+-					expect(table.concat(catches, ",")).to.equal("1,25,100,250,500,1000,2500")
+-					expect(#Catalog.achievements).to.equal(69) -- #3694 section 3: ten for the newer features
++		it("has a step on every catch count from 1 to 2,500, with unique ids and names", function()
++			local catches = {}
++			local ids, names = {}, {}
++			for _, def in Catalog.achievements do
++				expect(ids[def.id]).to.equal(nil)
++				expect(names[def.name]).to.equal(nil)
++				ids[def.id], names[def.name] = true, true
++				if def.measure == "catsCaught" then
++					table.insert(catches, def.needs)
+ 				end
+-			)
++			end
++			table.sort(catches)
++			expect(table.concat(catches, ",")).to.equal("1,25,100,250,500,1000,2500")
++			expect(#Catalog.achievements).to.equal(69) -- #3694 section 3: ten for the newer features
+ 		end)
+ 	end)
+ end
+-- 
+2.43.0
+
+
+From a99c7cc63196e406c02b3e0fcdda0763f614861e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:41:55 +0000
+Subject: [PATCH 4/6] Achievements: chat titles for the five big ones (#3694)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ docs/decisions.md                             |  1 +
+ docs/design/cat-cafe/achievements-v2.md       | 10 +++-
+ .../src/client/UI/Components/TitlesLogic.luau |  6 +++
+ .../src/server/Services/CafePassService.luau  |  1 +
+ .../src/server/Services/QuestService.luau     | 17 +++++++
+ games/cat-cafe/src/shared/ChatTags.luau       | 48 ++++++++++++++++++-
+ games/cat-cafe/tests/specs/ChatTags.spec.luau | 30 ++++++++++++
+ .../tests/specs/TitlesLogic.spec.luau         |  5 ++
+ 8 files changed, 115 insertions(+), 3 deletions(-)
+
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 97c7d2b39..5f7d9ff77 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -1124,3 +1124,4 @@ Derek2 2026-11-11: "move some of the upgrades around and net upgrades later on i
+ - 2026-11-13 (achievements, #3694): built the lower targets and the 15 new steps (59 achievements), with names picked by Design-Agent, and play time counted in hours. The per-line prizes and the new feature counters come in a later PR. `achievements-v2.md` 2a.
+ - 2026-11-13 (achievement prizes by line, #3694): each achievement now pays its size's coins and pass XP with an item from its line (catching pays fish treats and area crates, perfect circles Steady Paw Potions, quests spins, play time golden fish and so on), keyed by measure in `Catalog.achievementLines`. `achievements-v2.md` 4a.
+ - 2026-11-13 (achievements for the newer features, #3694 section 3): ten new achievements for the Rummage Bin, Yard Sale picks, Mystic Pool rolls, Mouse Dash, Secret cats, resting in the cafe and golden crates (69 in total). Each one behind a feature switch stays hidden and unclaimable until that switch is on. Six new counters in the save's stats, with no save version bump. The Trait Token prizes are paid as their golden fish cost until a prize can carry tokens, and Pet your cats waits for the pet a cat server build. `achievements-v2.md` 3a.
++- 2026-11-13 (achievement chat titles, #3694): Cat Legend, Steady Hands, Devoted, Week Champion and Gold Rush give a chat title of the same name once claimed, read from the save so earlier claims count. They sit in the Bag's Titles tab with the others. `achievements-v2.md` section 5.
+diff --git a/docs/design/cat-cafe/achievements-v2.md b/docs/design/cat-cafe/achievements-v2.md
+index 201857cab..1fa9fdc8b 100644
+--- a/docs/design/cat-cafe/achievements-v2.md
++++ b/docs/design/cat-cafe/achievements-v2.md
+@@ -1,6 +1,6 @@
+ # Achievements: easier targets, more steps, a prize of its own kind per line (#3694)
+ 
+-Status 2026-11-13: sections 1 to 4 and the Devoted fault built by Design-Agent (names of the new steps in 2a, the new ones in 3a, prize notes in 4a), except `a_pet25`, which waits for the pet a cat server build; the titles not built yet. Asked by Derek at 20:39 UTC: "lower the difficuilty of these achievements add some more and make the rewards slightly more unique/diff". Build: Gameplay-Engineer. Test: Review-QA-Agent. The issue holds the checklist.
++Status 2026-11-13: sections 1 to 4 and the Devoted fault built by Design-Agent (names of the new steps in 2a, the new ones in 3a, prize notes in 4a), except `a_pet25`, which waits for the pet a cat server build; the chat titles built too (section 5). Asked by Derek at 20:39 UTC: "lower the difficuilty of these achievements add some more and make the rewards slightly more unique/diff". Build: Gameplay-Engineer. Test: Review-QA-Agent. The issue holds the checklist.
+ 
+ ## Rules for the change
+ 
+@@ -122,3 +122,11 @@ Today the prize depends only on the size: S a spin, M a Money Potion, L a Classi
+ - Section 3's lines (Rummage Bin, Yard Sale, Mystic Pool, Mouse Dash) get their rows when their achievements are added; Trait Tokens will need a prize field of their own then.
+ 
+ **Titles (second step, own PR if the title system needs work):** the XL achievements also give a chat title with the achievement's name: Cat Legend, Steady Hands, Devoted, Week Champion, Gold Rush. A player who already claimed one gets the title on the next join.
++
++## 5. Chat titles (as built)
++
++The five big achievements the issue names give a chat title with the achievement's name: Cat Legend (`a_catch10k`), Steady Hands (`a_perfect5k`), Devoted (`a_hours100`), Week Champion (`a_week10`) and Gold Rush (`a_gold50`). They are chat tags (`ChatTags.ACHIEVEMENT_TITLES`, ids `title_*`), offered after the Grand Opener tag and before the leaderboard ranks, and listed in the Bag's Titles tab as "Achievement: <name>" while locked.
++
++- Read from the save's claimed achievements every time, so nothing new is saved and a player who claimed one before has it on the next join.
++- A claim shows it at once: the server refreshes the tag and the Titles tab after the claim. With no title picked, the first one the player has in the order shows, as for every tag.
++- The other XL achievements (Every Cat, Grand Opening, Coin Mountain, Master Cat, Secret Keeper) give no title yet.
+diff --git a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+index 1f460945e..42efcab87 100644
+--- a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+@@ -31,6 +31,12 @@ local HOW: { [string]: string } = {
+ 	rank_1 = "Hold 1st place on an all-time leaderboard", -- #3333: kept only while the place is held
+ 	rank_2 = "Hold 2nd place on an all-time leaderboard",
+ 	rank_3 = "Hold 3rd place on an all-time leaderboard",
++	-- #3694: the big achievements (ChatTags.ACHIEVEMENT_TITLES)
++	title_cat_legend = "Achievement: Cat Legend",
++	title_steady_hands = "Achievement: Steady Hands",
++	title_devoted = "Achievement: Devoted",
++	title_week_champion = "Achievement: Week Champion",
++	title_gold_rush = "Achievement: Gold Rush",
+ }
+ table.freeze(HOW)
+ TitlesLogic.HOW = HOW
+diff --git a/games/cat-cafe/src/server/Services/CafePassService.luau b/games/cat-cafe/src/server/Services/CafePassService.luau
+index e61154ea5..74f06956f 100644
+--- a/games/cat-cafe/src/server/Services/CafePassService.luau
++++ b/games/cat-cafe/src/server/Services/CafePassService.luau
+@@ -47,6 +47,7 @@ local function tagItems(player: Player, profile: Types.PlayerProfile): { [string
+ 	if profile.grandOpening.done[GrandOpening.COUNT] == true then
+ 		items[GrandOpening.TAG] = true -- #1893: the Grand Opening's tag
+ 	end
++	ChatTags.addAchievementTitles(items, profile.achievements) -- #3694: the big achievements' titles
+ 	local rank = ChatTags.rankTag(LeaderboardService.place(player)) -- #3333: held while the place is
+ 	if rank ~= nil then
+ 		items[rank] = true
+diff --git a/games/cat-cafe/src/server/Services/QuestService.luau b/games/cat-cafe/src/server/Services/QuestService.luau
+index 40bca380a..7a6aa154a 100644
+--- a/games/cat-cafe/src/server/Services/QuestService.luau
++++ b/games/cat-cafe/src/server/Services/QuestService.luau
+@@ -15,8 +15,10 @@
+ 
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
++local CafePassService = require(script.Parent.CafePassService)
+ local CafeService = require(script.Parent.CafeService)
+ local Catalog = require(ReplicatedStorage.Shared.Catalog)
++local ChatTags = require(ReplicatedStorage.Shared.ChatTags)
+ local ClaimAll = require(ReplicatedStorage.Shared.ClaimAll)
+ local Config = require(ReplicatedStorage.Shared.Config)
+ local DataService = require(script.Parent.DataService)
+@@ -219,6 +221,18 @@ local function onRerollQuest(player: Player, rawKind: unknown, rawSlot: unknown)
+ 	CafeService.sync(player)
+ end
+ 
++-- #3694: a claimed big achievement's title shows in chat at once (when nothing else is picked) and joins the Bag's
++-- Titles tab.
++local function giveTitles(player: Player, profile: Types.PlayerProfile, ids: { string })
++	for _, achievementId in ids do
++		if ChatTags.ACHIEVEMENT_TITLES[achievementId] ~= nil then
++			CafePassService.refreshTag(player, profile)
++			CafePassService.send(player, profile)
++			return
++		end
++	end
++end
++
+ local function onClaimAchievement(player: Player, rawId: unknown)
+ 	local achievementId = Guard.id(rawId)
+ 	local profile = DataService.get(player)
+@@ -235,6 +249,7 @@ local function onClaimAchievement(player: Player, rawId: unknown)
+ 	local paid = Payout.pay(player, profile, Quests.achievementPrize(def), "achievement")
+ 	Telemetry.custom(player, "achievement_claimed", 1, { def.id, def.size })
+ 	answer(player, "Achievement " .. def.name, paid)
++	giveTitles(player, profile, { achievementId })
+ end
+ 
+ -- The title of a Claim all's toast: the one thing's own name, or how many ("3 daily quests").
+@@ -288,6 +303,7 @@ function QuestService.claimAllAchievements(player: Player)
+ 		end
+ 	end
+ 	answer(player, allTitle(#ids, first, "achievements"), ClaimAll.merge(paid))
++	giveTitles(player, profile, ids)
+ end
+ 
+ -- Claim all across the Quests window (#1073): every ready daily quest, then weekly, then achievement, each paid as
+@@ -318,6 +334,7 @@ function QuestService.claimEverything(player: Player)
+ 		Telemetry.custom(player, "achievement_claimed", 1, { def.id, def.size })
+ 	end
+ 	answer(player, allTitle(ready.count, "Reward claimed", "rewards"), ClaimAll.merge(paid))
++	giveTitles(player, profile, ready.achievements)
+ end
+ 
+ function QuestService.start()
+diff --git a/games/cat-cafe/src/shared/ChatTags.luau b/games/cat-cafe/src/shared/ChatTags.luau
+index 8f07e4c3e..2b1043b50 100644
+--- a/games/cat-cafe/src/shared/ChatTags.luau
++++ b/games/cat-cafe/src/shared/ChatTags.luau
+@@ -10,6 +10,7 @@
+ --   shown(pick, ownsVip, items) -> the tag id to show, or nil
+ --   validPick(pick) -> whether a saved pick is a known tag id or OFF
+ --   textFor(tagId, text) -> the message text in the tag's colour, or nil
++--   addAchievementTitles(items, achievements) -> items with the claimed big achievements' titles (#3694)
+ 
+ local Config = require(script.Parent.Config)
+ 
+@@ -32,6 +33,13 @@ local TAGS: { [string]: Tag } = {
+ 	rank_1 = { text = "[#1]", color = "#FFD54A" },
+ 	rank_2 = { text = "[#2]", color = "#D9DEE6" },
+ 	rank_3 = { text = "[#3]", color = "#E3A36B" },
++	-- #3694 (achievements-v2.md, titles): the big achievements' own titles, held for good once claimed
++	-- (ChatTags.ACHIEVEMENT_TITLES)
++	title_cat_legend = { text = "[Cat Legend]", color = "#E9A23B" },
++	title_steady_hands = { text = "[Steady Hands]", color = "#7FC8A9" },
++	title_devoted = { text = "[Devoted]", color = "#C79BE8" },
++	title_week_champion = { text = "[Week Champion]", color = "#6FB3E8" },
++	title_gold_rush = { text = "[Gold Rush]", color = "#E8C547" },
+ }
+ for _, tag in TAGS do
+ 	table.freeze(tag)
+@@ -40,11 +48,33 @@ table.freeze(TAGS)
+ ChatTags.TAGS = TAGS
+ 
+ -- The order tags are offered in and the default falls through: VIP, then the season tags oldest first.
+-local ORDER: { string } =
+-	{ "vip", "supporter", "tag_maple", "tag_grand_opener", "rank_1", "rank_2", "rank_3" }
++local ORDER: { string } = {
++	"vip",
++	"supporter",
++	"tag_maple",
++	"tag_grand_opener",
++	"title_cat_legend",
++	"title_steady_hands",
++	"title_devoted",
++	"title_week_champion",
++	"title_gold_rush",
++	"rank_1",
++	"rank_2",
++	"rank_3",
++}
+ table.freeze(ORDER)
+ ChatTags.ORDER = ORDER
+ 
++-- #3694: achievement id -> the title its claim gives. Read from the save's claimed achievements each time, so a
++-- player who claimed one before the titles shipped has it on the next join.
++ChatTags.ACHIEVEMENT_TITLES = table.freeze({
++	a_catch10k = "title_cat_legend",
++	a_perfect5k = "title_steady_hands",
++	a_hours100 = "title_devoted",
++	a_week10 = "title_week_champion",
++	a_gold50 = "title_gold_rush",
++}) :: { [string]: string }
++
+ ChatTags.OFF = "off" -- the pick that shows no tag
+ ChatTags.OWNER = "owner" -- #3324: the owner's tag, set by the server from the user id alone
+ 
+@@ -115,6 +145,20 @@ function ChatTags.withSupporter(
+ 	return out
+ end
+ 
++-- #3694: `items` with the title of each claimed achievement in ACHIEVEMENT_TITLES set (`achievements` the save's
++-- achievementId -> claimed). Changes and returns `items`.
++function ChatTags.addAchievementTitles(
++	items: { [string]: boolean },
++	achievements: { [string]: boolean }
++): { [string]: boolean }
++	for achievementId, tagId in ChatTags.ACHIEVEMENT_TITLES do
++		if achievements[achievementId] == true then
++			items[tagId] = true
++		end
++	end
++	return items
++end
++
+ -- Derek2 11-11 ("make the title change text color in chat also"): the message text drawn in the
+ -- speaker's tag colour, or nil for no tag or one we don't know. `text` is TextChatMessage.Text, which TextChatService
+ -- has already escaped for rich text, so a typed "<b>" stays plain text inside the font tag.
+diff --git a/games/cat-cafe/tests/specs/ChatTags.spec.luau b/games/cat-cafe/tests/specs/ChatTags.spec.luau
+index 4b51a8c8a..db4d68a3a 100644
+--- a/games/cat-cafe/tests/specs/ChatTags.spec.luau
++++ b/games/cat-cafe/tests/specs/ChatTags.spec.luau
+@@ -146,4 +146,34 @@ return function()
+ 			end
+ 		end)
+ 	end)
++
++	describe("achievement titles (#3694)", function()
++		local Catalog = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").Catalog)
++
++		it("gives each big achievement's title its own name, offered in ORDER", function()
++			local n = 0
++			for achievementId, tagId in ChatTags.ACHIEVEMENT_TITLES do
++				n += 1
++				local def = Catalog.getAchievement(achievementId) :: any
++				expect(def).to.be.ok()
++				expect(def.size).to.equal("XL")
++				expect(ChatTags.TAGS[tagId].text).to.equal("[" .. def.name .. "]")
++				expect(table.find(ChatTags.ORDER, tagId)).to.be.ok()
++				expect(ChatTags.validPick(tagId)).to.equal(true)
++			end
++			expect(n).to.equal(5)
++		end)
++
++		it("adds only the titles of claimed achievements, from the save alone", function()
++			local items = ChatTags.addAchievementTitles(
++				{ tag_maple = true },
++				{ a_catch10k = true, a_hours100 = false, a_catch100 = true }
++			)
++			expect(items.tag_maple).to.equal(true)
++			expect(items.title_cat_legend).to.equal(true)
++			expect(items.title_devoted).to.equal(nil)
++			expect(ChatTags.choices(false, items)).to.deepEqual({ "tag_maple", "title_cat_legend" })
++			expect(ChatTags.shown(nil, false, { title_gold_rush = true })).to.equal("title_gold_rush")
++		end)
++	end)
+ end
+diff --git a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+index 0f9022238..4acb7a483 100644
+--- a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+@@ -24,6 +24,11 @@ return function()
+ 			"vip",
+ 			"supporter",
+ 			"tag_grand_opener",
++			"title_cat_legend", -- #3694
++			"title_steady_hands",
++			"title_devoted",
++			"title_week_champion",
++			"title_gold_rush",
+ 			"rank_1", -- #3333
+ 			"rank_2",
+ 			"rank_3",
+-- 
+2.43.0
+
+
+From 5e0a2a056c4727ce4500c5a94bdbc2c944c7fdc6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 01:53:51 +0000
+Subject: [PATCH 5/6] Quests: the flag reader comment names CafeService
+
+---
+ games/cat-cafe/src/shared/Quests.luau | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/games/cat-cafe/src/shared/Quests.luau b/games/cat-cafe/src/shared/Quests.luau
+index a08187e8e..20217f784 100644
+--- a/games/cat-cafe/src/shared/Quests.luau
++++ b/games/cat-cafe/src/shared/Quests.luau
+@@ -13,7 +13,7 @@ local Types = require(script.Parent.Types)
+ 
+ local Quests = {}
+ 
+--- #3694 section 3: whether a live switch is on. Until QuestService hands over LiveFlagService.on, each switch reads
++-- #3694 section 3: whether a live switch is on. Until CafeService hands over LiveFlagService.on, each switch reads
+ -- as its default (LiveFlags.OFF_BY_DEFAULT), so a gated achievement stays hidden on a server that never set one.
+ local flagOn: (string) -> boolean = function(key: string): boolean
+ 	return LiveFlags.OFF_BY_DEFAULT[key] ~= true
+-- 
+2.43.0
+
+
+From 9533737bb67e90069f168ffeb18ae1afaee815d9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 13 Nov 2026 02:18:48 +0000
+Subject: [PATCH 6/6] Achievement cards: prize pictures 34 px and their amounts
+ at 14, as 26 and 12 read very small
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/src/client/UI/Screens/Quests.luau | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/Quests.luau b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+index 44551c168..82aff632f 100644
+--- a/games/cat-cafe/src/client/UI/Screens/Quests.luau
++++ b/games/cat-cafe/src/client/UI/Screens/Quests.luau
+@@ -136,7 +136,8 @@ local SWAP_W = 76
+ local SWAP_H = if Scale.isTouch() then 28 else 36
+ local CARD = Vector2.new(0, 142) -- two cards a row; the width follows the window
+ local CARD_CLAIM_H = Theme.sizes.touchMin -- a 39 px face, over the 36 a mouse needs
+-local CARD_CHIP = 26
++-- an achievement card's prize pictures (#3694 Review-QA 2026-11-13: 26 read as very small)
++local CARD_CHIP = 34
+ local GAP = Theme.sizes.gap
+ local PENDING_SECONDS = 2 -- ClaimQuest and ClaimAchievement take 2 a second, RerollQuest 1
+ local CLAIM_HOLD = 4 -- how long a claim shows as done with no sync before it goes back to Claim
+@@ -604,7 +605,7 @@ function Quests._buildCard(self: any, def: Types.AchievementDef): Card
+ 		parent = chipArea,
+ 		textColor = PAL.text,
+ 		tile = CARD_CHIP,
+-		textSize = Theme.sizes.textTiny,
++		textSize = Theme.sizes.textSmall,
+ 		anchorPoint = Vector2.new(0, 0.5),
+ 		position = UDim2.fromScale(0, 0.5),
+ 		fitTo = chipArea,
+-- 
+2.43.0
+

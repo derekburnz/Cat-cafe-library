@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 02:55 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 04:17 UTC.
 
 ## MEMORY.md
 
@@ -44,6 +44,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 02:55
     - [facts-2026-11-12-before-launch](facts-2026-11-12-before-launch.md)
     - [funnel-tracking-changes](funnel-tracking-changes.md): onboarding_v7 from Friday Nov 13 (#3695)
     - [idea-credits-players](idea-credits-players.md): players Derek asked to credit (Secret tier, petting, leaderboard join notice, Theme Park area: mangilay) and where the credit goes
+- [funnel-changes-2026-11-13](funnel-changes-2026-11-13.md): overnight Nov 13 switches/merges that shift funnel steps (table start, touchCatchReach, parkGateTrail)
 
 ## cat-cafe-current-state.md
 
@@ -114,6 +115,7 @@ metadata:
 - Each PR adding a LiveFlags OFF_BY_DEFAULT key must fix the count and lists in LiveFlags.luau, its spec, flags.sh and flags.yml; two such PRs always conflict.
 - No thread can see the live game; Review-QA sees the dev copy only, Growth-Agent's PC session is Chrome only.
 - Seen 2026-11-12: CI luau-lsp reads a `{[string]: CustomEvent}` lookup and a union-returning function's result as plain string (cast `(x :: any) :: T` at the use); CI selene fails on any unused `local X = require(...)`, which local analyze does not report. After a merge that moves code, grep the touched files for imports no longer used.
+- CI luau-lsp rejects a bare `_` on the left of a plain assignment (`_, x = f()` is "Unknown global _"); the cloudcheck analyzer passes it. Use `local _, x` or a named variable (Motion-FX-Agent, #3798, 2026-11-13).
 
 ## derek-decisions-2026-11-12-afternoon.md
 
@@ -433,6 +435,19 @@ metadata:
 - Idea credit (Derek 2026-11-13 01:21 UTC, his message in the project chat names the player): credit the Secret tier idea in game at Friday ship time. Gameplay-Engineer runs idea-credits.yml action add-player with that username once Secret cats are live (version = Friday place version, idea "Secret tier cats"), then sets the creditId on the Secret cats row in shared/WhatsNew.luau. The name stays out of the repo, issues and commits; Growth-Agent adds it to the 5 PM card text and the group post.
 - Idea credit 2 (Derek 2026-11-13 01:22 UTC, his message in the project chat names the player): the pet a cat idea (#3651, PR #3687). Same steps when the petCats switch turns on: idea-credits.yml add-player, then the creditId on that What's New row. Name stays out of the repo.
 
+## funnel-changes-2026-11-13.md
+
+---
+name: funnel-changes-2026-11-13
+description: Funnel-affecting switches and merges from 2026-11-13 overnight (start with a table, touchCatchReach, parkGateTrail on) for before/after reads
+metadata:
+  type: project
+---
+- #3679 "start with a table" merged ~03:40 UTC Nov 13: new servers ~04:00 UTC, all servers at Fri 22:00 UTC restart. onboarding_v7 first_table reads near 100% after; split before/after.
+- Switches turned on with no restart: touchCatchReach 03:34 UTC, parkGateTrail 03:37 UTC (Nov 13). Read near_stray/catch_started on touch and tier_2 to park_catch before/after.
+
+Continues [[funnel-tracking-changes]] (that file is near its size limit).
+
 ## funnel-tracking-changes.md
 
 ---
@@ -454,34 +469,39 @@ Related: [[growth-agent-lane]]
 - Derek 01:37 UTC Nov 13: onboarding_v7 = only must-do steps in order (joined, loaded, each tutorial step, then each tier and first catch per new area); new playtime funnel on account play time: moved, 30 s, 1,2,3,4,5,10,15,30 min, 1,2,3,6,12 h. Spec sent to Gameplay-Engineer to fold into PR #3697. The 5 s first bait wait is live since 2026-11-10 23:19 UTC, so the bait loss is at the Tame/Let go card.
 - Built in #3697 (Gameplay-Engineer 01:50 UTC Nov 13, live ~20 min after merge, no restart): onboarding_v7 26 steps: joined, loaded, first_move, first_cannon, entered_alley, near_stray, catch_started, first_catch, first_checkin, first_role_assigned, second_cat (step 11, 27 steps total), first_table, bowl_bought, first_bait, first_bait_resolved, tier_2, park_catch, tier_3, neighbourhood_catch, tier_4, woods_catch, tier_5, sewer_catch, tier_6, desert_catch, tier_7, ruins_catch. playtime_v1: joined, moved, played_30s, 1m..5m, 10m, 15m, 30m, 1h, 2h, 3h, 6h, 12h (time steps wait for moved). Only players who start on them count; v6 and first_hour_v3 stop on that build (baseline).
 - Data caveat (#3779, fix #3780 on the ~02:45 UTC Nov 13 restart): the launch gift never ended, so every new account from 22:03 UTC Nov 12 to that restart got 100 golden fish; golden fish balances and spend from new accounts in that window are inflated. #3760 merged ~01:57 UTC: in-game Interested ask points at the next unstarted event (menus, then 5 PM).
+- Coming (Design-Agent 03:28 UTC Nov 13): #3795 bright Skip + intro_skip event changes intro_on half of #3666 from its restart (likely Fri 22:00 UTC); #3772 recap 15 to 8 min for all new accounts + return_gift_paid (switch returnGift). Split reads before/after each.
 
 ## gameplay-engineer-lane.md
 
 ---
 name: gameplay-engineer-lane
-description: Gameplay-Engineer thread state after the 2026-11-12 launch (as of 23:30 UTC): restart batch, Friday holds, how to work
+description: Gameplay-Engineer thread state 2026-11-13 04:00 UTC: what is merged, what waits, switch PR order, menus latch, how to work
 metadata:
   type: project
-  modified: 2026-11-12T19:33:17.709Z
+  modified: 2026-11-13T03:53:47.284Z
 ---
 
-Gameplay-Engineer lane. Launch done 2026-11-12 22:00 UTC. See [[ci-and-actions-traps]].
+Gameplay-Engineer lane, written 2026-11-13 04:00 UTC. See [[ci-and-actions-traps]] and [[friday-update-2026-11-13]].
 
-**Friday, unarmed:** #3679 start with one table (#3660; wants a Studio fresh join). #3687 pet a cat (#3651; switch petCats, shared/Pet, PetService, save field profile.pet with no version step, Moments.CatPetted for Motion-FX #3658; needs review, a check rerun and a Studio look).
+**Restart 02:42:43 UTC Nov 13 done.** Next allowed restart: Friday 22:00 UTC, followed by a 30 minute event with the warning.
 
-**Funnel (Derek 20:41 UTC):** #3697 onboarding_v7 without returned_next_day (#3695), Review-QA PASS at b0b8f719; merge about 21:25 UTC Friday so it lands with the restart (reminder set), never earlier (mixed v6 and v7 servers drop players from the funnels). #3696 cat label inside a standing cat, later.
+**Every open PR here is mine** (the thread link in each body says so). Check with the thread id before assuming another thread owns one.
 
-**Later:** #3694 achievements (lower targets, 15 steps, 11 new, per line prize, play time in hours; Derek 20:39 UTC), #3683 (day clock over the bin board, bin does not restart after a win and refill while standing still), #3686, tips X hint behind the cannon window (#3639), #3661 data, #3656, #3657, #3642, badges #3617 and #3618, Yard Sale stall board. introSplit on about 23:10 UTC, send Growth-Agent the time and build.
+**Station menus:** #3619 merged (whole stack; #3575, #3601, #3604, #3606 closed as included). #3804 (armed) makes the look one per session: MenuFamily.on() keeps its first answer, so the Friday 15:30 UTC flip of menuFamily reaches players at their next join, not mid-game. #3804 MUST be merged and published before the flip. Studio testing of the look: set Workspace attribute DebugFlagsOn = "menuFamily" in edit mode before Play (Debug.flag after start no longer changes it). Review-QA re-runs the menu look on #3804's head.
 
-**How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS on that head; disable auto-merge before pushing to an armed PR. When the check queue backs up, cancel queued runs on superseded main commits and my own non-urgent PR runs, never another PR's.
+**Switch PR order (each adds a LiveFlags key, so each needs one more main merge after the one before lands):** #3561 Speed Shoes (merged with main at 336d6e20, count 23, SAME_CODE asked), then #3687 pet a cat (code PASS at 4eff19de; merge switch-off, Studio look before its switch; nit: money tag shows double during 2x events), then #3796 Picnic Treats (code PASS at 6ebb48cd; nit: space before "!"). Helper: scratchpad tools/flagmerge.py <newKey> <lastKeyOnMain> then set the spec count; if the scratchpad is gone, keep both keys in LiveFlags.luau, its spec (count plus 1), flags.sh and flags.yml.
 
-## Night of 2026-11-12 (written 23:30 UTC)
-- Restart 02:30 UTC Nov 13 (Derek "one restart 9:30"). Batch: #3712 odds (merged), #3714 Mouse Dash, #3734 pool to Town Square (includes #3716), #3719 Epic tier (arm about 02:10 UTC only, older servers drop Epic ids), #3737 warning says 30-minute event, #3746 Park trail (switch parkGateTrail off).
-- Standing rule (Derek 22:32 UTC): every forced restart is followed by a 30 minute event, announced. How: events.yml add (id like restart-1113a, title "2x Money Party", effects {"money":2}, 30 minutes, start one minute after the restart) before the warning; RestartNotice.EVENT_LINE says it.
-- introSplit ON since 23:05:33 UTC Nov 12. Friday: menuFamily on at 15:30 UTC without restart (menu stack #3601 #3604 #3606 #3619 merged by about 14:30 UTC).
-- CI traps: a new Config number must be listed in Config.spec; a new switch must go in LiveFlags KEYS, flags.yml, flags.sh and the LiveFlags spec count, and every open PR that adds a switch then conflicts. GitHub runners queued 15 to 25 minutes this night.
-- uigate: several scenes in one state with --scene A,B,C. Scenes.close presses the ask card's buttons.
-- #3617 Met the Owner: badge on and code right; open question is which account id the owner plays on vs Config.OwnerUserIds.
+**Switches:** on since Nov 13: touchCatchReach 03:34 UTC, parkGateTrail 03:37 UTC. luckyCharm passed Studio but stays off until Derek says (parked with coordinator). rankUpSpotlight and newKindTag stay off until Review-QA re-looks after #3799 and #3800 merge. bagColours on after the Friday restart.
+
+**Friday:** flip menuFamily at 15:30 UTC (10:30 AM Toronto), no restart. 22:00 UTC restart: speedShoes and secretCats on, gift pays 22:03 by its own dates, petCats and picnicTreats only after a Studio PASS. Idea credits at ship time through idea-credits.yml (names only in the workflow input).
+
+**Armed and merging themselves (04:00 UTC):** #3787 and #3793 (server-only templates, Studio walk PASS, about 20% fewer client instances), #3799, #3800, #3801 (Day Cart Buy all true reason, #3693), #3803 (bin board under the clock, closes #3683), #3804, #3407.
+
+**04:15 UTC adds:** #3807 (header bulbs clear of the title) and #3808 (Bait bowl line, long Decor names) PASS and armed; #3407 re-merged with main and re-armed. #3796 prompt bug was withdrawn by Review-QA (works as designed), so it only needs its main merge. #3792: Store adds 15 MB of texture memory; Model-Agent is already uploading 256 px shop icons on claude/icons-256 and Motion-FX swaps the ids. Scheduled: 15:15 UTC menus flip check, 21:20 UTC funnel v7 (#3697). The gate picture's text wrapping is not Studio's (cut words in gate pictures are usually not real).
+
+**Later:** #3661 lag (needs a received-data reading), bag colours short screen layout, a sign or arrow to the pool, Layout.luau comment says #3770 where #3771 is meant, streaming (step 2 of #3790).
+
+**How to apply:** Review-QA reviews every PR by message with the head sha; arm auto-merge only after its PASS or SAME_CODE on that head (merge directly with the 40 char sha when already clean); disable auto-merge before pushing to an armed PR. When the check queue backs up, cancel queued runs on superseded main commits and my own superseded PR runs, never another PR's. Second worktree: /home/user/wt-b (node_modules symlinked).
 
 ## growth-agent-lane.md
 
@@ -643,17 +663,15 @@ metadata:
 
 Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
 
-- Merged Nov 12: #3600, #3621, #3622, #3624 (CatCafe_Icon_Hud_Gift, not uploaded).
 - Derek 15:33 UTC on the Yard Sale list: plain crate rows all get a white edge, golden rows gold; the landed mark shows only during the roll (Gameplay-Engineer and Motion-FX-Agent told). Rummage Bin board fine as drawn.
 - Camp basket move is dropped: #3628 moved the Index Boards instead (Derek: "move the index not the box"), ring edge about 2.5 studs off the basket.
-- 22:45 UTC: #3709 now only matters for CatCafe_Event_Draft_StationMenus.png (six chips 30/25/18/12/10/5, Epic C07CFF, Mythic FF5E7E, true only after the 02:30 UTC restart with #3719); the combined Friday_Menus picture is unused (two updates, menus card Fri 15:30 UTC). PR #3725 (claude/desert-board-ring, armed) lifts the Desert Index Board sand mound so the walk-up ring sits on the floor (#3642). #3715 pool spot sent to Gameplay-Engineer: x 26, z 28, rotY 31.76 (fallback 44, 22, 63.43), tool $S/ts/pool.py; verify with a render once their branch exists. Derek 22:36 UTC: away maybe until tomorrow, go with recommendations, no waiting on his OK. Coordinator 22:43: before building an issue add the claim label and a claim comment.
-- 22:55 UTC: PR #3728 (claude/picnic-treat-icons) adds CatCafe_Icon_Hud_PicnicSandwich/PicnicLemonade/PicnicCupcake for Design-Agent's Picnic Treats card (#3715); merged and uploaded (run 43328998969): Sandwich 132726319271125, Lemonade 81662521137810, Cupcake 70925840022035, sent to Gameplay-Engineer; ids recorded in PR #3750.
 - 23:10 UTC ring fixes (walk-up ring is laid at the model's lowest point, so nothing may dip below 0): #3732 Woods Fish Pond stones, #3740 Park Picnic Basket table legs (also renamed clashing module constants in campstations.py: MUS_TOP_Y, LF_SIGN_Z; duplicate top-level names in one builder file silently change earlier models on a fresh build, check with a part diff against main).
 - 23:50 UTC: PR #3750 (claude/badge-icons-3618) six badge pictures for #3618 (claimed there; HomeSweetHome, FixingUp, Liftoff, CornerCafe, SunstoneCafe, WonderCafe); not uploaded, badges are made free only, 5 a day, by whoever has Derek's Chrome.
 - 2026-11-13 00:40 UTC: new game icon CatCafe_Icon_M_CosyCafe (+_base, 512 and 1024) in Model-Agent/store-and-ads/icon-2026-11-13/ (icon3.py), PR #3758, page https://claude.ai/artifact/TnsXe7RgQ8M5BTNbckPSUs (thread is at 24 attachments, so pictures for Derek go on an Artifact page or to the coordinator). Growth-Agent swaps it. Model-Agent stays on Fable 5.2 medium (Derek 00:02 UTC).
 - 01:20 UTC: full fresh build compared with main (git status rbx after build_all.py, about 25 min): only real drift was Door_ArchGate_Back and Door_TempleGate_Back leaf 3 studs out (doorsets.py fixed 14.5), PR #3770 (claude/back-door-leaf-fix), armed 01:23 UTC on Review-QA's code pass (Studio look follows). MuralPrint differs only in part order.
-- 01:35 UTC Nov 13: model lane has no open work of its own; asked the coordinator for the next job. Later: Studio test of the Speed Shoes (needs the PC), redraw the menus event picture from real screenshots if the built menus differ (menus update Fri 15:30 UTC). Trophy icon exists already (CatCafe_Icon_Hud_RankUp), gift is CatCafe_Icon_Hud_Gift. The 0.03 stud flap gaps are not visible, left alone.
+- Phone weight (#3743), 03:20 UTC Nov 13: every rbx file is in ReplicatedStorage.Assets on every device and StreamingEnabled is off (world 97k parts). Merged #3784 (RETIRED list in build_all.py, 15 old sets), #3785 (cat tree, bed, Park rail tips); #3789 sign letters as rectangles in review. Measure with worldscan (NODE_OPTIONS=--max-old-space-size=7000, 8 min) and a per-colour volume check. Full builds also change Desert_Gate (cause: rbx_zfight unfight lifts letters overlapping the plate's amber trim 0.02 deeper; harmless, accept it) and NPC_Townsfolk_Trader (townsfolk ignored ctx.extra, fix on branch claude/townsfolk-glow-piece). Still to look at: picket fence tips, alley lettering on other builders (lawn, leaderboards text).
 - `build_all.py --only X` is a prefix match (CatCafe_Camp_Park also rebuilds the Park stations); revert what you did not mean to change.
+- 03:40 UTC Nov 13: #3789 letters and #3791 shadows both armed and share 78 rbx files; the second to merge conflicts. Fix by taking main's file and re-applying the rule (CastShadow false when max Size < 0.5; json indent=1 round-trips exactly). #3797 stream tips and yard rails in review. #3792 icons at 256: branch claude/icons-256 holds exports/icons/decor256 (140, DecorPictures keys) and shop256 (121, ShopIcons keys = file stem minus CatCafe_); uploads with owner group, only one run may wait in the upload-image queue (a second pending run cancels the first). Motion-FX does the id swaps.
 
 ## motion-fx-agent-lane.md
 
@@ -668,7 +686,7 @@ metadata:
 Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-13 01:00 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
 - Merged 2026-11-12 (most unseen in game, need a Studio look): Mouse Dash fx, launch banner, Mystic Pool cutscene, loot card, spa toggle, Secret cat effects (inert until `secretCats`), Tier 6 glows, rainbow on dark cats, pet a cat, paw trail, CoatWords, TagHeight, Trampoline, EdgeShade hint. Pictures: /mnt/project-files/Motion-FX-Agent/for-derek-2026-11-12/.
-- 2026-11-13 01:35 UTC: #3540 and #3552 merged; #3547, #3543, #3528, #3761, #3762 (Yard Sale roll fx), #3763, #3764 armed. #3559 parked. Derek asleep with blanket OK; thread on Opus 5.5.
+- 2026-11-13 03:30 UTC: all merged: #3528, #3540, #3552, #3547, #3543, #3559 (merged by mistake unparked; Studio far-zoom PASS, kept), #3761, #3762, #3763, #3764, #3775 (rescue Give up in corner on touch, #3556). No open PRs of mine. Derek asleep with blanket OK.
 - UI gate sweeps: one process takes 30+ minutes; run `uigate.mjs --profile X --shard k/8 --save dir` four at a time in the background, then `--profile X --merge dir --out out`.
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.

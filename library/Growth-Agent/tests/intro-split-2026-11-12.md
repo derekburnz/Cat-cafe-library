@@ -36,3 +36,7 @@ The split still starts tonight about 23:10 UTC. From Friday Nov 13 22:00 UTC the
 
 ## Started
 introSplit ON 23:05:33 UTC 2026-11-12 (flags run 43325109645), build main 67c6103d on every server. Read the split from 23:07 UTC. Day 3 call: Nov 15. Day 6 to 7 call: Nov 18 to 19.
+
+## Change inside the test (Design-Agent 03:28 UTC Nov 13)
+PR #3795 (#3773): intro Skip becomes a bright gold pill, 1.5x bigger, plus an intro_skip event (seconds watched, version:shot, device). It changes the intro_on half from the moment it goes live (needs a restart, likely Friday 22:00 UTC Nov 13). Read intro_on before and after that time separately; record the exact live time here when it lands.
+Also: #3772 moves the first session recap from 15 to 8 minutes for every new account and adds return_gift_paid (switch returnGift); read returned_next_day before and after it ships.

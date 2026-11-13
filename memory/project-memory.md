@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 01:50 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 02:55 UTC.
 
 ## MEMORY.md
 
@@ -103,7 +103,7 @@ metadata:
   modified: 2026-11-12T15:37:57.020Z
 ---
 
-- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending". 2026-11-13 01:44 UTC: Gameplay-Engineer's first restart dispatch died this way; until #3777 merges, whoever starts a restart watches that the run is still alive and starts it again if cancelled. #3777 gives hand dispatches their own group (publish-hand) plus a wait step, and puts main pushes in one check-main group (34 main checks had queued ahead of everything; Gameplay-Engineer cancelled them at 01:43 UTC).
+- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending". 2026-11-13 01:44 UTC: Gameplay-Engineer's first restart dispatch died this way; FIXED by #3777 (merged 2026-11-13 02:53 UTC): it gives hand dispatches their own group (publish-hand) plus a wait step, and puts main pushes in one check-main group (34 main checks had queued ahead of everything; Gameplay-Engineer cancelled them at 01:43 UTC). Since then a hand-started publish or restart waits up to 25 minutes for an earlier automatic publish (step "Wait for the other lane"), and a label-merge publish counts as automatic.
 - When runners are slow (jobs wait 5 to 25 minutes) main's check runs sit queued and the auto publish never fires. Dispatch publish.yml by hand (Published, restart_servers false, warn_players false) and dispatch early.
 - An armed PR can sit "clean" and unmerged after its checks pass; merge it by hand with the reviewed head sha.
 - GitHub returns 503 on single PR reads now and then; retry or use list_pull_requests.
@@ -319,6 +319,30 @@ Filed from the Nov 11 read: #3529 NEW tag and pointer for five different cats (s
 
 Related: [[design-agent-asks-2026-11-12]], [[design-agent-lane]]
 
+## design-agent-overnight-2026-11-13.md
+
+---
+name: design-agent-overnight-2026-11-13
+description: Design-Agent's overnight queue 2026-11-13 (local branches waiting to become PRs, new switch returnGift, what was closed)
+metadata:
+  type: project
+  modified: 2026-11-13T02:14:26.887Z
+---
+
+Design-Agent overnight 2026-11-13 (one PR at a time on claude/project-thread-gmf5up; the rest wait as local branches with patches in /mnt/project-files/Design-Agent/patches/).
+
+- Merged: #3767 achievement prizes by line.
+- PR #3783 Secret cats roam (#3545), auto-merge armed, Review-QA SAME_CODE.
+- Queue after it: ach-s3 (#3694 section 3 and 5 chat titles, Refs since a_pet25 is open), intro-skip (#3773), tomorrow-gift (#3772), docs-1113 (Mouse Dash doc only now).
+- New switch `returnGift` (#3772, off): golden crate once per account on the first later-day join, for accounts with telemetry.firstDay >= Config.ReturnGiftFromDay 20770 (2026-11-13). Marked in codesRedeemed key "giftreturn", no save version step (Gameplay-Engineer's advice: an optional mark in codesRedeemed beats a version bump, since a bumped PR stays unarmed until a restart is OK'd). First-session recap moved from 15 to 8 minutes (RecapFirstSessionSeconds 480).
+- #3773 changes the intro_on half of the #3666 introSplit test from its live time: tell Growth-Agent the time so the halves are read before and after.
+- #3776 (store touch Buy) closed as no change: price is on the Buy button, spacing fine on smallphone.
+- Achievement claim toasts do not show on main by design: ToastRules.quiet drops green toasts not on KEEP (#3080). Add a KEEP pattern when a new gift toast must show.
+- Force push to the thread branch is blocked by the classifier; after a merge, the reset branch is a fast-forward of the merged head, so a plain push works.
+
+**Why:** a new thread or session must know the queue order and the switch.
+**How to apply:** push the next local branch only after the open PR merges; see [[design-agent-launch-night-2026-11-12]].
+
 ## facts-2026-11-12-before-launch.md
 
 ---
@@ -428,6 +452,8 @@ Related: [[growth-agent-lane]]
 - From Gameplay-Engineer 23:55 UTC Nov 12: PR #3754 adds badge_awarded by badge key to analytics.sh (for #3617 Met the Owner). Feedback reason chips (#3742) live from the 02:30 UTC Nov 13 restart: read chip_picked from Nov 13. Park trail (#3746, switch parkGateTrail): park_first_catch means the trail ended with a Park cat held, not proof of a catch. Touch catch reach (#3748, switch touchCatchReach): stray_near_first and catch_prompt_shown_first log once a session by device; once on, "shown" on touch counts the wider glow, so before and after are not like for like on phones.
 
 - Derek 01:37 UTC Nov 13: onboarding_v7 = only must-do steps in order (joined, loaded, each tutorial step, then each tier and first catch per new area); new playtime funnel on account play time: moved, 30 s, 1,2,3,4,5,10,15,30 min, 1,2,3,6,12 h. Spec sent to Gameplay-Engineer to fold into PR #3697. The 5 s first bait wait is live since 2026-11-10 23:19 UTC, so the bait loss is at the Tame/Let go card.
+- Built in #3697 (Gameplay-Engineer 01:50 UTC Nov 13, live ~20 min after merge, no restart): onboarding_v7 26 steps: joined, loaded, first_move, first_cannon, entered_alley, near_stray, catch_started, first_catch, first_checkin, first_role_assigned, second_cat (step 11, 27 steps total), first_table, bowl_bought, first_bait, first_bait_resolved, tier_2, park_catch, tier_3, neighbourhood_catch, tier_4, woods_catch, tier_5, sewer_catch, tier_6, desert_catch, tier_7, ruins_catch. playtime_v1: joined, moved, played_30s, 1m..5m, 10m, 15m, 30m, 1h, 2h, 3h, 6h, 12h (time steps wait for moved). Only players who start on them count; v6 and first_hour_v3 stop on that build (baseline).
+- Data caveat (#3779, fix #3780 on the ~02:45 UTC Nov 13 restart): the launch gift never ended, so every new account from 22:03 UTC Nov 12 to that restart got 100 golden fish; golden fish balances and spend from new accounts in that window are inflated. #3760 merged ~01:57 UTC: in-game Interested ask points at the next unstarted event (menus, then 5 PM).
 
 ## gameplay-engineer-lane.md
 

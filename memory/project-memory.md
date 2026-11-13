@@ -1,14 +1,15 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 01:33 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 01:50 UTC.
 
 ## MEMORY.md
 
-- ASLEEP (Derek 2026-11-13 01:31 UTC): going to sleep. "turn everything back to opus apart from 1 thread and if it hits fable limits turn it back to opus and tell it to continue." Blanket OK on everything recommended except new threads. Get through as many issues and PRs as possible, ideally all overnight; Claude in Chrome and Studio on his PC may be used; threads must not stop; make assumptions and go with recommendations.
+- OVERNIGHT (Derek 2026-11-13 01:31 UTC, asleep): all threads on Opus 5.5 except Gameplay-Engineer on Fable 5.2; if it hits Fable limits, switch it to Opus and tell it to continue. Blanket OK on every recommendation except new threads. Work through all issues and PRs overnight, use his Claude in Chrome and Studio, assume instead of waiting, never stall. Home recs note (Derek): ads ran under 4 days and stats lag a couple of days, so ignore day 7+ stats and focus on what is known.
 - AWAY (Derek 2026-11-12 ~22:40 UTC): away until maybe tomorrow. Continue issues and PRs until usage runs out, make assumptions, never wait for his OK, go with recommendations. Studio and Chrome on his PC may be used for testing and anything needed. Coordinator holds updates and sends one catch-up post when he is back.
     - #1 RULE (Derek 2026-11-12 00:24 UTC): the coordinator makes NO new thread unless Derek says in his own words to make one. "A blanket go ahead does not count", and neither does a short reply like "test", "yes" or "ok" to an option the coordinator offered. If work needs a new thread, say so and wait. All 7 role threads exist.
     - #2 RULE, NEVER STOP (Derek 2026-11-12 09:04 UTC, after all seven threads sat idle about 05:45 to 09:00 UTC with 14 issues and 5 PRs open): "#2 rule is there in instructions to continue you can get answers needed from me in morning and continue with next tasks" and "you had my global ok". (a) A thread that finishes a batch takes the next open issue at once, in any lane, and never ends its turn while open issues or PRs remain; a timed task or a wait on a build is not a reason to stop. (b) Items that need Derek's OK are parked with the coordinator as one line with a picture and work continues past them. (c) Under his global OK ("go with your recommendations", 03:06 UTC), pending OKs on pictures, prices and design choices are settled at the recommended pick: build and merge, he changes things later if he wants. Only what truly cannot be done without him waits (Studio or on device tests, posts under his Roblox account, ad budgets, restarts). (d) The coordinator checks thread states on every wake and at once sends a pick-up message to any thread that is idle, done, review_ready, blocked or failed while open issues remain. After a Fable usage reset ("fable reset continue") restart all seven.
     - RESTART RULE (Derek 2026-11-12 22:32 UTC): every forced server restart is followed by a 30 minute in game event, and players are told it is coming every time. Tonight: one restart 9:30 PM Toronto (02:30 UTC Nov 13) carrying Mouse Dash fixes, sounds, Rummage Bin, trait odds 35/30/20/10/5 plus Mythic colour, Epic tier (30/25/18/12/10/5), Mystic Pool moved to spawn (#3715, Picnic Basket back in Park until a new Park station). Station menus are a separate update Fri 10:30 AM ET (card https://www.roblox.com/events/4470282858327573133), 5 PM Friday card without menus.
+    - Derek 2026-11-13 01:27 UTC (priority): when the trait pool moves to town square it must not block anything; put it to the side, away from the middle, keep it uncluttered, expand town square if needed (Gameplay-Engineer).
     - Derek 2026-11-12 22:33 UTC: keep grinding all non-event issues (77) and PRs (32).
     - [derek-preferences](derek-preferences.md): Derek's standing preferences and how to talk to him
     - Talking to Derek (2026-11-11): write as if he is impatient. Answer first, shortest plain wording, one short line per item. "Waiting on me" items: what he must do or decide, the options and the recommended pick, no background, no jargon, no PR numbers unless needed. Anything he must OK comes with a picture path from the Library in the project chat (threads make it); do not ask him to look in game when a picture can show it.
@@ -18,7 +19,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 01:33
     - Derek 2026-11-11: "OWNER_KEY from public repo for anything". Threads may use the OWNER_KEY secret of the public game repo through Actions only, never printed or copied. Met the Owner badge is created by Claude in Chrome (Gameplay-Engineer).
     - Project instructions applied 2026-11-11 from setup/project-instructions-filled.txt (NEVER STOP, TOP RULE, rules 1 to 25 and 27 to 30).
     - Derek 2026-11-11 21:10 UTC: NO server restarts on publish until he says otherwise. Only exceptions: the restart at the update push 2026-11-12 22:00 UTC, tonight's 02:30 UTC one, and the Friday 2026-11-13 22:00 UTC one (OK'd 12:20 UTC). Publishes do not force restarts (restart is hand-started; auto restart needs a save version change plus repo variable AUTO_RESTART 'true').
-    - Models: all threads and the project default are temporarily on Fable 5.2 medium. Switch back when he says so: Opus 5.5 high for Gameplay-Engineer and Model-Agent; Opus 5.5 medium for Design-Agent, Review-QA-Agent, Motion-FX-Agent; Sonnet 5.5 for Growth-Agent and Sync-Agent; project default claude-opus-5-5[1m].
+    - Models (Derek 2026-11-13 01:31 UTC): all threads Opus 5.5, Gameplay-Engineer Fable 5.2 (fall back to Opus on limits). Coordinator on claude-opus-5-5.
     - Mouse Dash (#3296, Derek 2026-11-11 23:51 UTC): replaces Circle Streak outright; Circle Streak is vaulted (code and assets kept); daily prizes, leaderboard and Arcade Legend title must keep working. Arcade back on with Mouse Dash at 22:00 UTC Nov 12.
     - Stats (Derek 2026-11-12 00:10 UTC): every stats update includes six benchmark tiles (average playtime, day 1 retention, day 7 retention, payer conversion, revenue per paying user, qualified play-through) with our value, percentile, change and genre 50th and 90th, plus the new funnels. Baseline: Growth-Agent/Research-Agent/dashboard/dashboard-2026-11-12-0015.png. Real values need his screenshot of Creator Hub > Analytics > Benchmarks.
     - Derek 2026-11-12 00:44 UTC: the local code checker is dropped ("leave it out"). Threads rely on GitHub checks. Do not raise it again.
@@ -102,7 +103,7 @@ metadata:
   modified: 2026-11-12T15:37:57.020Z
 ---
 
-- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending".
+- publish.yml and restart-servers.yml share concurrency group `publish`; a newer pending run cancels an older pending one, and every finished check run on main fires an auto publish. Before a manual publish, cancel the stale queued auto publish, dispatch, then verify the manual run is "queued" not "pending". 2026-11-13 01:44 UTC: Gameplay-Engineer's first restart dispatch died this way; until #3777 merges, whoever starts a restart watches that the run is still alive and starts it again if cancelled. #3777 gives hand dispatches their own group (publish-hand) plus a wait step, and puts main pushes in one check-main group (34 main checks had queued ahead of everything; Gameplay-Engineer cancelled them at 01:43 UTC).
 - When runners are slow (jobs wait 5 to 25 minutes) main's check runs sit queued and the auto publish never fires. Dispatch publish.yml by hand (Published, restart_servers false, warn_players false) and dispatch early.
 - An armed PR can sit "clean" and unmerged after its checks pass; merge it by hand with the reviewed head sha.
 - GitHub returns 503 on single PR reads now and then; retry or use list_pull_requests.
@@ -205,6 +206,9 @@ From the library's memory/project-memory.md (copied 2026-11-11):
 
 Related: [[cat-cafe-current-state]], [[cat-cafe-setup-2026-11-11]]
 
+- Stats timing (Derek 2026-11-13 01:32 UTC): ads ran under 4 days by then and Creator Hub stats lag a couple of days, so any 7 day or longer stat (D7 retention, 7D playtime per user) "doesn't really matter" yet. Focus recaps on what is known: first session drops, funnel steps from the game's own tracking, playtime, D1 as early only.
+- PC (Derek 2026-11-13 01:38 UTC): his PC stays online overnight; if it shows offline, retry and keep checking, do not park PC or Chrome jobs.
+
 ## design-agent-asks-2026-11-12.md
 
 ---
@@ -288,6 +292,8 @@ Derek 22:11 UTC: all hands on fixes for the update; 22:33 UTC: keep grinding thr
 **How to apply:** local checks without Studio live in games/cat-cafe/tools/cloudcheck: `node analyze.mjs --tests`, `node run-tests.mjs --filter X`, `node uigate.mjs --profile smallphone --scene Name --out dir` (writes SVGs to look at). StyLua is not installed here: StyLua sorts requires alphabetically and wraps at 100 columns; Motion-FX-Agent can run it. This thread has one branch, so wait for a PR to merge before starting the next, or put related fixes in one PR.
 
 Later that night (about 23:20 UTC): badge order settled by Design-Agent under Derek's "go with your recommendations" (#3618, `docs/design/cat-cafe/badges-order.md`): 28 badges, 6 new (Home Sweet Home, Fixing Up, Liftoff, Corner Cafe, Sunstone Cafe, Wonder Cafe), made over two days inside the free 5 a day; icons from Model-Agent, code from Gameplay. #3647 closed (Cats menu sort was already live, PR #3649). #3722 (slow start-up) claimed by Design-Agent: the Cat Index tiles build 4 a frame from 3 s after start instead of during start. CI queue ran 40 minutes or more per PR that night; one branch per thread means work piles into the next PR while one waits.
+
+Nov 13 about 01:50 UTC (#3694 achievements): PR #3749 merged slice 1 (59 achievements). PR #3767 (prizes by line) passed review, auto-merge on. Next PRs queued on local branches: wn-refresh-1113 (ten What's New rows, #2718) and ach-s3 (section 3: ten flag-gated achievements, 69 total, six new stats counters with no save version bump; plus chat titles for Cat Legend, Steady Hands, Devoted, Week Champion, Gold Rush via ChatTags.ACHIEVEMENT_TITLES). a_pet25 waits for the petCats server build. CI's StyLua checks only src, not tests.
 
 ## design-agent-overnight-2026-11-12.md
 
@@ -412,7 +418,7 @@ metadata:
   type: project
 ---
 
-- Funnel change (#3695, PR #3697, Derek 20:41 UTC Nov 12): from about Friday Nov 13 22:00 UTC the onboarding funnel is onboarding_v7 (v6 steps without returned_next_day, 48 steps). Next day return is then a custom event returned_next_day (value 1, field tier) that counts returns, not players once; read it beside Creator Hub day 1 retention. v6 keeps its data.
+- Funnel change (#3695, PR #3697, Derek 20:41 UTC Nov 12): from about Friday Nov 13 22:00 UTC the onboarding funnel is onboarding_v7 (v6 steps without returned_next_day, 48 steps). Next day return is then a custom event returned_next_day (value 1, field tier) that counts returns, not players once; read it beside Creator Hub day 1 retention. v6 keeps its data. Derek 01:33 UTC Nov 13: rescue steps (first_rescue_started, first_rescue_done) leave the funnel too (optional minigame, false drop); asked to fold into v7 (#3697). Until then never report first_bait to rescue as a loss; read first_bait to first_bait_resolved.
 
 Related: [[growth-agent-lane]]
 
@@ -420,6 +426,8 @@ Related: [[growth-agent-lane]]
 - Intro scene 50/50 test (#3666): introSplit ON 23:05:33 UTC Nov 12, read from 23:07 UTC; event intro_group, custom field 3 intro_on / intro_off. Plan: Growth-Agent/tests/intro-split-2026-11-12.md. Calls Nov 15 and Nov 18 to 19.
 - Derek's standing rule (via Gameplay-Engineer, Nov 12 evening): every forced restart is followed by a 30 minute event and players are told it is coming; Growth-Agent records player counts around each restart.
 - From Gameplay-Engineer 23:55 UTC Nov 12: PR #3754 adds badge_awarded by badge key to analytics.sh (for #3617 Met the Owner). Feedback reason chips (#3742) live from the 02:30 UTC Nov 13 restart: read chip_picked from Nov 13. Park trail (#3746, switch parkGateTrail): park_first_catch means the trail ended with a Park cat held, not proof of a catch. Touch catch reach (#3748, switch touchCatchReach): stray_near_first and catch_prompt_shown_first log once a session by device; once on, "shown" on touch counts the wider glow, so before and after are not like for like on phones.
+
+- Derek 01:37 UTC Nov 13: onboarding_v7 = only must-do steps in order (joined, loaded, each tutorial step, then each tier and first catch per new area); new playtime funnel on account play time: moved, 30 s, 1,2,3,4,5,10,15,30 min, 1,2,3,6,12 h. Spec sent to Gameplay-Engineer to fold into PR #3697. The 5 s first bait wait is live since 2026-11-10 23:19 UTC, so the bait loss is at the Tame/Let go card.
 
 ## gameplay-engineer-lane.md
 
@@ -634,7 +642,7 @@ metadata:
 Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-13 01:00 UTC. The full restart handoff is the "Current state" part at the top of library/Motion-FX-Agent/Motion FX Agent.md (Cat-cafe-library, merged PR #10).
 
 - Merged 2026-11-12 (most unseen in game, need a Studio look): Mouse Dash fx, launch banner, Mystic Pool cutscene, loot card, spa toggle, Secret cat effects (inert until `secretCats`), Tier 6 glows, rainbow on dark cats, pet a cat, paw trail, CoatWords, TagHeight, Trampoline, EdgeShade hint. Pictures: /mnt/project-files/Motion-FX-Agent/for-derek-2026-11-12/.
-- 2026-11-13 01:00 UTC: #3528 stuck cat call armed. #3761 bed reload (#3656) in review. Friday set reviewed PASS, held for the check queue, must merge before Fri 22:00 UTC: #3540 banner "secrets" first, then #3552 (retarget to main), #3547 SecretGlow, #3543 Speed Shoes trail. #3559 parked.
+- 2026-11-13 01:35 UTC: #3540 and #3552 merged; #3547, #3543, #3528, #3761, #3762 (Yard Sale roll fx), #3763, #3764 armed. #3559 parked. Derek asleep with blanket OK; thread on Opus 5.5.
 - UI gate sweeps: one process takes 30+ minutes; run `uigate.mjs --profile X --shard k/8 --save dir` four at a time in the background, then `--profile X --merge dir --out out`.
 - Moderation check: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>"; it loads each asset on a real Roblox server (containers cannot reach Roblox hosts) and prints fetch, length and ours=.
 - Uploads: `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it to Cues.luau, uploaded.json and the audio README by hand. Derek's 21:06 OK covers these.

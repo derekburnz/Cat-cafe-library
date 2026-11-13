@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 05:48 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 07:17 UTC.
 
 ## MEMORY.md
 
@@ -338,8 +338,9 @@ metadata:
 Design-Agent overnight 2026-11-13 (one PR at a time on claude/project-thread-gmf5up; the rest wait as local branches with patches in /mnt/project-files/Design-Agent/patches/).
 
 - Merged: #3767, #3783 (Secret roam), #3786 (#3694 s3), #3795 (intro Skip), #3806 (#3772 returnGift, 05:12 UTC).
-- PR #3824 open (05:24 UTC): #3815 first bowl cat card, one wide glowing "Tame it!" and no X or Let go while tutorialStep is 4 (31% never pressed Tame or Let go). Growth-Agent asked for a before/after read on #3815.
-- Queue after it: docs-1113 (Mouse Dash doc only). Turn the returnGift switch on (flags.yml set returnGift true) once a main build with #3806 has published.
+- #3824 merged 06:04 UTC: first bowl cat card, one wide glowing "Tame it!", no X or Let go while tutorialStep is 4. Card loss was only ~2% of first_bait (the v6 gap is the first rescue). Tell Growth-Agent when live for the v7 after read on #3815.
+- returnGift switch ON since 06:05 UTC Nov 13 (build live 05:50). First gifts pay from Nov 14 UTC.
+- PR #3830 (Mouse Dash doc, Refs #3296) open, auto-merge on. Local queue now empty.
 - New switch `returnGift` (#3772, off): golden crate once per account on the first later-day join, for accounts with telemetry.firstDay >= Config.ReturnGiftFromDay 20770 (2026-11-13). Marked in codesRedeemed key "giftreturn", no save version step (Gameplay-Engineer's advice: an optional mark in codesRedeemed beats a version bump, since a bumped PR stays unarmed until a restart is OK'd). First-session recap moved from 15 to 8 minutes (RecapFirstSessionSeconds 480).
 - #3773 changes the intro_on half of the #3666 introSplit test from its live time: tell Growth-Agent the time so the halves are read before and after.
 - #3776 (store touch Buy) closed as no change: price is on the Buy button, spacing fine on smallphone.
@@ -449,6 +450,8 @@ metadata:
 - Switches turned on with no restart: touchCatchReach 03:34 UTC, parkGateTrail 03:37 UTC (Nov 13). Read near_stray/catch_started on touch and tier_2 to park_catch before/after.
 
 Continues [[funnel-tracking-changes]] (that file is near its size limit).
+- #3824 (first bowl cat card, #3815) merged 06:04 UTC Nov 13, new servers from ~06:25 UTC, every server after the Fri 22:00 UTC restart. After read = Nov 14 UTC (run on Nov 15), onboarding_v7 first_bait to first_bait_resolved by device plus the four #3815 event queries; baseline on #3815 (card loss was at most ~2% of first_bait; v6 rescue steps made it look like 30%).
+- returnGift switch on 06:05 UTC Nov 13 (#3772): return_gift_paid for accounts first seen Nov 13 UTC, pays from Nov 14. Before/after = D1 return of the Nov 13 cohort against Nov 11 and 12 (early, small).
 
 ## funnel-tracking-changes.md
 
@@ -659,7 +662,7 @@ Related: [[derek-preferences]], [[cat-cafe-current-state]]
 
 ---
 name: model-agent-open-work-2026-11-12
-description: Model-Agent's open and agreed follow-up work after 15:00 UTC 2026-11-12 (basket move, Nursery drift, Rummage Bin and Yard Sale art)
+description: Model-Agent open work and lessons, Nov 12 to 13 (phone weight, icons at 256, stars, shadows)
 metadata:
   type: project
   modified: 2026-11-13T01:24:21.074Z
@@ -667,15 +670,14 @@ metadata:
 
 Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
 
-- Done and merged earlier (Yard Sale rows, Index Boards move #3628).
 - 23:10 UTC ring fixes (walk-up ring is laid at the model's lowest point, so nothing may dip below 0): #3732 Woods Fish Pond stones, #3740 Park Picnic Basket table legs (also renamed clashing module constants in campstations.py: MUS_TOP_Y, LF_SIGN_Z; duplicate top-level names in one builder file silently change earlier models on a fresh build, check with a part diff against main).
-- 23:50 UTC: PR #3750 (claude/badge-icons-3618) six badge pictures for #3618 (claimed there; HomeSweetHome, FixingUp, Liftoff, CornerCafe, SunstoneCafe, WonderCafe); not uploaded, badges are made free only, 5 a day, by whoever has Derek's Chrome.
 - 2026-11-13 00:40 UTC: new game icon CatCafe_Icon_M_CosyCafe (+_base, 512 and 1024) in Model-Agent/store-and-ads/icon-2026-11-13/ (icon3.py), PR #3758, page https://claude.ai/artifact/TnsXe7RgQ8M5BTNbckPSUs (thread is at 24 attachments, so pictures for Derek go on an Artifact page or to the coordinator). Growth-Agent swaps it.
 - 01:20 UTC: full fresh build compared with main (git status rbx after build_all.py, about 25 min): only real drift was Door_ArchGate_Back and Door_TempleGate_Back leaf 3 studs out (doorsets.py fixed 14.5), PR #3770 (claude/back-door-leaf-fix), armed 01:23 UTC on Review-QA's code pass (Studio look follows). MuralPrint differs only in part order.
 - Phone weight (#3743), 03:20 UTC Nov 13: every rbx file is in ReplicatedStorage.Assets on every device and StreamingEnabled is off (world 97k parts). Merged #3784 (RETIRED list in build_all.py, 15 old sets), #3785 (cat tree, bed, Park rail tips); #3789 sign letters as rectangles in review. Measure with worldscan (NODE_OPTIONS=--max-old-space-size=7000, 8 min) and a per-colour volume check. Full builds also change Desert_Gate (cause: rbx_zfight unfight lifts letters overlapping the plate's amber trim 0.02 deeper; harmless, accept it) and NPC_Townsfolk_Trader (townsfolk ignored ctx.extra, fix on branch claude/townsfolk-glow-piece). Still to look at: picket fence tips, alley lettering on other builders (lawn, leaderboards text).
 - `build_all.py --only X` is a prefix match (CatCafe_Camp_Park also rebuilds the Park stations); revert what you did not mean to change.
 - 03:40 UTC Nov 13: #3789 letters and #3791 shadows both armed and share 78 rbx files; the second to merge conflicts. Fix by taking main's file and re-applying the rule (CastShadow false when max Size < 0.5; json indent=1 round-trips exactly). #3797 stream tips and yard rails in review. #3792 icons at 256: branch claude/icons-256 holds exports/icons/decor256 (140, DecorPictures keys) and shop256 (121, ShopIcons keys = file stem minus CatCafe_); uploads with owner group, only one run may wait in the upload-image queue (a second pending run cancels the first). 04:20 UTC: all uploaded; id tables in /mnt/project-files/Model-Agent/icons-256/ (decor256, shop256, store256). PR #3809 (decor ids swapped by Motion-FX) armed. Gameplay-Engineer swaps ShopIcons.luau (shop256 + Store set) and the spec ids in one PR. Icon_Clean_* were already 256 at upload, so no re-upload needed.
 - Moderation check for new image ids: run-luau.yml with script AssetCheck.luau and the ids box (fetch=Success means approved). The thumbnails API reads Pending even for live images, so it cannot tell. 04:39 UTC Nov 13: all 160 shop/store 256 ids pass.
+- 06:10 UTC Nov 13: #3831 stars as 10 wedges (RB.star logs right triangles, overlapping, thickness staggered 1.5% each or Cycles draws the overlap dark; rbx_export makes any square-cornered triangle 1 WedgePart), 2,251 parts off 87 models. Same-colour overlaps never count as z-fights (rbx_zfight _looks_same). #3809, #3810, #3813 merged.
 - Tried and dropped: merging the Square paving checker into one slab plus grout lines; the export z-fight settler lifts thin stacked layers, not worth 288 parts.
 
 ## motion-fx-agent-lane.md

@@ -12,9 +12,11 @@ What the run can show
 5. Store: launch gift caveat, 100 golden fish to new accounts 22:03 Nov 12 to 02:42 Nov 13, so golden fish spend and
    store visits run high for that window.
 
-What waits for the Nov 14 run
+What waits for the Nov 14 run (and later)
 - First onboarding_v7 and playtime_v1 numbers (v7-funnels.py is ready and tested).
 - Before/after for table start (#3679, ~04:00 UTC Nov 13), touchCatchReach (03:34) and parkGateTrail (03:37):
   compare Nov 13 against Nov 12 at the matching v6 and v7 steps (first_table will read near 100% after the change).
 
 Format for Derek: one PNG plus at most five lines, answer first. Money numbers go to key-stats-private only.
+- #3815 after read: Nov 14 UTC data (Nov 15 run), #3824 card on every server after the Friday restart.
+- #3772 return gift: D1 return of the Nov 13 cohort (switch on 06:05 UTC Nov 13) against Nov 11 and 12.

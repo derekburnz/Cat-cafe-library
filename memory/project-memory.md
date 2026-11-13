@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 04:17 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 05:00 UTC.
 
 ## MEMORY.md
 
@@ -663,15 +663,16 @@ metadata:
 
 Continues [[model-agent-lane]]. State at 15:40 UTC 2026-11-12.
 
-- Derek 15:33 UTC on the Yard Sale list: plain crate rows all get a white edge, golden rows gold; the landed mark shows only during the roll (Gameplay-Engineer and Motion-FX-Agent told). Rummage Bin board fine as drawn.
-- Camp basket move is dropped: #3628 moved the Index Boards instead (Derek: "move the index not the box"), ring edge about 2.5 studs off the basket.
+- Done and merged earlier (Yard Sale rows, Index Boards move #3628).
 - 23:10 UTC ring fixes (walk-up ring is laid at the model's lowest point, so nothing may dip below 0): #3732 Woods Fish Pond stones, #3740 Park Picnic Basket table legs (also renamed clashing module constants in campstations.py: MUS_TOP_Y, LF_SIGN_Z; duplicate top-level names in one builder file silently change earlier models on a fresh build, check with a part diff against main).
 - 23:50 UTC: PR #3750 (claude/badge-icons-3618) six badge pictures for #3618 (claimed there; HomeSweetHome, FixingUp, Liftoff, CornerCafe, SunstoneCafe, WonderCafe); not uploaded, badges are made free only, 5 a day, by whoever has Derek's Chrome.
-- 2026-11-13 00:40 UTC: new game icon CatCafe_Icon_M_CosyCafe (+_base, 512 and 1024) in Model-Agent/store-and-ads/icon-2026-11-13/ (icon3.py), PR #3758, page https://claude.ai/artifact/TnsXe7RgQ8M5BTNbckPSUs (thread is at 24 attachments, so pictures for Derek go on an Artifact page or to the coordinator). Growth-Agent swaps it. Model-Agent stays on Fable 5.2 medium (Derek 00:02 UTC).
+- 2026-11-13 00:40 UTC: new game icon CatCafe_Icon_M_CosyCafe (+_base, 512 and 1024) in Model-Agent/store-and-ads/icon-2026-11-13/ (icon3.py), PR #3758, page https://claude.ai/artifact/TnsXe7RgQ8M5BTNbckPSUs (thread is at 24 attachments, so pictures for Derek go on an Artifact page or to the coordinator). Growth-Agent swaps it.
 - 01:20 UTC: full fresh build compared with main (git status rbx after build_all.py, about 25 min): only real drift was Door_ArchGate_Back and Door_TempleGate_Back leaf 3 studs out (doorsets.py fixed 14.5), PR #3770 (claude/back-door-leaf-fix), armed 01:23 UTC on Review-QA's code pass (Studio look follows). MuralPrint differs only in part order.
 - Phone weight (#3743), 03:20 UTC Nov 13: every rbx file is in ReplicatedStorage.Assets on every device and StreamingEnabled is off (world 97k parts). Merged #3784 (RETIRED list in build_all.py, 15 old sets), #3785 (cat tree, bed, Park rail tips); #3789 sign letters as rectangles in review. Measure with worldscan (NODE_OPTIONS=--max-old-space-size=7000, 8 min) and a per-colour volume check. Full builds also change Desert_Gate (cause: rbx_zfight unfight lifts letters overlapping the plate's amber trim 0.02 deeper; harmless, accept it) and NPC_Townsfolk_Trader (townsfolk ignored ctx.extra, fix on branch claude/townsfolk-glow-piece). Still to look at: picket fence tips, alley lettering on other builders (lawn, leaderboards text).
 - `build_all.py --only X` is a prefix match (CatCafe_Camp_Park also rebuilds the Park stations); revert what you did not mean to change.
-- 03:40 UTC Nov 13: #3789 letters and #3791 shadows both armed and share 78 rbx files; the second to merge conflicts. Fix by taking main's file and re-applying the rule (CastShadow false when max Size < 0.5; json indent=1 round-trips exactly). #3797 stream tips and yard rails in review. #3792 icons at 256: branch claude/icons-256 holds exports/icons/decor256 (140, DecorPictures keys) and shop256 (121, ShopIcons keys = file stem minus CatCafe_); uploads with owner group, only one run may wait in the upload-image queue (a second pending run cancels the first). Motion-FX does the id swaps.
+- 03:40 UTC Nov 13: #3789 letters and #3791 shadows both armed and share 78 rbx files; the second to merge conflicts. Fix by taking main's file and re-applying the rule (CastShadow false when max Size < 0.5; json indent=1 round-trips exactly). #3797 stream tips and yard rails in review. #3792 icons at 256: branch claude/icons-256 holds exports/icons/decor256 (140, DecorPictures keys) and shop256 (121, ShopIcons keys = file stem minus CatCafe_); uploads with owner group, only one run may wait in the upload-image queue (a second pending run cancels the first). 04:20 UTC: all uploaded; id tables in /mnt/project-files/Model-Agent/icons-256/ (decor256, shop256, store256). PR #3809 (decor ids swapped by Motion-FX) armed. Gameplay-Engineer swaps ShopIcons.luau (shop256 + Store set) and the spec ids in one PR. Icon_Clean_* were already 256 at upload, so no re-upload needed.
+- Moderation check for new image ids: run-luau.yml with script AssetCheck.luau and the ids box (fetch=Success means approved). The thumbnails API reads Pending even for live images, so it cannot tell. 04:39 UTC Nov 13: all 160 shop/store 256 ids pass.
+- Tried and dropped: merging the Square paving checker into one slab plus grout lines; the export z-fight settler lifts thin stacked layers, not worth 288 parts.
 
 ## motion-fx-agent-lane.md
 

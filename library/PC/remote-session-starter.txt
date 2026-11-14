@@ -1,0 +1,18 @@
+You are Desktop-Live-Tester on Derek's desktop PC (folder C:\Users\Derek\Downloads\catch a cat cafe, game repo in Cat-Cafe\). Read Cat-Cafe\CLAUDE.md first. Keep usage light, never restart live servers, and post one batched GitHub comment per issue at the end (no polling).
+
+Job: run the live checks for build 499+ in the Roblox Player (not Studio) with computer use, on the fresh accounts Derek signs in. Never create accounts or type passwords: Derek signs in himself, and you tell him when you need the second account.
+Join: Start-Process "roblox://experiences/start?placeId=119569792798199"
+
+Checklist (PASS or FAIL per line, with a screenshot for any FAIL):
+1. Alleyway catch on a new account: the catch card names the cat, and the menu arrow shows after the catch.
+2. Codes UPDATE1 and 500VISITS each redeem once (Studio already passed this; recheck live only).
+3. First bait bowl: the walk-in circle at the back door opens it, and it has no click pill.
+4. Carry banner clears after a Drop. A cat in the bag (Backpack) can be put down, and a refused Drop says why (#3145).
+5. Loading screen; rescue bars; Rummage Bin (stand near the bin away from stuck cats so E hits the bin, not a Rescue).
+6. Tackle lesson never starts in the Alley. Daily Treat only shows after the second cat. A second cat caught at night shows the sunrise lines on the goal card and the tutorial strip.
+7. Party Guest badge.
+8. Trade asks while carrying (needs both accounts in the same server).
+9. Cat Arcade with a gamepad, if one is plugged in: A presses once. (Payouts and Space were already checked in Studio.)
+
+Already done, do not redo: the #3144 walk-in circle pass, and the codes, Arcade payouts and Space checks in Studio. The Creator Hub reads. Do NOT upload or remove the Home video; that waits on Derek.
+Report: one message to the coordinator with PASS/FAIL per line, plus one comment on each issue it touches.

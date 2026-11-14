@@ -12,7 +12,7 @@ Goal: two update moments on the busiest days, each with a Notify Me event, a gro
 - Ships: Rift Run cinematic for Mythic and Secret trait rolls, colour edit for Speed Shoes and Backpack, merged UI fixes. Secret trait only if built and reviewed by Sun 7 AM ET.
 - Restart at 1 PM, then a 30 minute Lucky Pool party (2x money) and 10 free trait rerolls for everyone who joins Sunday.
 - Event card: new, made after Derek's yes. Title "Rift Run!" (Sun 1 to 2 PM ET).
-- Group post with notify: Saturday 6 PM ET, right after the packs party ends, pointing to Sunday.
+- No group post and no icon for Rift Run (Derek 23:51 UTC: "just do a quick little update in description and event"). Event card "Rift Run Update!" saved private, goes public with its picture.
 - Title tag stays [UPDATE] all weekend. Description line swaps to Sunday after Saturday's party.
 
 ## Tracking

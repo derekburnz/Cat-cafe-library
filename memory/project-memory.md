@@ -1,11 +1,12 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 23:48 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 00:35 UTC.
 
 ## MEMORY.md
 
+- ATTACHMENTS RULE (Derek 2026-11-14 00:33 UTC, "you keep saying here are things and not attaching"): every post that says "here is" a picture or video must carry the file in attached_outputs (path under /mnt/project-files), and must also give a GitHub link to the same file in derekburnz/Cat-cafe-library (opens on his phone). Files that exist only on his PC are not "sent": first get them into /mnt/project-files and the library repo, then post. Never say a file is attached unless it is.
 - 10:30 AM ET UPDATE (Derek 2026-11-13 14:25 UTC, away, "go with whatever you suggest"): the Fri 15:30 UTC station menus update gets a server restart, icon countdown badges (1 HOUR / 30 MIN / NOW), a 1 hour Update Party with 2x money, 10 free trait rerolls for everyone online at 2 to 3 min after restart, 100 gold fish at 4 to 5 min; track CCU throughout (Growth-Agent leads, Gameplay-Engineer helps). Trait Token bundles (20 for R$99, 50 for R$199) go on sale once trait effects are live (Derek chose 14:17 UTC).
-- OVERNIGHT (Derek 2026-11-13 01:31 UTC, asleep): all threads on Opus 5.5 except Gameplay-Engineer on Fable 5.2; if it hits Fable limits, switch it to Opus and tell it to continue. Blanket OK on every recommendation except new threads. Work through all issues and PRs overnight, use his Claude in Chrome and Studio, assume instead of waiting, never stall. Home recs note (Derek): ads ran under 4 days and stats lag a couple of days, so ignore day 7+ stats and focus on what is known. (Derek moved Gameplay-Engineer to Opus 5.5 at 10:32 UTC Nov 13.)
+- OVERNIGHT (Derek 2026-11-13 01:31 UTC, asleep): all threads on Opus 5.5 except Gameplay-Engineer on Fable 5.2; if it hits Fable limits, switch it to Opus and tell it to continue. Blanket OK on every recommendation except new threads. Work through all issues and PRs overnight, use his Claude in Chrome and Studio, assume instead of waiting, never stall. Home recs note (Derek): ads ran under 4 days and stats lag a couple of days, so ignore day 7+ stats and focus on what is known. (Derek moved Gameplay-Engineer to Opus 5.5 at 10:32 UTC Nov 13.) Derek 2026-11-14 00:00 UTC after usage reset: Motion-FX-Agent and Model-Agent on Fable 5.2 medium, working the 3 new areas.
 - AWAY (Derek 2026-11-12 ~22:40 UTC): away until maybe tomorrow. Continue issues and PRs until usage runs out, make assumptions, never wait for his OK, go with recommendations. Studio and Chrome on his PC may be used for testing and anything needed. Coordinator holds updates and sends one catch-up post when he is back.
     - #1 RULE (Derek 2026-11-12 00:24 UTC): the coordinator makes NO new thread unless Derek says in his own words to make one. "A blanket go ahead does not count", and neither does a short reply like "test", "yes" or "ok" to an option the coordinator offered. If work needs a new thread, say so and wait. All 7 role threads exist.
     - #2 RULE, NEVER STOP (Derek 2026-11-12 09:04 UTC, after all seven threads sat idle about 05:45 to 09:00 UTC with 14 issues and 5 PRs open): "#2 rule is there in instructions to continue you can get answers needed from me in morning and continue with next tasks" and "you had my global ok". (a) A thread that finishes a batch takes the next open issue at once, in any lane, and never ends its turn while open issues or PRs remain; a timed task or a wait on a build is not a reason to stop. (b) Items that need Derek's OK are parked with the coordinator as one line with a picture and work continues past them. (c) Under his global OK ("go with your recommendations", 03:06 UTC), pending OKs on pictures, prices and design choices are settled at the recommended pick: build and merge, he changes things later if he wants. Only what truly cannot be done without him waits (Studio or on device tests, posts under his Roblox account, ad budgets, restarts). (d) The coordinator checks thread states on every wake and at once sends a pick-up message to any thread that is idle, done, review_ready, blocked or failed while open issues remain. After a Fable usage reset ("fable reset continue") restart all seven.
@@ -26,7 +27,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 23:48
     - Derek 2026-11-12 00:44 UTC: the local code checker is dropped ("leave it out"). Threads rely on GitHub checks. Do not raise it again.
     - UPDATE LAUNCH: Thursday 2026-11-12 5:00 PM Toronto (22:00 UTC), done. Code UPDATE2 live. Event card https://www.roblox.com/events/4928565040176562804. Growth-Agent sends the player count table after 6 PM Toronto.
     - PUBLISHING FACT: main publishes itself after every passing merge (new servers only, no restart, about 20 minutes). Features sit behind switches. Tell Derek one line each time a fix goes live.
-    - Review-QA-Agent has a Remote Control session on Derek's PC (DESKTOP-DFOGFG7, folder Downloads\catch a cat cafe, Studio dev copy window cat-cafe-dev-6dcaa0beb.rbxl, pictures in qa-2026-11-12). Growth-Agent's PC session is Chrome only.
+    - Review-QA-Agent has a Remote Control session on Derek's PC (DESKTOP-DFOGFG7, folder Downloads\catch a cat cafe, Studio dev copy window cat-cafe-dev-6dcaa0beb.rbxl, pictures in qa-2026-11-12). Growth-Agent's PC session is Chrome only. PC session cannot open Google Drive (blocked by permission check, 2026-11-14).
     - Derek's PC (2026-11-12 01:44 UTC): Growth-Agent session on his desktop PC, used with OK'd content only. Never touches ad campaigns or budgets. Will not publish, delete or change anything on his Roblox account on a relayed approval: Derek must reply in the Growth-Agent thread himself. Use only C:\Users\Derek\Downloads\catch a cat cafe\.
     - Derek 2026-11-12 03:07 UTC: a Theme Park is the next area after Desert and Ruins (#2834). Idea only. Noted at Design-Agent/notes/next-area-ideas.md. Derek 2026-11-13 01:25 UTC: make one of the next areas a Theme Park when area drafting starts, and credit mangilay for the idea.
     - [friday-update-2026-11-13](friday-update-2026-11-13.md): NEXT UPDATE is Friday 2026-11-13 22:00 UTC. Speed Shoes, Secret cats, 3 golden crates gift, same party. Tracker #3523.
@@ -49,7 +50,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-13 23:48
 - [menu-theme-black](menu-theme-black.md): menus are old cocoa brown since 17:32 UTC Nov 13 (was near black, #3965), no violet; use MenuFamily tokens
 - [next-areas-plan-2026-11-13](next-areas-plan-2026-11-13.md): 3 new areas, plans OK'd by Derek 18:47 UTC Nov 13; cats draft 2 approved 18:54 UTC (10 per area, no Princess/Prince); modelling may start, Snowy first
 - [model-agent-store-packs-2026-11-13](model-agent-store-packs-2026-11-13.md): store v2 pack models PR #4031 (merge after 22:00 Nov 13) and card renders
-- [late-stations-and-fish-store-2026-11-13](late-stations-and-fish-store-2026-11-13.md): Ticket Booth + Dragon Keep draft 1 and golden fish Store plan (#4055), sent 23:30 UTC Nov 13, waiting on Derek
+- [late-stations-and-fish-store-2026-11-13](late-stations-and-fish-store-2026-11-13.md): Ticket Booth #4061 + Dragon Keep #4062 + golden fish Store #4055, approved by Derek 23:53 UTC Nov 13, build handed off
 
 ## cat-cafe-current-state.md
 
@@ -505,12 +506,6 @@ metadata:
 
 Gameplay-Engineer lane, written 2026-11-13 05:15 UTC. See [[ci-and-actions-traps]] and [[friday-update-2026-11-13]].
 
-**Restarts Nov 13:** 02:42 and 15:36 UTC done (15:36 restart was sent the same second as its publish; some servers may have been skipped). Switches since: menuFamily ON 15:38, traitBundles ON 15:52. yardSaleRoll waits for a publish with #3902. Friday 22:00 UTC restart: speedShoes, secretCats, petCats, picnicTreats on, bagColours after, then indexTo70 (#4000, Index tracks to 70; must never go on before every server is new: an old server drops unknown claim ids) and yardSaleRoll; gift pays 22:03.
-
-**No menus restart (Derek 18:39 UTC picked wait for 5 PM): everything rides the 22:00 restart.**
-
-**Friday 22:00 cutoffs (Derek 18:11 UTC: updates done at least 10 min before restart):** update PRs armed 20:15, code freeze on main 21:00 to 22:15, last publish live by 21:30, restart dispatched 21:55 with warnings 300..0. If menus restart is not ready by 20:30, fold it into 22:00.
-
 **Switch PRs** each add a LiveFlags key, so each needs a main merge after the one before lands. Helper: scratchpad tools/flagmerge.py <newKey> <lastKeyOnMain>, then hand-fix the LiveFlags spec (one `or key ==` line, count plus 1). Without the scratchpad: keep both keys in LiveFlags.luau, its spec, flags.sh and flags.yml. Main is at 25 keys once #3796 lands.
 
 
@@ -520,6 +515,9 @@ Gameplay-Engineer lane, written 2026-11-13 05:15 UTC. See [[ci-and-actions-traps
 
 ## Store Packs (#4026), 2026-11-13 23:10 UTC
 Four R$99 passes made OFF SALE (ids on #4026: Stylish 2087936654, Winter 2089766669, Chef 2089430670, Space 2088794660). Server code #4054 (shared/StorePacks, Looks `at` reuses Outfit_Hat/Outfit_Glasses) carries #4032's commits: arm only after #4032 merges. Go live = Config ids PR + game-passes set forSale=true together (store cards show as soon as ids are in), no restart; Review-QA checks wearables in Studio on that ids PR. In-game Notify Me prompt waits on Growth's event id.
+
+## Weekend plan (Derek yes 23:49 UTC Nov 13, Growth's weekend-plan.md)
+Sat 22:00 UTC restart: Outfit Packs live (#4054 then ids PR, passes forSale), party packs-party-1114 scheduled (30 min 2x). Sun 18:00 UTC restart: flip riftRun and secretTrait (#4063, off by default; flip only at a restart so open cards match), colour edit (#4053), 30 min 2x party announced, 10 free trait rerolls join gift on Sunday, wonderCafe badge. Spec runner compiles at -O2 (#4060): the wasm VM fails IndexRewardsShared at -O1. Next server builds in order: #4055 fish Store, #4061 Ticket Booth, #4062 Dragon Keep (one flag dragonKeep; tag "DragonKeep" with a "Yard" part). Numbers: Library Gameplay-Engineer/notes/ticket-booth-dragon-keep-check-1.md. Sunday event card id 3176510604057903700 (Remind me card after Saturday's party; no group post or icon for Rift Run). RALLY OFF (Derek 23:55 UTC Nov 13): rally switch false, cleanup #4065/#4064; code vaulted, a new event comes later.
 
 ## Friday 2026-11-13 evening
 Done 22:05 UTC: restart ran 21:49 to 22:00 (place v632); all Friday switches ON (speedShoes, secretCats, petCats, picnicTreats, bagColours, indexTo70, yardSaleRoll, quietStart). Lesson: a switched-off item is hidden even in its featured week, so flip switches the minute the restart lands. flags.yml runs one at a time: a third dispatch cancels the pending one, so wait for idle between sets. Idea credits c14 (Secret tier) and c15 (pet a cat) added; What's New rows PR #4034. Money passes (#4033) already multiply last in Economy.cafeRate; only wording is left. Studio test of intro arms: Workspace attribute IntroModeTest = full/short/none.
@@ -608,7 +606,7 @@ Derek 2026-11-13 16:38 to 16:41 UTC: Beach is DROPPED for now (keep the Nemophil
 
 ---
 name: late-stations-and-fish-store-2026-11-13
-description: Ticket Booth (Water Park) and Dragon Keep (Castle) draft 1 plus golden fish Store plan (#4055), sent to Derek 23:30 UTC Nov 13, waiting on his OK
+description: Ticket Booth (#4061) and Dragon Keep (#4062) draft 2 plus golden fish Store plan (#4055), all approved by Derek 23:53 UTC Nov 13; build handed off
 metadata:
   type: project
   modified: 2026-11-13T23:32:10.300Z
@@ -626,8 +624,8 @@ Golden fish Store (#4055, plan comment posted 23:31 UTC):
 - More late fish brings a daily player to about 2,700 a week.
 - It needs a restart update. Growth posts an upcoming event card first (Derek 23:10). Estimated ship is Tue Nov 17 22:00 UTC at the earliest.
 
-**Why:** Derek wants to OK these designs before any build.
-**How to apply:** build none of it until his OK is recorded here. Related: [[next-areas-plan-2026-11-13]], [[store-v2-and-packs-2026-11-13]].
+**APPROVED 2026-11-13 23:53 UTC** (Derek: "ok to ticket and dragon", "ok for golden fish plan"). Build issues: #4061 Ticket Booth, #4062 Dragon Keep, #4055 fish Store (claimed). GE does the server side (suggested order #4055, #4061, #4062). Model-Agent does the models, Motion-FX the cutscenes on UI.setCutscene (#4018, Design-Agent). Design-Agent does the windows and the Store fish switch.
+**How to apply:** each needs save fields, so each ships with a restart update. Use the draft 2 numbers. Related: [[next-areas-plan-2026-11-13]], [[store-v2-and-packs-2026-11-13]].
 
 ## launch-notes-2026-11-12-icon-ads-friday.md
 
@@ -786,6 +784,28 @@ Motion-FX-Agent (merged VFX, Animation, Sound lanes) state on 2026-11-13 01:00 U
 
 Related: [[cat-cafe-current-state]], [[derek-preferences]]
 
+## motion-fx-new-areas-2026-11-14.md
+
+---
+name: motion-fx-new-areas-2026-11-14
+description: Motion-FX tracking issues for the 3 new areas (#4069 Snowy, #4070 Water Park, #4071 Castle) and Dragon Keep cutscene state (#4062, PR #4083)
+metadata:
+  type: project
+---
+
+Derek 2026-11-13 23:59 UTC: Motion-FX and Model threads on Fable 5.2 medium, work through the 3 new areas, open tracking issues, "make the rarer ones more special" (stronger idle, catch and reveal effects as rarity rises).
+
+Motion-FX tracking issues (vfx, animation, sound): #4069 Snowy Mountain (first), #4070 Water Park, #4071 Medieval Castle. Each has a checklist: area weather and glow, rescue spots, cats by rarity, sound, phone budget.
+
+Snowy first part: PR #4078 (snowfall, foot puffs, signature looks for ice, white_tiger, blizzard, Presets.catchFlavour). Effects read Config.World.Snowy* and Area "snowy" with fallbacks; Gameplay-Engineer wires the area about Sunday 2026-11-15.
+
+Dragon Keep cutscenes (#4062): PR #4083 has Effects/DragonRise.luau, Effects/CardFlip.luau, Effects/CutsceneShell.luau (shared with RiftRun), audio cues from existing sounds, specs. Studio attributes DragonRiseTest (1 to 5 or "3,ruby") and DragonCardTest ("rare,legendary,mythic").
+- Gameplay-Engineer calls `DragonRise.play({stage, keep CFrame, colour?, dragon?, tower?, cheer?}, onDone)`; one flag `dragonKeep` must be exactly true (no dragonRise key). Server side is days out.
+- Model-Agent rig (PR #4081): Assets.Dragon.CatCafe_Dragon_Hatchling/_Whelp/_Drake/_Elder/_Crowned. Joints are nested child Models with pivots, posed with PivotTo parents first. There are NO Motor6Ds. Names end Root, Body, Neck, Head, Jaw, Tail1-3, WingL, WingR, LegFL/FR/BL/BR; crown is `_Crown_Glow`.
+- Still owed: new dragon sounds (rumble, five roars, card flip, rare fanfare, Rekindle whoosh, Ticket Booth printer and ding).
+
+Rift Run: switch `riftRun` goes on Sunday 2026-11-15 18:00 UTC (Gameplay-Engineer flips it). See [[next-areas-plan-2026-11-13]].
+
 ## next-areas-plan-2026-11-13.md
 
 ---
@@ -818,6 +838,7 @@ Model-Agent owns the plan (one doc plus a concept sheet PNG per area, in `Model-
 Motion-FX asked (20:05) for a Rift Realm kit (floating path about 120 long, 3 or 4 islands, rift ring), six rarity gate arches plus a white Secret one, and a meteor rock for the trait pull cutscene. Build only after Derek OKs its storyboard (Motion-FX-Agent/for-derek-2026-11-13/rift-run/); Motion-FX will say.
 Rift sizes (Motion-FX 20:06): path 120 long, 10 wide, along -Z; camera about 6 behind and 4 above the cat; gates 12 wide by 14 tall inside, 15 apart, the first 20 in; rift ring 30 across, upright at the end; meteor 3 to 4 across. Each piece its own Model, PrimaryPart at its base centre, no scripts.
 **Stations 2026-11-13 22:39 UTC:** Derek picked the Cat Fusion Observatory for Snowy ("1 is good for snowy"). For the Water Park and the Castle he wants other ideas (not Expeditions or Knight Academy). Draft 3, sent 22:55: Design-Agent/for-derek-2026-11-13/late-game-stations-draft3.png (Water Park: Lazy River rec, Slide Race, Ticket Booth; Castle: Dragon Keep rec, Jousting Yard, Royal Charter). Notes in Design-Agent/notes/late-stations.md.
+**Update 2026-11-13 23:59 UTC:** Derek: usage reset, Model-Agent and Motion-FX on Fable 5.2 medium, "start working through the 3 new areas", "create issues to track progress for those and send all cats when ready make the rarer ones more special also". Tracking issues: Snowy #3997 (models done), Water Park #4066, Medieval Castle #4067, all 30 cats on one sheet with a rarity look ladder #4068. Stations OK'd 23:53: Ticket Booth #4061 (Water Park), Dragon Keep #4062 (Castle; dragon models CatCafe_Dragon_Hatchling/Whelp/Drake/Elder/Crowned in rbx/Dragon, shared Motor6D names agreed with Motion-FX, _Scale parts take the colour, Chest_Glow, Crown_Glint).
 
 ## review-qa-agent-notes.md
 
@@ -930,7 +951,7 @@ name: store-page-2026-11-13-night
 description: Nov 13 night store page state - thumbnails v2 live, Catch Me icon, [UPDATE] title, Cat Outfit Packs event card and group post
 metadata:
   type: project
-  modified: 2026-11-13T23:22:04.914Z
+  modified: 2026-11-14T00:00:27.089Z
 ---
 
 Done by Growth-Agent 2026-11-13 ~23:20 UTC on Derek's words ("yes to update everything", "switch the new ... to be [UPDATE]"):
@@ -942,7 +963,10 @@ Done by Growth-Agent 2026-11-13 ~23:20 UTC on Derek's words ("yes to update ever
 - Group announcement "NEXT UPDATE Saturday 5 PM ET!" posted with notify to all members, picture CatCafe_Event_StorePacks.png.
 - Gameplay-Engineer: in-game Remind me ask #4057, Sat 22:00 UTC 30 min 2x party via events.yml, four R$99 pack passes made, off sale until Saturday.
 - Pending: golden fish Store update (#4055, waits on Derek OK) gets its own event card before release (Derek asked). Earliest ship about Tue Nov 17 22:00 UTC with a restart; Design-Agent confirms date. Card idea: Fish switch on, Stylish cat by golden fish pile, "Earn packs with golden fish"; never write "free".
-- 24H hourglass Catch Me icon saved 23:26 UTC Nov 13 (Derek asked); plain Catch Me goes back Sat ~23:05 UTC (reminder set).
+- Icon now: Outfit Packs 24H (Calico in Winter hat, NEW OUTFITS!, hourglass) saved 23:56 UTC Nov 13; Derek said the 24H icon must be about the packs. Plain Catch Me goes back Sat ~23:05 UTC (reminder set).
+- Description cleaned with "Updates Daily!" 23:54 UTC; text in Growth-Agent/weekend-2026-11-14/description-2026-11-13.md.
+- Sunday Rift Run (Derek yes 23:49): description line plus event card "Rift Run Update!" id 3176510604057903700, public 00:00 UTC Nov 14 with picture docs/growth/store-art/2026-11-15-rift-run/. Icon: four outfits 24H (2x2 cat heads, NEW OUTFITS!) saved 00:01 UTC Nov 14 per Derek "have the 4 cat outfits on screen"; single cat version was live meanwhile. No Rescue Rally this weekend (Derek switched it off, #4065). No group post or icon (Derek 23:51). Sun 18:00 UTC restart, 30 min 2x party, 10 rerolls gift with GE.
+- Golden fish Store #4055 OK'd by Derek 23:53 UTC; its event card goes up after Saturday's packs.
 
 **Why:** later threads should not redo or re-ask these.
 **How to apply:** after Saturday's update, change the title tag and description first line back. Related: [[store-changes-2026-11-13-evening]], [[growth-agent-lane]]

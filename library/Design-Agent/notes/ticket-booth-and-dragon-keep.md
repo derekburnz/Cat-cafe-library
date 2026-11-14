@@ -166,8 +166,9 @@ Plus a trait bonus: +1 for a Rare to Epic trait and +3 for a Legendary or Mythic
 - 3 cards face down, then flip one by one. The card's edge colour is its rarity: Common grey, Rare blue, Epic purple, Legendary gold, Mythic rainbow.
 - Tap a card to read it, then "Take this card". You must take one (a stage-up always gives a perk).
 - A Rekindle hand has "Keep my cards" too, which gives 25 golden fish instead.
-- A Rekindle pick then shows your 5 slots: tap the one to replace. The old card is gone, and the card shows "Replaces: Fire Trail".
-- No card you already hold is dealt. The 3 cards in a hand are always different.
+- A Rekindle pick then shows your 5 slots: tap the one to replace, or "Put in my binder". The replaced card goes to the binder (section 2.7a), and the new card shows "Replaces: Fire Trail".
+- A card you already own (in a slot or the binder) is never dealt, so every hand holds new cards and the binder grows toward all 54. When every card of the rolled rarity is owned, that card rolls again at the shown odds among the rarities with cards left. Once all 54 are owned, a Rekindle hand gives 50 golden fish instead.
+- The 3 cards in a hand are always different.
 - Odds (shown under the cards, "Card odds"):
 
 | Dragon stage | Common | Rare | Epic | Legendary | Mythic |
@@ -177,6 +178,12 @@ Plus a trait bonus: +1 for a Rare to Epic trait and +3 for a Legendary or Mythic
 | 5 and Rekindle | 25 | 30 | 24 | 15 | 6 |
 
 - Pity: a hand at stage 4 or later with no Epic or better turns its third card into an Epic.
+
+### 2.7a Card binder (Derek 2026-11-13 23:54: "let the card have an inventory since set bonuses")
+- Every card you take is kept for good in the binder. A card that's swapped out of a slot goes back to the binder, never away. The two cards you didn't pick from a hand are gone.
+- At the Keep you can swap freely and at any time: tap a slotted card and a binder card to switch them. There's no cost and no cooldown, so building a set is a choice and never a gamble.
+- Set bonuses count slotted cards only. The binder shows which family each card is in and how close each set is ("Flame 2/3 slotted").
+- The binder lists cards by family, then rarity, with a count ("38 / 54 cards"). Cards you don't own show as dark outlines with their rarity edge, so the full pool is visible.
 
 ### 2.7 Families and sets
 Every card belongs to one of six families: Flame (money), Claw (catching), Wing (moving), Hoard (fish and loot), Heart (cats and XP) and Crown (Mythic only, big ones).
@@ -259,6 +266,7 @@ By rarity: Common 11, Rare 16, Epic 13, Legendary 9, Mythic 5.
 - The left side shows Cinder's portrait at his current stage, the Warmth bar to the next stage ("1,240 / 1,500") and a "Give cats" button.
 - The right side shows his slots as 5 card frames, with empty ones locked and showing the stage that opens them. Under them sits the set bonus line.
 - Rekindle hands waiting: a gold "!" chip "2 hands ready".
+- A Binder tab beside the slots: the card grid from section 2.7a, 4 per row on PC and 3 on a phone. Tap a binder card, then a slot, to swap them.
 - Phone: the portrait above and the slots in one row of small cards. Tap a card for its full text.
 
 ### 2.10 Station and look (Model-Agent)
@@ -273,10 +281,11 @@ By rarity: Common 11, Rare 16, Epic 13, Legendary 9, Mythic 5.
 - Picker line: "Dragon Keep: Drake · 1 hand ready !".
 
 ### 2.11 Saves and contracts (GE)
-- `dragon` = { warmth, stage, cards = { [slot]: cardId }, hands = n, colour, dealt = { cardIds }? }.
+- `dragon` = { warmth, stage, cards = { [slot]: cardId }, binder = { [cardId]: true }, hands = n, colour, dealt = { cardIds }? }. The binder holds every card taken; slotted cards are in it too.
 - Remotes:
   - `GiveToKeep({ catUids })`: the server checks each cat with the rules in section 2.3.
-  - `PickDragonCard(index, slot?)`.
+  - `PickDragonCard(index, slot?)`: with no slot, the card goes to the binder.
+  - `SlotDragonCard(cardId, slot)`: a binder card into a slot, and the card that was there back to the binder. Rate limited.
   - `KeepCards()`.
 - The server makes every deal, saves it before showing it, and keeps the same hand on rejoin, so leaving can't reroll it.
 - Config: `DragonWarmth`, `DragonCoatMult`, `DragonStages`, `DragonRekindle` 1,500, `DragonHandCap` 3, `DragonCardOdds`, `DragonCards`.
@@ -296,3 +305,19 @@ By rarity: Common 11, Rare 16, Epic 13, Legendary 9, Mythic 5.
 1. Dragon name Cinder? (pick: yes)
 2. Booth Plush Cat at 8,000 tickets, about 40 hours of catching? (pick: yes)
 3. Should other players see your dragon's real stage? (pick: no for now. One shared model keeps phones fast. Revisit later.)
+
+## 5. Build notes from the other threads (2026-11-14)
+- **Model-Agent, Ticket Booth models (PR #4082):**
+  - Kiosk `CatCafe_Camp_WaterPark_TicketBooth`, with the child Model `_Sign_Spin` and the attachments PromptAnchor and BangAnchor.
+  - Wearables: `CatCafe_Accessory_SnorkelMask` and `_StarfishShades` (Glasses spot), `_SwimCap` and `_SunVisor` (Hat spot).
+  - Decor: `CatCafe_Decor_FlamingoFloat`, `_SplashFountain`, `_TicketArch`, `_WavePoolTiles`, `_LifeguardChair`, `_SnackHut`.
+  - The toys are cards only; no models.
+  - Shelf art: `Model-Agent/areas/next-three-2026-11-13/ticket-booth/ticket-booth-shelf-items.png`.
+- **Model-Agent, Dragon Keep models:** PR #4081.
+- **Motion-FX, card flips (PR #4083, Effects/CardFlip):**
+  - Each card is a GuiObject with two filling children: `Back` (shown first) and `Front` (hidden first).
+  - Call `CardFlip.deal(cards, rarities, onFlip, onDone)` with rarities from "common" to "mythic". It flips one card every 0.42 s and returns a stop function.
+  - It adds the UIStroke `RarityEdge` on Front, so don't put a UIStroke of your own on Front.
+  - It adds the UIScale `FlipScale`. Keep each card's Size fixed.
+  - Legendary and Mythic cards get rays behind them, so the deal's ScreenGui needs DisplayOrder 1 or higher.
+  - Enable a card's tap in `onFlip(i)`.

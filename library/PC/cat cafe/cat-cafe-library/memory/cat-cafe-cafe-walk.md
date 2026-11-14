@@ -1,0 +1,20 @@
+---
+name: cat-cafe-cafe-walk
+description: Animation-Engineer's contracts (CafeWalk F90 walk API, intro StagedFlight, F96 Bellhop hooks) and the full local check gate commands
+metadata:
+  type: project
+  modified: 2026-11-02T05:45:00.000Z
+---
+
+**CafeWalk** (Effects/CafeWalk.luau, PR #645 merged 2026-11-02; Derek 10-29 19:45 "make the cats move around cafe not just waddle"). Client only. Hides the server's seated station model (LocalTransparencyModifier), moves its rate tag BillboardGuis onto a walker clone of the walking body A from ReplicatedStorage.Assets, pauses its emitters; the server model never moves. Idle stroll: own-cafe waiters by day, every 16 to 32 s, onto a lane and along it to a chair's Approach attribute, look at the table, back. Presets.cafeWalk. API agreed with Gameplay-Engineer for F90 orders: `CafeWalk.go(cat, route, {faceAt?, tray?, speed?, arrived?})`, `CafeWalk.home(cat, done?)` (retraces passed points), `CafeWalk.isAway(cat)` (Signature skips away cats). `Logic.strollRoute(station, aisle, approach)` builds the lane route. Model-Agent's #778 added a Carry attachment in every cat Head and walking Outfit_ slots for head pieces, bow tie, cape; #782 (merged 11-02) pivots opts.tray on Carry and fades tall head props while carrying. Model-Agent may add _Walk vest/sash/apron (CatDress change on GE's side). F90 (GE #781 CafeOrders) calls go/home at speed 5 (trot), fires Moments.TipSwept/TipBanked(cat, pos), sets Barista local Making/MakeSeconds; my F90 poses (crouch get up/sit, tray trot, sweep, till nod, Barista bob in Cats.luau) are #788 (merged 11-02).
+
+**StagedFlight** (intro copy, GE's #643 IntroController): the intro moves/spins the copy's root; I pose it from attributes in server time. `StagedFlight="hop"` + `StagedFlightAt`=hop start (0.4 s = cannonPose.hop = Intro.CLIMB_SECONDS); `"ball"` at the BOOM (ball middle on the root); `"land"` + `StagedFlightAt`=LAND_AT time (opens 0.1 s before, crouch and bounce after; GE must drop the -CROUCH root dip). Code: Avatar.stagedSeconds/stagedCannon, CannonGlide.staged, Tackle staged branch. PR #649 merged 2026-11-02; GE set the attributes in #643 (2cabbc9f) and removed Intro.CROUCH.
+
+**Bellhop** (F96, Bellhop.luau, #712 merged): Pose groups "cap"/"bell" via Offsets capTip, capDown, bell; CatId "bellhop_cat", tag BellhopStand under Workspace, StarterCatResult(true) hop; Beats.hit("bellRing", bell).
+
+**F88/F89/F100** (2026-11-02): LuckyPaw #746 and PullHop #752 merged (PullHop hooks the SecuredRare remote like VFX Pull.luau; GE #753 also fires Moments.SecuredRare). CampExtras.luau #757 merged: rod/lid found by child names _FishPond_Rod/_LostFound_Lid under Workspace.World; needs GE to fire Moments.CampExtraCollect(extraId, pos) and Moments.CampExtrasState(state) (reads state.lostFound.held). Split with VFX: they do fish jump (fishJump beat), steam, drips, Yard Sale _Swing. F92 pal wave is mine (VFX handed over): PalWave.luau #770 merged, left arm layer in Tackle on Moments.PalArrived(joiner, pal) or the PalArrived remote.
+
+**Full local gate** (games/cat-cafe, scratch bin on PATH): `stylua --config-path stylua.toml --check src` (never run stylua on `tests/`: other specs are unformatted and it rewrites them); selene with the offline config swapped in then restored; `rojo sourcemap default.project.json -o sourcemap.json && luau-lsp analyze --sourcemap=sourcemap.json --definitions=globalTypes.None.d.luau --ignore "Packages/**" --ignore "ServerPackages/**" --ignore "src/server/Vendor/**" src` (only RescueBar LocalShadow is expected); tools/cloudcheck `node analyze.mjs` AND `node analyze.mjs --tests` (the first catches strict app errors CI rejects), `node run-tests.mjs [--filter X]`. Cloudcheck needs `:: Model` after IsA and after `:Clone()`; `gui.Adornee = nil` needs `(gui :: any)`.
+
+**Why:** later threads need the walk API and the intro contract without re-asking GE.
+**How to apply:** F90 tray trot and order walks build on go()/home(); see [[cat-cafe-anim-carry-stuck]], [[cat-cafe-intro-cutscene]], [[cat-cafe-vfx-animation]].

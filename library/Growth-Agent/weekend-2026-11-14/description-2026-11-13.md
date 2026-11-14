@@ -3,7 +3,7 @@
 🐱 Catch stray cats, bring them home and run your own cozy cat cafe!
 📅 Updates Daily!
 
-⏰ NEXT: Sat 5 PM ET Cat Outfit Packs, then Sun 1 PM ET Rift Run! Tap Notify Me on the event.
+⏰ NEXT: Sat 5 PM ET Cat Outfit Packs, then Sun 3 PM ET Rift Run! Tap Notify Me on the event.
 🆕 NEW: Speed Shoes, Secret Cats (idea by mangilay), petting (idea by Riichanneko), Mystic Pool traits, Mouse Dash and the Rummage Bin!
 
 🎁 CODES: UPDATE2 · 2000VISITS · 10LIKES · UPDATE1 · 500VISITS · Release · playtest · group (group members)

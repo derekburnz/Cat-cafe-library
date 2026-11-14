@@ -1,0 +1,35 @@
+Catch a Cat Cafe - stats read 2026-11-09 ~10:50 UTC (read-only, Chrome, Creator Hub + Ads Manager)
+
+1. FUNNELS (by user; funnel data last updated Nov 9 4:00 AM)
+onboarding_v6, last 7d, all platforms: 12 users, 16.67% conversion
+ joined 12, loaded 11, tut_0_shown 11, first_move 10, first_cannon 8, entered_alley 8, tut_1_shown 8, first_stray_in_view 8, near_stray 8,
+ catch_card_opened 7, catch_started 7, first_circle_hit 6, first_catch 6, carrying_first_cat 6, first_checkin 6, next_goal_shown 6,
+ first_role_assigned 6, tut_3_shown 6, first_customer_served 6, second_cat 5, first_window_opened 5, first_table 5, first_tip_collected 5,
+ tut_4_shown 5, bowl_bought 5, first_bait 5, first_rescue_started 5, first_rescue_done 5, first_bait_resolved 4, first_goal_done 4,
+ five_cats 4, rank_up_card_seen 3, rank_up_ready 3, tier_2 3, first_park_catch 2
+first_hour_v2, last 7d: All 11: joined 11, 30s 10, 60s 6, 2m 6, 5m 4, 10m 4, 20m 1
+ Phone 8: 8/7/5/5/4/4/1 | Tablet 1: 1/1 (no later steps) | Computer 2: 2/2/1/1 (no 5m+)
+onboarding_v5, Last 1 day (same as 7d): 76 users, 9.21%
+ joined 76, loaded 76, tut_0 76, first_move 64, first_cannon 60, entered_alley 60, tut_1 60, stray_in_view 60, near_stray 57, catch_card 56,
+ catch_started 56, circle_hit 53, first_catch 52, carrying 52, checkin 52, tackle_lesson_shown 25 (biggest drop), tackle_lesson_done 19,
+ role_assigned 19, tut_3 18, customer_served 18, second_cat 12, window 12, table 12, tip 12, tut_4 12, bowl 12, first_bait 12,
+ rescue_started 9, rescue_done 9, bait_resolved 7, goal_done 7, five_cats 7, rank_up_card 7, rank_up_ready 7, tier_2 7, first_park_catch 7
+first_hour, Last 1 day: joined 67, 2m 37, 5m 25, 10m 18, 20m 10, 30m 10, 45m 6, 60m 5
+
+2. ENGAGEMENT / OVERVIEW: daily data only through Nov 7; Nov 8 and Nov 9 not processed yet.
+ Last 7d: DAU avg 2, new users avg 1/day, avg playtime 97.6 min, avg session 27.6 min, D1 retention 0.00% (7d avg; Overview snapshot D1 9.05%).
+ Cohort table newest row Nov 6. No "Benchmarks based on simulation genre" card shown. Overview: 212 visits.
+
+3. ACQUISITION: data through Nov 7 only (Nov 8 axis empty). Last 7d: 6 new users with plays, all "Other"; Home recs, Search, Ads, Friends all 0.
+ Last 56d: 13 new users with plays (Other 12, Friends 1).
+
+4. ERRORS, last 1 day (309 total): HUD:4298 index nil 'Position' 51; HUD:4147 index nil 'GetChildren' 51; Failed to load object (PBR) 27;
+ [Net] rate limit RescueBegin 20; Failed to load animation 18; MeshContentProvider could not fetch 15; Failed to load sound DnsResolve 10;
+ rate limit EquipBest 9; rate limit TipSeen 8; rate limit OpenAllCrates 7; rate limit EquipBestDecor 5; rate limit LaunchCannon 4;
+ [OwnerTest] /event dropped 3; HSRDataContentProvider 3; th-th locale config 2; sound HTTP 502 2; rate limit UsePotion 2;
+ script timeout warning ("Script has run for over 15.027 seconds") 1 (V446, Nov 9 2:50 AM). 37 distinct rows.
+
+5. ADS - "CCC Launch Test – Nov 8" (status Learning, 28d view): spent 8.74 USD, 30,510 impressions, 490 clicks, CTR 1.6%, plays — (not reported yet; up to 48 h delay), CPP n/a.
+ Creatives (names not shown; order as listed): 0.49/2,072/41/2.0% | 1.28/4,583/87/1.9% | 0.84/3,088/50/1.6% | 0.83/2,479/24/1.0% |
+ 0.72/2,357/36/1.5% | 1.56/5,929/105/1.8% | 0.58/1,896/32/1.7% | 0.64/2,135/31/1.5% | 1.00/3,484/55/1.6% | 0.85/2,487/29/1.2%
+ (spend USD / impressions / clicks / CTR; plays — for all)

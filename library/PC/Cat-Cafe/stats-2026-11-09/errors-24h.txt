@@ -1,0 +1,37 @@
+Creator Hub > Monitoring > Error report — Catch a Cat Cafe (place 119569792798199), Last 1 day, read 2026-11-08 ~11:35 PM local
+(Screenshot capture timed out in Chrome; this is the page text.)
+Total errors and warnings over period: 254 (+99.4%). 29 distinct rows.
+Columns shown: Count | Severity | Type | First seen at | First seen version | Message. (No affected-players, servers or last-seen columns on this page.)
+
+50 | Error | Client | Nov 8 6:14 PM | V408 | Players.<Player>.PlayerScripts.Client.UI.Screens.HUD:4298: attempt to index nil with 'Position'
+    Stack: HUD line 4298 - function _placePotionTimers  <- HUD line 749
+50 | Error | Client | Nov 8 6:14 PM | V408 | HUD:4298: attempt to index nil with 'Position' (second call site)
+    Stack: HUD line 4298 - function _placePotionTimers  <- HUD line 764
+50 | Error | Client | Nov 8 6:14 PM | V408 | HUD:4147: attempt to index nil with 'GetChildren'
+    Stack: HUD line 4147 - function _layoutMenu  <- HUD line 773
+27 | Error | Client | Nov 8 8:14 PM | V409 | Failed to load object. PBR textures may not be visible in game.
+20 | Warning | Server | Nov 7 12:47 PM | V277 | [Net] rate limit hit: user <PlayerId> on RescueBegin
+9 | Warning | Server | Oct 27 2:08 PM | V9 | [Net] rate limit hit on EquipBest
+8 | Warning | Server | Nov 7 1:14 PM | V277 | [Net] rate limit hit on TipSeen
+7 | Warning | Server | Nov 8 1:16 PM | V382 | [Net] rate limit hit on OpenAllCrates
+5 | Warning | Server | Nov 7 1:51 PM | V277 | [Net] rate limit hit on EquipBestDecor
+4 | Warning | Server | Nov 4 10:56 AM | V186 | [Net] rate limit hit on LaunchCannon
+3 | Warning | Server | Nov 8 3:12 PM | V403 | [OwnerTest] /event from <PlayerId> in a live server: dropped
+2 | Error | Client | Nov 8 9:24 PM | V409 | Error in loading DateTimeLocaleConfig file of th-th (Unable to load rbxasset://configs/DateTimeLocaleConfigs/th-th.json)
+2 | Warning | Server | Oct 28 1:25 PM | V54 | [Net] rate limit hit on UsePotion
+2 | Warning | Server | Oct 27 9:10 PM | V23 | [Net] rate limit hit on Tackle
+1 | Warning | Server | Nov 4 1:34 PM | V188 | [Net] rate limit hit on Travel
+1 | Error | Server | Nov 8 2:25 PM | V396 | MemoryStoreService: InternalError: Internal Error. API: HashMap.Get, Data Structure: pity.
+1 | Warning | Server | Oct 28 12:56 PM | V54 | [Net] rate limit hit on ClaimIndexReward
+1 | Warning | Server | Nov 8 2:25 PM | V396 | [PityService] could not read the Mythical timer (InternalError: Internal Error.): keeping the last one seen
+1 | Warning | Client | Nov 8 7:48 PM | V408 | Asset 118252384908374 is not allowed to be forked.
+1 | Warning | Client | Nov 8 9:03 PM | V409 | Script has run for over 15.070 seconds and may timeout
+1 | Warning | Client | Nov 8 9:19 PM | V409 | Script has run for over 15.062 seconds and may timeout
+1 | Warning | Server | Nov 5 11:23 AM | V218 | [Net] rate limit hit on SpinAll
+1 | Warning | Client | Nov 8 11:00 PM | V409 | Script has run for over 15.059 seconds and may timeout
+1 | Warning | Server | Nov 8 1:01 PM | V379 | [Net] rate limit hit on FeedCat
+1 | Error | Client | Nov 8 8:16 PM | V409 | Failed to load sound: NetFail
+1 | Error | Client | Nov 8 7:58 PM | V408 | Failed to load sound: Timedout
+1 | Warning | Server | Nov 8 9:08 PM | V409 | [Net] rate limit hit on ClaimQuest
+1 | Warning | Client | Nov 8 9:46 PM | V409 | Script has run for over 15.045 seconds and may timeout
+1 | Warning | Client | Nov 8 7:48 PM | V408 | Asset 82991351387161 is not allowed to be forked.

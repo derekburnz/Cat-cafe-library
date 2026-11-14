@@ -22,3 +22,6 @@ Step 1 now: 2x Money 5 -> 25, 3x 15 -> 59, 4x 25 -> 99. They do not stack (highe
 Floor if Derek wants gentler: 2x 15, 3x 39, 4x 69 for one week, then step 1.
 Check after 3 days: money pass Robux per day must beat the last 3 days at the old prices; if 2x sales fall more than 80%, go back to the floor.
 Keep: VIP 25, Starter Bundle 99, the halves until the sale badge ends Dec 13.
+
+## Applied 2026-11-14 11:53 UTC (Derek OK 11:48 and 11:50 UTC)
+Money passes set in Creator Hub and read back from the product info API: 2x 25 (was 15), 3x 59 (was 39), 4x 99 (was 69). Managed pricing off. Read after 3 days (Nov 17 11:53 UTC): money pass Robux per day vs Nov 11 to 14, 2x sales drop under 80%.

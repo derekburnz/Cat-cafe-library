@@ -20,3 +20,7 @@ Models (built): CatCafe_Furniture_WallPerch_Greeter, _Barista, _Entertainer. The
 ## 2. Back room (not picked)
 
 The cafe grows 8 studs deeper behind the counter wall and the four spots stand on the new floor, the entertainers on two more cat trees. Every plot gets bigger, so the back yard, the back door and the town street spacing all move, and the greeter ends up far from the door. More work and more risk.
+
+## Update 03:40 UTC Nov 14 (Design-Agent)
+
+Tiers 9 and 10 now use only two of the four perches: greeter_5 over the door and entertainer_5 on the west wall (both pass-only at Tier 10). barista_6 and entertainer_6 stay built and wait for Tier 11 and up. No model change. Design-Agent's table is the source: Design-Agent/notes/tier9-10-cafe-spots.md.

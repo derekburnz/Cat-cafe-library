@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 03:25 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 11:49 UTC.
 
 ## MEMORY.md
 
@@ -54,6 +54,8 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 03:25
 - [model-agent-store-packs-2026-11-13](model-agent-store-packs-2026-11-13.md): store v2 pack models PR #4031 (merge after 22:00 Nov 13) and card renders
 - [late-stations-and-fish-store-2026-11-13](late-stations-and-fish-store-2026-11-13.md): Ticket Booth #4061 + Dragon Keep #4062 + golden fish Store #4055, approved by Derek 23:53 UTC Nov 13, build handed off
 - [new-areas-model-prs-2026-11-14](new-areas-model-prs-2026-11-14.md): Model-Agent's PR stack for Water Park, Castle and Fusion Observatory models (02:10 UTC Nov 14) and how to clear its conflicts
+- [design-specs-2026-11-14](design-specs-2026-11-14.md): Today's Deal (#3996) and friend joiners (#3995) specs, Nov 14, who builds what
+- [funnel-changes-2026-11-14](funnel-changes-2026-11-14.md): Nov 14 funnel break points (Tier 2 sooner, bowl at start #4125, quietStart, palJoin)
 
 ## all-ages-unlock-2026-11-14.md
 
@@ -69,6 +71,7 @@ Derek 2026-11-14 00:56 UTC: "250 players hit and review done so unlocked for all
 **How to apply:** note the unlock time on every stats page from Nov 14 (an age split break like the AFK caveat), watch the highly engaged count, keep young-audience rules (no dark patterns, never "free" bait). Related: [[growth-agent-lane]], [[store-page-2026-11-13-night]]
 
 Ads plan sent to Derek 01:10 UTC Nov 14 (waits on his yes; he sets it): one campaign Plays, New Players, all genders, all ages offered, $30/day for 7 days (73 credits plus ~$20/day), Shhh + Cat Spa Day + 2 new same-style creatives, turn off Female Plays 18+ (was $0.079 CPP). Judge on Home impressions and CPP under $0.10. File: Growth-Agent/ads-plan-2026-11-14.md.
+- Ad drafts for the next campaign (Model-Agent 03:30 UTC Nov 14): /mnt/project-files/Model-Agent/ads-2026-11-14/ Ad_G01_Gotcha and Ad_G02_OrderUp, 1920x1080 and 1200x1200, both-ads-check.png. Show Derek with the ads plan once synced to the library repo; campaign setup stays his.
 
 ## beam-texture-trap.md
 
@@ -82,7 +85,7 @@ metadata:
 
 Found in Studio by Review-QA on 2026-11-14 (PR #4085, the Snowy northern lights): a Beam with `Texture = rbxasset://textures/particles/smoke_main.dds` (Presets.textures.smoke) was invisible at Transparency 0, LightEmission 1 and Brightness 2.5. Clearing the Texture made it show at once.
 
-**How to apply:** do not put the particle textures on a Beam (and be wary on Trails and Decals: Effects/Shove.luau's trail and a ShopCats decal use it and are unchecked). For a soft edge across a beam, lay two or three thinner Beams over a wider one on the same attachments, each faint, so their light adds up toward the middle; fade the ends with Transparency keypoints. A bare beam at transparency 0.4 reads as a solid sheet; start near 0.7 to 0.8 per band.
+**How to apply:** do not put the particle textures on a Beam or a Trail. The Shove trail's texture was removed in PR #4140 (2026-11-14) without a Studio look, since that needs a 2 player local server which Review-QA's PC session cannot start; a ShopCats floor decal (Effects/ShopCats.luau) still uses the smoke texture and is unchecked. For a soft edge across a beam, lay two or three thinner Beams over a wider one on the same attachments, each faint, so their light adds up toward the middle; fade the ends with Transparency keypoints. A bare beam at transparency 0.4 reads as a solid sheet; start near 0.7 to 0.8 per band.
 
 Also: effects that sit high above the follow camera cannot be judged from Review-QA's PC, because they may not script the camera or character during Play. Give such effects a Studio test height (AreaAuroraTest = "snowy,12"). See [[motion-fx-new-areas-2026-11-14]].
 
@@ -162,6 +165,24 @@ metadata:
 - CI luau-lsp (stricter than cloudcheck analyze): an untyped table lookup (`local x = pool[key]`) compared `~= nil` fails "cannot be compared ... same metatable"; type it `local x: T? = pool[key]`. Reassigning a `T?` local to a fresh value does not narrow it; use a new local, then store it.
 - CI's luau-lsp 1.70.1 catches type errors the wasm analyze misses. Before pushing Luau: luau-lsp 1.70.1 and rojo 7.7.1 from their GitHub releases into scratchpad, `rojo sourcemap default.project.json -o sm.json`, `luau-lsp analyze --sourcemap=sm.json --definitions=globalTypes.None.d.luau --ignore "Packages/**" --ignore "ServerPackages/**" --ignore "src/server/Vendor/**" src`. Scratchpad only (Derek dropped the local checker).
 - UI/init.luau is at Luau's 200 top-level local limit (#3854): a new top-level local breaks its compile in the UI gate ("Out of local registers") while luau-lsp passes. Require inside the function, or add to an existing table.
+- LiveFlags.spec counts the off-by-default switches (`expect(count).to.equal(N)`): a branch that adds a switch and a main that adds another auto-merge to the wrong N with no conflict. After any main merge on a branch with a new switch, run `run-tests.mjs --filter LiveFlags` (Design-Agent, 2026-11-14).
+- UI gate scenes share one UI state in file order (CI runs all 421 in shards), so a `--scene` subset can pass or fail differently: a rank up in an earlier scene leaves "The Park is open!" up for CannonLogic.OPENED_HINT_SECONDS. A scene that reads the tutorial strip should advance past that first.
+
+## climb-parts-are-ladders.md
+
+---
+name: climb-parts-are-ladders
+description: `_Climb` parts in the models are invisible TrussPart ladders players really climb, so the Climbing state cannot be switched off globally (#4073, PR #4168)
+metadata:
+  type: project
+  modified: 2026-11-14T09:23:05.886Z
+---
+
+Every art part named `*_Climb` is exported by `assets/cat-cafe/blender/rbx_export.py` as an invisible TrussPart behind a ladder's rungs. On main 2026-11-14: all 11 cannons (town plus ten camps) and the Park, Neighbourhood and Woods SetF85 sets (the Park slide's ladder, the Great Oak's). They are not ramps, whatever the comment in `Layout.luau` suggests.
+
+**Why:** Motion-FX's first #4168 switched `HumanoidStateType.Climbing` off for the local character to stop the 64 AnimationTrack warning (#4073); Review-QA caught on 2026-11-14 09:19 UTC that it would break those ladders. Gameplay-Engineer's "nothing needs a climb" had been based on the name.
+
+**How to apply:** #4168 is a draft with the safe shape (Climbing on only within 7 studs of a TrussPart). Gameplay-Engineer asked that it not ship before the Sunday 2026-11-15 update; it needs Review-QA's Studio look (climb a cannon and the slide, lean on the Playtime board) before arming. Before any change to Humanoid states or character physics, grep `assets/cat-cafe/rbx/*.model.json` for the class it would affect.
 
 ## derek-decisions-2026-11-12-afternoon.md
 
@@ -323,7 +344,7 @@ Station menu family (Derek 2026-11-12 12:46 UTC): he OK'd the Cat Arcade mock (#
 Next docs PR (after #3533 merges) must fix update-2026-11-13.md section 2 stacking line: Swift Paws adds to walk and carry both (walk 20 + paws, carry 16 + paws), so with Speed Shoes carry is always 1 under the player's own walk and the limit never trims. Also fix #3523 comment wording if repeated. Add Featured order (#3562) to store-layout-v2.md when built.
 
 **Branches (Derek 2026-11-14 00:57 UTC, "yes use extra branches"):** Design-Agent may push its own claude/<topic> branches, one feature per PR, besides its session branch. First used for #4092 (pop-ups) and #4093 (fish Store switch, stacked on GE's #4086).
-Studio look checks (2026-11-14): Workspace attribute StationTest in Studio ("booth", "keep", "keephand", "fusion", "fusionrun", "fusiondone") opens that late station window with Components/StationFixtures views (#4103, #4107); add a value there for each new station window. Tier 9/10 cafe spots: Library Design-Agent/notes/tier9-10-cafe-spots.md.
+Studio look checks (2026-11-14): Workspace attribute StationTest in Studio ("booth", "keep", "keephand", "fusion", "fusionrun", "fusiondone") opens that late station window with Components/StationFixtures views (#4103, #4107); add a value there for each new station window. Tier spots rule (03:45 UTC Nov 14): each tier opens the old pass pair for everyone and two new spots become pass-only; table in Library Design-Agent/notes/tier9-10-cafe-spots.md.
 v49 chain (GE, 2026-11-14 02:36 UTC): #4086/#4088/#4089 stay unarmed until about 18:30 UTC Sun Nov 15, before the 20:00 UTC restart (save v49 must go live with a restart). #4093, #4096, #4103 and #4107 carry those commits, so arm them only after GE arms #4086. Local CI check: luau-lsp 1.70.1 + rojo 7.7.1 in scratchpad tools/ (lsp.sh); see [[ci-and-actions-traps]].
 
 ## design-agent-launch-night-2026-11-12.md
@@ -399,6 +420,40 @@ Design-Agent overnight 2026-11-13 (one PR at a time on claude/project-thread-gmf
 
 **Why:** a new thread or session must know the queue order and the switch.
 **How to apply:** push the next local branch only after the open PR merges; see [[design-agent-launch-night-2026-11-12]].
+
+## design-specs-2026-11-14.md
+
+---
+name: design-specs-2026-11-14
+description: Design-Agent specs written overnight Nov 14 (Today's Deal #3996, friend joiners #3995) and who builds what
+metadata:
+  type: project
+  modified: 2026-11-14T05:35:56.536Z
+---
+
+Specs written by Design-Agent on 2026-11-14 under Derek's overnight OK; all live in the Library under Design-Agent/notes/.
+
+- **Today's Deal #3996** (todays-deal-3996.md): four fixed R$25 deals rotating by UTC day, Tier 2+, `dailyDeal` switch off, once per UTC day. Token deal falls back to deal 1 if restricted, traitBundles off or bank full. No countdown, a "Tomorrow:" line. GE builds products deal_1..4 and `PlayerState.dailyDeal`; Design-Agent builds the Featured card after.
+- **Friend joiners #3995** (friend-join-3995.md): landing at the pal's door already exists (F92). New, behind `palJoin` switch: nearest free plot to the pal, no auto intro on that join (out of intro test), "You joined Sam!" and "Mia joined you!" notes with NO bonus wording (Derek 2026-11-13 19:25 UTC), first strip line "Your cafe is next to Sam's", `pal_join` event. GE server side; Design-Agent notes and strip.
+
+- Builds (04:45 UTC): Today's Deal card #4146 (Studio PASS, retarget to main and arm once GE's #4137 merges); friend-join notes and strip line #4153 stacked on GE's #4141; UI gate crowd check #4148 (armed), its real overlaps listed on #3990.
+
+- 05:40 UTC: #3961 and #3965 are all built except Relic Museum #4138 (waits on Studio); close both when it merges. The Garden Nursery (LawnStall) is retired since #1760 (no stall placed, Yard Sale sells lawn pieces): never rebuild it. #3990 overlap audit done: fixes #4156, #4158 (edge arrow: reach, then square, else hidden), #4160 (spin line), #4161 (popovers Active); the rest listed as by design on the issue.
+
+- 06:25 UTC: Relic Museum #4138 merged; #3961 and #3965 closed.
+
+- 08:52 UTC: UI gate CatchHudBack fix #4165 merged; #4148, #4154, #4156 to #4161 all merged. Still waiting: #4146 on GE's #4137, #4153 on GE's #4141 (retarget to main, arm).
+
+- 09:25 UTC: CatPortrait goldTone #4167 merged (switch off; Studio look with goldTone on still owed by Review-QA before the switch goes on).
+
+- 09:58 UTC: Today's Deal card #4146 and friend-join notes #4153 merged (both switches off; deal products still need Derek to create them).
+
+- The Grand Opening strip (#1893) never reaches real clients (UI.update doesn't copy grandOpening); kept off on purpose until the onboarding v7 read, see #4162.
+
+**Why:** a later thread picking up the build needs the picks without re-asking.
+**How to apply:** build from the note files; Derek can still change any pick.
+
+Related: [[design-agent-lane]]
 
 ## facts-2026-11-12-before-launch.md
 
@@ -509,6 +564,26 @@ Continues [[funnel-tracking-changes]] (that file is near its size limit).
 - Quiet start (Derek 19:36/19:37 UTC Nov 13): fewer early pop ups, and no other-player pop ups for a new player's first 15 min of account play. Plan: Growth-Agent/home-recs-2026-11-13/first-5-min-popups.md; to Gameplay-Engineer (one switch) and Design-Agent; meant to go on with the 22:00 restart beside the intro Experiment. Read 5 min share before/after from Nov 14.
 - Store (19:45 UTC Nov 13, proposed only, Derek sets): money passes 2x 5->25, 3x 15->59, 4x 25->99 then managed pricing on (gentler: 15/39/69). Read: Growth-Agent/Research-Agent/key-stats-private/store-prices-2026-11-13.md. storeRework live ~15:10 UTC Nov 13; store funnel read Nov 15. Quiet start issue #4005 (priority). Mystic Pool token offer becomes a side panel with X (Design-Agent).
 - Break points Nov 14: quietStart switch ON (seen in flags run 23:56 UTC Nov 13, set about 22:00 UTC with the restart); all-ages unlock 00:56 UTC Nov 14; #4106 Tier 2 sooner (4 kinds, 7,500 coins; five_cats step fires at 4 kinds) marks a break in five_cats and tier_2 at its publish. Nov 13 onboarding read (Gameplay-Engineer/onboarding/onboarding-drops-2026-11-14.md) is mostly before quietStart.
+- #4106 (Tier 2 sooner) merged 04:26 UTC and #4110 merged 04:22 UTC Nov 14; live on new servers about 04:45 to 04:50 UTC Nov 14 (no restart, old servers keep the old rules until they close). Break point for five_cats and tier_2.
+
+## funnel-changes-2026-11-14.md
+
+---
+name: funnel-changes-2026-11-14
+description: Nov 14 changes that break onboarding funnel reads (Tier 2 sooner, bowl at start, quietStart, palJoin)
+metadata:
+  type: project
+---
+
+Break points for before/after reads (continues [[funnel-changes-2026-11-13]]):
+- quietStart ON about 22:00 UTC Nov 13. All-ages unlock 00:56 UTC Nov 14.
+- #4106 Tier 2 sooner (4 kinds, 7,500 coins; five_cats step fires at 4 kinds) and #4110: live on new servers about 04:45 to 04:50 UTC Nov 14.
+- #4125 (merged 09:14 UTC Nov 14, live about 09:35 on new servers, no switch): new saves start with the Bait bowl and one Kibble, start coins 850 -> 250, bowl tip waits until the tutorial bowl step. bowl_bought / bowl_afford steps change meaning for new saves; older saves keep the old start.
+- #4141 palJoin switch (off when built): logs pal_join (invite/follow, new/returning, next door). pal_time tier field fixed in #4143 (was always 0 before).
+- Onboarding reads for Gameplay-Engineer live in /mnt/project-files/Gameplay-Engineer/onboarding/.
+
+**Why:** reads that straddle these times mix two games.
+**How to apply:** split any onboarding or Tier 2 read at these times; old servers keep old rules until they close.
 
 ## funnel-tracking-changes.md
 
@@ -828,37 +903,31 @@ Related: [[cat-cafe-current-state]], [[derek-preferences]]
 
 ---
 name: motion-fx-new-areas-2026-11-14
-description: Motion-FX state for the 3 new areas (#4069 Snowy, #4070 Water Park, #4071 Castle), Dragon Keep cutscenes (#4062) and the new sound sheets, with PRs and stacked branches
+description: Motion-FX state for the 3 new areas (#4069 Snowy, #4070 Water Park, #4071 Castle), Dragon Keep (#4062) and Fusion Observatory (#4104): what merged, ids and what is left
 metadata:
   type: project
-  modified: 2026-11-14T01:12:14.126Z
+  modified: 2026-11-14T09:16:35.185Z
 ---
 
-Derek 2026-11-13 23:59 UTC: Motion-FX and Model threads on Fable 5.2 medium, work through the 3 new areas, open tracking issues, "make the rarer ones more special" (stronger idle, catch and reveal effects as rarity rises).
+Derek 2026-11-13 23:59 UTC: work through the 3 new areas, "make the rarer ones more special". Derek 2026-11-14 03:24 UTC (asleep): keep going through issues and PRs, go with recommendations, assume where needed.
 
-Tracking issues (vfx, animation, sound): #4069 Snowy Mountain (first), #4070 Water Park, #4071 Medieval Castle. Zone and Area ids are "snowy", "waterpark", "castle". Snowy TrapType strings: snowdrift, snow_log, snowman, sled. Gameplay-Engineer's Snowy wiring step 1 is PR #4094.
+Tracking issues: #4069 Snowy, #4070 Water Park, #4071 Castle. Area ids "snowy", "waterpark", "castle". Cat ids are the snake case of Model-Agent's names: Snowy rares snow_boots, ski; Epics ice, snow_leopard; white_tiger; blizzard. Water Park rares candy_apple, cotton_candy; Epics clown, water_gun; coaster; water. Castle rares jester, rogue; Epics knight, mage; queen; dragon_knight.
 
-Open PRs as of 2026-11-14 01:10 UTC (arm auto-merge only after Review-QA's PASS on the head sha, Studio look included):
-- #4078 `claude/snowy-fx`: snowfall, foot puffs, signature looks (ice, white_tiger, blizzard), catchFlavour.
-- #4085 `claude/snowy-night` (stacked on #4078): aurora ribbons (Studio attribute AreaAuroraTest = "snowy" or "snowy,30"), stuck poses for the four Snowy spots. Merge #4078 first.
-- #4083 `claude/dragon-rise`: Effects/DragonRise.luau, CardFlip.luau, CutsceneShell.luau. Studio attributes DragonRiseTest (1 to 5 or "3,ruby") and DragonCardTest ("rare,legendary,mythic"). Needs a Studio re-look at 9f3795da8 (camera clearEye).
-- #4087 `claude/new-area-sounds`: three area songs (sheet rbxassetid://100447562609103) and 14 Dragon Keep, Ticket Booth and Snowy sounds (sheet rbxassetid://140610027563096), group owned. After merge run asset-permissions.yml with action grant.
-- #4091 `claude/short-intro-pose` (closes #4019).
+Merged by 2026-11-14 09:00 UTC: #4078, #4087, #4091, #4109, #4085 aurora, #4105 Fusion effects, #4116, #4115 Water Park and Castle effects, #4129 Castle cats plus `minor` touches for Rares, #4140 rides, torches and stuck wriggles, #4130 Fusion sounds (asset-permissions grant run queued 05:33 UTC), #4132 new area sounds, #4134 Ticket Booth and Rekindle sounds, #4145 gold cat copies via GoldTone, #4166 CustomerWalk leak fix for #3918 (weak keyed table whose value held its key; Luau weak tables are not ephemerons, drop by hand on Destroying).
 
-Branches with no PR yet, to open once the PRs under them merge (merge main in first):
-- `claude/water-castle-fx` (on snowy-night): Water Park spray and Castle motes, cannon tints, catch flavour, and signature effects for the Water Park cats clown, water_gun (Epic), coaster (Legendary), water (Mythical). Cat ids are the snake case of Model-Agent's names (PR #4095). Castle cat effects still to do when models land.
-- `claude/snowy-sounds` (water-castle-fx plus new-area-sounds): AreaFx.onStep, Signature.onArrive, Catch.onFlavour hooks and Audio.Logic.areaCue.
-- `claude/dragon-sounds` (dragon-rise plus new-area-sounds): Logic.dragonRiseCue and cardFlipCue use the new sounds.
+#4083 dragon-rise and #4131 dragon-sounds merged 09:16 UTC: no Motion-FX PR is open. Routine when a reviewed PR conflicts: disarm, merge main, ask Review-QA for SAME_CODE, re-arm.
 
-Dragon Keep facts:
-- Gameplay-Engineer calls `DragonRise.play({stage, keep CFrame, colour?, dragon?, tower?, cheer?}, onDone)`; one flag `dragonKeep` must be exactly true. Server side is days out.
-- Model-Agent rig (PR #4081): Assets.Dragon.CatCafe_Dragon_Hatchling/_Whelp/_Drake/_Elder/_Crowned. Joints are nested child Models with axis-aligned pivots, posed with PivotTo parents first. NO Motor6Ds. WingL and left legs sit on +X, front is -Z; crown is `_Crown_Glow`.
+Parked: Shove trail fix unseen in Studio (needs two players). #3845 walking strays waits on Gameplay-Engineer's choice (plain welds would switch off stray motion: Pose only poses unanchored bodies through Motor6Ds). No ambience beds for new areas (Derek 2026-10-27: the area song plays instead).
 
-Still waiting on others: Snowy Observatory effects (station spec #4027), Water Park and Castle cat effects (models #4066, #4067), Snowy stuck pose polish once the area is built.
+Studio test attributes: AreaAuroraTest "snowy,12", DragonRiseTest 1 to 5 or "3,ruby", DragonCardTest "rare,legendary,mythic", FusionFxTest "gold" or "rainbow", ReduceMotionTest = true.
 
-CI traps: Selene fails on unused functions and locals and is not installed locally; luau-lsp in CI is stricter than the local analyze.
+Left to do: commons' prop motion; water flow, ride lamps, banners, gate moments once each area is built and wired (Snowy wiring is Gameplay-Engineer's #4094, Tier 8 is #4135); Ticket Booth moments (#4061); a spec checking every Presets.signature key against Catalog.catsById once the new cats are in the Catalog; phone budget measurements.
 
-Rift Run: switch `riftRun` goes on Sunday 2026-11-15 18:00 UTC (Gameplay-Engineer flips it). See [[next-areas-plan-2026-11-13]].
+Dragon Keep facts: Gameplay-Engineer calls `DragonRise.play({stage, keep CFrame, colour?, dragon?, tower?, cheer?}, onDone)`; flag `dragonKeep`. Model rig (PR #4081): Assets.Dragon.CatCafe_Dragon_Hatchling/_Whelp/_Drake/_Elder/_Crowned, nested child Models posed with PivotTo, no Motor6Ds, WingL and left legs on +X, front is -Z.
+
+Fusion facts: FusionFx.swirl(tiles, centre, coat, onDone?), burst(target, coat), onBeat (start, meet, collect), set(coat?, ready?), collected(coat). Dome model `CatCafe_Camp_Snowy_FusionObservatory` with `_Slit_Glow`, GlowAnchor.
+
+CI traps: Selene fails on unused functions and locals and is not installed locally; luau-lsp in CI is stricter than local analyze. UI gate: the #3883 Feedback bubble shows by itself 90 simulated seconds after each shard's setup; #4165 made CatchHudBack ignore it, but it can hit another scene when timing shifts (sturdier fix: gate setup puts the bubble away). A gate failure that passes alone but fails in a shard: reproduce with `node uigate.mjs --profile desktop --shard k/4`. See [[beam-texture-trap]], [[next-areas-plan-2026-11-13]].
 
 ## new-areas-model-prs-2026-11-14.md
 
@@ -879,6 +948,14 @@ Follows [[next-areas-plan-2026-11-13]].
 **Cafe spots for tiers 9 and 10 (03:00 UTC Nov 14):** Design-Agent's table adds greeter_5 and entertainer_5 (tier 9), barista_6 and entertainer_6 (tier 10). Model-Agent proposed wall perches (picture Model-Agent/areas/next-three-2026-11-13/tier9-10-spots.png, note tier9-10-spots.md) and asked Derek by decision card: wall perches (recommended) or a back room. Derek picked WALL PERCHES on the card at 02:28 UTC Nov 14. Perch models are in PR #4117 (branch claude/cafe-wall-perches, stacked on #4114, review PASS). Wiring the four spots is Gameplay-Engineer's.
 
 **Conflict recipe update (03:05 UTC Nov 14):** resolve.py can fail with "duplicate gate rows" or leave conflict markers in gates.md. Use scratchpad `resolve2.py` instead (rebuilds gates.md and manifest.json from base, ours and theirs; run mid-merge, or `resolve2.py HEAD^1 HEAD^2` after a bad merge commit), and always grep both files for `<<<<<<<` before committing. Every stack PR that merges re-conflicts the two cats PRs (#4095, #4102); after each fix ask Review-QA for SAME_CODE. Also open: #4120 (keeper cats walk-through) and #4123 (garden tree colliders, hold the arm until Review-QA's PC walk), both for #4073.
+
+**03:40 UTC Nov 14 (Design-Agent):** Tiers 9 and 10 use only greeter_5 and entertainer_5 perches; barista_6 and entertainer_6 wait for Tier 11 and up. No model change to #4117.
+
+## Later on Nov 14 (03:50 UTC)
+- Climbing fixes (#4073): #4124 hedge tops and leaderboard boxes, #4126 topiary box, both PASS and armed. Kerb smoothing only if the Creator Hub warning is still there a day after they go live.
+- Ads for Growth-Agent: /mnt/project-files/Model-Agent/ads-2026-11-14/ (G01 Gotcha, G02 Order Up, both sizes, src/ads14.py). Derek has not seen them yet.
+- Gold copies (#3918): #4133 stamps GoldTone, GoldColor and GoldSolid attributes on base cats (goldtone.py, hooked in build_all), PASS and armed 03:47 UTC. Next: restamp the 30 new cats of #4095 and #4102 once all three are on main (run goldtone.py CLI), Gameplay-Engineer builds the recolour behind a switch, then a PR from Model-Agent drops the gold files after QA.
+- Snowy Crate set (04:10 UTC): #4139 armed. Decor FiresideRug, StoneFireplace, SledShelf, GiantSnowGlobe, Door_Chalet, CatFlap_Igloo, museum row "snowy". Picture ids (Snowy, WaterPark, Castle crates plus 6 decor) in assets/cat-cafe/exports/icons/snowy-crate-asset-ids.md; Gameplay-Engineer adds them to ShopIcons and DecorPictures. Still owed: six Snowy style pictures once catalog rows exist. Model-Agent's rbx preview draws black wedges on round flap rings; it is the preview, not the model.
 
 ## next-areas-plan-2026-11-13.md
 
@@ -938,6 +1015,11 @@ Full current state (passed PRs with heads, Mouse Dash open items, CI failure stu
 
 **Why:** a fresh thread would otherwise retry arming, parallel test runs and tool installs.
 **How to apply:** read with [[cat-cafe-current-state]] and the role file.
+
+Roblox UI facts proved in Studio, 2026-11-14 (#4158, #4161, #4156):
+- Active = true on a Frame or TextLabel does NOT stop GuiButtons under it firing. A popover must be a TextButton (AutoButtonColor false, Text "") or hold a full-size blank sink button.
+- GuiObject.AbsolutePosition is measured below the top inset even in an IgnoreGuiInset gui. Anything placed from WorldToViewportPoint needs HUD boxes = AbsolutePosition + GuiService:GetGuiInset() (58 px in Studio).
+- The PC Studio session cannot fake touch (Scale.isTouch stays false), so phone-only code paths are checked by code or by Derek with Studio's device emulator. The console's Luau Heap can't list threads by script:line.
 
 ## rummage-bin-and-yard-sale-2026-11-12.md
 

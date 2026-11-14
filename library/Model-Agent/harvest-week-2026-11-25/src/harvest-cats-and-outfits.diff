@@ -1,0 +1,205 @@
+diff --git a/assets/cat-cafe/blender/cats.py b/assets/cat-cafe/blender/cats.py
+index 4a222797e..60f194600 100644
+--- a/assets/cat-cafe/blender/cats.py
++++ b/assets/cat-cafe/blender/cats.py
+@@ -372,6 +372,19 @@ ROSTER = {
+                       muzzle=None, glow_eyes=True, lids=True, curl=True, short_legs=True),
+ }
+ 
++# Harvest Week (Nov 25 to Dec 1), concept drafts: three harvest cats, and five Tabbies as stands for the outfits
++ROSTER["PumpkinSpice"] = dict(rarity="Rare", fur="fur_marmalade", second="fur_rust_red", third="fur_custard",
++                              eyes="eye_amber", pattern="stripes", muzzle="fur_custard", socks="fur_custard",
++                              tip="fur_custard", blaze="fur_custard", eye_k=1.08, curl=True)
++ROSTER["Cranberry"] = dict(rarity="Epic", fur="royal_berry", second="bowl_red", third="fur_strawberry", eyes="eye_green",
++                           pattern="spots", muzzle="fur_cream", socks="fur_cream", tip="bowl_red", nose="nose_dark",
++                           eye_k=1.08, ruff="fur_cream")
++ROSTER["MapleLeaf"] = dict(rarity="Legendary", fur="fur_ginger", second="eye_amber", third="bowl_red", eyes="rarity_legend",
++                           pattern="gradient", muzzle=None, glow_eyes=True, leafy=True, socks="bowl_red", tip="eye_amber",
++                           mane=("eye_amber", "bowl_red"), nose="nose_dark", eye_k=1.08, ear_tufts=True)
++for _k in ("HarvA", "HarvB", "HarvC", "HarvD", "HarvE"):
++    ROSTER[_k] = {k: v for k, v in ROSTER["Tabby"].items() if k != "bag"}
++
+ COAT_FIELDS = ("fur", "second", "third", "ruff", "muzzle", "eyes", "eyes2", "nose", "tip", "socks", "blaze", "cuff")
+ 
+ 
+diff --git a/assets/cat-cafe/blender/props.py b/assets/cat-cafe/blender/props.py
+index 85c54e245..54972df9d 100644
+--- a/assets/cat-cafe/blender/props.py
++++ b/assets/cat-cafe/blender/props.py
+@@ -3107,9 +3107,160 @@ def dragon_armour(ctx):
+             S.box((0.0, 0.0, z - 0.065), (w * 0.8, 0.03, 0.03), "fur_orange")
+ 
+ 
++# ------------------------------------------------------------------------- Harvest Week (concept drafts) --
++def _pumpkin(P, c, r, sw="fur_marmalade", stem="leaf_dark"):
++    c = Vector(c)
++    for k in range(6):
++        a = math.radians(60 * k)
++        P.ico(tuple(c + Vector((0.42 * r * math.cos(a), 0.42 * r * math.sin(a), 0))), r * 0.68, sw, scale=(1, 1, 0.85))
++    P.box(tuple(c + Vector((0, 0, r * 0.66))), (r * 0.26, r * 0.26, r * 0.4), stem, rot=_ry(12))
++
++
++def _leaf(P, c, r, sw, rot=None, t=0.035):
++    """A maple-ish leaf standing in the frame's XZ plane: five points off a middle."""
++    R = rot if rot is not None else Matrix.Identity(3)
++    c = Vector(c)
++    P.box(tuple(c), (r * 0.7, t, r * 0.7), sw, rot=R @ _ry(45))
++    for ang, L in ((90, 1.0), (30, 0.85), (150, 0.85), (-25, 0.6), (205, 0.6)):
++        a = math.radians(ang)
++        P.box(tuple(c + R @ Vector((0.55 * r * math.cos(a), 0, 0.55 * r * math.sin(a)))), (r * 0.42, t, r * 0.42), sw,
++              rot=R @ _ry(-ang + 45))
++    P.box(tuple(c + R @ Vector((0, 0, -0.75 * r))), (r * 0.1, t, r * 0.5), "fur_brown", rot=R)
++
++
++def spice_swirl(ctx):
++    """Pumpkin Spice (Harvest Week, Rare): a swirl of whipped cream on its head with a dusting of spice, a cinnamon
++    stick and a tiny pumpkin."""
++    P = ctx.pen("head")
++    for z, r in ((0.05, 0.32), (0.15, 0.25), (0.24, 0.18), (0.32, 0.11)):
++        P.cyl((0.02 * math.sin(z * 30), 0, z), r, 0.11, "milk", r2=r * 0.8, segments=10)
++    P.ico((0.02, 0, 0.4), 0.06, "milk")
++    for x, y, z in ((0.14, -0.14, 0.13), (-0.16, -0.05, 0.12), (0.05, -0.2, 0.2), (-0.06, -0.1, 0.3), (0.18, 0.05, 0.2)):
++        P.box((x, y, z), (0.04, 0.04, 0.04), "fur_rust_red", rot=_rz(30))
++    P.bar((-0.12, 0.05, 0.1), (-0.34, 0.12, 0.52), 0.07, 0.07, "fur_brown")
++    _pumpkin(P, (0.27, -0.12, 0.1), 0.13)
++
++
++def berry_sprig(ctx):
++    """Cranberry (Harvest Week, Epic): a sprig of cranberries and leaves tucked behind one ear, and a berry garland
++    across its brow."""
++    P, w, d = ctx.pen("head"), ctx.hw, ctx.hd
++    for x, y, z, r in ((0.2, -0.02, 0.12, 0.12), (0.34, 0.02, 0.2, 0.1), (0.24, 0.08, 0.28, 0.09), (0.1, 0.04, 0.24, 0.08)):
++        P.ico((x, y, z), r, "bowl_red")
++        P.box((x - r * 0.4, y - r * 0.6, z + r * 0.4), (r * 0.3, r * 0.3, r * 0.3), "fur_strawberry")
++    for ang, L in ((40, 0.26), (110, 0.22), (-10, 0.2)):
++        a = math.radians(ang)
++        P.box((0.2 + 0.2 * math.cos(a), 0.06, 0.16 + 0.2 * math.sin(a)), (L, 0.04, 0.11), "leaf_dark", rot=_ry(-ang))
++    for k in range(7):
++        x = -w + 2 * w * (k + 0.5) / 7
++        P.ico((x, -(d + 0.03), -0.06 - 0.05 * math.sin(math.pi * (k + 0.5) / 7)), 0.055, ("bowl_red", "fur_strawberry")[k % 2])
++
++
++def maple_crest(ctx):
++    """Maple Leaf (Harvest Week, Legendary): a great glowing maple leaf stands on its head with two smaller ones
++    beside it."""
++    P = ctx.pen("head")
++    G = ctx.piece("Glow", "head", (0, 0, 0.2))
++    _leaf(G, (0, 0.04, 0.42), 0.36, "eye_amber")
++    _leaf(P, (-0.3, 0.08, 0.22), 0.22, "bowl_red", rot=_ry(-25))
++    _leaf(P, (0.3, 0.08, 0.22), 0.22, "fur_ginger", rot=_ry(25))
++
++
++def leaf_cape(ctx):
++    """Maple Leaf's second prop: a cape of fallen leaves over its back, with a few lifting off in the wind."""
++    P = ctx.pen("back")
++    G = ctx.piece("Leaves_Glow", "back", (0, 0, 0.2))
++    hw, L = ctx.back_w / 2, ctx.back_len
++    cols = ("bowl_red", "fur_ginger", "eye_amber", "fur_rust_red", "rarity_legend")
++    k = 0
++    for iy in range(4):
++        for ix in range(3):
++            x = (ix - 1) * hw * 0.72 + (0.06 if iy % 2 else -0.04)
++            y = -L * 0.3 + iy * L * 0.2
++            P.box((x, y, 0.035 + 0.012 * (k % 3)), (hw * 0.8, L * 0.24, 0.035), cols[k % 5], rot=_rz(45 + 20 * (k % 3)))
++            k += 1
++    for sx in (-1, 1):
++        for iy in range(3):
++            P.box((sx * (hw + 0.02), -L * 0.2 + iy * L * 0.22, -0.1), (0.035, L * 0.22, 0.22), cols[(iy + (sx > 0)) % 5],
++                  rot=_rx(45))
++    for x, y, z, sw in ((0.25, 0.2, 0.4, "eye_amber"), (-0.2, 0.34, 0.55, "rarity_legend"), (0.05, 0.42, 0.75, "eye_amber")):
++        _leaf(G, (x, y, z), 0.1, sw, rot=_rz(30) @ _ry(20))
++
++
++def acorn_hat(ctx):
++    """Harvest outfit: an acorn cap, a ribbed brown dome with a curled stalk."""
++    P, w = ctx.pen("head"), ctx.hw
++    P.cyl((0, 0, 0.05), w + 0.08, 0.12, "fur_toffee", r2=w + 0.02, segments=12)
++    P.cyl((0, 0, 0.17), w - 0.02, 0.14, "fur_brown", r2=w - 0.16, segments=12)
++    P.cyl((0, 0, 0.29), w - 0.18, 0.12, "fur_toffee", r2=w - 0.32, segments=12)
++    P.bar((0, 0, 0.33), (0.07, 0, 0.5), 0.07, 0.07, "choco")
++    for k in range(8):
++        a = math.radians(45 * k)
++        P.box(((w + 0.05) * math.cos(a), (w + 0.05) * math.sin(a), 0.05), (0.06, 0.06, 0.1), "fur_brown", rot=_rz(45 * k))
++
++
++def autumn_scarf(ctx):
++    """Harvest outfit: a chunky striped scarf wound under the chin with one end hanging down the chest."""
++    P, w, d, hh = ctx.pen("head"), ctx.hw, ctx.hd, ctx.hh
++    z = -hh - 0.02
++    P.box((0, 0, z), (2 * w * 0.86, 2 * d * 0.92, 0.17), "fur_rust_red")
++    for k in range(5):
++        x = -w * 0.7 + k * w * 0.35
++        P.box((x, -(d * 0.92 + 0.012), z), (0.07, 0.03, 0.175), "eye_amber")
++    P.box((0.2, -(d * 0.92 + 0.05), z - 0.2), (0.2, 0.07, 0.34), "fur_rust_red", rot=_ry(-8))
++    P.box((0.21, -(d * 0.92 + 0.09), z - 0.2), (0.21, 0.02, 0.07), "eye_amber", rot=_ry(-8))
++    for k in range(3):
++        P.box((0.15 + 0.065 * k, -(d * 0.92 + 0.05), z - 0.41), (0.04, 0.05, 0.08), "fur_custard")
++
++
++def pumpkin_hat(ctx):
++    """Harvest outfit: a little pumpkin worn as a hat, with a leaf and a curly vine."""
++    P = ctx.pen("head")
++    _pumpkin(P, (0, 0, 0.2), 0.34)
++    P.box((0.14, -0.02, 0.44), (0.2, 0.12, 0.035), "leaf_green", rot=_ry(-20) @ _rz(20))
++    for k in range(5):
++        a = math.radians(80 * k)
++        P.box((-0.12 - 0.035 * k * math.cos(a) * 0.5, 0.04 * math.sin(a), 0.45 + 0.04 * k), (0.035, 0.035, 0.05), "leaf_dark")
++
++
++def feather_cap(ctx):
++    """Harvest outfit: a felt forest cap with a turned-up brim and one long striped tail feather."""
++    P, w, d = ctx.pen("head"), ctx.hw, ctx.hd
++    P.box((0, 0, 0.04), (2 * w + 0.1, 2 * d + 0.1, 0.08), "leaf_dark")
++    P.box((0, 0.02, 0.15), (2 * w - 0.12, 2 * d - 0.06, 0.16), "dumpster_green")
++    P.box((0, 0.04, 0.27), (2 * w - 0.34, 2 * d - 0.2, 0.1), "dumpster_green")
++    P.box((0, -(d + 0.03), 0.09), (2 * w + 0.1, 0.05, 0.14), "leaf_dark", rot=_rx(-12))
++    P.box((0, 0, 0.1), (2 * w - 0.1, 2 * d - 0.04, 0.05), "eye_amber")                    # the band
++    a, b = Vector((w - 0.1, 0.0, 0.1)), Vector((w + 0.16, 0.5, 0.95))
++    P.bar(tuple(a), tuple(b), 0.035, 0.035, "fur_cream")
++    for k in range(7):                                                     # the vane, in bands, widest in the middle
++        f0, f1 = 0.22 + 0.11 * k, 0.22 + 0.11 * (k + 1) + 0.01
++        P.bar(tuple(a + (b - a) * f0), tuple(a + (b - a) * f1), 0.22 - 0.035 * abs(k - 3), 0.03,
++              ("fur_rust_red", "fur_custard", "fur_toffee")[k % 3], up=(1, 0, 0))
++
++
++def leaf_crown(ctx):
++    """Harvest outfit: a crown of autumn leaves, red, orange and gold, with a few berries."""
++    P, w = ctx.pen("head"), ctx.hw
++    P.ring((0, 0, 0.05), w - 0.02, 0.07, 0.07, "fur_brown", segments=12)
++    cols = ("bowl_red", "eye_amber", "fur_ginger", "rarity_legend", "fur_rust_red")
++    for k in range(10):
++        a = math.radians(36 * k)
++        _leaf(P, ((w - 0.02) * math.cos(a), (w - 0.02) * math.sin(a), 0.2 + 0.04 * (k % 2)), 0.15 + 0.03 * (k % 2), cols[k % 5],
++              rot=_rz(36 * k + 90))
++    for k in range(5):
++        a = math.radians(72 * k + 18)
++        P.ico(((w + 0.03) * math.cos(a), (w + 0.03) * math.sin(a), 0.06), 0.045, "bowl_red")
++
++
++
++
+ PROPS = {
+     "Nebula": ("Head", orbit_ring), "Glitch": ("Head", glitch_pixels),   # #3470, Derek 2026-11-12: more unique
+     "CafeGhost": ("Head", chef_hat),   # #3470
++    "PumpkinSpice": ("Head", spice_swirl), "Cranberry": ("Head", berry_sprig), "MapleLeaf": ("Head", maple_crest),
++    "HarvA": ("Head", acorn_hat), "HarvB": ("Head", autumn_scarf), "HarvC": ("Head", pumpkin_hat),
++    "HarvD": ("Head", feather_cap), "HarvE": ("Head", leaf_crown),   # Harvest Week drafts
+     "Calico": ("Face", eye_patch), "Tortie": ("Back", guitar), "Sphynx": ("Head", headphones),
+     "MaineCoon": ("Face", bandit_mask), "Void": ("Head", ninja_band), "Midnight": ("Head", wizard_hat),
+     "Siamese": ("Face", round_glasses), "Bengal": ("Head", safari_hat), "Ragdoll": ("Head", nightcap),
+@@ -3166,6 +3317,7 @@ PROPS = {
+ # object is `..._Prop2` and the model's PropSlot2 attribute names its slot.
+ PROPS2 = {
+     "Nebula": ("Back", star_trail), "Glitch": ("Back", error_sprite),   # #3470
++    "MapleLeaf": ("Back", leaf_cape),
+     "Neon": ("Back", saxophone), "Gardener": ("Back", watering_can), "Gnome": ("Face", gnome_beard),
+     "Plumber": ("Back", wrench),
+     # Set 4 Q2 (Derek 2026-10-29): the Neighbourhood, Woods and Sewer cats; the Unicorn Cat keeps just its horn
+@@ -3215,6 +3367,7 @@ PIECES = {"BellhopCat": {"Bell": "Prop2"}, "KingCroissant": {"CapeTrim": "Prop2"
+           "Mirage": {"Tail_Glow": "Tail"},
+           # #3470 the Secret cats' lit parts
+           "Nebula": {"Glow": "Prop", "Stars_Glow": "Prop2"}, "Glitch": {"Glow": "Prop", "Sprite_Glow": "Prop2"},
++          "MapleLeaf": {"Glow": "Prop", "Leaves_Glow": "Prop2"},
+           # Tier 8 Snowy Mountain: tail pieces and the Blizzard's lit wind
+           "HotChocolate": {"Tail_Mug": "Tail"}, "Ski": {"Tail_Scarf": "Tail"},
+           "Blizzard": {"Glow": "Prop", "Flakes_Glow": "Prop2", "Wings_Glow": "Prop2"},

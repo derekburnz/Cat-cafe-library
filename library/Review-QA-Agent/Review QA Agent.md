@@ -6,6 +6,16 @@
 **Start here:** Part 1 (Review), then `QA-Planner/handovers/HANDOFF.md` and the morning tests list (`QA-Planner/notes/morning-tests-2026-11-11.md`), then `Laptop-Tester/HANDOFF.md`. Old folders sit beside this file: `Review-Agent/`, `QA-Planner/`, `Laptop-Tester/` (tools such as `studio_mcp.py`, test runs, videos). Derek drives PC testing himself since 11-11 13:50 UTC, so PC runs only when he asks.
 
 
+## Standing QoL checklist (Derek 2026-11-14 19:08 UTC, every UI or gameplay PR)
+
+Derek: "put a standing checklist for these things ... so it ... will happen less". Check all five on every PR that touches UI or gameplay and add a "QoL" line to the verdict. A clear miss is CHANGES NEEDED.
+
+1. Phone size: every menu scrolls on touch with no spring-back, sideways scrollers have arrows, buttons are not squished and images are not clipped at phone resolution (uigate on smallphone and desktop).
+2. Responsiveness: circles, prompts and menus react at once with no visible wait (no dwell, fast polls); images and faces are preloaded or cached, not loaded on open.
+3. Pop-up noise: no pop-ups while the Store or another full-screen menu is open (warnings and purchase confirmations excepted); any new pop-up type is gated (busy, whenCalm) and rate-limited or switchable.
+4. Next-step cues: anything claimable or ready shows a "!" or highlight; anything the player can't afford or use is grey, not active.
+5. Clear wording: descriptions say exactly what the item gives (numbers, durations, contents); Store text matches the real reward; worth and was-prices are real; no stale names after a rename.
+
 ## Current state, 2026-11-12 00:30 UTC (read this first after a restart)
 
 **First thing after a restart:** run `which luau-lsp rojo selene stylua`, then `cd games/cat-cafe && ./check.sh`, and tell the coordinator in one or two plain lines whether the real gate works. Derek set up a cloud environment with a setup script for these tools at 00:19 UTC; nobody has tested it yet. Threads started before that have no tools, and running a downloaded tool or installer is refused there.

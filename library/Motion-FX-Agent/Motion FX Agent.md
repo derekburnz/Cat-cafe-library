@@ -26,18 +26,27 @@ One thread for VFX, animation and sound. Owns `games/cat-cafe/src/client/Effects
 - Wed Nov 18 20:00 UTC: Better on Every Device (controller, phone, iPad).
 - Wed Nov 25 to Sun Dec 6: Harvest Hollow limited area (#4251).
 
-## Open work (02:00 UTC Nov 15)
+## Open work (09:45 UTC Nov 15)
+Merged and live: #4332, #4353, #4333, #4366, #4297, #4312, #4370, #4399. Merged, publishing: #4387 (waiting cat calm, #4384).
+
 | PR | Branch | Issue | State |
 |---|---|---|---|
-| #4332 | claude/admin-flash | closes #4325 | Review-QA PASS and Studio PASS, armed, waiting on checks |
-| #4353 | claude/admin-chip-quiet | follow-up of #4325 | PASS, stacked on #4332, arm it once #4332 has merged |
-| #4333 | claude/admin-drops-fx | part of #4197 | code PASS, armed; Studio look waits on server PR #4331 |
-| #4366 | claude/no-bars-on-phone | closes #4365 | PASS, armed |
-| #4297 | claude/painted-sky | #4291 | PASS, armed; look at the sky on the live build after publish |
-| #4312 | claude/lite-when-slow | #4311 | PASS, armed; tell the coordinator when it is live so `fxLite` can go on |
-| #4370 | claude/secret-signatures | closes #4369, part of #4221 | sent to Review-QA; merges before or after catalog PR #4255; once #4255 is in, empty the `SOON` list in `EffectsSignatureCatalog.spec` |
+| #4402 | claude/admin-drops-sound | part of #4197 | PASS, armed |
+| #4403 | claude/effects-docs-admin | docs | PASS, armed |
+| #4408 | claude/harvest-fx | part of #4251 | PASS, armed. `Effects/HarvestFx`: leaves, pumpkin pick pops, glints |
+| #4410 | claude/harvest-sound | part of #4251 | PASS, armed, stacked on #4402 and #4408 |
+| #4411 | claude/harvest-cats-fx | part of #4251 | PASS, armed. Rows cranberry, maple_leaf, harvest_moon; SOON list in `EffectsSignatureCatalog.spec` |
+| #4416 | claude/harvest-rares-fx | part of #4251 | PASS, armed, stacked on #4411 |
+| #4413 | claude/harvest-creek | part of #4251 | PASS, armed |
+| (no PR yet) | claude/harvest-music | part of #4251 | Song "Cider Lane" (`musicAreaHarvest`, sheet MusicAreas3), `HarvestFx.onArea` and the Feast Pie slice moment. Waits on upload-audio run 43699611516 for the sheet's id, then open the PR |
 
-Next, in order: new worlds check for unbuilt scenery or arrival effects (#4069, #4070, #4071: commons' prop motion, water flow, ride lamps, banners, gate moments), then phone and iPad motion polish for Wednesday. Parked until after Sunday: #4168 climb fix (draft), #3845 walking strays pose half, Ticket Booth moments (#4061). Unclaimed in the lane: #4073 AnimationTrack limit error report.
+At 09:40 UTC I cancelled the queued checks of the five Harvest PRs to free the Actions queue for Sunday's PRs (run ids in my scheduled check-in): re-run them once the queue clears.
+
+Harvest Hollow notes: the server names (tags `HarvestPumpkin`, `HarvestBoard`, attribute `Ready`, ReplicatedStorage `HarvestPieSlices`) come from Gameplay-Engineer's #4397 and #4401. Their harvest cats branch `claude/harvest-cats` is held for Wed Nov 25. Still to do: stray puffs in the area's colour once the strays' `Area` value is known, the strays' voices, an effects-list section for Harvest (after #4403 merges), a Studio look of all of it once #4397 is in the dev copy.
+
+Found on the way: the Ticket Booth and Dragon Keep models were not placed in the world and their window PRs #4096 and #4103 were stale (told the coordinator 09:10 UTC). The booth's buy moment waits on that.
+
+Parked until after Sunday: #4168 climb fix (draft; Review-QA will do the ladder walk when I send the head), #3845 walking strays pose half (waits on a live network read), commons' prop motion. Before every push run CI's luau-lsp too (I missed it once on #4408).
 
 ## Derek's decisions and standing rules
 - **Sleep mode** (2026-11-15 01:38 UTC, every time he says he is going to sleep): keep working through issues and PRs, never stop on something stuck, park it and take another issue, go with our own recommendations, make assumptions. It does not cover restarts, posts under his account or ad budgets.

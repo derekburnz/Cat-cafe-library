@@ -93,6 +93,27 @@ NEVER IN THE PUBLIC GAME REPO
 - No private library files and no personal details about anyone on the team.
 - No force-pushes, and no edits to other people's branches.
 
+WORK SAVED BUT NOT YET IN THE GAME REPO (2026-11-15)
+During the push hold until 18:30 UTC Nov 15, finished work was saved in the library
+instead of pushed. Each folder has a README with the base commit and how to apply it:
+- library/Gameplay-Engineer/local-commits-2026-11-15/
+- library/Design-Agent/patches/held-2026-11-15/
+- library/Motion-FX-Agent/local-commits-2026-11-15/
+- library/Model-Agent/handovers/unpushed-2026-11-15/
+- library/Growth-Agent/unpushed-2026-11-15/
+Check these before redoing any of that work.
+
+LANES IN SHORT
+- Gameplay-Engineer: server, shared and client code, CI, every publish and restart.
+- Design-Agent: specs, decisions, client screens in games/cat-cafe/src/client/UI. Menus
+  use the cocoa MenuFamily tokens and must pass the UI gate on phone, small phone,
+  tablet, console and desktop.
+- Motion-FX-Agent: games/cat-cafe/src/client/Effects and Audio.
+- Model-Agent: Blender sources, exports and Rojo model files under assets/cat-cafe/.
+- Review-QA-Agent: reviews every PR, test plans, Studio runs.
+- Growth-Agent: stats, store copy, group posts, ads.
+Each lane's start point is library/<Lane>/<Lane Name>.md.
+
 WHO TO ASK
 Derek owns the project and approves anything that cannot be undone (restarts, posts
 under his Roblox account, ad budgets, money). Questions about design go to the

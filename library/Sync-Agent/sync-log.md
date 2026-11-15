@@ -91,3 +91,4 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - 2026-11-15 09:10 UTC: 115 project files changed since 01:40 UTC copied (Model-Agent 98, Design-Agent 8, others 9).
 - 2026-11-15 10:10 UTC: 48 project files changed since 09:08 UTC (ticket booth, dragon keep, late station icons, harvest week pictures); merged-2026-11-15.md, sunday-launch-checklist-2026-11-15.md, README current state.
 - 2026-11-15 11:30 UTC: 45 project files changed since 10:08 UTC; Sync-Agent branch snapshot, CI batches, merge fixes.
+- 2026-11-15 12:40 UTC: FULL sync before the project restart (every shared file, memory word for word, instructions, new-project coordinator guide, collaborator note, branch cleanup list).

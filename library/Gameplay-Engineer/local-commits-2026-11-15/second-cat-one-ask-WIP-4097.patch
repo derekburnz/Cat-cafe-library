@@ -1,0 +1,391 @@
+From 8c008a018d4aacb868aad0ca412d09453353028f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 14 Nov 2026 01:43:53 +0000
+Subject: [PATCH] WIP: second cat one ask and Tier 2 at 7,500 and 4 cats
+ (#4097, #4098)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/client/Controllers/UIController.luau  |  2 +-
+ .../client/UI/Components/TutorialHints.luau   | 29 ++++++++----
+ games/cat-cafe/src/client/UI/Screens/HUD.luau | 18 +++++--
+ .../src/client/UI/Screens/UpgradeShop.luau    | 13 ++++-
+ games/cat-cafe/src/shared/Catalog.luau        |  4 +-
+ games/cat-cafe/tests/specs/Catalog.spec.luau  |  2 +-
+ games/cat-cafe/tests/specs/Economy.spec.luau  | 14 +++---
+ games/cat-cafe/tests/specs/Pace.spec.luau     | 47 ++++++++++---------
+ .../tests/specs/TutorialHints.spec.luau       | 22 ++++++---
+ 9 files changed, 98 insertions(+), 53 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/Controllers/UIController.luau b/games/cat-cafe/src/client/Controllers/UIController.luau
+index 2f432d972..9fce26e16 100644
+--- a/games/cat-cafe/src/client/Controllers/UIController.luau
++++ b/games/cat-cafe/src/client/Controllers/UIController.luau
+@@ -620,7 +620,7 @@ local function refreshTutorial(s: Types.PlayerState)
+ 			local stray = nearestAlleyStray()
+ 			showTutorial(
+ 				s,
+-				"Catch another cat, or buy a table in Upgrades (U)",
++				"Catch another cat 🐾", -- #4097: one ask; the table comes after the second check-in
+ 				stray or tutorialStrayPoint(),
+ 				"Catch another cat"
+ 			)
+diff --git a/games/cat-cafe/src/client/UI/Components/TutorialHints.luau b/games/cat-cafe/src/client/UI/Components/TutorialHints.luau
+index fd980ad2c..493053bf2 100644
+--- a/games/cat-cafe/src/client/UI/Components/TutorialHints.luau
++++ b/games/cat-cafe/src/client/UI/Components/TutorialHints.luau
+@@ -61,11 +61,9 @@ local LINES: { [string]: Line } = {
+ 		touch = "Catch more cats, or tap Upgrades for a table",
+ 		gamepad = "Catch more cats, or buy a table in Upgrades",
+ 	},
+-	second = {
+-		keyboard = "Catch another cat, or buy a table in Upgrades (U)",
+-		touch = "Catch another cat, or tap Upgrades for a table",
+-		gamepad = "Catch another cat, or buy a table in Upgrades",
+-	},
++	-- #4097 (Derek 2026-11-14: 19% leave between the first job and the second cat; Design-Agent's pick): one ask until
++	-- the second cat is checked in, so the table waits (holdsTable)
++	second = "Catch another cat 🐾",
+ 	-- #3238: the "second" line at night, when no stray waits; kept to the strip's one line
+ 	secondNight = {
+ 		keyboard = "Strays return at sunrise, or buy a table (U)",
+@@ -154,8 +152,22 @@ function TutorialHints.view(
+ 	}
+ end
+ 
+-function TutorialHints.upgrade(step: number?, levels: { [string]: number }?): string?
++-- #4097: step 3 by day while the second cat is still to catch asks for that alone: no table glow, row or Buy button
++-- until it is checked in. At night (no strays) the table stays the ask.
++function TutorialHints.holdsTable(view: View): boolean
++	return pick(view) == "second" and view.night ~= true
++end
++
++-- `hold` (holdsTable) keeps the step's table back while the second cat comes first.
++function TutorialHints.upgrade(
++	step: number?,
++	levels: { [string]: number }?,
++	hold: boolean?
++): string?
+ 	local owned: { [string]: number } = levels or {}
++	if hold == true then
++		return nil
++	end
+ 	if step == 3 then
+ 		return TutorialHints.TABLE
+ 	elseif step == 4 and (owned[TutorialHints.BOWL] or 0) < 1 then
+@@ -188,9 +200,10 @@ function TutorialHints.offer(
+ 	step: number?,
+ 	levels: { [string]: number }?,
+ 	money: number?,
+-	upgrades: { any }?
++	upgrades: { any }?,
++	hold: boolean?
+ ): Offer?
+-	local id = TutorialHints.upgrade(step, levels)
++	local id = TutorialHints.upgrade(step, levels, hold)
+ 	local text = if id ~= nil then TutorialHints.BUY_TEXT[id] else nil
+ 	if id == nil or text == nil or type(money) ~= "number" or upgrades == nil then
+ 		return nil
+diff --git a/games/cat-cafe/src/client/UI/Screens/HUD.luau b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+index 577a40ef7..944d45371 100644
+--- a/games/cat-cafe/src/client/UI/Screens/HUD.luau
++++ b/games/cat-cafe/src/client/UI/Screens/HUD.luau
+@@ -2899,13 +2899,22 @@ function HUD.render(self: any, state: Types.PlayerState)
+ 	-- on the square alone: round the whole tile it covered the "Upgrades" label under it (device pass 2026-11-07)
+ 	-- #2759: none of the step rings while a fresh save's intro is on its way (holdTutorial)
+ 	local held = self._tutorialHeld == true
++	-- #4097: no table ask while the second cat comes first (by day)
++	local clock = ReplicatedStorage:FindFirstChild("Clock")
++	local hintView = TutorialHints.view(
++		state,
++		if catalog then catalog.spots else nil,
++		nil,
++		not (clock ~= nil and clock:GetAttribute("AreasOpen") == false)
++	)
++	local holdTable = TutorialHints.holdsTable(hintView)
+ 	TutorialGlow.set(
+ 		self._upgradesTile.face,
+-		not held and TutorialHints.upgrade(state.tutorialStep, state.upgradeLevels) ~= nil
++		not held
++			and TutorialHints.upgrade(state.tutorialStep, state.upgradeLevels, holdTable) ~= nil
+ 	)
+ 	-- #2697: the Cats tile while the step asks for a job, the Bowl tile while it asks for food in the bowl
+-	local asks =
+-		TutorialHints.ask(TutorialHints.view(state, if catalog then catalog.spots else nil))
++	local asks = TutorialHints.ask(hintView)
+ 	StepTarget.ui(self._stepTiles.Cats and self._stepTiles.Cats.face, not held and asks == "job")
+ 	StepTarget.ui(self._stepTiles.Bowl and self._stepTiles.Bowl.face, not held and asks == "food")
+ 	-- #2912: the strip's Buy button
+@@ -2915,7 +2924,8 @@ function HUD.render(self: any, state: Types.PlayerState)
+ 			state.tutorialStep,
+ 			state.upgradeLevels,
+ 			state.money,
+-			if catalog then catalog.upgrades else nil
++			if catalog then catalog.upgrades else nil,
++			holdTable
+ 		)
+ 	self._stripOffer = offer
+ 	self:_renderStripBuy()
+diff --git a/games/cat-cafe/src/client/UI/Screens/UpgradeShop.luau b/games/cat-cafe/src/client/UI/Screens/UpgradeShop.luau
+index 1fdcaa9bf..48ecfa308 100644
+--- a/games/cat-cafe/src/client/UI/Screens/UpgradeShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/UpgradeShop.luau
+@@ -15,6 +15,7 @@
+ -- (Components/LuckLogic.statueLines).
+ 
+ local GuiService = game:GetService("GuiService")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
+ local Button = require(script.Parent.Parent.Components.Button)
+ local Create = require(script.Parent.Parent.Components.Create)
+@@ -605,7 +606,17 @@ function UpgradeShop.render(self: any, state: Types.PlayerState)
+ 	end
+ 
+ 	-- #1796: the row the tutorial asks for (a table at step 3, the Bait bowl at step 4) glows
+-	local asked = TutorialHints.upgrade(state.tutorialStep, state.upgradeLevels)
++	-- #4097: no table row glows while the second cat comes first (by day)
++	local clock = ReplicatedStorage:FindFirstChild("Clock")
++	local holdTable = TutorialHints.holdsTable(
++		TutorialHints.view(
++			state,
++			if catalog then catalog.spots else nil,
++			nil,
++			not (clock ~= nil and clock:GetAttribute("AreasOpen") == false)
++		)
++	)
++	local asked = TutorialHints.upgrade(state.tutorialStep, state.upgradeLevels, holdTable)
+ 	if asked ~= self._asked then
+ 		self._asked = asked
+ 		if asked ~= nil and self._rows[asked] then
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index 06d560aba..9269b1053 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -1301,8 +1301,8 @@ Catalog.tiers = {
+ 	{
+ 		tier = 2,
+ 		name = "Cozy Cafe",
+-		cost = 13500, -- #3195 (Design-Agent: nights 45 s give more daytime; holds Tier 2 near 8.5 min): 12,000 before; #2915 (Design-Agent: Tier 2 at a 9 to 12 min median; Pace's 4 catches a day had coins at 14.8 min against the 5th cat at 5.5, so the coins were the gate): 22,000 before; #2683 (Derek2 2026-11-09: Tiers 2 to 5 "significantly easier"): 30,000 before; #1499 (economy-ladder 3 v3.1, dearer bait): 28,000 for #1452, 13,500 for #1162, 10,000 before
+-		distinctCats = 5,
++		cost = 7500, -- #4098 (Derek 2026-11-14: "Tier 2 is another huge fall off"; Design-Agent's Pace runs: the focused player 9.7 to 5.4 min, the buy-everything player 10.3 to 8.3, below 7,500 barely helps): 13,500 before; #3195 (Design-Agent: nights 45 s give more daytime; holds Tier 2 near 8.5 min): 12,000 before; #2915 (Design-Agent: Tier 2 at a 9 to 12 min median; Pace's 4 catches a day had coins at 14.8 min against the 5th cat at 5.5, so the coins were the gate): 22,000 before; #2683 (Derek2 2026-11-09: Tiers 2 to 5 "significantly easier"): 30,000 before; #1499 (economy-ladder 3 v3.1, dearer bait): 28,000 for #1452, 13,500 for #1162, 10,000 before
++		distinctCats = 4, -- #4098: 5 before
+ 		slots = 4,
+ 		multiplier = 1.25,
+ 		area = "park",
+diff --git a/games/cat-cafe/tests/specs/Catalog.spec.luau b/games/cat-cafe/tests/specs/Catalog.spec.luau
+index 35f24b255..0f500aa00 100644
+--- a/games/cat-cafe/tests/specs/Catalog.spec.luau
++++ b/games/cat-cafe/tests/specs/Catalog.spec.luau
+@@ -664,7 +664,7 @@ return function()
+ 		local expected: { { any } } = {
+ 			{ "Corner Cafe", 0, 0, nil, nil, 2, 1.00, "alley", { 2, 2, 1 } },
+ 			-- #3204: Tables 4, Espresso 3 and Net 1 at Tier 2 (were 5, 4 and 2); Net 2 at Tier 3 and Net 3 at Tier 5
+-			{ "Cozy Cafe", 13500, 5, nil, nil, 4, 1.25, "park", { 4, 3, 1 } },
++			{ "Cozy Cafe", 7500, 4, nil, nil, 4, 1.25, "park", { 4, 3, 1 } }, -- #4098
+ 			-- economy-ladder.md section 3 v3.1 (#1452, more wild cats; #1499 Tier 2 30,000): 30,000, 700,000, 60M and 2B;
+ 			-- #1896 (first-hour.md 4): Tier 3 900,000
+ 			-- #2895 (Derek2: "lower the 3-6 tier costs", then 50/30/10% off for Tiers 5/6/7): 600,000, 24M, 700M, 8B and 60B before
+diff --git a/games/cat-cafe/tests/specs/Economy.spec.luau b/games/cat-cafe/tests/specs/Economy.spec.luau
+index 88e348b32..143a132ea 100644
+--- a/games/cat-cafe/tests/specs/Economy.spec.luau
++++ b/games/cat-cafe/tests/specs/Economy.spec.luau
+@@ -1204,17 +1204,17 @@ return function()
+ 		end)
+ 
+ 		it(
+-			"Tier 1 to 2: 5 different cats and 13,500 coins (#3195; 12,000 for #2915, 22,000 for #2683, 30,000 for #1499), the starter Tabby counts",
++			"Tier 1 to 2: 4 different cats and 7,500 coins (#4098; 13,500 and 5 for #3195, 12,000 for #2915, 22,000 for #2683, 30,000 for #1499), the starter Tabby counts",
+ 			function()
+ 				local p = freshProfile()
+-				p.coins = 13500
+-				for _, id in { "ginger", "tuxedo", "smoke" } do
++				p.coins = 7500
++				for _, id in { "ginger", "tuxedo" } do
+ 					p.collection[id] = 1000
+ 				end
+-				expect(Economy.rankUpBlocker(p)).to.equal("Needs 5 different cats (you have 4)")
+-				p.collection.calico = 1000
++				expect(Economy.rankUpBlocker(p)).to.equal("Needs 4 different cats (you have 3)")
++				p.collection.smoke = 1000
+ 				expect(Economy.rankUpBlocker(p)).never.to.be.ok()
+-				p.coins = 13499
++				p.coins = 7499
+ 				expect(Economy.rankUpBlocker(p)).to.equal("Not enough coins")
+ 			end
+ 		)
+@@ -1318,7 +1318,7 @@ return function()
+ 				local p = freshProfile()
+ 				p.tier = damaged
+ 				p.coins = 1e9
+-				expect(Economy.rankUpBlocker(p)).to.equal("Needs 5 different cats (you have 1)")
++				expect(Economy.rankUpBlocker(p)).to.equal("Needs 4 different cats (you have 1)")
+ 			end
+ 		end)
+ 
+diff --git a/games/cat-cafe/tests/specs/Pace.spec.luau b/games/cat-cafe/tests/specs/Pace.spec.luau
+index 9fb1556cc..9d1e2c572 100644
+--- a/games/cat-cafe/tests/specs/Pace.spec.luau
++++ b/games/cat-cafe/tests/specs/Pace.spec.luau
+@@ -919,7 +919,7 @@ return function()
+ 		-- features section 8 and data-model 12: 10 to 20 minutes; under 10, the tier costs go up. #2915 (Design-Agent):
+ 		-- 9 to 12 minutes for a new player now, Tier 2 only; #3170 (the Alleyway's strays spread through it, shorter
+ 		-- walks): 8.5 to 12
+-		local band = options.tier2Band or { 8.5, 12 }
++		local band = options.tier2Band or { 5, 12 } -- #4098: Tier 2 at 7,500 and 4 cats, about 8.3 (8.5 to 12 before)
+ 		if median < band[1] or median > band[2] then
+ 			error(string.format("Tier 2 outside %g to %g minutes: ", band[1], band[2]) .. text)
+ 		end
+@@ -982,8 +982,8 @@ return function()
+ 				"takes 7.5 to 20 minutes for a player who buys only the tables and the bait bowl first (#3170: was 8; #2683: was 10 to 20)",
+ 				function()
+ 					-- #2683: Tier 2 at 22,000 (was 30,000), so the quickest saver comes in at about 10; #2915: 12,000
+-					check({ catches = 4, saver = true, tier2Band = { 7.5, 20 } })
+-					check({ catches = 5, saver = true, tier2Band = { 7.5, 20 } })
++					check({ catches = 4, saver = true, tier2Band = { 4.5, 20 } }) -- #4098: about 5.4
++					check({ catches = 5, saver = true, tier2Band = { 4.5, 20 } })
+ 				end
+ 			)
+ 
+@@ -1163,7 +1163,7 @@ return function()
+ 				check({
+ 					catches = NON_STOP,
+ 					strays = { players = 1, wait = 60 },
+-					tier2Band = { 5.5, 20 }, -- #3170: about 6.1 with the Alleyway's strays spread through it
++					tier2Band = { 4, 20 }, -- #4098: about 4.9; #3170: about 6.1 with the Alleyway's strays spread through it
+ 				})
+ 			end
+ 		)
+@@ -1209,7 +1209,7 @@ return function()
+ 					catches = NON_STOP,
+ 					pals = FOUR_FRIENDS,
+ 					strays = { players = 4, wait = 60 },
+-					tier2Band = { 5, 11 }, -- #2915: about 6.9 min at Tier 2's 12,000 (floor 8 before); #3170: about 5.9
++					tier2Band = { 4, 11 }, -- #4098: about 4.9; #2915: about 6.9 min at Tier 2's 12,000 (floor 8 before); #3170: about 5.9
+ 				})
+ 			end
+ 		)
+@@ -1453,15 +1453,15 @@ return function()
+ 		end)
+ 
+ 		it(
+-			"reaches Tier 3 at 30 to 45 minutes (the middle run, #3195 + #3204: was 33 to 45; #2895: was 40 to 50; #2683: was 50 to 62), the fastest tenth at 20 or later; Tier 2 at 8 to 20 (#3195 + #3204: was 10)",
++			"reaches Tier 3 at 28 to 45 minutes (the middle run, #4098: was 30 to 45; #3195 + #3204: was 33 to 45; #2895: was 40 to 50; #2683: was 50 to 62), the fastest tenth at 15 or later; Tier 2 at 4 to 20 (#4098: was 8; #3195 + #3204: was 10)",
+ 			function()
+ 				local list = firstHour()
+ 				local median = quantile(list, tierAt(3), 0.5, HOUR + 15 * 60 + 1) / 60
+ 				local fast = quantile(list, tierAt(3), 0.1, HOUR + 15 * 60 + 1) / 60
+-				if median < 30 or median > 45 or fast < 20 then
++				if median < 28 or median > 45 or fast < 15 then -- #4098: about 29.9 with the cheaper Tier 2 (30 and 20 before)
+ 					error(
+ 						string.format(
+-							"Tier 3 at %.1f min (tenth %.1f), outside 30 to 45 or before 20",
++							"Tier 3 at %.1f min (tenth %.1f), outside 28 to 45 or before 15",
+ 							median,
+ 							fast
+ 						)
+@@ -1470,8 +1470,8 @@ return function()
+ 				-- #3195 + #3204: 8 (was 10). The 45 s nights put this middle run's Tier 2 at 8.1 min; raising Tier 2 to 17,500
+ 				-- to pull it back pushed the loop-script and stray Tier 2 runs past their 20 min ceiling
+ 				local tier2 = quantile(list, tierAt(2), 0.5, HOUR + 1) / 60
+-				if tier2 < 8 or tier2 > 20 then
+-					error(string.format("Tier 2 at %.1f min, outside 8 to 20", tier2))
++				if tier2 < 4 or tier2 > 20 then -- #4098: 4 (was 8)
++					error(string.format("Tier 2 at %.1f min, outside 4 to 20", tier2))
+ 				end
+ 			end
+ 		)
+@@ -1503,17 +1503,20 @@ return function()
+ 			end
+ 		)
+ 
+-		it("buys Lucky Cat 3 at about minute 34 (the middle run; #2683: was 37)", function()
+-			-- #1896 follow-up: level 3 opens at Tier 2, a buy inside the Tier 3 save; about 31 since #2107 and #2121
+-			-- (first-hour.md 4e: the middle run's figure, no longer a fitted target). #2192: about 37 with the 320 s day
+-			-- and 70 s night (were 300 and 90): less of each game day is night, when bait waits half as long, so fewer
+-			-- bowl cats come in the first hour. Tier 3 stays inside 45 to 55 minutes.
+-			local lucky = quantile(firstHour(), nthBuy("lucky_cat", 3), 0.5, HOUR + 1) / 60
+-			-- #2683: about 34 with the cheaper Tier 2 (the middle run's figure, not a fitted target)
+-			if math.abs(lucky - 34) > 3 then
+-				error(string.format("Lucky Cat 3 at %.1f min (want about 34)", lucky))
++		it(
++			"buys Lucky Cat 3 at about minute 37 (the middle run; #4098: was 34; #2683: was 37)",
++			function()
++				-- #1896 follow-up: level 3 opens at Tier 2, a buy inside the Tier 3 save; about 31 since #2107 and #2121
++				-- (first-hour.md 4e: the middle run's figure, no longer a fitted target). #2192: about 37 with the 320 s day
++				-- and 70 s night (were 300 and 90): less of each game day is night, when bait waits half as long, so fewer
++				-- bowl cats come in the first hour. Tier 3 stays inside 45 to 55 minutes.
++				local lucky = quantile(firstHour(), nthBuy("lucky_cat", 3), 0.5, HOUR + 1) / 60
++				-- #2683: about 34 with the cheaper Tier 2 (the middle run's figure, not a fitted target)
++				if math.abs(lucky - 37) > 3 then -- #4098: about 37.6 with the cheaper Tier 2 (34 before)
++					error(string.format("Lucky Cat 3 at %.1f min (want about 37)", lucky))
++				end
+ 			end
+-		end)
++		)
+ 
+ 		-- Known miss, recorded for Design (#1896): with Tier 3 moved to 45 to 55 minutes, the middle run's longest gap
+ 		-- between shop buys and rank ups is about 16 minutes (12 wanted) and 11 with new cats and Grand Opening steps
+@@ -1546,7 +1549,7 @@ return function()
+ 		-- #2121 (first-hour.md 4e): the guard is 15 minutes between coin buys and rank ups (was 18) and 10 with new cats
+ 		-- and roadmap steps counted (was 12); the 6 above stays the stretch goal
+ 		it(
+-			"the middle run's longest wait is 22.5 minutes or less, 10 with new cats and roadmap steps (#3195 + #3204: was 16; #2557: was 15)",
++			"the middle run's longest wait is 24 minutes or less (#4098: was 22.5), 10 with new cats and roadmap steps (#3195 + #3204: was 16; #2557: was 15)",
+ 			function()
+ 				local list = firstHour()
+ 				local plain = quantile(list, function(run: Run): number?
+@@ -1557,7 +1560,7 @@ return function()
+ 						timesOf(run, { buy = true, rank = true, newcat = true, roadmap = true })
+ 					)
+ 				end, 0.5, HOUR)
+-				if plain > 22.5 * 60 or cats > 10 * 60 then -- #3195 + #3204 (Design-Agent): the save for Tier 3 is longer with the Tier 2 caps; #2557: 15.8 with a third more cats
++				if plain > 24 * 60 or cats > 10 * 60 then -- #4098: 23.0 with the cheaper Tier 2 (22.5 before); -- #3195 + #3204 (Design-Agent): the save for Tier 3 is longer with the Tier 2 caps; #2557: 15.8 with a third more cats
+ 					error(
+ 						string.format(
+ 							"longest gap %.1f min, %.1f with new cats and roadmap steps",
+diff --git a/games/cat-cafe/tests/specs/TutorialHints.spec.luau b/games/cat-cafe/tests/specs/TutorialHints.spec.luau
+index a5c8bd39e..4c6f03756 100644
+--- a/games/cat-cafe/tests/specs/TutorialHints.spec.luau
++++ b/games/cat-cafe/tests/specs/TutorialHints.spec.luau
+@@ -68,7 +68,7 @@ return function()
+ 				)
+ 				-- by day, or once two cats are caught, the words are as before
+ 				expect(line({ step = 3, cats = 1, night = false }, "touch")).to.equal(
+-					"Catch another cat, or tap Upgrades for a table"
++					"Catch another cat 🐾"
+ 				)
+ 				expect(line({ step = 3, cats = 2, night = true }, "touch")).to.equal(
+ 					"Tap Upgrades and buy a table: more tips per cat"
+@@ -107,14 +107,22 @@ return function()
+ 		end)
+ 
+ 		it(
+-			"asks for another cat or the table at step 3 while only one cat is caught (#2912)",
++			"asks for another cat alone at step 3 while only one cat is caught (#2912, #4097)",
+ 			function()
+-				expect(line({ step = 3, cats = 1 }, "keyboard")).to.equal(
+-					"Catch another cat, or buy a table in Upgrades (U)"
+-				)
+-				expect(line({ step = 3, cats = 1 }, "touch")).to.equal(
+-					"Catch another cat, or tap Upgrades for a table"
++				expect(line({ step = 3, cats = 1 }, "keyboard")).to.equal("Catch another cat 🐾")
++				expect(line({ step = 3, cats = 1 }, "touch")).to.equal("Catch another cat 🐾")
++				expect(line({ step = 3, cats = 1 }, "gamepad")).to.equal("Catch another cat 🐾")
++				-- #4097: no table ask (glow, row or Buy) until the second cat, except at night
++				expect(TutorialHints.holdsTable({ step = 3, cats = 1 } :: any)).to.equal(true)
++				expect(TutorialHints.holdsTable({ step = 3, cats = 1, night = true } :: any)).to.equal(
++					false
+ 				)
++				expect(TutorialHints.holdsTable({ step = 3, cats = 2 } :: any)).to.equal(false)
++				expect(TutorialHints.upgrade(3, {}, true)).to.equal(nil)
++				expect(TutorialHints.upgrade(3, {}, false)).to.equal("tables")
++				local upgrades = { { id = "tables", startLevel = 0, costs = { 100 } } }
++				expect(TutorialHints.offer(3, {}, 1000, upgrades, true)).to.equal(nil)
++				expect((TutorialHints.offer(3, {}, 1000, upgrades) :: any).id).to.equal("tables")
+ 				expect(line({ step = 3, cats = 2 }, "keyboard")).to.equal(
+ 					"Buy a table in Upgrades (U): more tips per cat"
+ 				)
+-- 
+2.43.0
+

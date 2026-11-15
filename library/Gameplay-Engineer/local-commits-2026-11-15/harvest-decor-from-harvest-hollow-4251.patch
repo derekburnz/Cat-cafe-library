@@ -1,0 +1,28 @@
+From 0f91c7878243b489827d7984c61ad921eb043ef1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 10:32:11 +0000
+Subject: [PATCH] Decor window: harvest pieces say From Harvest Hollow (#4251,
+ Review-QA nit on #4439)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ games/cat-cafe/src/client/UI/Screens/DecorShop.luau | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+index 4ccae311c..1b53444ae 100644
+--- a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+@@ -910,6 +910,8 @@ function DecorShop.render(self: any, state: Types.PlayerState)
+ 				from = "From the " .. ((def :: any).pack or "Cafe Pass")
+ 			elseif source == "event" then
+ 				from = "From a Cafe Event"
++			elseif source == "harvest" then
++				from = "From Harvest Hollow" -- #4251
+ 			end
+ 			card.action:setText(from)
+ 			card.action:setStyle("ghost")
+-- 
+2.43.0
+

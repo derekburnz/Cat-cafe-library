@@ -1,4 +1,4 @@
-# Gameplay Engineer (current as of 2026-11-15 01:50 UTC)
+# Gameplay Engineer (current as of 2026-11-15 12:20 UTC)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -114,9 +114,27 @@ Dragon's Hoard chest (Model-Agent #4419): CatCafe_Camp_Castle_HoardChest; pivot 
 Camp stations on main path: #4414 Ticket Booth kiosk (armed), #4421 Dragon Keep (armed), both via WorldBuilder.buildCampStation, prompts follow LiveFlag_<flag>.
 Local VM quirk: IndexRewardsShared "Decor page's claims" fails only at optimizer level 2 ("poolOf of string"); runner counts it as pass.
 
-## Local commits waiting for the 18:30 UTC push window (2026-11-15)
-- /home/user/wt-tele branch claude/booth-plush-prize (89f93a3e7, on top of #4404's claude/booth-plush-cat): Booth Plush Cat prize (boothPlush, 8,000, once, cat booth_plush, source "booth") and Park Regular title (title_park_regular from 10,000 spent; CafePassService.tagItems).
-- claude/booth-weekly-shelf (dfe5be1bc, stacked on it): TicketBooth.WEEKLY 10 cards (6 Catalog.boothDecor, 4 Looks wearables at +5% while worn via Economy.cafeMultiplier), weekShelf 4 a week in turn, owned by the once-limit, view.week rows. CafeService local lookItems(profile) = TicketBooth.lookItems(...); the Harvest chain adds the same-named helper with HarvestSave, so combine both when they meet. Toys left out until Motion-FX's held play exists.
-- /home/user/wt-harvest claude/harvest-owned 0f91c7878: DecorShop "From Harvest Hollow".
-- Dragon Keep cards (#4447 claim): /home/user/wt-dragon claude/dragon-card-money (money, tips, Ticket Dragon, Fish Scale, Lucky Scale, Gold Fever; DragonKeep.effects/of with setOn) and /home/user/wt-dragon2 claude/dragon-card-catch stacked on it (Sharp Eye and Claw set reach via NetSwing.extraForProfile; Ember Net via NetSwing.cooldownFor and the NetCooldown attribute). Not pushed.
-- Owed: by Tue Nov 17 20:00 UTC tell Growth which Nov 18 Better on Every Device parts ship (#4224 part 2, padControls, #4311 lighter low perf, #4307/#4314 loadingScreen) and which switches go on at 20:00 Wed.
+## Local work saved as patches (2026-11-15 12:20 UTC): `local-commits-2026-11-15/`
+None of these were pushed (the coordinator froze game repo pushes for non-Sunday work until 18:30 UTC Nov 15). Each patch is `git format-patch` output: apply with `git checkout -b <branch> <base>` then `git am <patch>`. Review-QA code-read the first two from these same patches and gave a PASS (12:01 UTC). After the push, ask for SAME_CODE on the heads.
+- `dragon-keep-card-effects-4447.patch`: 20 commits on main 56e0ccc94, head eed306c14. Branch names were claude/dragon-card-money (first 3 commits) and claude/dragon-card-catch (the rest).
+  - What it does: every Dragon Keep card effect except the timed and saved-state ones, behind the dragonKeep switch.
+  - The pure core: DragonKeep.effects, of and setOn. Effects fields are money, tips, tickets, repeatFish, luck, goldLuck, reach, swing, slowRings, forgive, friend, walk, softLanding, doubleJump, glide, xp, restXp, night, petExtra, rich, pile, pileFish, breath, refund and baitSpeed.
+  - Caps: money plus tips at most +0.50, reach at most +5%, walk at most +2 stud/s.
+  - New files: shared/AirMoves and client/Controllers/AirMovesController (Double Jump and Glide). Golden Breath runs as a loop in DragonKeepService.
+  - Card texts changed with Design-Agent's OK: Sky Mail "Tip piles pay 10% more", Hoarder "Crate repeats give 25% more fish", Bait Whisperer "Bait cats come 15% sooner".
+  - Not built yet: Toasty Tables, Hot Seats, Big Heart, Happy Crew, Spa Day, Elder Lore, Trait Spark, Gem Hoard, Shiny Pocket, Treasure Nose, Glint Spotter, Lucky Crate, Rummage King, Dragon Gaze, Dragon Ride, Skyfire, Mythic Roar, Royal Decree, Dragon Heart, Dragon's Hoard, Dragon Bond, Fire Trail and Quick Cannon. Some need a day marker in DragonSave, and some need Remotes or Effects work.
+  - Review nice-to-have: the DoubleJump, Glide and NetCooldown attributes stay set until the next applyReach when the switch goes off mid-session.
+- `ticket-booth-plush-and-weekly-shelf-4061.patch`: 5 commits on 497687db6 (the tip of #4404's claude/booth-plush-cat), head e8730093b. Branches were claude/booth-plush-prize (first 3) and claude/booth-weekly-shelf.
+  - Booth Plush Cat prize: boothPlush, 8,000 tickets, once.
+  - Park Regular title from 10,000 tickets spent.
+  - Weekly Water Park shelf: 6 decor pieces and 4 wearables at +5% while worn.
+  - Merge note: this patch and #4439 both add a local lookItems in CafeService and a DecorSource ("booth" and "harvest"). Whichever lands second combines them.
+  - Design-Agent's claude/booth-week-tab rebases on this patch.
+- `harvest-decor-from-harvest-hollow-4251.patch`: 1 commit (0f91c7878) on origin/claude/harvest-owned (f875c26a2, #4439). DecorShop says "From Harvest Hollow". This is Review-QA's nit.
+- `second-cat-one-ask-WIP-4097.patch`: an old WIP from Nov 14 01:43 on 6c9c62dda: second cat one ask, and Tier 2 at 7,500 and 4 cats. It is probably superseded by #4199, #4385 and #4388. Check it before using any of it.
+- Also still to do: merge main into the Harvest chain (#4382 to #4439; the LiveFlags.spec count conflicts) and arm it just before the Wed Nov 18 20:00 UTC restart. #4136 (Fusion server, save 50) stays held until after the Sun 20:00 release.
+- Scheduled in this project (lost if it is deleted): the secretAreas flip on Mon Nov 16 03:30 UTC through flags.yml (set secretAreas true, then show), after checking the build is live, then tell Growth. A new owner must take this over.
+- Owed: by Tue Nov 17 20:00 UTC, tell Growth which Nov 18 Better on Every Device parts ship (#4224 part 2, padControls, #4311 lighter low perf, #4307/#4314 loadingScreen) and which switches go on at 20:00 Wed.
+- StyLua: with explicit paths (`src tests`), pass --respect-ignores, or it reformats the vendored ProfileStore.
+- Onboarding leads (Growth's Nov 14 drops in `onboarding/onboarding-drops-2026-11-15.md`): console first_role_assigned has 37 leavers, and console served-to-second-cat takes 73 s (controller path, #4224). The second cat trail is followed by under 10% (#4384, Design-Agent).
+- Stuck green PR fix: when a PR shows "blocked" and a direct merge says "required status checks are expected", DELETE then PUT ccr/auto_merge to start a fresh run (#4414, #4421, Nov 15).

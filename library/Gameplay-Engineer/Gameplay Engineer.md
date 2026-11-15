@@ -99,3 +99,16 @@ Older versions: `archive/Gameplay Engineer-2026-11-11.md` (full Part 1 to 3 hist
 - Coordinator 05:39 UTC: #4136 lands before Sunday only with fusion switch off (it is OFF_BY_DEFAULT) AND Review-QA's version 50 migration check on a copy of a real save passed. Not fully clean by 16:00 UTC Sun = hold until after the 20:00 release. Sunday's build first.
 - 06:57 UTC: #4347 AFK button server merged. afkButton switch goes on only after #4352 (AFK tile, armed) merges and its build publishes.
 - 07:50 UTC: Harvest part 2 = #4397 (claude/harvest-world, stacked on #4382): HarvestWorld places set at (-2400,-2400), arch at (-46,30) Town Square (Model-Agent asked to check spot), Travel("harvest"). Next parts: harvest cats in strays + catch pumpkins + earns-like; Feast Pie MemoryStore.
+
+## #4061 Ticket Booth follow-up (Model-Agent, 2026-11-15 09:07 UTC)
+When #4404 merges: add the Booth Plush Cat Catalog row (CatCafe_Cat_BoothPlush with _Sit and _Work, cats.py key BoothPlush, Legendary, shop cat, no gold twin, ticket tag child Model _Tag_Glow) and the 8,000 ticket once-only prize row. Weekly shelf models are on main (FlamingoFloat, SplashFountain, TicketArch, WavePoolTiles, LifeguardChair, SnackHut decor; SnorkelMask, SwimCap, SunVisor, StarfishShades accessories). Toys in #4404: CatCafe_Item_WaterSquirter (Grip at pivot, Muzzle at tip) and CatCafe_Item_PoolNoodle (Grip), held like a net, pointing -Z.
+
+## Harvest part 3 (#4401) at 9e34a7c2a
+Fixed: HarvestSave pie and note functions moved to top level out of visit; Stall and Board ProximityPrompts in HarvestWorld; slice toast only to Tier 2 and up. Merge main before it is due (LiveFlags.spec count conflict).
+Ticket Booth picture ids (Model-Agent, #4409 and #4407): FlamingoFloat 104577381956407, SplashFountain 73775856027824, TicketArch 123078102631830, WavePoolTiles 94896793871597, LifeguardChair 85047858255430, SnackHut 128018175497731, SnorkelMask 89416076906488, SwimCap 118865614034085, SunVisor 140281430991767, StarfishShades 83848413674386; Booth Plush Cat 126308376800797, Water Squirter 127849436597884, Pool Noodle 137047405302523. Kiosk placed in #4414 (armed).
+Dragon's Hoard chest (Model-Agent #4419): CatCafe_Camp_Castle_HoardChest; pivot at the Attachment ChestSpot on CatCafe_Camp_Castle_DragonKeep, front (-Z) to DragonSpot. _Lid hinges about X (about -70 to open), _Gold coins with _Gold_Glow, PromptAnchor and FxAnchor. Optional to wire.
+
+## Harvest chain as of 2026-11-15 10:00 UTC (all held for Wed Nov 18 20:00 UTC restart)
+#4382 (save 51) <- #4397 (world) <- #4401 (pie, notes, prompts) <- #4420 (8 cats, earnsLike) <- #4428 (strays: CatService.addArea/spawnIn/onCaught, HarvestSave.ODDS 55/32/9/3.5/0.5, cap 10, top-up 8 s). Next: full-pie reward (Feast Pie decor + Spin Wheel spin to everyone with harvest.helped), hats/decor into Looks and decorOwned. Merge main into the chain before arming.
+Camp stations on main path: #4414 Ticket Booth kiosk (armed), #4421 Dragon Keep (armed), both via WorldBuilder.buildCampStation, prompts follow LiveFlag_<flag>.
+Local VM quirk: IndexRewardsShared "Decor page's claims" fails only at optimizer level 2 ("poolOf of string"); runner counts it as pass.

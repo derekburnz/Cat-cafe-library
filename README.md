@@ -4,6 +4,12 @@ This repo (`derekburnz/Cat-cafe-library`, branch `main`) is the shared **library
 
 > **Taking over? Read [HANDOFF.md](HANDOFF.md) first.** It has the state of the game, open PRs and issues, open decisions, the restart plan and the stats baseline.
 
+## Current state (2026-11-15 10:10 UTC)
+- **Live:** version 669 and later automatic publishes. Rift Run and the Mythic trait went live at the 01:00 UTC restart. Everything is half price since 02:39 UTC.
+- **Today, Sun Nov 15 20:00 UTC: 3 New Worlds** (Snowy Mountain Tier 8, Water Park Tier 9, Medieval Castle Tier 10, 30 cats, Ticket Booth and Dragon Keep), behind the `tier8`, `tier9` and `tier10` switches. The update must be live by 18:30 UTC. Step list: `library/Sync-Agent/sunday-launch-checklist-2026-11-15.md`. Posts and description: `library/Growth-Agent/launch-2026-11-15/`.
+- **Next:** 22:00 UTC Golden Fish Store; Mon Nov 16 03:30 UTC 10 Secret Cats; Wed Nov 18 20:00 UTC Better on Every Device; Harvest Hollow Nov 25 to Dec 6.
+- **Today's merges:** `library/Sync-Agent/merged-2026-11-15.md`. **Top rules:** ALWAYS CONTINUE, SLEEP MODE, NEVER STOP, ALWAYS ARM, MANDATORY PUBLISH (`library/Setup/3-working-rules.md`).
+
 ## What to create (the person does this once)
 1. A new Claude Project. Attach both repos: `derekburnz/Cat-Cafe` and `derekburnz/Cat-cafe-library`.
 2. Tell the coordinator: *"read the README of the Cat-cafe-library repo and set everything up"*. It does every step below and asks only what it cannot work out.

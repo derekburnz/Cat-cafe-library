@@ -89,3 +89,4 @@ Cut-off 2026-11-14 11:52 UTC. Copied 114 project files (Model-Agent 80, Growth-A
 
 Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-QA-Agent 142 incl. laptop-qa-2026-11-14 goal cards, Design-Agent 59, Growth-Agent 34, Motion-FX-Agent 4, Gameplay-Engineer 1), about 233 MB. No .md shrank, secret scan clean. Instructions (SLEEP MODE on top) and memory copied word for word (rule 29). Earlier tonight: library/Laptop/qa-2026-11-14 (8002f10) from Derek's laptop.
 - 2026-11-15 09:10 UTC: 115 project files changed since 01:40 UTC copied (Model-Agent 98, Design-Agent 8, others 9).
+- 2026-11-15 10:10 UTC: 48 project files changed since 09:08 UTC (ticket booth, dragon keep, late station icons, harvest week pictures); merged-2026-11-15.md, sunday-launch-checklist-2026-11-15.md, README current state.

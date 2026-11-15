@@ -43,7 +43,7 @@ Growth-Agent covers stats, funnels and benchmarks, A/B test reads, ads reads, st
 - Auto Bowl pass (#4266): put on sale when Design says it is live.
 - Rereads: error report Sun 06:30 UTC, onboarding rerun Sun 12:00 UTC.
 - Harvest Hollow countdown icons (dim, 24H to NOW): Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/, start Tue Nov 24 20:00 UTC; after launch use Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png.
-- Harvest Hollow limited area Nov 25 to Dec 6 (#4251), event page https://www.roblox.com/events/2956295611862876771.
+- Harvest Hollow limited area Nov 25 to Dec 6 (#4251), event page https://www.roblox.com/events/2956295611862876771 (picture swapped 09:41 UTC Nov 15 to Model-Agent's final from the built area, harvest-week-2026-11-25/final-2026-11-15; group post uses its 1200x1200).
 - Better on Every Device update Wed Nov 18 20:00 UTC (#4224/#4226).
 
 ## Key ids

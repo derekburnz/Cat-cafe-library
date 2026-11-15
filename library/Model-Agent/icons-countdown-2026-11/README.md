@@ -22,3 +22,5 @@ Rebuild: `python3 cd.py devices_dim secrets_dim`.
 
 ## Harvest Hollow (Wed Nov 25), made 2026-11-15
 `harvest-hollow-2026-11-25/`: dim style set, seven steps (24H, 12H, 6H, 3H, 1H, 30 MIN, NOW), each as 512 and `_1024`; `sheet_dim.png` shows all seven. Base picture `Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png`. Remake with `python3 src/cd.py harvest_dim`.
+
+Note 2026-11-15: the secrets-2026-11-21 folder keeps its old name, but the 10 Secret Cats update goes out Mon Nov 16 03:30 UTC (Sun 10:30 PM ET). Its hourglass steps run from Nov 15 03:30 UTC and stay on for 1 hour after.

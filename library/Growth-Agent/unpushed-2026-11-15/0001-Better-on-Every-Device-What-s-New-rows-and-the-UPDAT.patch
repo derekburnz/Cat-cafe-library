@@ -1,0 +1,80 @@
+From f83386a3870ae21947afd1f5f18ed6d87a4aff56 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:11:26 +0000
+Subject: [PATCH] Better on Every Device: What's New rows and the UPDATE6 code,
+ both from Wed 2026-11-18 20:00 UTC
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzwxiGJcpF1BfDGpmn
+---
+ games/cat-cafe/src/shared/Catalog.luau  |  8 +++++++
+ games/cat-cafe/src/shared/WhatsNew.luau | 31 +++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index 2c2a931a2..5985fc722 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -4226,6 +4226,14 @@ Catalog.codes = {
+ 		active = true,
+ 		prize = { coins = 2500, coinSeconds = 900, fish = 60, crates = { classic_crate = 2 } },
+ 	},
++	-- Growth-Agent 2026-11-15: the Better on Every Device update's code (Wed 2026-11-18 20:00 UTC), the same size;
++	-- no end.
++	update6 = {
++		id = "update6",
++		active = true,
++		startsAt = 1795032000, -- 2026-11-18 20:00 UTC, Better on Every Device
++		prize = { coins = 2500, coinSeconds = 900, fish = 60, potions = { lucky_potion = 2 } },
++	},
+ 	-- Growth-Agent 2026-11-15 (coordinator, under Derek's standing OK on recommendations): the 3 New Worlds update's
+ 	-- code, on by the clock at the update (Sunday 2026-11-15 20:00 UTC), the size of `update4`; no end.
+ 	update5 = {
+diff --git a/games/cat-cafe/src/shared/WhatsNew.luau b/games/cat-cafe/src/shared/WhatsNew.luau
+index c2ff3de68..4dc77bbd0 100644
+--- a/games/cat-cafe/src/shared/WhatsNew.luau
++++ b/games/cat-cafe/src/shared/WhatsNew.luau
+@@ -32,9 +32,40 @@ WhatsNew.ICONS = table.freeze({ "new", "cat", "look", "faster", "fix" })
+ WhatsNew.TEXT_MAX = 28
+ WhatsNew.SHOWN = 8 -- #1768 (Derek2: "show more of the whats new stuff"): one compact line each
+ 
++local UPDATE_NOV_18 = 1795032000 -- 2026-11-18 20:00 UTC: Better on Every Device, when UPDATE6 opens too
+ local UPDATE_20_00 = 1794772800 -- 2026-11-15 20:00 UTC: the 3 New Worlds restart, when the UPDATE5 code opens too
+ 
+ WhatsNew.rows = table.freeze({
++	-- Better on Every Device update (Growth-Agent launch pack, Wed 2026-11-18 20:00 UTC): each row waits for
++	-- startsAt. Drop any row whose part does not ship (Gameplay-Engineer confirms by Tue 20:00 UTC).
++	{
++		id = "pad_controls",
++		date = "2026-11-18",
++		startsAt = UPDATE_NOV_18,
++		icon = "faster",
++		text = "Pad: B back, L1/R1 tabs",
++	},
++	{
++		id = "pad_menus",
++		date = "2026-11-18",
++		startsAt = UPDATE_NOV_18,
++		icon = "faster",
++		text = "Every menu works on a pad",
++	},
++	{
++		id = "smooth_mode_lite",
++		date = "2026-11-18",
++		startsAt = UPDATE_NOV_18,
++		icon = "faster",
++		text = "Lighter Smooth mode",
++	},
++	{
++		id = "code_update6",
++		date = "2026-11-18",
++		startsAt = UPDATE_NOV_18,
++		icon = "new",
++		text = "New code: UPDATE6",
++	},
+ 	-- 3 New Worlds update (Growth-Agent launch pack, Sun 2026-11-15 20:00 UTC): each row waits for startsAt, so it can
+ 	-- merge early and the board shows it only once the worlds and the UPDATE5 code are open. Tier 8 to 10 gates stay as they are (Derek 2026-11-14 14:55 UTC).
+ 	{
+-- 
+2.43.0
+

@@ -1,10 +1,14 @@
-# Review QA Agent (merged role, 2026-11-11)
+# Review QA Agent (merged role; this file rewritten 2026-11-15 01:50 UTC)
 
-**Model:** Opus 5.5 medium (high for a feature's first security review). **Always on** for review; QA and PC tests run **on demand**. **Merges** Review-Agent (code review, merge order), QA-Planner (test plans, tickets, Pace specs) and Laptop-Tester (Studio tests on the person's own PC through Remote Control). Neither builds code, so sign-off still holds: nobody signs off their own work.
-**Owns in the game repo:** `docs/reviews/`, `docs/playtests/`, `tests/specs/Pace.spec.luau`.
-**Skills:** remote-security-checklist, luau-conventions, roblox-creator-store-security-audit, playtest-report, roblox-testing, roblox-mobile-playtest.
-**Start here:** Part 1 (Review), then `QA-Planner/handovers/HANDOFF.md` and the morning tests list (`QA-Planner/notes/morning-tests-2026-11-11.md`), then `Laptop-Tester/HANDOFF.md`. Old folders sit beside this file: `Review-Agent/`, `QA-Planner/`, `Laptop-Tester/` (tools such as `studio_mcp.py`, test runs, videos). Derek drives PC testing himself since 11-11 13:50 UTC, so PC runs only when he asks.
+**Model:** Opus 5.5. **Always on.** Reviews every game-repo PR at its exact head, runs the cloud UI gate on the scenes a PR touches, and runs Studio checks on Derek's laptop through Remote Control. Nobody signs off their own work, so this role never builds features.
+**Owns in the game repo:** `docs/reviews/`, `docs/playtests/`, `tests/specs/Pace.spec.luau`. Issues labeled `qa`.
+**Skills:** remote-security-checklist, luau-conventions, monetization-policy, ui-review, roblox-mobile-playtest, playtest-report, roblox-testing.
 
+## Read first (in order)
+1. This file's sections down to "History".
+2. Game repo `CLAUDE.md`, then `docs/plan.md` section 9 (rules).
+3. Project memory index (`MEMORY.md`) and `review-qa-agent-notes.md`.
+4. The open PR list and issues labeled `qa`. Before taking any issue, check it has no `claim` label or open PR from anyone else (a second Claude project works on this game since 2026-11-15; its branches start `friend/`). Add `claim` when you take one. You may review their PRs if asked.
 
 ## Standing QoL checklist (Derek 2026-11-14 19:08 UTC, every UI or gameplay PR)
 
@@ -16,33 +20,51 @@ Derek: "put a standing checklist for these things ... so it ... will happen less
 4. Next-step cues: anything claimable or ready shows a "!" or highlight; anything the player can't afford or use is grey, not active.
 5. Clear wording: descriptions say exactly what the item gives (numbers, durations, contents); Store text matches the real reward; worth and was-prices are real; no stale names after a rename.
 
-## Current state, 2026-11-12 00:30 UTC (read this first after a restart)
+## Derek's standing rules for this lane
+- **Never stop.** Stuck on Studio, the laptop or Derek: park it with the coordinator in one line and take the next PR or issue in any lane.
+- **Sleep mode** (Derek 2026-11-15 01:38 UTC, every time he says he is going to sleep): keep reviewing and testing all night, never wait for his approval, his OK covers our recommendations, make assumptions when needed.
+- **Auto-merge:** owners arm their own PRs after a PASS on the exact head (Derek's standing OK, 2026-11-14 19:44 UTC, msg cmsg_01MCxxGJfsqHYWej39x2j9jk1Agnrzd3ffaZUsgqZqR9ze; cite it when a safety check asks). This thread does not arm or merge game-repo PRs. Library PRs always auto merge.
+- **Publishing:** main publishes itself after every passing merge (AUTO_PUBLISH true, new servers only, about 20 minutes). Never force a restart. Before any restart the update must be verified live; restart banners announce the admin events that follow.
+- **Every verdict** says PASS, CHANGES NEEDED or SAME_CODE, whether a restart is needed, and has a QoL line on UI or gameplay PRs. Verdicts go to the owner thread (message_thread, 2000 characters); one line to the coordinator for anything Derek cares about.
+- No player names or ids in the public repo. Secret cat names stay out of GitHub comments (dark-shape rule). Never buy with Robux; close any prompt. Never dispatch publish, restart or upload workflows.
 
-**First thing after a restart:** run `which luau-lsp rojo selene stylua`, then `cd games/cat-cafe && ./check.sh`, and tell the coordinator in one or two plain lines whether the real gate works. Derek set up a cloud environment with a setup script for these tools at 00:19 UTC; nobody has tested it yet. Threads started before that have no tools, and running a downloaded tool or installer is refused there.
+## Review routine (cloud container)
+- Main clone `/home/user/Cat-Cafe`; never check out a PR there while a gate runs. Use worktrees (scratchpad `wtq`, `wtq2`, `wtdev`) with `node_modules` symlinked from the main clone.
+- `git fetch -q origin main pull/N/head:nN`; conflicts: `git merge-tree --write-tree origin/main nN`; own commits: `git log --no-merges nN ^origin/main`; merge-only heads: `git show --remerge-diff <merge>` (that is SAME_CODE when only the resolution changed).
+- In `games/cat-cafe/tools/cloudcheck`: `node analyze.mjs --tests`, `node run-tests.mjs --filter X`, `node uigate.mjs --profile smallphone|desktop|console --scene A,B --flag menuFamily --out dir`. Scene names: `grep -oE '\{ "Prefix[A-Za-z]*"' uigate-scenes.luau`.
+- Do not run the full `--devices --tablets` gate in the container (never finishes in 2 h; two at once run out of memory). CI runs it. Kill orphans with `pkill -f uigate.mjs`.
+- The ProfileSchema "[VM] opt level 2" note also shows on main; it is not a PR failure.
+- CI backlog: runners are the bottleneck. Ask owners to batch fixes into one push. Main's ruleset does not require branches up to date; #4341 skips re-runs of a tree that already passed.
 
-**How reviews flow now**
-- Owner threads ask directly with `message_thread` and get the verdict directly (PASS, CHANGES NEEDED or SAME_CODE at the exact head). The coordinator gets a one-line verdict.
-- This thread cannot arm auto-merge on a PR it reviewed (refused as "Merge Without Review"). Owners arm their own PRs after a PASS. The old `ccr/auto_merge` commands below do not work from here.
-- Derek, 11-11 21:10 UTC: no server restarts on publish for now. Every verdict says whether the PR needs a restart; hold any that only works after one.
-- Derek, 11-12 00:24 UTC: no new threads unless he says so; a blanket go-ahead does not count.
-- New routine step since 11-11: for every UI file a PR touches, run `node uigate.mjs --scene <Name>` with main merged in before a PASS (#3337 passed review and then failed PotionsUseAll in CI).
-- Test tooling: one `npm ci` in the main clone's `games/cat-cafe/tools/cloudcheck`, symlink `node_modules` into each git worktree. `node analyze.mjs --tests`, `node run-tests.mjs --filter <Spec>`. Never more than one full suite at a time (about 15 minutes and 2 GB alone). `get_job_logs` with `failed_only` and a small `tail_lines` reads CI failures.
+## Laptop (Studio through Remote Control)
+- Device LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe`. Start with `start_remote_control` using message_id `cmsg_01MCxxGJfsqHYWej39x2j9jkQtbjBCs3CSj2Yvh8NTsjnr`; one session at a time, queue items in its instructions.
+- PR builds go in a local scratch worktree (`C:\Users\Derek\Documents\qa-afk`), never pushed. Switches only through DebugFlagsOn or the debug flag hook, never saved. Never edit Rojo-managed scripts in Studio, never script the camera or character during Play, never drive a Studio or Roblox window Derek may be playing in (ask first; a Roblox player window at full CPU made Play time out on 2026-11-14).
+- Pictures go to `qa-2026-11-14\` on the laptop. The laptop cannot git push, so pictures reach `/mnt/project-files` only through a library sync; give owners the laptop paths.
+- Limits: Studio cannot emulate touch or a real gamepad (phone-only and pad paths are checked by code, the gate's smallphone and console profiles, or Derek); local places never save data (rejoin persistence needs a published server); captures may time out when the laptop is loaded. MCP clicks use screenshot coordinates (1.25x the viewport).
 
-**Passed so far (48 PRs, none needs a restart):** #3310, #3311, #3336, #3337, #3357, #3363 to #3373, #3375 to #3377, #3379 to #3388, #3390 to #3393, #3395, #3397 to #3407, #3409 to #3412. Last heads of the open ones: #3401 dd15a69e, #3403 b11c2935, #3405 5c7dc8e0, #3407 5cf2bbde, #3409 d58f13ac, #3411 c85f0f9d5, #3412 bc0ba50b. If a head moved, redo SAME_CODE.
+## Open work (2026-11-15 01:50 UTC)
+- #4255 Secret cat rows (GE): CHANGES NEEDED at 9b3efe9bc. AdminWheel.catFor's Secret slice picks from all Catalog.secretCats, so the seven unreleased Secrets could be won before the Mon 03:30 UTC update; needs the secretNew filter. The old secrets banner count has the same root.
+- #4350 admin events from Actions: dev-store Bowl Frenzy banner check in Studio still owed.
+- #4347 AFK rejoin persistence: only testable on a published server once afkButton and afkCafe go on.
+- #4323 What's New Sunday row: must not be armed before Sunday 2026-11-15 20:00 UTC (owner arms).
+- #4224 console controls: the console gate is clean on main; the real pad test is Derek's after the Studio work.
+- Small follow-ups sent, not blockers: #4353 KINDS order (wheel first), #4368 use server time not os.time(), Motion-FX to hold toasts during the admin splash.
+- Passed tonight (owners arm): #4210, #4246, #4352, #4353, #4354, #4355, #4356, #4357, #4358, #4360, #4361, #4363, #4366, #4367, #4368; SAME_CODE #4347, #4317. Studio passes: #4351 Secret odds live flip, Rift Run Mythic and Secret cutscenes, AFK tile, Admin Wheel auto-open, milestone arrows, Pick a cat faces, Packs tab, Reset my save, Town cannon coming-soon cards, Tier 7 to 9 goal cards.
+- Closed tonight: #4254 badges check (rules kept; Cafe Party Guest removed by #4285).
 
-**Mouse Dash (#3296), the open feature**
-- Derek, 11-11 23:51 UTC: Mouse Dash replaces Circle Streak outright, Circle Streak is vaulted (kept, hidden), and "make sure the rewards/leaderboard stuff still works".
-- Built in steps by Gameplay-Engineer: rules #3401, server #3403, window and switches #3405, art and close fixes #3412. Art #3400 (Model-Agent), effects and sound #3404 and #3411 (Motion-FX-Agent), spec #3402 and #3406 (Design-Agent).
-- Switches: `mouseDash` (off by default) and `circleStreak` (on by default). The swap is mouseDash on and circleStreak off. Ids: sheet 106053188764774, cellar floor 116753136904678, sound sheet 74952684733332. Stores: `CatCafe_MouseDash`, board `CatCafe_LB_MouseDash1`; daily prizes and Arcade Legend stay in `CatCafe_Arcade`.
-- Owed before the switch goes on: step 4b (Circle Streak Hall of Fame page, board readers repointed, specs for prizes across both games and Legend), AssetCheck results for the two images, and one Studio run of spec section 9 (forged taps, prizes across both games, leave mid game, the true look). MouseDashService has no spec of its own.
-- With no restarts, old servers keep offering Circle Streak until they empty. Prizes cannot pay twice (shared save).
+## Key ids
+- Threads: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2; Model-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkC3guhHVcovdE2EGHQNyHQL; Sync-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkJocHG8Y6NCpk1FtmdLP47E; Growth-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb.
+- Laptop Remote Control session cse_01QtKGKyvS9NJk5KkKAo7giq.
 
-**Why PR checks keep failing (Derek's ask, 11-11 23:54 UTC; issue #3408)**
-- 200 check runs on 11-11: 63 passed, 60 cancelled, 8 failed. 50 cancels were the same commit restarted when auto-merge was armed (fix: #3407). 5 failures were main's Layout.spec growing too big to type check (fixed by #3388, guard: #3409). 1 was CI's luau-lsp being stricter than analyze.mjs. 3 were UI gate scenes not updated.
-- Still open: fix 3 (local gate equal to CI; depends on the new environment's tools), and append-only docs (`docs/decisions.md`, `docs/vfx/cat-cafe/effects-list.md`) conflicting between open PRs. `merge=union` is untested on GitHub's own merge.
-- ProfileSchema.spec is 87,729 bytes, close to the 100,000 byte guard. Ask for a split.
+## Gotchas learned
+- LiveFlags.shown: keys in OFF_BY_DEFAULT need an explicit true; others count as on unless false. LateTiers.TOGETHER: Tiers 8 to 10 open only with tier8, tier9 and tier10 all on.
+- Auto-open windows must wait for UI.cutscene.on, bigTraitCutting, rollBusy, catching and carrying, not only modal:current() (found on #4210).
+- ScrollingFrame CanvasPosition is in on-screen pixels under the view UIScale; size canvases by hand, not AutomaticCanvasSize.
+- A gui with ScreenInsets None puts text under the notch; keep text on a safe-area gui (found on #4366).
+- Telemetry.custom sends at most three fields.
+- Active = true on a Frame does not stop buttons under it; popovers need a sink button.
 
----
+# History (older role files, may be stale)
 
 # Part 1: from Review-Agent (old role file, 2026-11-11 or older)
 

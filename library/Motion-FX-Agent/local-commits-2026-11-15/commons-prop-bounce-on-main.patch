@@ -1,0 +1,209 @@
+From 5ee75ab4688a9c72f118d47e78152a45a675af49 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 13:15:28 +0000
+Subject: [PATCH] Effects: the new areas' Common cats bounce their head prop as
+ they walk (#4069, #4070, #4071)
+
+Presets.motion.propBounce lists the eleven Snowy, Water Park and Castle commons
+with a head `_Prop` (the Squire has none) and a small swing each, Elf 5 degrees
+down to 3. Logic.propBounce adds it to capTip once a leg cycle, eased in from a
+standstill like the legs; Cats layers it after the gait. Still while standing.
+New spec EffectsPropBounce: Catalog commons only, still when standing, bounded
+both ways, adds on top of a cap tip.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DW2uoyMnqh1RGMvPbp1w9q
+---
+ docs/vfx/cat-cafe/effects-list.md             |  4 +-
+ games/cat-cafe/src/client/Effects/Cats.luau   |  8 +++
+ games/cat-cafe/src/client/Effects/Logic.luau  | 13 +++++
+ .../cat-cafe/src/client/Effects/Presets.luau  | 22 +++++++
+ .../tests/specs/EffectsPropBounce.spec.luau   | 57 +++++++++++++++++++
+ 5 files changed, 102 insertions(+), 2 deletions(-)
+ create mode 100644 games/cat-cafe/tests/specs/EffectsPropBounce.spec.luau
+
+diff --git a/docs/vfx/cat-cafe/effects-list.md b/docs/vfx/cat-cafe/effects-list.md
+index 2941f035..0d0a47bf 100644
+--- a/docs/vfx/cat-cafe/effects-list.md
++++ b/docs/vfx/cat-cafe/effects-list.md
+@@ -1241,7 +1241,7 @@ Derek 2026-11-13: "make the rarer ones more special". First pass, all client sid
+ | White Tiger Cat (Legendary) | Frosty breath off the head, a glint on the coat, glowing ice-blue eyes | 2 emitters, each Rate 2 or less |
+ | Blizzard Cat (Mythical) | Falling flakes, 5 motes circling it (3 on a phone) every 3.2 s leaving flakes, a frost trail while it walks, glowing eyes, a ring and puff where it lands as a stray | 3 emitters plus the swirl sharing Rate 2; the swirl holds still with Reduce Motion |
+ 
+-Done since: camp chimney smoke (Ambient's `Smoke` attachments) and the summit flag's cloth (`_Swing`). Still to do in #4069: the gate's opening moment, the Observatory telescope, commons' prop motion, the phone budget measurement.
++Done since: camp chimney smoke (Ambient's `Smoke` attachments) and the summit flag's cloth (`_Swing`), commons' head props bouncing as they walk (`motion.propBounce`, all three new areas). Still to do in #4069: the gate's opening moment, the Observatory telescope (no model yet), the phone budget measurement.
+ 
+ ## Water Park and Medieval Castle (#4070, #4071, 2026-11-14)
+ The same ladder as the Snowy Mountain: more effect the rarer the cat. All client side and data driven, so it starts when each area's box and cats are wired.
+@@ -1260,7 +1260,7 @@ The same ladder as the Snowy Mountain: more effect the rarer the cat. All client
+ | Water Cat (Mythical) | Drips, circling bubbles, a wet trail while it walks, glowing eyes, a splash where it lands, a taller catch fountain | As the Blizzard Cat |
+ | Dragon Knight Cat (Mythical) | Rising sparks, glowing eyes, a shield glint, an ember trail while it moves, circling embers, a burst where it lands, a taller catch column | As the Blizzard Cat |
+ 
+-Done since: water flow and slide splashes (`AreaWater`), ride lamps chasing at night (`BulbChase`, #4206), the banners, pennants and balloons swaying (`_Swing` models). Still to do: the gates' opening moments, the Ticket Booth and Throne Hall moments, commons' prop motion.
++Done since: water flow and slide splashes (`AreaWater`), ride lamps chasing at night (`BulbChase`, #4206), the banners, pennants and balloons swaying (`_Swing` models). Commons' head props bounce as they walk (`motion.propBounce`). Still to do: the gates' opening moments, the Ticket Booth and Throne Hall moments.
+ 
+ ## Admin events (#4325, #4197, 2026-11-14 and 15)
+ Derek 2026-11-14: a big intro, then a clear screen with one small strip, and money shown only in money events. All client side, self-driving from ReplicatedStorage's `AdminEvent*` attributes.
+diff --git a/games/cat-cafe/src/client/Effects/Cats.luau b/games/cat-cafe/src/client/Effects/Cats.luau
+index 51494856..63961ca4 100644
+--- a/games/cat-cafe/src/client/Effects/Cats.luau
++++ b/games/cat-cafe/src/client/Effects/Cats.luau
+@@ -62,6 +62,7 @@ type Entry = {
+ 	napGui: BillboardGui?,
+ 	floats: boolean, -- a cat that bobs as if it might float off (motion.float.cats: Balloon Cat)
+ 	bellhop: boolean, -- the Bellhop Cat (F96): its bell, cap and bow on top (Bellhop.layer)
++	propBounce: number, -- degrees its head prop bounces as it walks (motion.propBounce), 0 for none
+ 	making: number, -- how far into the working bob it is (F90), 0 to 1, easing with its Making attribute
+ 	makingAt: number, -- os.clock() its current making started, for the bob's loop
+ }
+@@ -511,6 +512,11 @@ local function canFloat(model: Model): boolean
+ 	return type(id) == "string" and Presets.motion.float.cats[id] == true
+ end
+ 
++local function propBounceOf(model: Model): number
++	local id = model:GetAttribute("CatId")
++	return if type(id) == "string" then Presets.motion.propBounce.cats[id] or 0 else 0
++end
++
+ local function bind(model: Model): Entry?
+ 	local rig = Pose.bind(model)
+ 	if rig == nil then
+@@ -548,6 +554,7 @@ local function bind(model: Model): Entry?
+ 		napGui = nil,
+ 		floats = canFloat(model),
+ 		bellhop = Bellhop.is(model),
++		propBounce = propBounceOf(model),
+ 		making = 0,
+ 		makingAt = 0,
+ 	}
+@@ -766,6 +773,7 @@ local function step(dt: number)
+ 			end
+ 		else
+ 			Logic.gait(o, rig.speed, rig.stride)
++			Logic.propBounce(o, rig.speed, rig.stride, entry.propBounce)
+ 		end
+ 		Logic.float(o, t, float * (1 - Logic.runFactor(rig.speed)))
+ 		if Logic.runFactor(rig.speed) > 0.3 and now - entry.dustAt >= gait.dustEvery then
+diff --git a/games/cat-cafe/src/client/Effects/Logic.luau b/games/cat-cafe/src/client/Effects/Logic.luau
+index 9b054afb..16d6e304 100644
+--- a/games/cat-cafe/src/client/Effects/Logic.luau
++++ b/games/cat-cafe/src/client/Effects/Logic.luau
+@@ -1532,6 +1532,19 @@ function Logic.isStuck(style: Style): boolean
+ 	return style == "stuck" or style == "stuckButt" or style == "stuckFlip"
+ end
+ 
++-- A Common cat's head prop bouncing as it walks (Presets.motion.propBounce, #4069 to #4071): `degrees` is the cat's
++-- own swing (0 or less for none). Eases in from a standstill like the legs, and tips the prop through `capTip`, the
++-- same turn the Bellhop Cat's cap uses, so it rides on top of whatever else the head is doing.
++function Logic.propBounce(o: Offsets, speed: number, stride: number, degrees: number)
++	local g = Presets.motion.gait
++	if degrees <= 0 or speed < g.moveFrom then
++		return
++	end
++	local start = math.clamp((speed - g.moveFrom) / g.moveFrom, 0, 1)
++	local phase = stride * 2 * math.pi - Presets.motion.propBounce.lag
++	o.capTip += math.rad(degrees) * start * math.sin(phase)
++end
++
+ -- How much of the Balloon Cat's float (motion.float) a style gets: all of it awake, `resting` of it asleep or
+ -- loafing, none stuck in a trap.
+ function Logic.floatShare(style: Style): number
+diff --git a/games/cat-cafe/src/client/Effects/Presets.luau b/games/cat-cafe/src/client/Effects/Presets.luau
+index 40f6c2e6..a476438e 100644
+--- a/games/cat-cafe/src/client/Effects/Presets.luau
++++ b/games/cat-cafe/src/client/Effects/Presets.luau
+@@ -2110,6 +2110,28 @@ Presets.motion = {
+ 		swaySeconds = 3.1,
+ 		resting = 0.5,
+ 	},
++	-- The new areas' Common cats (#4069, #4070, #4071; Derek 2026-11-13: commons get prop motion only): the hat or
++	-- tufts in the head (`_Prop`, Pose's "cap") bounce with each stride while the cat walks, tipping up to the cat's
++	-- `degrees` front and back about the prop's own pivot, `lag` radians behind the legs so it reads as loose. One
++	-- bounce a leg cycle (about 2 a second at a stray's walk), still while it stands. The Elf Cat's belled hood swings
++	-- the most and the Dwarf Cat's beard and iron cap bounce; the Squire wears nothing on its head, so it has none.
++	-- Small on purpose: the exported props pivot at the neck like the head, so a bigger tip would lift them off it.
++	propBounce = {
++		lag = 0.9,
++		cats = {
++			elf = 5,
++			dwarf = 4,
++			pinwheel = 4,
++			hot_chocolate = 3,
++			crumpet = 3,
++			flurry = 3,
++			mitten = 3,
++			spruce = 3,
++			popcorn = 3,
++			splash = 3,
++			taffy = 3,
++		} :: { [string]: number },
++	},
+ }
+ 
+ -- Model-Agent's piece poses for the new bodies (manifest `cat_poses`, PR #259), copied here because the
+diff --git a/games/cat-cafe/tests/specs/EffectsPropBounce.spec.luau b/games/cat-cafe/tests/specs/EffectsPropBounce.spec.luau
+new file mode 100644
+index 00000000..f2aa1c31
+--- /dev/null
++++ b/games/cat-cafe/tests/specs/EffectsPropBounce.spec.luau
+@@ -0,0 +1,57 @@
++--!strict
++-- The new areas' Common cats bounce their head prop as they walk (Presets.motion.propBounce, Logic.propBounce;
++-- #4069, #4070, #4071). Written by Motion-FX-Agent.
++return function()
++	local Client =
++		game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client")
++	local Effects = Client:WaitForChild("Effects")
++	local Logic = require(Effects:WaitForChild("Logic")) :: any
++	local Presets = require(Effects:WaitForChild("Presets")) :: any
++	local Catalog = require(
++		game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Catalog")
++	) :: any
++
++	describe("Effects prop bounce on the new areas' commons", function()
++		it("names only Common cats the Catalog has, each with a small swing", function()
++			for catId, degrees in Presets.motion.propBounce.cats do
++				local def = Catalog.catsById[catId]
++				expect(def ~= nil).to.equal(true)
++				expect(def.rarity).to.equal("Common")
++				expect(degrees > 0 and degrees <= 6).to.equal(true)
++			end
++		end)
++
++		it("stays still while the cat stands and for a cat with none", function()
++			local g = Presets.motion.gait
++			local still = Logic.blank()
++			Logic.propBounce(still, g.moveFrom / 2, 0.4, 5)
++			expect(still.capTip).to.equal(0)
++			local none = Logic.blank()
++			Logic.propBounce(none, 4, 0.4, 0)
++			expect(none.capTip).to.equal(0)
++		end)
++
++		it("swings both ways with the stride, never past the cat's degrees", function()
++			local degrees = 5
++			local most, least = 0, 0
++			for i = 0, 40 do
++				local o = Logic.blank()
++				Logic.propBounce(o, 4, i / 40, degrees)
++				most = math.max(most, o.capTip)
++				least = math.min(least, o.capTip)
++			end
++			expect(most > 0 and least < 0).to.equal(true)
++			expect(most <= math.rad(degrees) + 1e-9).to.equal(true)
++			expect(-least <= math.rad(degrees) + 1e-9).to.equal(true)
++		end)
++
++		it("adds on top of a cap tip already set", function()
++			local o = Logic.blank()
++			o.capTip = 0.1
++			Logic.propBounce(o, 4, 0.5, 5)
++			local alone = Logic.blank()
++			Logic.propBounce(alone, 4, 0.5, 5)
++			expect(o.capTip).to.be.near(0.1 + alone.capTip, 1e-9)
++		end)
++	end)
++end
+-- 
+2.43.0
+

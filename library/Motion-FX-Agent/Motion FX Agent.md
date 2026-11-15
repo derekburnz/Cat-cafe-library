@@ -8,7 +8,9 @@
 **Start here:** `VFX-Agent/HANDOFF.md` (station icons #3347, arcade) and `Animation-Engineer/HANDOFF.md`, `Sound-Agent/handovers/HANDOFF.md`, then the parts below. Old folders sit beside this file: `VFX-Agent/`, `Animation-Engineer/`, `Sound-Agent/`. Home video v2 (in Roblox review) is `Animation-Engineer/video/CatCafe_HomeVideo_WithMusic_v2_27s.mp4`.
 
 
-# Current state (Motion-FX-Agent thread, 2026-11-15 02:00 UTC)
+# Current state (Motion-FX-Agent thread, 2026-11-15 02:00 UTC; restarted in Derek's new project 13:07 UTC)
+
+13:12 UTC: closed #4073 (AnimationTrack spike over, 15 a day). Reminder set for 18:30 UTC to push the saved patches; all three are applied on local branches ready to push.
 
 Read this part first after a restart. The parts below it are the three old role files; where they differ from this part, this part wins.
 
@@ -45,6 +47,7 @@ Merged since 09:45 UTC: #4387 (waiting cat calm), #4403 (effects list docs), #44
 
 Local commits not pushed (no pushes to the game repo until 18:30 UTC Nov 15 unless for Sunday's update). Both are saved as patches in `Motion-FX-Agent/local-commits-2026-11-15/`:
 - `harvest-arrival-on-harvest-music.patch`: branch claude/harvest-arrival on top of claude/harvest-music. A swirl of leaves when you walk into Harvest Hollow (`HarvestFx.arrive`). Apply with `git am` on claude/harvest-music, push, open a PR stacked on #4443.
+- `commons-prop-bounce-on-main.patch` (13:15 UTC Nov 15, new project): branch claude/commons-prop-bounce on main. The 11 new-area commons' head props bounce as they walk (`motion.propBounce`, `Logic.propBounce`, spec EffectsPropBounce). Refs #4069, #4070, #4071. Needs a Studio look of a walking Elf Cat (props pivot at the neck; if they lift off the head, ask Model-Agent to pivot props at the hat base).
 - `mix-audit-on-main.patch`: branch claude/mix-audit on main. A paper mix audit section in `docs/audio/cat-cafe/sound-list.md`; no volume changed.
 
 After the new sounds are on main (#4402, #4410, #4443), run workflow `asset-permissions.yml` on main with action `grant` again. It ran at 11:02 UTC Nov 15 for the 568 ids then on main (0 failed) because Growth saw "Failed to load sound: Requester does not have permission" 108 times; Growth is comparing the error before and after.

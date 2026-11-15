@@ -1,4 +1,4 @@
-# Review QA Agent (merged role; this file rewritten 2026-11-15 01:50 UTC)
+# Review QA Agent (merged role; this file rewritten 2026-11-15 01:50 UTC, open work updated 12:15 UTC)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -44,15 +44,15 @@ Derek: "put a standing checklist for these things ... so it ... will happen less
 - Pictures go to `qa-2026-11-14\` on the laptop. The laptop cannot git push, so pictures reach `/mnt/project-files` only through a library sync; give owners the laptop paths.
 - Limits: Studio cannot emulate touch or a real gamepad (phone-only and pad paths are checked by code, the gate's smallphone and console profiles, or Derek); local places never save data (rejoin persistence needs a published server); captures may time out when the laptop is loaded. MCP clicks use screenshot coordinates (1.25x the viewport).
 
-## Open work (2026-11-15 01:50 UTC)
-- #4255 Secret cat rows (GE): CHANGES NEEDED at 9b3efe9bc. AdminWheel.catFor's Secret slice picks from all Catalog.secretCats, so the seven unreleased Secrets could be won before the Mon 03:30 UTC update; needs the secretNew filter. The old secrets banner count has the same root.
-- #4350 admin events from Actions: dev-store Bowl Frenzy banner check in Studio still owed.
-- #4347 AFK rejoin persistence: only testable on a published server once afkButton and afkCafe go on.
-- #4323 What's New Sunday row: must not be armed before Sunday 2026-11-15 20:00 UTC (owner arms).
-- #4224 console controls: the console gate is clean on main; the real pad test is Derek's after the Studio work.
-- Small follow-ups sent, not blockers: #4353 KINDS order (wheel first), #4368 use server time not os.time(), Motion-FX to hold toasts during the admin splash.
-- Passed tonight (owners arm): #4210, #4246, #4352, #4353, #4354, #4355, #4356, #4357, #4358, #4360, #4361, #4363, #4366, #4367, #4368; SAME_CODE #4347, #4317. Studio passes: #4351 Secret odds live flip, Rift Run Mythic and Secret cutscenes, AFK tile, Admin Wheel auto-open, milestone arrows, Pick a cat faces, Packs tab, Reset my save, Town cannon coming-soon cards, Tier 7 to 9 goal cards.
-- Closed tonight: #4254 badges check (rules kept; Cafe Party Guest removed by #4285).
+## Open work (2026-11-15 12:15 UTC)
+- **Tonight 20:00 UTC (3 New Worlds):** run `live-test-plan-2026-11-15-2000.md` in this folder (part 0 from 19:30 UTC). Switch plan: tier8, tier9 and tier10 on together after the restart; ticketBooth and dragonKeep on (their windows #4096 and #4103 are in main; #4414 kiosk merged, #4421 Keep placement re-armed 12:04 UTC); fishStore only if #4093 merges; fusion stays off (#4136 and #4107 arm after 20:00).
+- **Integration check 12:05 UTC:** main f5b421d1c merged with #4414, #4421, #4093, #4442 and #4448: no conflicts, analyze 0 errors, full suite 5568 pass, 0 fail.
+- **Freeze until 18:30 UTC:** no game-repo pushes or new PRs unless for tonight. Owners hold local work as patches in `/mnt/project-files/Review-QA-Agent/inbox/`. All passed by code read, to push at 18:31; SAME_CODE the pushed heads after that:
+  - GE 4447 Dragon Keep card effects (head eed306c14 on 56e0ccc94) and the booth stack claude/booth-plush-prize plus claude/booth-weekly-shelf (head e8730093b on 497687db6). Both first reformatted the vendored `src/server/Vendor/ProfileStore.luau`; GE added a revert, so the net Vendor diff is nil. Check that again on the pushed heads. Whichever of the booth stack and #4439 merges second must combine the CafeService lookItems and the new DecorSource values ("booth", "harvest").
+  - Design #4437 money card (moneyCard switch defaults on, goes live from the publish after merge), #4438 Starter Bundle moment (45 s after a rank up to Tier 2+, or 2 min into a later-day session), #4061 booth This week tab plus the DecorShop "From the Ticket Booth" / "From the Harvest Stall" labels (794ab77d2), #4224 pad Luck card (ecefdbd77, hint gated on GamepadNav.on and isGamepad).
+- **Passed today, owners arm:** #4420, #4103, #4421, #4422, #4424, #4425, #4426, #4427, #4428, #4429, #4430, #4431, #4432, #4433, #4434, #4435, #4439, #4440, #4441, #4442, #4443, #4444, #4448, #4093, #4107; #4445 arms after 20:00 (Wednesday work, real-device check owed). SAME_CODE #4136, #4086. On hold, do not review: #4423, #4446.
+- **Laptop:** asleep; Studio looks still owed when it wakes: Secret signature, Ticket Booth kiosk and Dragon Keep spots, the Keep window.
+- **Older items still open:** #4350 dev-store Bowl Frenzy banner look; #4347 AFK rejoin needs a published server; #4224 real pad test is Derek's; #3921 and #3918 error and crash reads; #3024 tablet check.
 
 ## Key ids
 - Threads: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2; Model-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkC3guhHVcovdE2EGHQNyHQL; Sync-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkJocHG8Y6NCpk1FtmdLP47E; Growth-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb.
@@ -65,6 +65,9 @@ Derek: "put a standing checklist for these things ... so it ... will happen less
 - A gui with ScreenInsets None puts text under the notch; keep text on a safe-area gui (found on #4366).
 - Telemetry.custom sends at most three fields.
 - Active = true on a Frame does not stop buttons under it; popovers need a sink button.
+- StyLua on a whole tree reformats `src/server/Vendor/` (.styluaignore only covers the check). Any PR that touches Vendor files without reason is CHANGES NEEDED; revert with `git checkout origin/main -- <file>`.
+- A PR that is all green but "blocked" can have its required checks stuck on "expected" because a cancelled run is the newest; re-arming auto-merge starts a fresh run (seen on #4414).
+- To test tonight's build before it exists, merge main with every PR still due in a scratch worktree and run the full suite (about 15 minutes).
 
 # History (older role files, may be stale)
 

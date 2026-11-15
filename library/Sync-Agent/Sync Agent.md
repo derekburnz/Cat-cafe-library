@@ -1,5 +1,7 @@
 # Sync Agent (merged role, 2026-11-11)
 
+**ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
+
 **Model:** Opus 5.5 (2026-11-15). **Runs continuously.** **Absorbs** Planning-Manager (library tidy and cleanup).
 **Owns:** the library repo (`derekburnz/Cat-cafe-library`, `main`), the shared folder mirror, `memory/` and `memory/project-instructions.md` word for word (rule 29), upload-request issues.
 **Start here:** Part 1 (routine, throttle, gotchas), Part 2 (cleanup). Old folder `Planning-Manager/` sits beside this file.

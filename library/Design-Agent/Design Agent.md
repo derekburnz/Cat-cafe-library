@@ -1,4 +1,4 @@
-# Design Agent (updated 2026-11-15 01:50 UTC)
+# Design Agent (updated 2026-11-15 12:25 UTC)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -23,20 +23,34 @@
 - Menus use the cocoa MenuFamily style (`menu-theme-black` memory) and must work on phone, small phone, A06, tablet, console and desktop.
 - Every post that says "here is" a picture carries the file (under `/mnt/project-files`). Write to Derek as if he is impatient: answer first, plain words, no emojis, no em or en dashes, no Oxford commas.
 
-## Open work (2026-11-15 01:50 UTC)
-Armed and waiting on CI (merge themselves): #4318 map theme bubble removal (Derek "remove it asap" 01:19 UTC; no switch, needs the publish; tell him when live), #4246 Today's Deal (golden fish, Trait Tokens, golden crates; Model-Agent's four pictures through `ShopIcons.deal`; after merge run the Dev products workflow `set` with `fromFile=deal_1..4` so Roblox prompts show the new names), #4368 What's New board NEXT row, #4321 cute loading screen (WHAT'S NEW card list in `Components/LoadingNews.ENTRIES`, edit it each update), #4327 area Mythical/Secret bubbles, #4331 admin events part 2 server, #4334 Mailbox, #4352 AFK tile (stacked on #4334), #4342 Cats menu, #4345 crate grey, #4349 Decor Index one scroll, #4354 milestones arrows (`Components/SidePager`), #4357 whole-card end (stacked on #4354), #4356 Store Packs tab, #4302 Auto Bowl client, #4304, #4305, #4309.
-- LiveFlags spec conflict to expect: #4334/#4352 count 49 (tier10, mailbox); GE's #4347 counts 49 (tier10, afkButton). The second to merge needs 50 with all three.
-- Hold: #4323 until Sunday 2026-11-15 20:00 UTC.
-- Next issues in this lane: #4364 cannon picker coming-soon cards (Water Park missing, every locked area on every cannon), #4277 Store i buttons, #4259 Store layout, #4267 Bowl tile "!", #4225 Rummage Bin phone layout, #4221 Index Secret tab (after GE), #4251 Harvest Hollow UI (by Nov 23), #4104 Fusion Observatory window, #4062 Dragon Keep UI, #4311 low performance suggestion card. Check claims first.
+## Open work (2026-11-15 12:25 UTC)
+**Held, never pushed (patches in `patches/held-2026-11-15/`, README there says base, head and how to land):** #4437 money boost card (UI half, stacks on GE's #4444), #4438 part 2 Starter Bundle moment, #4061 Ticket Booth This week tab plus decor source labels (stack on GE's `claude/booth-weekly-shelf`), #4224 gap 4 luck card on controller. All four passed Review-QA and apply to main `907c98a02` with `git am -3`. They were held by the coordinator's freeze (no game repo pushes before 18:30 UTC Nov 15 unless for the 20:00 update).
+
+**Open PRs on the game repo:**
+- #4093 Store Robux / Fish switch (#4055): Review-QA PASS, armed; Sync-Agent was asked to put it in a Sunday batch.
+- #4107 Fusion Observatory window: PASS at `5a805f79b`; arm together with GE's #4136 (server) after the Sunday 20:00 UTC update.
+- #4435 Harvest Hollow Thankful Board face and note picker (#4251): arm with GE's #4401 chain for Wed Nov 18.
+- #4323 What's New (3 new worlds, Tiers 8 to 10): merge only after the Sunday 20:00 update is live.
+- GE's #4444 (money card server half) is armed; the UI half above stacks on it.
+
+**After 20:00 UTC Nov 15:** arm #4107 with #4136; merge #4323; run the Dev products workflow `set` for the #4246 Today's Deal products after the restart so Roblox prompts show the new names.
+
+**Nov 16:** the second cat and Tier 2 drop-off read (plan in `/mnt/project-files/Design-Agent/dropoff-2026-11-15/second-cat-and-tier2.md` section 6: cuts and decision table; fixes #4388 rankFirst and #4389/#4385 checkInCalm went in for it) and the #3951 decision. **Nov 17:** #4192.
+
+**Accepted card texts from GE's #4447:** Sky Mail "Tip piles pay 10% more", Hoarder "Crate repeats give 25% more fish", Bait Whisperer "Bait cats come 15% sooner".
+
+**Next issues in this lane** (check `claim` labels first): #4364 cannon picker coming-soon cards, #4277 Store i buttons, #4267 Bowl tile "!", #4225 Rummage Bin phone layout, #4221 Index Secret tab (after GE), #4251 rest of the Harvest Hollow UI (by Nov 23), #4062 Dragon Keep UI, #4311 low performance suggestion card.
 
 ## Tools and how to run them (cloud container)
-- Worktree per PR: `git worktree add -q -b claude/<topic> <scratch>/wt-x origin/main`. Each worktree is about 1.2 GB; the disk fills after about 15, so remove pushed ones (`git worktree remove --force`).
+- Worktree per PR: `git worktree add -q -b claude/<topic> <scratch>/wt-x origin/main`. Each worktree is about 1.2 GB; the disk fills after about 15 (commands then fail with "No space left on device"), so remove pushed ones (`git worktree remove --force`); their commits stay in the main checkout's `.git`.
 - Fast checks from `games/cat-cafe/tools/cloudcheck` (link node_modules from the main checkout, remove the link before commit): `node analyze.mjs`, `node analyze.mjs --tests`, `node run-tests.mjs --filter <Spec>` (full run takes about 14 minutes), `node uigate.mjs --profile <phone|smallphone|a06|tablet|desktop|console> --flag menuFamily --scene A,B --out <dir>`.
 - CI's own luau-lsp (1.70.1) is stricter than analyze.mjs. Run it locally with the rojo and luau-lsp binaries in the scratchpad `tools/` folder: `rojo sourcemap default.project.json -o sourcemap.json`, then `luau-lsp analyze --sourcemap=sourcemap.json --definitions=<globalTypes.None.d.luau> --ignore "Packages/**" --ignore "ServerPackages/**" --ignore "src/server/Vendor/**" src`. Delete sourcemap.json after.
 - StyLua 2.x: `stylua --check src` from `games/cat-cafe` (CI checks src only).
 - Gate pictures: the gate draws ScreenGuis to SVG (emoji in place of uploaded images; SurfaceGuis are not drawn). Convert with a small Playwright script to PNG.
 
 ## Gotchas
+- The spec shim cannot load Theme (no Roblox types): pure logic modules use `ShortNumber` plus "$" instead of Format. A modal close slides out, so wait `UIShim.advance(0.6)` before asserting it is hidden. A nil in a spec override table is skipped; clear the field after building.
+- AskCard on a phone is compact and hides its line, so a card that needs its words on a phone is a centred Panel modal.
 - luau-lsp 1.70.1 rejects `for _, x in maybeList or {} do`: write `(maybeList or {}) :: { T }`. Calling a value whose type is a union of two function types also fails: annotate the local.
 - Selene fails the job on any warning: an unused `self` must be `_self`; `assert` needs a message.
 - A "Unit tests" job that fails on a 429 while downloading `globalTypes.None.d.luau` is not the PR's fault; another run of the same head covers it.

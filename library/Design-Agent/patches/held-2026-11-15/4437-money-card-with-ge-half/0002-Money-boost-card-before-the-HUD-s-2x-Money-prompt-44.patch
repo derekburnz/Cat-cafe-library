@@ -1,0 +1,592 @@
+From bc30b598bcbfb25ec586dfa311acb6d471dbf1da Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 10:51:46 +0000
+Subject: [PATCH 2/2] Money boost card before the HUD's 2x Money prompt (#4437)
+
+The HUD Money button's first tap of a session opens a small MenuFamily window:
+the pass picture, the cafe's money a minute now and with the pass
+(shared/MoneyCard.perMinute), Yours forever, Buy R$ and the X. Buy opens
+Roblox's prompt with source money_card; later taps prompt as before. Telemetry
+money_card shown/buy/closed/hidden. Behind the moneyCard switch (on by default).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../src/client/Controllers/UIController.luau  |   6 +
+ .../client/UI/Components/MoneyCardLogic.luau  |  75 ++++++++
+ .../src/client/UI/Screens/MoneyCard.luau      | 162 ++++++++++++++++++
+ games/cat-cafe/src/client/UI/init.luau        | 121 +++++++++++++
+ games/cat-cafe/src/shared/LiveFlags.luau      |   1 +
+ .../tests/specs/MoneyCardLogic.spec.luau      |  69 ++++++++
+ .../tools/cloudcheck/uigate-scenes.luau       |  53 ++++++
+ 7 files changed, 487 insertions(+)
+ create mode 100644 games/cat-cafe/src/client/UI/Components/MoneyCardLogic.luau
+ create mode 100644 games/cat-cafe/src/client/UI/Screens/MoneyCard.luau
+ create mode 100644 games/cat-cafe/tests/specs/MoneyCardLogic.spec.luau
+
+diff --git a/games/cat-cafe/src/client/Controllers/UIController.luau b/games/cat-cafe/src/client/Controllers/UIController.luau
+index 500432421..b67fc5da5 100644
+--- a/games/cat-cafe/src/client/Controllers/UIController.luau
++++ b/games/cat-cafe/src/client/Controllers/UIController.luau
+@@ -1992,6 +1992,12 @@ local function wireIntents()
+ 			Net.fire("TelemetryReport", "starter_suggest", outcome)
+ 		end)
+ 	end
++	-- #4437: the Money boost card shown or how it ended, "<outcome>:<rung>"; the server logs each once a session
++	if events.moneyCard ~= nil then
++		events.moneyCard:Connect(function(what: string)
++			Net.fire("TelemetryReport", "money_card", what)
++		end)
++	end
+ 	-- #4176: a purchase prompt's source, "source:id"; the server allowlists it and keeps it 2 minutes for the receipt
+ 	if events.buySource ~= nil then
+ 		events.buySource:Connect(function(what: string)
+diff --git a/games/cat-cafe/src/client/UI/Components/MoneyCardLogic.luau b/games/cat-cafe/src/client/UI/Components/MoneyCardLogic.luau
+new file mode 100644
+index 000000000..4c63e0782
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Components/MoneyCardLogic.luau
+@@ -0,0 +1,75 @@
++--!strict
++-- #4437 (zero-sales dig, Derek 2026-11-15; Growth-Agent's spec): the HUD's green "2x Money" button opened Roblox's
++-- prompt on the first tap, so a curious Tier 1 player saw only a price. Now the first tap of a session opens a small
++-- card (Screens/MoneyCard) that says what the pass does for this cafe: its money a minute now and with the pass, the
++-- pass picture, "Yours forever", a Buy button with the price and the X. Buy opens Roblox's prompt (source
++-- money_card); later taps that session go straight to the prompt as before. No countdown, no "only X left".
++-- The numbers come from shared/MoneyCard.perMinute (Gameplay-Engineer). Pure, so the cloud specs check it.
++
++local ShortNumber = require(script.Parent.ShortNumber)
++
++local MoneyCardLogic = {}
++
++-- as Format.money writes it (Theme.currencySymbol), without Theme so the specs can load this
++local function money(n: number): string
++	return "$" .. ShortNumber.format(n)
++end
++
++MoneyCardLogic.FLAG = "moneyCard" -- LiveFlags: on by default; false sends the HUD button straight to the prompt again
++MoneyCardLogic.SUBTITLE = "Yours forever"
++
++export type View = {
++	title: string, -- "2x Money"
++	subtitle: string,
++	now: string?, -- "$180 a minute"; nil when the cafe makes nothing yet
++	with: string?, -- "$360 a minute"
++	withLabel: string, -- "With 2x Money"
++	plain: string?, -- in place of the two numbers while the cafe makes nothing yet
++	buy: string, -- "Buy R$49", or "Buy" until Roblox's price is known
++}
++
++-- The Money pass rung (2 to 10) whose pass id is `id` in config.MoneyPassIds, or nil.
++function MoneyCardLogic.rungOf(config: any, id: unknown): number?
++	local money = if type(config) == "table" then config.MoneyPassIds else nil
++	if type(money) ~= "table" or type(id) ~= "number" or id <= 0 then
++		return nil
++	end
++	for multiplier = 2, 10 do
++		if money[multiplier] == id then
++			return multiplier
++		end
++	end
++	return nil
++end
++
++export type Offer = {
++	on: boolean, -- the moneyCard switch
++	shown: boolean, -- the card already came up this session
++	rung: number?, -- the tapped pass's rung (rungOf)
++	current: number, -- PlayerState.passBoosts.money (1 without a Money pass)
++}
++
++-- Whether the HUD button's tap opens the card (else the prompt, as before): once a session, for a rung above the
++-- one the cafe has.
++function MoneyCardLogic.offer(o: Offer): boolean
++	return o.on and not o.shown and o.rung ~= nil and (o.rung :: number) > o.current
++end
++
++-- The card's words for the `rung` pass, with shared/MoneyCard.perMinute's `now` and `with` and Roblox's price.
++function MoneyCardLogic.view(rung: number, now: number, with: number, robux: number?): View
++	local named = ("%dx Money"):format(rung)
++	local numbers = now > 0 and with > now
++	return {
++		title = named,
++		subtitle = MoneyCardLogic.SUBTITLE,
++		now = if numbers then money(now) .. " a minute" else nil,
++		with = if numbers then money(with) .. " a minute" else nil,
++		withLabel = "With " .. named,
++		plain = if numbers then nil else "More money from every cat in your cafe",
++		buy = if type(robux) == "number" and robux > 0
++			then "Buy R$" .. tostring(math.floor(robux))
++			else "Buy",
++	}
++end
++
++return MoneyCardLogic
+diff --git a/games/cat-cafe/src/client/UI/Screens/MoneyCard.luau b/games/cat-cafe/src/client/UI/Screens/MoneyCard.luau
+new file mode 100644
+index 000000000..a4930632c
+--- /dev/null
++++ b/games/cat-cafe/src/client/UI/Screens/MoneyCard.luau
+@@ -0,0 +1,162 @@
++--!strict
++-- #4437: the Money boost card the HUD's "2x Money" button opens on its first tap of a session (Components/
++-- MoneyCardLogic has the rules and the words). A small MenuFamily window: the pass picture on the left; on the right
++-- "Now" with the cafe's money a minute today and "With 2x Money" with the money a minute with the pass, in green; a
++-- Buy button with the price across the foot and the window's X. Buy opens Roblox's prompt; the X just closes. No
++-- countdown, no timer bar.
++
++local Button = require(script.Parent.Parent.Components.Button)
++local Create = require(script.Parent.Parent.Components.Create)
++local MenuFamily = require(script.Parent.Parent.Components.MenuFamily)
++local MoneyCardLogic = require(script.Parent.Parent.Components.MoneyCardLogic)
++local Panel = require(script.Parent.Parent.Components.Panel)
++local Scale = require(script.Parent.Parent.Scale)
++local Theme = require(script.Parent.Parent.Theme)
++
++local PAL = MenuFamily.pal
++
++export type Callbacks = {
++	buy: () -> (),
++	close: () -> (),
++}
++
++export type MoneyCard = {
++	frame: Frame,
++	render: (self: MoneyCard, view: MoneyCardLogic.View, picture: string?) -> (),
++	destroy: (self: MoneyCard) -> (),
++}
++
++local MAX_SIZE = Vector2.new(440, 300)
++local GAP = 10
++local LABEL_H = 18
++local VALUE_H = 30
++local PICTURE_SHARE = 0.36 -- of the content's width
++
++local MoneyCard = {}
++MoneyCard.__index = MoneyCard
++
++local function text(
++	name: string,
++	size: number,
++	color: Color3,
++	height: number,
++	order: number,
++	parent: Instance
++): TextLabel
++	return Create("TextLabel", {
++		Name = name,
++		BackgroundTransparency = 1,
++		Size = UDim2.new(1, 0, 0, height),
++		FontFace = if size >= Theme.sizes.textLarge then Theme.fonts.display else Theme.fonts.body,
++		TextSize = size,
++		TextColor3 = color,
++		TextXAlignment = Enum.TextXAlignment.Left,
++		TextTruncate = Enum.TextTruncate.AtEnd,
++		LayoutOrder = order,
++		Text = "",
++		Parent = parent,
++	})
++end
++
++function MoneyCard.new(callbacks: Callbacks): MoneyCard
++	local self = setmetatable({}, MoneyCard) :: any
++	local panel = Panel.new({
++		dark = true,
++		name = "MoneyCard",
++		title = "2x Money",
++		subtitle = MoneyCardLogic.SUBTITLE,
++		color = Color3.fromHex("3DBF3F"),
++		icon = "💰",
++		size = UDim2.fromScale(1, 1),
++		onClose = callbacks.close,
++	})
++	Create("UISizeConstraint", { MaxSize = MAX_SIZE, Parent = panel.frame })
++	panel.frame.AnchorPoint = Vector2.new(0.5, 0.5)
++	panel.frame.Position = UDim2.fromScale(0.5, 0.5)
++	self._panel = panel
++	self.frame = panel.frame
++	local content = panel.content
++	local buyH = Scale.tapHeight(Theme.sizes.touchMin, Theme.sizes.buttonDepth)
++	local upper = UDim2.new(1, 0, 1, -(buyH + GAP))
++	local top: Frame = Create("Frame", {
++		Name = "Top",
++		BackgroundTransparency = 1,
++		Size = upper,
++		Parent = content,
++	})
++	self._picture = Create("ImageLabel", {
++		Name = "Picture",
++		BackgroundColor3 = PAL.card,
++		Size = UDim2.new(PICTURE_SHARE, 0, 1, 0),
++		ScaleType = Enum.ScaleType.Fit,
++		Image = "",
++		Parent = top,
++	}, {
++		Create("UICorner", { CornerRadius = UDim.new(0, 12) }),
++		Create("UIAspectRatioConstraint", { AspectRatio = 1 }),
++		Create("UIPadding", {
++			PaddingTop = UDim.new(0.06, 0),
++			PaddingBottom = UDim.new(0.06, 0),
++			PaddingLeft = UDim.new(0.06, 0),
++			PaddingRight = UDim.new(0.06, 0),
++		}),
++	})
++	local words: Frame = Create("Frame", {
++		Name = "Words",
++		BackgroundTransparency = 1,
++		Position = UDim2.new(PICTURE_SHARE, GAP, 0, 0),
++		Size = UDim2.new(1 - PICTURE_SHARE, -GAP, 1, 0),
++		Parent = top,
++	}, {
++		Create("UIListLayout", {
++			FillDirection = Enum.FillDirection.Vertical,
++			VerticalAlignment = Enum.VerticalAlignment.Center,
++			SortOrder = Enum.SortOrder.LayoutOrder,
++			Padding = UDim.new(0, 2),
++		}),
++	})
++	self._nowLabel = text("NowLabel", Theme.sizes.textSmall, PAL.subtext, LABEL_H, 1, words)
++	self._nowLabel.Text = "Now"
++	self._now = text("Now", Theme.sizes.textLarge, PAL.text, VALUE_H, 2, words)
++	self._withLabel = text("WithLabel", Theme.sizes.textSmall, PAL.gold, LABEL_H, 3, words)
++	self._with = text("With", Theme.sizes.textLarge, PAL.good, VALUE_H, 4, words)
++	self._plain = text("Plain", Theme.sizes.textBody, PAL.text, VALUE_H * 2, 5, words)
++	self._plain.TextWrapped = true
++	self._plain.TextTruncate = Enum.TextTruncate.None
++	self._buy = Button.new({
++		name = "Buy",
++		text = "Buy",
++		style = "primary",
++		size = UDim2.new(1, 0, 0, buyH),
++		position = UDim2.new(0, 0, 1, -buyH),
++		textSize = Theme.sizes.textBody,
++		parent = content,
++		onClick = function()
++			callbacks.buy()
++		end,
++	})
++	return self :: MoneyCard
++end
++
++function MoneyCard.render(self: any, view: MoneyCardLogic.View, picture: string?)
++	self._panel:setTitle(view.title, view.subtitle)
++	self._picture.Image = picture or ""
++	self._picture.Visible = picture ~= nil
++	local numbers = view.now ~= nil and view.with ~= nil
++	self._nowLabel.Visible = numbers
++	self._now.Visible = numbers
++	self._withLabel.Visible = numbers
++	self._with.Visible = numbers
++	self._now.Text = view.now or ""
++	self._with.Text = view.with or ""
++	self._withLabel.Text = view.withLabel
++	self._plain.Visible = not numbers
++	self._plain.Text = view.plain or ""
++	self._buy:setText(view.buy)
++end
++
++function MoneyCard.destroy(self: any)
++	self._panel:destroy()
++end
++
++return MoneyCard
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index d4b0c4e6f..16a4e58a8 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -246,6 +246,7 @@ UI.events = {
+ 	storeGuardBlocked = Signal.new(), -- (what)   forward as TelemetryReport("store_guard_blocked", what)
+ 	buySource = Signal.new(), -- (what)   #4176: forward as TelemetryReport("buy_source", what)
+ 	starterSuggest = Signal.new(), -- (outcome)   #4174: forward as TelemetryReport("starter_suggest", outcome)
++	moneyCard = Signal.new(), -- ("<outcome>:<rung>")   #4437: forward as TelemetryReport("money_card", what)
+ 	-- F96 (starter-cat.md section 2): the Bellhop Cat's stand card
+ 	claimStarterCat = Signal.new(), -- ()   Take me home: forward as ClaimStarterCat
+ 	joinGroup = Signal.new(), -- ()   Join the group (only once the game has a group): GroupService:PromptJoinAsync(Config.GroupId)
+@@ -917,6 +918,10 @@ function UI.init(config: Types.InitConfig)
+ 		end,
+ 		-- #2353: the X2 Cash pill opens Roblox's window for the 2x pass, through the Store's tap guard (#1936)
+ 		buyPass = function(id: number)
++			-- #4437: the session's first tap opens the Money boost card; its Buy opens the prompt
++			if UI.tips.offerMoneyCard(id) then
++				return
++			end
+ 			local PassShop = require(script.Components.PassShop)
+ 			PassShop.prompt(id, "hud_badge") -- #4176: purchase_source tells these from Store buys
+ 		end,
+@@ -6448,6 +6453,122 @@ do
+ 	end
+ end
+ 
++-- #4437 (zero-sales dig, Derek 2026-11-15): the HUD's Money button's first tap of a session opens the Money boost card
++-- (Screens/MoneyCard, Components/MoneyCardLogic): this cafe's money a minute now and with the pass, Buy and the X. Its
++-- Buy opens Roblox's prompt (source money_card); later taps go straight to the prompt. Behind the moneyCard switch
++-- (on by default). Its own block, as the module is short of locals.
++do
++	local MoneyCardLogic = require(script.Components.MoneyCardLogic)
++	local SharedMoneyCard =
++		require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MoneyCard")) :: any
++	local money = { screen = nil :: any, shown = false, ended = true, rung = 0, id = 0 }
++
++	local function finish(how: string)
++		if money.ended then
++			return
++		end
++		money.ended = true
++		UI.events.moneyCard:Fire(how .. ":" .. tostring(money.rung))
++	end
++
++	-- the window, made the first time it is needed
++	local function window(): any
++		if money.screen ~= nil then
++			return money.screen
++		end
++		local modalView = modal
++		if modalView == nil then
++			return nil
++		end
++		local function shut()
++			if modalView:current() == "MoneyCard" then
++				modalView:close()
++			end
++		end
++		local made = require(script.Screens.MoneyCard).new({
++			buy = function()
++				finish("buy")
++				shut()
++				local PassShop = require(script.Components.PassShop) :: any
++				PassShop.noteTap()
++				PassShop.prompt(money.id, SharedMoneyCard.SOURCE)
++			end,
++			close = function()
++				finish("closed")
++				shut()
++			end,
++		})
++		modalView:register("MoneyCard", {
++			frame = made.frame,
++			onClose = function()
++				finish("hidden") -- another window took the screen (Buy and the X have already ended it)
++			end,
++		})
++		money.screen = made
++		return made
++	end
++
++	local function show(id: number, rung: number, robux: number?): boolean
++		local made = window()
++		local modalView = modal
++		if made == nil or modalView == nil then
++			return false
++		end
++		local boosts = (state :: any).passBoosts
++		local current = if type(boosts) == "table" and type(boosts.money) == "number"
++			then boosts.money
++			else 1
++		local rate = (state :: any).prizeRate or state.incomePerSecond or 0
++		local now, with = SharedMoneyCard.perMinute(rate, current, rung)
++		local ShopIcons = require(script.Components.ShopIcons) :: any
++		made:render(MoneyCardLogic.view(rung, now, with, robux), ShopIcons.store("money", rung))
++		money.id, money.rung, money.shown, money.ended = id, rung, true, false
++		modalView:open("MoneyCard")
++		UI.events.moneyCard:Fire("shown:" .. tostring(rung))
++		return true
++	end
++
++	-- The HUD button's tap: true when the card opened (so no prompt), false to prompt as before.
++	function UI.tips.offerMoneyCard(id: number): boolean
++		local LiveFlags =
++			require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LiveFlags")) :: any
++		local boosts = (state :: any).passBoosts
++		local rung = MoneyCardLogic.rungOf(Config, id)
++		local offer = MoneyCardLogic.offer({
++			on = LiveFlags.shown(
++				MoneyCardLogic.FLAG,
++				ReplicatedStorage:GetAttribute(LiveFlags.ATTRIBUTE_PREFIX .. MoneyCardLogic.FLAG)
++			),
++			shown = money.shown,
++			rung = rung,
++			current = if type(boosts) == "table" and type(boosts.money) == "number"
++				then boosts.money
++				else 1,
++		})
++		if not offer or rung == nil then
++			return false
++		end
++		local PassShop = require(script.Components.PassShop) :: any
++		local price = PassShop.prices()[id]
++		return show(
++			id,
++			rung,
++			if price ~= nil and type(price.robux) == "number" then price.robux else nil
++		)
++	end
++
++	-- The card now, whatever the session and the switch say (QA in Studio and the UI gate), with a stand-in price
++	-- until Roblox's is known.
++	function UI.tips.showMoneyCard(rung: number?)
++		local r = rung or 2
++		local ids = (Config :: any).MoneyPassIds
++		local id = if type(ids) == "table" and type(ids[r]) == "number" then ids[r] else 0
++		local PassShop = require(script.Components.PassShop) :: any
++		local price = PassShop.prices()[id]
++		show(id, r, if price ~= nil and type(price.robux) == "number" then price.robux else 49)
++	end
++end
++
+ -- F87 (easy-start.md sections 2e and 2g): the tutorial strip's device-aware words (UI.tutorial.hint), the nudges when
+ -- a step stalls and the "Need a hand?" card. A step's clock runs only while its hint shows and nothing else goes on
+ -- (UI.tips.quiet). After StuckNudgeSeconds (40) and every 40 s after, the strip pulses and the trail is drawn again
+diff --git a/games/cat-cafe/src/shared/LiveFlags.luau b/games/cat-cafe/src/shared/LiveFlags.luau
+index 917bf5332..741700b9b 100644
+--- a/games/cat-cafe/src/shared/LiveFlags.luau
++++ b/games/cat-cafe/src/shared/LiveFlags.luau
+@@ -198,6 +198,7 @@ LiveFlags.KEYS = {
+ 	"deviceFixes", -- the Wed 2026-11-18 phone and tablet first 5 minutes fixes (no Tackle before the first check-in, ...)
+ 	"afkButton", -- #4346: the HUD's AFK tile and AfkMode (shared/AfkCafe): home, 2x rest at once, the rejoin keeps it
+ 	"freeCatchPads", -- Derek 2026-11-14: phone, tablet and console catches below Tier 2 are the tutorial's (shared/FreeCatch)
++	"moneyCard", -- #4437: the HUD Money button's first tap opens the boost card (UI/Screens/MoneyCard); false prompts at once
+ }
+ -- Switches that stay off until the store holds an explicit true.
+ LiveFlags.OFF_BY_DEFAULT = {
+diff --git a/games/cat-cafe/tests/specs/MoneyCardLogic.spec.luau b/games/cat-cafe/tests/specs/MoneyCardLogic.spec.luau
+new file mode 100644
+index 000000000..f01754628
+--- /dev/null
++++ b/games/cat-cafe/tests/specs/MoneyCardLogic.spec.luau
+@@ -0,0 +1,69 @@
++--!strict
++-- UI/Components/MoneyCardLogic.luau: the HUD Money button's boost card (#4437).
++return function()
++	local Client =
++		game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client")
++	local Logic = require(
++		Client:WaitForChild("UI"):WaitForChild("Components"):WaitForChild("MoneyCardLogic")
++	) :: any
++
++	local CONFIG = { MoneyPassIds = { [2] = 1002, [3] = 1003, [4] = 1004 } }
++
++	describe("MoneyCardLogic.rungOf", function()
++		it("finds the rung of a Money pass id", function()
++			expect(Logic.rungOf(CONFIG, 1002)).to.equal(2)
++			expect(Logic.rungOf(CONFIG, 1004)).to.equal(4)
++		end)
++		it("is nil for any other id", function()
++			expect(Logic.rungOf(CONFIG, 999)).to.equal(nil)
++			expect(Logic.rungOf(CONFIG, 0)).to.equal(nil)
++			expect(Logic.rungOf(CONFIG, "1002")).to.equal(nil)
++			expect(Logic.rungOf({}, 1002)).to.equal(nil)
++		end)
++	end)
++
++	describe("MoneyCardLogic.offer", function()
++		it("opens once a session, for a rung above the cafe's", function()
++			expect(Logic.offer({ on = true, shown = false, rung = 2, current = 1 })).to.equal(true)
++			expect(Logic.offer({ on = true, shown = true, rung = 2, current = 1 })).to.equal(false)
++			expect(Logic.offer({ on = true, shown = false, rung = 3, current = 2 })).to.equal(true)
++		end)
++		it("prompts as before with the switch off, an owned rung or an unknown pass", function()
++			expect(Logic.offer({ on = false, shown = false, rung = 2, current = 1 })).to.equal(
++				false
++			)
++			expect(Logic.offer({ on = true, shown = false, rung = 2, current = 2 })).to.equal(false)
++			expect(Logic.offer({ on = true, shown = false, rung = nil, current = 1 })).to.equal(
++				false
++			)
++		end)
++	end)
++
++	describe("MoneyCardLogic.view", function()
++		it("says the money a minute now and with the pass, and the price", function()
++			local view = Logic.view(2, 180, 360, 49)
++			expect(view.title).to.equal("2x Money")
++			expect(view.subtitle).to.equal("Yours forever")
++			expect(view.now).to.equal("$180 a minute")
++			expect(view.with).to.equal("$360 a minute")
++			expect(view.withLabel).to.equal("With 2x Money")
++			expect(view.plain).to.equal(nil)
++			expect(view.buy).to.equal("Buy R$49")
++		end)
++		it("writes big numbers short", function()
++			local view = Logic.view(3, 120000, 180000, 99)
++			expect(view.now).to.equal("$120K a minute")
++			expect(view.with).to.equal("$180K a minute")
++		end)
++		it(
++			"drops the numbers while the cafe makes nothing, and the price until it is known",
++			function()
++				local view = Logic.view(2, 0, 0, nil)
++				expect(view.now).to.equal(nil)
++				expect(view.with).to.equal(nil)
++				expect(type(view.plain)).to.equal("string")
++				expect(view.buy).to.equal("Buy")
++			end
++		)
++	end)
++end
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index 1bf51fbe1..f11c09812 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -13492,6 +13492,59 @@ assert(side:FindFirstChild("Close", true) == nil, "uigate: the token panel has a
+ 		local ask = UIShim.playerGui:FindFirstChild("CatCafeAsk")
+ 		assert(ask:FindFirstChild("Title", true).TextFits, "uigate: the Starter card's title does not fit (#4174)")
+ 	end },
++	-- #4437: the HUD Money button's boost card: the pass picture, the cafe's money a minute now and with 2x (from
++	-- prizeRate), Buy with the price, the X; every line fits, no timer, and the X reports closed
++	{ "MoneyCard", function()
++		local said = {}
++		local connection = UI.events.moneyCard:Connect(function(what)
++			table.insert(said, what)
++		end)
++		local ok, problem = pcall(function()
++			UI.update({ prizeRate = 3, passBoosts = { money = 1 } } :: any)
++			UI.tips.showMoneyCard(2)
++			UIShim.advance(0.4)
++			local window = UIShim.playerGui:FindFirstChild("CatCafeModals"):FindFirstChild("MoneyCard", true) :: GuiObject
++			assert(window and window.Visible, "uigate: the Money card did not open (#4437)")
++			assert(said[1] == "shown:2", "uigate: the Money card reported " .. tostring(said[1]) .. " (#4437)")
++			local function line(name, want)
++				local label = window:FindFirstChild(name, true) :: TextLabel
++				assert(label and label.Visible, "uigate: the Money card has no " .. name .. " line (#4437)")
++				assert(label.Text == want, ("uigate: the Money card's %s reads %q, not %q (#4437)"):format(name, label.Text, want))
++				assert(label.TextFits, "uigate: the Money card's " .. name .. " does not fit (#4437)")
++				return label
++			end
++			line("NowLabel", "Now")
++			line("Now", "$180 a minute")
++			line("WithLabel", "With 2x Money")
++			local with = line("With", "$360 a minute")
++			local picture = window:FindFirstChild("Picture", true) :: GuiObject
++			assert(picture and picture.Visible and picture.AbsoluteSize.X >= 56, "uigate: the Money card has no pass picture (#4437)")
++			assert(picture.AbsolutePosition.X + picture.AbsoluteSize.X <= with.AbsolutePosition.X + 1, "uigate: the pass picture runs under the words (#4437)")
++			local buy = window:FindFirstChild("Buy", true) :: GuiObject
++			local label = buy:FindFirstChildWhichIsA("TextLabel", true) :: TextLabel
++			assert(string.find(label.Text, "Buy R$", 1, true) and label.TextFits, "uigate: the Money card's Buy reads " .. label.Text .. " (#4437)")
++			assert(buy.AbsolutePosition.Y >= with.AbsolutePosition.Y + with.AbsoluteSize.Y, "uigate: the Buy button sits over the numbers (#4437)")
++			-- a cafe with no money yet: one plain line in place of the numbers
++			UI.update({ prizeRate = 0 } :: any)
++			UI.tips.showMoneyCard(2)
++			UIShim.advance(0.2)
++			local plain = window:FindFirstChild("Plain", true) :: TextLabel
++			assert(plain.Visible and plain.TextFits and not (window:FindFirstChild("Now", true) :: GuiObject).Visible, "uigate: the Money card's plain line (#4437)")
++			press("MoneyCard", "Close")
++			UIShim.advance(0.6) -- the window's close slide
++			assert(not window.Visible, "uigate: the X did not close the Money card (#4437)")
++			assert(said[#said] == "closed:2", "uigate: the X reported " .. tostring(said[#said]) .. " (#4437)")
++		end)
++		connection:Disconnect()
++		UI.update({ prizeRate = false, passBoosts = false } :: any)
++		assert(ok, problem)
++	end },
++	-- #4437: the same card left open with a Tier 3 sized cafe, so the gate's pictures show it on every device
++	{ "MoneyCardShown", function()
++		UI.update({ prizeRate = 41.5, passBoosts = { money = 1 } } :: any)
++		UI.tips.showMoneyCard(2)
++		UIShim.advance(0.6)
++	end },
+ }
+ 
+ Scenes.names = {}
+-- 
+2.43.0
+

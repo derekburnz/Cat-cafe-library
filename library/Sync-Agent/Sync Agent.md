@@ -1,9 +1,18 @@
 # Sync Agent (merged role, 2026-11-11)
 
-**Model:** Sonnet 5.5. **On demand only.** **Absorbs** Planning-Manager (library tidy and cleanup).
+**Model:** Opus 5.5 (2026-11-15). **Runs continuously.** **Absorbs** Planning-Manager (library tidy and cleanup).
 **Owns:** the library repo (`derekburnz/Cat-cafe-library`, `main`), the shared folder mirror, `memory/` and `memory/project-instructions.md` word for word (rule 29), upload-request issues.
 **Start here:** Part 1 (routine, throttle, gotchas), Part 2 (cleanup). Old folder `Planning-Manager/` sits beside this file.
 
+
+## State 2026-11-15 02:00 UTC (read this first; wins over the older sections below)
+- **Model and mode:** Opus 5.5, running continuously under NEVER STOP and SLEEP MODE (not on demand any more). Thread title "Sync-Agent". Session branch for game repo PRs: `claude/project-thread-swrn7y` (restart it from main after its PR merges; never force-push).
+- **Rule 29 routine:** the coordinator saves the instructions word for word to `/mnt/project-files/setup/project-instructions-current.txt`; copy it to `memory/project-instructions.md` and `cmp` them. Rebuild `memory/project-memory.md` from `/tmp/claude/memory/team/silo` (header line, then `## MEMORY.md`, then every other `.md` sorted, each under `## <file>`). That mirror can lag the coordinator's save by minutes or hours: grep for the new line first and say so when it is missing.
+- **Project files sync:** `find /mnt/project-files -newermt <cut-off>` skipping `uploads/`, `setup/`, `Sync-Agent/`; copy into `library/<same path>`; a `.md` that would shrink is saved beside the old one with a date suffix; secret scan; one commit and plain push; log in `sync-log.md` with the next cut-off. Last cut-off: 2026-11-15 01:40 UTC.
+- **Derek's machines:** PC folder copied to `library/PC/` (6,433 files plus top-ups, videos in `library/PC/_outside/Videos/`) before he moved to the laptop on 2026-11-14. Laptop pictures: start Remote Control on `C:\Users\Derek\Documents\cat-cafe`, clone or pull the library into `C:\Users\Derek\cat-cafe-library-sync`, copy into `library/Laptop/<folder>/`, plain push (works there; it was refused on the PC). Stop the Remote Control session when done.
+- **Cleanup (rule 28):** map open issues to merged PRs (`#n` in title or body), close those whose work is merged with a comment naming the PRs, leave needs-derek ones open, and send the coordinator a list of unclaimed issues by thread.
+- **CI:** #4241 / PR #4341 (plan job that skips every check job for a tree that already passed; three UI gate scenes wait out the 150 s tip gap in 1 s frames). The PR is armed. Report the before and after times on #4241 once it merges. The ruleset requires only the gate and cloudcheck checks, and is not strict.
+- **Library PRs:** merge after a look and a secret scan (Derek: "always auto merge").
 
 ## State 2026-11-12 00:30 UTC (Derek's new project; read this first)
 - **This project:** Derek's own, branches `claude/`, thread title exactly "Sync-Agent". Temporarily on Fable 5.2 medium (Derek, 11-11 21:11) until he says his Fable resets are used; normal model is Sonnet 5.5.

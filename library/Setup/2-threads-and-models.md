@@ -17,6 +17,13 @@ Derek2 asked on 2026-11-11 to merge threads that are used together and to make r
 
 A Sonnet thread that hits breakage it cannot explain (a CI or publish failure) asks the coordinator to hand that task to an Opus thread. Default model for anything not listed: Opus 5.5 medium. Models change only by `/model` and `/effort` typed in the thread, or through a fresh replacement thread.
 
+## Current setup (2026-11-15; wins over the table above)
+
+- **All 7 threads run continuously** under NEVER STOP and SLEEP MODE (see `3-working-rules.md`, top). The "on demand" column above is the fresh-project default.
+- **Models:** every thread on Opus 5.5 unless Derek says otherwise (Derek, 2026-11-14); the coordinator on Opus 5.5. Fable 5.2 only when Derek asks for it on a thread.
+- **Who does what now:** Gameplay-Engineer also owns CI and every publish, restart and upload run (and the mass cancel of queued PR checks when a publish is late). Review-QA-Agent reviews every PR (code plus the Standing QoL checklist) and runs Studio checks on Derek's laptop through Remote Control. Sync-Agent keeps the library, memory and instructions copies (rule 29), cleanup (rule 28) and CI speed work.
+- **Derek's machines:** laptop LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe` (QA pictures in `qa-<date>` there). The PC (DESKTOP-DFOGFG7) is retired; everything from it is in `library/PC/`.
+
 ## Starter sets (start only what the owner OKs)
 - **Day one:** Gameplay-Engineer, Design-Agent, Review-QA-Agent. That covers build, spec and review.
 - **Add when the work exists:** Motion-FX-Agent (effects, animation, sound), Model-Agent (new models), Growth-Agent (ads and stats).
@@ -42,10 +49,11 @@ A Sonnet thread that hits breakage it cannot explain (a CI or publish failure) a
 When an ask spans threads, send it to the first step of the pipeline (design, then build, then review, then QA). No thread signs off its own work.
 
 
-## Restart rules (Derek, 2026-11-11)
+## Restart rules (Derek, 2026-11-11, updated 2026-11-14)
 1. Record the live player count (CCU) just before the countdown and again 30 to 60 seconds after the servers are back; report both numbers to the coordinator. Count: `https://games.roblox.com/v1/games?universeIds=10773193456`, field `playing`.
-2. Put a 10-minute event in the restart warning banner beforehand, and run it (`/event`) for 10 minutes after the restart, so players stay.
+2. Announce the event in the restart warning banner beforehand and run it right after the restart, so players stay (10 minutes in 2026-11-11, 30 minutes since 2026-11-12; since 2026-11-14 the warning also names the admin events that follow).
 3. Restarts happen only in an approved run (`publish.yml`, `restart_servers=true`, `warn_players=true`); `AUTO_RESTART` stays unset. Gameplay-Engineer runs it; the coordinator tells Derek before the countdown.
+4. Mandatory publish before restart (2026-11-14): the update is live at least 90 minutes before the restart; never restart onto an old build.
 
 ## Why these merges (decisions, 2026-11-11)
 1. **Gameplay + UI + Tools into Gameplay-Engineer.** UI had no live thread at the end; Gameplay already did UI issues and Gameplay-Engineer already owned publishing whenever Tools-Agent was absent. One thread keeps one author of `src/` and removes the merge conflicts between a UI PR and the server PR it depends on.

@@ -2,6 +2,18 @@
 
 The studio rules in `CLAUDE.md` come first; they load in every thread. These are the habits on top that both projects settled on (updated 2026-11-05 for one shared library on `main`).
 
+## Current top rules (2026-11-15; these win over anything older below)
+
+The authoritative text is `memory/project-instructions.md` (word for word from the Project's instructions) and `memory/project-memory.md`. In short:
+- **SLEEP MODE** (Derek 2026-11-15 01:38 UTC, every time he says he is going to sleep): every thread keeps working through issues and PRs, parks anything stuck and takes another issue, makes assumptions, and acts on our recommendations without waiting for his OK.
+- **TOP RULE, NEVER STOP** (2026-11-14 11:42 UTC): no thread idles while any issue or PR is open; park stuck work with the coordinator and take the next open item in any lane.
+- **ALWAYS ARM** (2026-11-14 21:42 UTC): turn on auto-merge (merge commit) for every PR that passed Review-QA, without asking.
+- **MANDATORY PUBLISH BEFORE RESTART** (2026-11-14 21:51 UTC): every update is published and confirmed live at least 90 minutes before its restart; if CI or the publish is queued, cancel queued PR checks and dispatch `publish.yml` on main by hand. Publishes are silent (`AUTO_PUBLISH` true, `AUTO_RESTART` never set); restarts are started by hand only, each with an in-game event announced in the warning.
+- **Publishing now:** main publishes itself after every passing merge (new servers only, about 20 minutes). This replaces the 2026-11-09 "publish all at once" rule below.
+- **#1 RULE:** the coordinator starts no new thread unless Derek says so in his own words. No decision cards in the project chat (a press opens a reply thread).
+- **Attachments:** a post that says "here is" a picture carries the file in `attached_outputs` from `/mnt/project-files`.
+- **Derek's machines:** since 2026-11-14 he works on his laptop (`C:\Users\Derek\Documents\cat-cafe`); the old PC folder is mirrored in `library/PC/`, laptop QA pictures in `library/Laptop/`.
+
 ## Working with the person
 
 - **Track progress.** Post a checklist when you start and update it as steps finish. The person can't see you working.
@@ -25,11 +37,11 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 - **Open a claim** with the Claim work form for work that needs more than one pull request or touches shared files: `src/shared/Config.luau`, `src/shared/Remotes.luau`, `Services/DataService.luau` and the GDD. Close the claim when its last pull request merges. A one-PR change inside your own folders needs no claim.
 - **Start from the latest main** and merge main in again before the final checks. Both projects merge many pull requests a day.
 - **The gate.** Run `games/cat-cafe/check.sh` where you can (rojo sourcemap, luau-lsp, selene and stylua). CI runs it on every pull request. In a cloud thread: `cd games/cat-cafe/tools/cloudcheck && npm ci && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>`; StyLua 2.1.0 via `npm i @johnnymorganz/stylua-bin@2.1.0`, only on `src`. CI's luau-lsp is stricter than cloudcheck. More in `memory/cloud-session-tooling-limits.md`.
-- **Review.** Review-Agent checks every build, and QA-Planner plans the playtest. No thread signs off its own work.
+- **Review.** Review-QA-Agent checks every build and plans the playtest (Standing QoL checklist in its file). No thread signs off its own work.
 - **Merge.** After the review findings are addressed, turn on GitHub auto-merge with a merge commit. Use the `automerge` label only when GitHub refuses, and report the merge to the person.
 - **Save version bumps.** A pull request that raises `ProfileSchema.VERSION` says so in its first line, so Derek's publish restarts the servers. Bumps collide easily, so claim `DataService.luau` first.
-- **Publishing.** Derek publishes all at once (2026-11-09): when everything doable is merged, QA checks, then one publish with a server restart. Only merge what is ready to ship. Don't dispatch `publish.yml`, `restart-servers.yml` or upload workflows unless the coordinator asks (Tools-Agent runs them).
-- **Studio** runs on your own PC with a local place built by Rojo (see `3-threads-and-roles.md`). Never edit a Rojo-managed script inside Studio.
+- **Publishing (superseded 2026-11-14, see the top).** Derek published all at once (2026-11-09): when everything doable is merged, QA checks, then one publish with a server restart. Only merge what is ready to ship. Don't dispatch `publish.yml`, `restart-servers.yml` or upload workflows unless the coordinator asks (Gameplay-Engineer runs them).
+- **Studio** runs on your own PC with a local place built by Rojo (see `2-threads-and-models.md`). Never edit a Rojo-managed script inside Studio.
 
 ## Files
 

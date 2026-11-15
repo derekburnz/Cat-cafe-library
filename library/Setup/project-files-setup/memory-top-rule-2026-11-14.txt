@@ -1,0 +1,2 @@
+Project memory first line (saved 2026-11-14 ~11:43 UTC by coordinator):
+- TOP RULE, NEVER STOP (Derek 2026-11-14 11:42 UTC, "DONT STOP IF STUCK park it and continue on others", 80+ issues and PRs open): no thread ever stops or idles while any issue or PR is open. Stuck, waiting on Studio or the PC, or waiting on Derek = park it with the coordinator and take the next open item in ANY lane. The coordinator pushes every idle thread on every wake. Derek's PC is offline until about 13:45 UTC Nov 14; Studio checks wait, everything else continues.

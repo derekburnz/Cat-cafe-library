@@ -1,0 +1,4821 @@
+From 89f93a3e7911540ae6545b141fd50362a1d24f2e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 10:47:04 +0000
+Subject: [PATCH 1/5] Ticket Booth: the Booth Plush Cat prize (8,000 tickets,
+ once) and the Park Regular title from 10,000 spent (#4061)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/client/UI/Screens/CatCollection.luau  |  5 ++-
+ .../src/server/Services/CafePassService.luau  |  4 +++
+ .../server/Services/TicketBoothService.luau   | 18 +++++++++-
+ games/cat-cafe/src/shared/Catalog.luau        | 16 +++++++++
+ games/cat-cafe/src/shared/ChatTags.luau       |  3 ++
+ games/cat-cafe/src/shared/TicketBooth.luau    | 18 ++++++++++
+ games/cat-cafe/src/shared/Types.luau          |  2 +-
+ games/cat-cafe/tests/specs/Catalog.spec.luau  |  5 +--
+ .../tests/specs/TicketBooth.spec.luau         | 36 +++++++++++++++++++
+ 9 files changed, 102 insertions(+), 5 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatCollection.luau b/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
+index 3655f4f9e..a09f3691d 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatCollection.luau
+@@ -1269,7 +1269,10 @@ function CatCollection._showDetail(self: any)
+ 		-- F95 and F96: never caught, so it lives nowhere
+ 		table.insert(
+ 			meta,
+-			if def.source == "free" then "free at its stand in town" else "from the shop"
++			if def.source == "free"
++				then "free at its stand in town"
++				elseif def.source == "booth" then "won at the Ticket Booth" -- #4061
++				else "from the shop"
+ 		)
+ 	elseif def.area == IndexBook.SECRET then
+ 		table.insert(meta, "turns up anywhere") -- #3470: a Secret cat has no home area
+diff --git a/games/cat-cafe/src/server/Services/CafePassService.luau b/games/cat-cafe/src/server/Services/CafePassService.luau
+index 74f06956f..f364c7f7e 100644
+--- a/games/cat-cafe/src/server/Services/CafePassService.luau
++++ b/games/cat-cafe/src/server/Services/CafePassService.luau
+@@ -29,6 +29,7 @@ local Payout = require(script.Parent.Payout)
+ local Products = require(ReplicatedStorage.Shared.Products)
+ local Spin = require(ReplicatedStorage.Shared.Spin)
+ local Telemetry = require(script.Parent.Telemetry)
++local TicketBooth = require(ReplicatedStorage.Shared.TicketBooth)
+ local Types = require(ReplicatedStorage.Shared.Types)
+ 
+ local CafePassService = {}
+@@ -48,6 +49,9 @@ local function tagItems(player: Player, profile: Types.PlayerProfile): { [string
+ 		items[GrandOpening.TAG] = true -- #1893: the Grand Opening's tag
+ 	end
+ 	ChatTags.addAchievementTitles(items, profile.achievements) -- #3694: the big achievements' titles
++	if TicketBooth.regular(profile.tickets) then
++		items[TicketBooth.REGULAR_TAG] = true -- #4061: the Ticket Booth's Park Regular
++	end
+ 	local rank = ChatTags.rankTag(LeaderboardService.place(player)) -- #3333: held while the place is
+ 	if rank ~= nil then
+ 		items[rank] = true
+diff --git a/games/cat-cafe/src/server/Services/TicketBoothService.luau b/games/cat-cafe/src/server/Services/TicketBoothService.luau
+index ae3045891..4f519f1be 100644
+--- a/games/cat-cafe/src/server/Services/TicketBoothService.luau
++++ b/games/cat-cafe/src/server/Services/TicketBoothService.luau
+@@ -3,14 +3,18 @@
+ -- the ticketBooth switch is off, below TicketBoothTier, for an unknown prize, at its day, week or once limit, or with
+ -- too few tickets. Payout pays the fish, crate or potions; a Trait Token goes into the Mystic Pool's tokens. From
+ -- anywhere for now (the Water Park and its booth are not placed yet), 1 a second (Net's limiter). The tickets
+--- themselves come from CafeService's catch path.
++-- themselves come from CafeService's catch path. The Booth Plush Cat prize is given as a gift cat (once), and the
++-- buy that takes the save past TicketBooth.REGULAR_SPENT shows the Park Regular title at once.
+ 
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
++local CatStats = require(ReplicatedStorage.Shared.CatStats)
++local Catalog = require(ReplicatedStorage.Shared.Catalog)
+ local Economy = require(ReplicatedStorage.Shared.Economy)
+ local TicketBooth = require(ReplicatedStorage.Shared.TicketBooth)
+ local Traits = require(ReplicatedStorage.Shared.Traits)
+ 
++local CafePassService = require(script.Parent.CafePassService)
+ local CafeService = require(script.Parent.CafeService)
+ local DataService = require(script.Parent.DataService)
+ local Guard = require(script.Parent.Parent.Util.Guard)
+@@ -51,7 +55,12 @@ local function onBuy(player: Player, rawId: unknown)
+ 		CafeService.sync(player)
+ 		return
+ 	end
++	local def = if prize.cat ~= nil then Catalog.getCat(prize.cat) else nil
++	if prize.cat ~= nil and def == nil then
++		return -- a prize cat the Catalog does not name: never spend tickets on it
++	end
+ 	local before = save.have
++	local wasRegular = TicketBooth.regular(save)
+ 	TicketBooth.spend(save, prize, now)
+ 	if prize.tokens ~= nil then
+ 		Traits.give(profile.traits, prize.tokens)
+@@ -59,6 +68,13 @@ local function onBuy(player: Player, rawId: unknown)
+ 	if prize.prize ~= nil then
+ 		Payout.pay(player, profile, prize.prize, "ticket_booth")
+ 	end
++	if def ~= nil then
++		CafeService.addGiftCat(player, profile, def, CatStats.DEFAULT_CHARM) -- the Booth Plush Cat
++	end
++	if not wasRegular and TicketBooth.regular(save) then
++		CafePassService.refreshTag(player, profile) -- #4061: Park Regular joins the tag choices now
++		Net.toast(player, "New chat title: Park Regular", "good")
++	end
+ 	Telemetry.custom(
+ 		player,
+ 		"ticket_buy",
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index 06c7e20da..c1976331d 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -1416,6 +1416,22 @@ Catalog.cats = {
+ 		),
+ 		"pass"
+ 	),
++	-- #4061 (Design-Agent's booth spec 1.3): the Ticket Booth's once-only 8,000 ticket prize (TicketBooth.PRIZES),
++	-- given by TicketBoothService. Earns like a Legendary from the owner's newest area. Model CatCafe_Cat_BoothPlush
++	-- (with _Sit and _Work, on its mini inner tube; Model-Agent #4404); never gold.
++	exclusive(
++		cat(
++			"booth_plush",
++			"Booth Plush Cat",
++			"Legendary",
++			"alley",
++			"entertainer",
++			"solid", -- a stitched aqua plush with a ticket tag, on a striped mini inner tube
++			{ 120, 205, 210 },
++			"Won at the Ticket Booth. Bobs on its little inner tube and squeaks when patted."
++		),
++		"booth"
++	),
+ 	-- #3470: the first three Secret cats (Design-Agent's names and looks; Model-Agent's CatCafe_Cat_Nebula, _Glitch
+ 	-- and _CafeGhost, the placeholder body until they land). The `alley` here only feeds the helper: `secret` takes
+ 	-- the area away. #4221: one Secret per area (Design-Agent's secret-per-area spec): Cafe Ghost is the Alleyway's,
+diff --git a/games/cat-cafe/src/shared/ChatTags.luau b/games/cat-cafe/src/shared/ChatTags.luau
+index 2b1043b50..09a034cab 100644
+--- a/games/cat-cafe/src/shared/ChatTags.luau
++++ b/games/cat-cafe/src/shared/ChatTags.luau
+@@ -40,6 +40,8 @@ local TAGS: { [string]: Tag } = {
+ 	title_devoted = { text = "[Devoted]", color = "#C79BE8" },
+ 	title_week_champion = { text = "[Week Champion]", color = "#6FB3E8" },
+ 	title_gold_rush = { text = "[Gold Rush]", color = "#E8C547" },
++	-- #4061: the Ticket Booth's title, held for good from 10,000 tickets spent (TicketBooth.REGULAR_SPENT)
++	title_park_regular = { text = "[Park Regular]", color = "#4FC3D9" },
+ }
+ for _, tag in TAGS do
+ 	table.freeze(tag)
+@@ -58,6 +60,7 @@ local ORDER: { string } = {
+ 	"title_devoted",
+ 	"title_week_champion",
+ 	"title_gold_rush",
++	"title_park_regular",
+ 	"rank_1",
+ 	"rank_2",
+ 	"rank_3",
+diff --git a/games/cat-cafe/src/shared/TicketBooth.luau b/games/cat-cafe/src/shared/TicketBooth.luau
+index e94745e4a..08c2c094f 100644
+--- a/games/cat-cafe/src/shared/TicketBooth.luau
++++ b/games/cat-cafe/src/shared/TicketBooth.luau
+@@ -39,6 +39,7 @@ export type Prize = {
+ 	limit: Limit?,
+ 	prize: Types.IndexPrize?, -- paid by Payout
+ 	tokens: number?, -- Trait Tokens, into profile.traits.tokens
++	cat: string?, -- an exclusive cat's id, given by TicketBoothService (the Booth Plush Cat)
+ }
+ 
+ -- In shelf order (section 1.3)
+@@ -88,8 +89,25 @@ TicketBooth.PRIZES = {
+ 		price = 800,
+ 		prize = { potions = { swift_potion_big = 2 } },
+ 	},
++	{
++		id = "boothPlush",
++		name = "Booth Plush Cat",
++		line = "A Legendary cat, only here",
++		price = 8000,
++		limit = { per = "once", n = 1 },
++		cat = "booth_plush",
++	},
+ } :: { Prize }
+ 
++-- #4061 (spec 1.3): the "Park Regular" chat title, held for good once a save has spent this many tickets
++-- (CafePassService adds it to the tag choices from profile.tickets.spent)
++TicketBooth.REGULAR_SPENT = 10000
++TicketBooth.REGULAR_TAG = "title_park_regular"
++
++function TicketBooth.regular(save: Types.TicketSave): boolean
++	return save.spent >= TicketBooth.REGULAR_SPENT
++end
++
+ local byId: { [string]: Prize } = {}
+ for _, prize in TicketBooth.PRIZES do
+ 	byId[prize.id] = prize
+diff --git a/games/cat-cafe/src/shared/Types.luau b/games/cat-cafe/src/shared/Types.luau
+index 59e235d11..38b678630 100644
+--- a/games/cat-cafe/src/shared/Types.luau
++++ b/games/cat-cafe/src/shared/Types.luau
+@@ -21,7 +21,7 @@ export type Area =
+ -- #3470: "secret" for a Secret cat, which belongs to no area and can turn up in any of them.
+ export type CatArea = Area | "spare" | "exclusive" | "secret"
+ -- How an exclusive cat is had (F96): "free" from its stand, "shop" for Robux, "pass" from the Cafe Pass paid track.
+-export type CatSource = "free" | "shop" | "pass"
++export type CatSource = "free" | "shop" | "pass" | "booth" -- booth #4061: the Ticket Booth's prize cat
+ export type Role = "barista" | "waiter" | "greeter" | "entertainer"
+ -- A role slot is still called a spot in code, so the save field (spotId) and the UI intents keep their names.
+ export type SpotType = Role
+diff --git a/games/cat-cafe/tests/specs/Catalog.spec.luau b/games/cat-cafe/tests/specs/Catalog.spec.luau
+index 7fadca1e6..dd5f06a16 100644
+--- a/games/cat-cafe/tests/specs/Catalog.spec.luau
++++ b/games/cat-cafe/tests/specs/Catalog.spec.luau
+@@ -419,9 +419,9 @@ return function()
+ 		}
+ 
+ 		it(
+-			"has exactly 125 cats: the 20 slice, 30 later, the 50 of Tier 6 to 10 and 10 spare, the Bellhop Cat, 2 shop cats, Sprinkles, Maple Muffin and the 10 Secret cats",
++			"has exactly 126 cats: the 20 slice, 30 later, the 50 of Tier 6 to 10 and 10 spare, the Bellhop Cat, 2 shop cats, Sprinkles, Maple Muffin, the Booth Plush Cat and the 10 Secret cats",
+ 			function()
+-				expect(#Catalog.cats).to.equal(125)
++				expect(#Catalog.cats).to.equal(126)
+ 				for _, def in ipairs(Catalog.cats) do
+ 					expect(
+ 						slice[def.id] ~= nil
+@@ -433,6 +433,7 @@ return function()
+ 							or def.id == "king_croissant"
+ 							or def.id == "sprinkles" -- #1625: the Starter Bundle's cat
+ 							or def.id == "maple_muffin" -- #1626: the Cafe Pass season cat
++							or def.id == "booth_plush" -- #4061: the Ticket Booth's prize cat
+ 							or def.rarity == "Secret" -- #3470 and #4221: the ten Secret cats
+ 					).to.equal(true)
+ 				end
+diff --git a/games/cat-cafe/tests/specs/TicketBooth.spec.luau b/games/cat-cafe/tests/specs/TicketBooth.spec.luau
+index 3afd5d880..fcad2bcd4 100644
+--- a/games/cat-cafe/tests/specs/TicketBooth.spec.luau
++++ b/games/cat-cafe/tests/specs/TicketBooth.spec.luau
+@@ -110,6 +110,42 @@ return function()
+ 			expect(ProfileSchema.template(MONDAY).tickets.have).to.equal(0)
+ 		end)
+ 	end)
++	describe("Booth Plush Cat and Park Regular", function()
++		it(
++			"sells the plush cat once for 8,000, an exclusive booth cat that is never gold",
++			function()
++				local prize = TicketBooth.prize("boothPlush")
++				expect(prize).to.be.ok()
++				local p = prize :: TicketBooth.Prize
++				expect(p.price).to.equal(8000)
++				expect((p.limit :: TicketBooth.Limit).per).to.equal("once")
++				local def = Catalog.getCat(p.cat :: string)
++				expect(def).to.be.ok()
++				local d = def :: any
++				expect(d.exclusive).to.equal(true)
++				expect(d.source).to.equal("booth")
++				expect(d.rarity).to.equal("Legendary")
++				expect(Catalog.catModelName(d.id)).to.equal("CatCafe_Cat_BoothPlush")
++				local save = TicketBooth.fresh()
++				save.have = 20000
++				expect(TicketBooth.blocker(save, p, MONDAY)).to.equal(nil)
++				TicketBooth.spend(save, p, MONDAY)
++				expect(save.have).to.equal(12000)
++				expect(TicketBooth.blocker(save, p, MONDAY + 30 * 86400)).to.be.ok()
++			end
++		)
++
++		it("gives Park Regular from 10,000 tickets spent, a tag in ChatTags", function()
++			local ChatTags = require(Shared.ChatTags)
++			local save = TicketBooth.fresh()
++			save.spent = 9999
++			expect(TicketBooth.regular(save)).to.equal(false)
++			save.spent = 10000
++			expect(TicketBooth.regular(save)).to.equal(true)
++			expect(ChatTags.TAGS[TicketBooth.REGULAR_TAG]).to.be.ok()
++			expect(table.find(ChatTags.ORDER, TicketBooth.REGULAR_TAG)).to.be.ok()
++		end)
++	end)
+ 	describe("open", function()
+ 		it("opens from Config.TicketBoothTier (9, the Water Park)", function()
+ 			expect(TicketBooth.open(8)).to.equal(false)
+-- 
+2.43.0
+
+
+From cb694ecc3e2da482a06e8950d823f096370c9cd6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:03:06 +0000
+Subject: [PATCH 2/5] Titles tab: Park Regular says where it comes from, after
+ Gold Rush (#4061)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/client/UI/Components/TitlesLogic.luau |   2 +
+ .../src/server/Vendor/ProfileStore.luau       | 879 +++++++++---------
+ .../tests/specs/TitlesLogic.spec.luau         |   1 +
+ 3 files changed, 428 insertions(+), 454 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+index c19a13db6..10128de12 100644
+--- a/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/TitlesLogic.luau
+@@ -38,6 +38,7 @@ local HOW: { [string]: string } = {
+ 	title_devoted = "Achievement: Devoted",
+ 	title_week_champion = "Achievement: Week Champion",
+ 	title_gold_rush = "Achievement: Gold Rush",
++	title_park_regular = "Spend 10,000 tickets at the Ticket Booth", -- #4061
+ }
+ table.freeze(HOW)
+ TitlesLogic.HOW = HOW
+@@ -55,6 +56,7 @@ TitlesLogic.RAREST = table.freeze({
+ 	"title_steady_hands",
+ 	"title_week_champion",
+ 	"title_gold_rush",
++	"title_park_regular",
+ 	"tag_grand_opener",
+ 	"tag_maple",
+ 	"supporter",
+diff --git a/games/cat-cafe/src/server/Vendor/ProfileStore.luau b/games/cat-cafe/src/server/Vendor/ProfileStore.luau
+index 1048e112f..a68ffd30f 100644
+--- a/games/cat-cafe/src/server/Vendor/ProfileStore.luau
++++ b/games/cat-cafe/src/server/Vendor/ProfileStore.luau
+@@ -187,8 +187,8 @@ local MAX_MESSAGE_QUEUE = 1000 -- Max messages saved in a profile that were sent
+ -- local Util = require(game.ReplicatedStorage.Shared.Util)
+ -- local Signal = Util.Signal
+ 
+-local Signal do
+-
++local Signal
++do
+ 	local FreeRunnerThread
+ 
+ 	--[[
+@@ -220,7 +220,6 @@ local Signal do
+ 	SignalClass.__index = SignalClass
+ 
+ 	function Connection:Disconnect()
+-
+ 		if self.is_connected == false then
+ 			return
+ 		end
+@@ -240,11 +239,9 @@ local Signal do
+ 				prev.next = self.next
+ 			end
+ 		end
+-
+ 	end
+ 
+ 	function SignalClass.New()
+-
+ 		local self = {
+ 			head = nil,
+ 			listener_count = 0,
+@@ -252,11 +249,9 @@ local Signal do
+ 		setmetatable(self, SignalClass)
+ 
+ 		return self
+-
+ 	end
+ 
+ 	function SignalClass:Connect(listener: (...any) -> ())
+-
+ 		if type(listener) ~= "function" then
+ 			error(`[{script.Name}]: \"listener\" must be a function; Received {typeof(listener)}`)
+ 		end
+@@ -273,7 +268,6 @@ local Signal do
+ 		self.listener_count += 1
+ 
+ 		return connection
+-
+ 	end
+ 
+ 	function SignalClass:GetListenerCount(): number
+@@ -306,7 +300,6 @@ local Signal do
+ 	Signal = table.freeze({
+ 		New = SignalClass.New,
+ 	})
+-
+ end
+ 
+ ----- Private -----
+@@ -316,8 +309,8 @@ local AutoSaveList = {} -- {profile, ...} -- Loaded profile table which will be
+ local IssueQueue = {} -- {issue_time, ...}
+ 
+ local DataStoreService = game:GetService("DataStoreService")
+-local MessagingService = game:GetService("MessagingService")
+ local HttpService = game:GetService("HttpService")
++local MessagingService = game:GetService("MessagingService")
+ local RunService = game:GetService("RunService")
+ 
+ local PlaceId = game.PlaceId
+@@ -343,17 +336,17 @@ local MockFlag = false
+ local OnError = Signal.New() -- (message, store_name, profile_key)
+ local OnOverwrite = Signal.New() -- (store_name, profile_key)
+ 
+-local UpdateQueue = { -- For stability sake, we won't do UpdateAsync calls for the same key until all previous calls finish
+-	--[[
++local UpdateQueue =
++	{ -- For stability sake, we won't do UpdateAsync calls for the same key until all previous calls finish
++		--[[
+ 		[session_token] = {
+ 			coroutine, ...
+ 		},
+ 		...
+ 	--]]
+-}
++	}
+ 
+ local function WaitInUpdateQueue(session_token) --> next_in_queue()
+-
+ 	local is_first = false
+ 
+ 	if UpdateQueue[session_token] == nil then
+@@ -376,11 +369,9 @@ local function WaitInUpdateQueue(session_token) --> next_in_queue()
+ 			UpdateQueue[session_token] = nil
+ 		end
+ 	end
+-
+ end
+ 
+ local function SessionToken(store_name, profile_key, is_mock)
+-
+ 	local session_token = "L_" -- Live
+ 
+ 	if is_mock == true then
+@@ -392,7 +383,6 @@ local function SessionToken(store_name, profile_key, is_mock)
+ 	session_token ..= store_name .. "\0" .. profile_key
+ 
+ 	return session_token
+-
+ end
+ 
+ local function DeepCopyTable(t)
+@@ -424,7 +414,11 @@ local function ReconcileTable(target, template)
+ end
+ 
+ local function RegisterError(error_message, store_name, profile_key) -- Called when a DataStore API call errors
+-	warn(`[{script.Name}]: DataStore API error (STORE:{store_name}; KEY:{profile_key}) - {tostring(error_message)}`)
++	warn(
++		`[{script.Name}]: DataStore API error (STORE:{store_name}; KEY:{profile_key}) - {tostring(
++			error_message
++		)}`
++	)
+ 	table.insert(IssueQueue, os.clock()) -- Adding issue time to queue
+ 	OnError:Fire(tostring(error_message), store_name, profile_key)
+ end
+@@ -435,7 +429,6 @@ local function RegisterOverwrite(store_name, profile_key) -- Called when a corru
+ end
+ 
+ local function NewMockDataStoreKeyInfo(params)
+-
+ 	local version_id_string = tostring(params.VersionId or 0)
+ 	local meta_data = params.MetaData or {}
+ 	local user_ids = params.UserIds or {}
+@@ -443,9 +436,14 @@ local function NewMockDataStoreKeyInfo(params)
+ 	return {
+ 		CreatedTime = params.CreatedTime,
+ 		UpdatedTime = params.UpdatedTime,
+-		Version = string.rep("0", 16) .. "."
+-			.. string.rep("0", 10 - string.len(version_id_string)) .. version_id_string
+-			.. "." .. string.rep("0", 16) .. "." .. "01",
++		Version = string.rep("0", 16)
++			.. "."
++			.. string.rep("0", 10 - string.len(version_id_string))
++			.. version_id_string
++			.. "."
++			.. string.rep("0", 16)
++			.. "."
++			.. "01",
+ 
+ 		GetMetadata = function()
+ 			return DeepCopyTable(meta_data)
+@@ -455,11 +453,15 @@ local function NewMockDataStoreKeyInfo(params)
+ 			return DeepCopyTable(user_ids)
+ 		end,
+ 	}
+-
+ end
+ 
+-local function MockUpdateAsync(mock_data_store, profile_store_name, key, transform_function, is_get_call) --> loaded_data, key_info
+-
++local function MockUpdateAsync(
++	mock_data_store,
++	profile_store_name,
++	key,
++	transform_function,
++	is_get_call
++) --> loaded_data, key_info
+ 	local profile_store = mock_data_store[profile_store_name]
+ 
+ 	if profile_store == nil then
+@@ -488,7 +490,8 @@ local function MockUpdateAsync(mock_data_store, profile_store_name, key, transfo
+ 
+ 	local mock_key_info = mock_entry_was_nil == false and NewMockDataStoreKeyInfo(mock_entry) or nil
+ 
+-	local transform, user_ids, roblox_meta_data = transform_function(mock_entry and mock_entry.Data, mock_key_info)
++	local transform, user_ids, roblox_meta_data =
++		transform_function(mock_entry and mock_entry.Data, mock_key_info)
+ 
+ 	if transform == nil then
+ 		return nil
+@@ -501,12 +504,19 @@ local function MockUpdateAsync(mock_data_store, profile_store_name, key, transfo
+ 			mock_entry.UpdatedTime = epoch_time
+ 		end
+ 
+-		return DeepCopyTable(transform), mock_entry ~= nil and NewMockDataStoreKeyInfo(mock_entry) or nil
++		return DeepCopyTable(transform),
++			mock_entry ~= nil and NewMockDataStoreKeyInfo(mock_entry) or nil
+ 	end
+-
+ end
+ 
+-local function UpdateAsync(profile_store, profile_key, transform_params, is_user_mock, is_get_call, version) --> loaded_data, key_info
++local function UpdateAsync(
++	profile_store,
++	profile_key,
++	transform_params,
++	is_user_mock,
++	is_get_call,
++	version
++) --> loaded_data, key_info
+ 	--transform_params = {
+ 	--	ExistingProfileHandle = function(latest_data),
+ 	--	MissingProfileHandle = function(latest_data),
+@@ -514,31 +524,29 @@ local function UpdateAsync(profile_store, profile_key, transform_params, is_user
+ 	--}
+ 
+ 	local loaded_data, key_info
+-	
+-	local next_in_queue = WaitInUpdateQueue(SessionToken(profile_store.Name, profile_key, is_user_mock))
++
++	local next_in_queue =
++		WaitInUpdateQueue(SessionToken(profile_store.Name, profile_key, is_user_mock))
+ 
+ 	local success = true
+ 
+ 	local success, error_message = pcall(function()
+ 		local transform_function = function(latest_data)
+-
+ 			local missing_profile = false
+ 			local overwritten = false
+-			local global_updates = {0, {}}
++			local global_updates = { 0, {} }
+ 
+ 			if latest_data == nil then
+-
+ 				missing_profile = true
+-
+ 			elseif type(latest_data) ~= "table" then
+-
+ 				missing_profile = true
+ 				overwritten = true
+-
+ 			else
+-
+-				if type(latest_data.Data) == "table" and type(latest_data.MetaData) == "table" and type(latest_data.GlobalUpdates) == "table" then
+-
++				if
++					type(latest_data.Data) == "table"
++					and type(latest_data.MetaData) == "table"
++					and type(latest_data.GlobalUpdates) == "table"
++				then
+ 					-- Regular profile structure detected:
+ 
+ 					latest_data.WasOverwritten = false -- Must be set to false if set previously
+@@ -547,22 +555,20 @@ local function UpdateAsync(profile_store, profile_key, transform_params, is_user
+ 					if transform_params.ExistingProfileHandle ~= nil then
+ 						transform_params.ExistingProfileHandle(latest_data)
+ 					end
+-
+-				elseif latest_data.Data == nil and latest_data.MetaData == nil and type(latest_data.GlobalUpdates) == "table" then
+-
++				elseif
++					latest_data.Data == nil
++					and latest_data.MetaData == nil
++					and type(latest_data.GlobalUpdates) == "table"
++				then
+ 					-- Regular structure not detected, but GlobalUpdate data exists:
+ 
+ 					latest_data.WasOverwritten = false -- Must be set to false if set previously
+ 					global_updates = latest_data.GlobalUpdates or global_updates
+ 					missing_profile = true
+-
+ 				else
+-
+ 					missing_profile = true
+ 					overwritten = true
+-
+ 				end
+-
+ 			end
+ 
+ 			-- Profile was not created or corrupted and no GlobalUpdate data exists:
+@@ -591,45 +597,51 @@ local function UpdateAsync(profile_store, profile_key, transform_params, is_user
+ 		end
+ 
+ 		if is_user_mock == true then -- Used when the profile is accessed through ProfileStore.Mock
+-
+-			loaded_data, key_info = MockUpdateAsync(UserMockStore, profile_store.Name, profile_key, transform_function, is_get_call)
++			loaded_data, key_info = MockUpdateAsync(
++				UserMockStore,
++				profile_store.Name,
++				profile_key,
++				transform_function,
++				is_get_call
++			)
+ 			task.wait() -- Simulate API call yield
+-
+ 		elseif DataStoreState ~= "Access" then -- Used when API access is disabled
+-
+-			loaded_data, key_info = MockUpdateAsync(MockStore, profile_store.Name, profile_key, transform_function, is_get_call)
++			loaded_data, key_info = MockUpdateAsync(
++				MockStore,
++				profile_store.Name,
++				profile_key,
++				transform_function,
++				is_get_call
++			)
+ 			task.wait() -- Simulate API call yield
+-
+ 		else
+-
+ 			if is_get_call == true then
+-
+ 				if version ~= nil then
+-
+ 					local success, error_message = pcall(function()
+-						loaded_data, key_info = profile_store.data_store:GetVersionAsync(profile_key, version)
++						loaded_data, key_info =
++							profile_store.data_store:GetVersionAsync(profile_key, version)
+ 					end)
+ 
+-					if success == false and type(error_message) == "string" and string.find(error_message, "not valid") ~= nil then
+-						warn(`[{script.Name}]: Passed version argument is not valid; Traceback:\n` .. debug.traceback())
++					if
++						success == false
++						and type(error_message) == "string"
++						and string.find(error_message, "not valid") ~= nil
++					then
++						warn(
++							`[{script.Name}]: Passed version argument is not valid; Traceback:\n`
++								.. debug.traceback()
++						)
+ 					end
+-
+ 				else
+-
+ 					loaded_data, key_info = profile_store.data_store:GetAsync(profile_key)
+-
+ 				end
+ 
+ 				loaded_data = transform_function(loaded_data)
+-
+ 			else
+-
+-				loaded_data, key_info = profile_store.data_store:UpdateAsync(profile_key, transform_function)
+-
++				loaded_data, key_info =
++					profile_store.data_store:UpdateAsync(profile_key, transform_function)
+ 			end
+-
+ 		end
+-
+ 	end)
+ 
+ 	next_in_queue()
+@@ -637,24 +649,16 @@ local function UpdateAsync(profile_store, profile_key, transform_params, is_user
+ 	if success == true and type(loaded_data) == "table" then
+ 		-- Invalid data handling:
+ 		if loaded_data.WasOverwritten == true and is_get_call ~= true then
+-			RegisterOverwrite(
+-				profile_store.Name,
+-				profile_key
+-			)
++			RegisterOverwrite(profile_store.Name, profile_key)
+ 		end
+ 		-- Return loaded_data:
+ 		return loaded_data, key_info
+ 	else
+ 		-- Error handling:
+-		RegisterError(
+-			error_message or "Undefined error",
+-			profile_store.Name,
+-			profile_key
+-		)
++		RegisterError(error_message or "Undefined error", profile_store.Name, profile_key)
+ 		-- Return nothing:
+ 		return nil
+ 	end
+-
+ end
+ 
+ local function IsThisSession(session_tag)
+@@ -674,7 +678,6 @@ local function WaitForStoreReady(profile_store)
+ end
+ 
+ local function AddProfileToAutoSave(profile)
+-
+ 	ActiveSessionCheck[profile.session_token] = profile
+ 
+ 	-- Add at AutoSaveIndex and move AutoSaveIndex right:
+@@ -687,11 +690,9 @@ local function AddProfileToAutoSave(profile)
+ 		-- First profile created - make sure it doesn't get immediately auto saved:
+ 		LastAutoSave = os.clock()
+ 	end
+-
+ end
+ 
+ local function RemoveProfileFromAutoSave(profile)
+-
+ 	ActiveSessionCheck[profile.session_token] = nil
+ 
+ 	local auto_save_index = table.find(AutoSaveList, profile)
+@@ -705,13 +706,13 @@ local function RemoveProfileFromAutoSave(profile)
+ 			AutoSaveIndex = 1
+ 		end
+ 	end
+-
+ end
+ 
+ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last_save_reason)
+-
+ 	if type(profile.Data) ~= "table" then
+-		error(`[{script.Name}]: Developer code likely set "Profile.Data" to a non-table value! (STORE:{profile.ProfileStore.Name}; KEY:{profile.Key})`)
++		error(
++			`[{script.Name}]: Developer code likely set "Profile.Data" to a non-table value! (STORE:{profile.ProfileStore.Name}; KEY:{profile.Key})`
++		)
+ 	end
+ 
+ 	profile.OnSave:Fire()
+@@ -735,111 +736,96 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 	local exp_backoff = 1
+ 
+ 	while repeat_save_flag == true do
+-
+ 		if is_ending_session ~= true then
+ 			repeat_save_flag = false
+ 		end
+ 
+-		local loaded_data, key_info = UpdateAsync(
+-			profile.ProfileStore,
+-			profile.Key,
+-			{
+-				ExistingProfileHandle = nil,
+-				MissingProfileHandle = nil,
+-				EditProfile = function(latest_data)
+-					
+-					-- Check if this session still owns the profile:
+-
+-					local session_owns_profile = false
++		local loaded_data, key_info = UpdateAsync(profile.ProfileStore, profile.Key, {
++			ExistingProfileHandle = nil,
++			MissingProfileHandle = nil,
++			EditProfile = function(latest_data)
++				-- Check if this session still owns the profile:
+ 
+-					if is_overwriting ~= true then
+-
+-						local active_session = latest_data.MetaData.ActiveSession
+-						local session_load_count = latest_data.MetaData.SessionLoadCount
++				local session_owns_profile = false
+ 
+-						if type(active_session) == "table" then
+-							session_owns_profile = IsThisSession(active_session) and session_load_count == profile.load_index
+-						end
++				if is_overwriting ~= true then
++					local active_session = latest_data.MetaData.ActiveSession
++					local session_load_count = latest_data.MetaData.SessionLoadCount
+ 
+-					else
+-						session_owns_profile = true
++					if type(active_session) == "table" then
++						session_owns_profile = IsThisSession(active_session)
++							and session_load_count == profile.load_index
+ 					end
++				else
++					session_owns_profile = true
++				end
+ 
+-					-- We may only edit the profile if this server has ownership of the profile:
+-
+-					if session_owns_profile == true then
++				-- We may only edit the profile if this server has ownership of the profile:
+ 
+-						-- Clear processed updates (messages):
++				if session_owns_profile == true then
++					-- Clear processed updates (messages):
+ 
+-						local locked_updates = profile.locked_global_updates -- [index] = true, ...
+-						local active_updates = latest_data.GlobalUpdates[2]
+-						-- ProfileService module format: {{update_id, version_id, update_locked, update_data}, ...}
+-						-- ProfileStore module format: {{update_id, update_data}, ...}
++					local locked_updates = profile.locked_global_updates -- [index] = true, ...
++					local active_updates = latest_data.GlobalUpdates[2]
++					-- ProfileService module format: {{update_id, version_id, update_locked, update_data}, ...}
++					-- ProfileStore module format: {{update_id, update_data}, ...}
+ 
+-						if next(locked_updates) ~= nil then
+-							local i = 1
+-							while i <= #active_updates do
+-								local update = active_updates[i]
+-								if locked_updates[update[1]] == true then
+-									table.remove(active_updates, i)
+-								else
+-									i += 1
+-								end
++					if next(locked_updates) ~= nil then
++						local i = 1
++						while i <= #active_updates do
++							local update = active_updates[i]
++							if locked_updates[update[1]] == true then
++								table.remove(active_updates, i)
++							else
++								i += 1
+ 							end
+ 						end
++					end
+ 
+-						-- Save profile data:
+-
+-						latest_data.Data = profile.Data
+-						latest_data.RobloxMetaData = profile.RobloxMetaData
+-						latest_data.UserIds = profile.UserIds
+-
+-						if is_overwriting ~= true then
+-
+-							latest_data.MetaData.LastUpdate = os.time()
++					-- Save profile data:
+ 
+-							if is_ending_session == true then
+-								latest_data.MetaData.ActiveSession = nil
+-							end
++					latest_data.Data = profile.Data
++					latest_data.RobloxMetaData = profile.RobloxMetaData
++					latest_data.UserIds = profile.UserIds
+ 
+-						else
++					if is_overwriting ~= true then
++						latest_data.MetaData.LastUpdate = os.time()
+ 
++						if is_ending_session == true then
+ 							latest_data.MetaData.ActiveSession = nil
+-							latest_data.MetaData.ForceLoadSession = nil
+-
+ 						end
+-
++					else
++						latest_data.MetaData.ActiveSession = nil
++						latest_data.MetaData.ForceLoadSession = nil
+ 					end
+-
+-				end,
+-			},
+-			profile.is_mock
+-		)
++				end
++			end,
++		}, profile.is_mock)
+ 
+ 		if loaded_data ~= nil and key_info ~= nil then
+-
+ 			if is_overwriting == true then
+ 				break
+ 			end
+-			
++
+ 			repeat_save_flag = false
+-			
++
+ 			local active_session = loaded_data.MetaData.ActiveSession
+ 			local session_load_count = loaded_data.MetaData.SessionLoadCount
+ 			local session_owns_profile = false
+ 
+ 			if type(active_session) == "table" then
+-				session_owns_profile = IsThisSession(active_session) and session_load_count == profile.load_index
++				session_owns_profile = IsThisSession(active_session)
++					and session_load_count == profile.load_index
+ 			end
+-			
++
+ 			local force_load_session = loaded_data.MetaData.ForceLoadSession
+ 			local force_load_pending = false
+ 			if type(force_load_session) == "table" then
+ 				force_load_pending = not IsThisSession(force_load_session)
+ 			end
+-			
++
+ 			local is_active = profile:IsActive()
+-			
++
+ 			-- If another server is trying to start a session for this profile - end the session:
+ 
+ 			if force_load_pending == true and session_owns_profile == true then
+@@ -848,7 +834,7 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 				end
+ 				break
+ 			end
+-			
++
+ 			-- Clearing processed update list / Detecting new updates:
+ 
+ 			local locked_updates = profile.locked_global_updates -- [index] = true, ...
+@@ -877,26 +863,24 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 
+ 			profile.KeyInfo = key_info
+ 			profile.LastSavedData = loaded_data.Data
+-			profile.global_updates = loaded_data.GlobalUpdates and loaded_data.GlobalUpdates[2] or {}
++			profile.global_updates = loaded_data.GlobalUpdates and loaded_data.GlobalUpdates[2]
++				or {}
+ 
+ 			if session_owns_profile == true then
+ 				if is_active == true and is_ending_session ~= true then
+-
+ 					-- Processing new global updates (messages):
+ 
+ 					for _, update in ipairs(new_updates) do
+-
+ 						local index = update[1]
+ 						local update_data = update[#update] -- Backwards compatibility with ProfileService
+ 
+ 						for _, handler in ipairs(profile.message_handlers) do
+-
+ 							local is_processed = false
+ 							local processed_callback = function()
+ 								is_processed = true
+ 								locked_updates[index] = true
+ 							end
+-							
++
+ 							local send_update_data = DeepCopyTable(update_data)
+ 
+ 							task.spawn(handler, send_update_data, processed_callback)
+@@ -904,14 +888,10 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 							if is_processed == true then
+ 								break
+ 							end
+-
+ 						end
+-
+ 					end
+-
+ 				end
+ 			else
+-				
+ 				if profile.roblox_message_subscription ~= nil then
+ 					profile.roblox_message_subscription:Disconnect()
+ 				end
+@@ -920,23 +900,18 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 					RemoveProfileFromAutoSave(profile)
+ 					profile.OnSessionEnd:Fire()
+ 				end
+-
+ 			end
+ 
+ 			profile.OnAfterSave:Fire(profile.LastSavedData)
+-
+ 		elseif repeat_save_flag == true then
+-			
+ 			-- DataStore call likely resulted in an error; Repeat the DataStore call shortly
+ 			task.wait(exp_backoff)
+-			exp_backoff = math.min(if last_save_reason == "Shutdown" then 8 else 20, exp_backoff * 2)
+-
++			exp_backoff =
++				math.min(if last_save_reason == "Shutdown" then 8 else 20, exp_backoff * 2)
+ 		end
+-
+ 	end
+ 
+ 	ActiveProfileSaveJobs = ActiveProfileSaveJobs - 1
+-
+ end
+ 
+ ----- Public -----
+@@ -969,25 +944,41 @@ end
+ 
+ --]]
+ 
+-export type JSONAcceptable = { JSONAcceptable } | { [string]: JSONAcceptable } | number | string | boolean | buffer
++export type JSONAcceptable =
++	{ JSONAcceptable }
++	| { [string]: JSONAcceptable }
++	| number
++	| string
++	| boolean
++	| buffer
+ 
+ export type Profile<T> = {
+ 	Data: T & JSONAcceptable,
+ 	LastSavedData: T & JSONAcceptable,
+ 	FirstSessionTime: number,
+ 	SessionLoadCount: number,
+-	Session: {PlaceId: number, JobId: string}?,
++	Session: { PlaceId: number, JobId: string }?,
+ 	RobloxMetaData: JSONAcceptable,
+-	UserIds: {number},
++	UserIds: { number },
+ 	KeyInfo: DataStoreKeyInfo,
+-	OnSave: {Connect: (self: any, listener: () -> ()) -> ({Disconnect: (self: any) -> ()})},
+-	OnLastSave: {Connect: (self: any, listener: (reason: "Manual" | "External" | "Shutdown") -> ()) -> ({Disconnect: (self: any) -> ()})},
+-	OnSessionEnd: {Connect: (self: any, listener: () -> ()) -> ({Disconnect: (self: any) -> ()})},
+-	OnAfterSave: {Connect: (self: any, listener: (last_saved_data: T & JSONAcceptable) -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnSave: { Connect: (self: any, listener: () -> ()) -> { Disconnect: (self: any) -> () } },
++	OnLastSave: {
++		Connect: (
++			self: any,
++			listener: (reason: "Manual" | "External" | "Shutdown") -> ()
++		) -> { Disconnect: (self: any) -> () },
++	},
++	OnSessionEnd: { Connect: (self: any, listener: () -> ()) -> { Disconnect: (self: any) -> () } },
++	OnAfterSave: {
++		Connect: (
++			self: any,
++			listener: (last_saved_data: T & JSONAcceptable) -> ()
++		) -> { Disconnect: (self: any) -> () },
++	},
+ 	ProfileStore: JSONAcceptable,
+ 	Key: string,
+ 
+-	IsActive: (self: any) -> (boolean),
++	IsActive: (self: any) -> boolean,
+ 	Reconcile: (self: any) -> (),
+ 	EndSession: (self: any) -> (),
+ 	AddUserId: (self: any, user_id: number) -> (),
+@@ -998,42 +989,72 @@ export type Profile<T> = {
+ }
+ 
+ export type VersionQuery<T> = {
+-	NextAsync: (self: any) -> (Profile<T>?),
++	NextAsync: (self: any) -> Profile<T>?,
+ }
+ 
+ type ProfileStoreStandard<T> = {
+ 	Name: string,
+-	StartSessionAsync: (self: any, profile_key: string, params: {Steal: boolean?}) -> (Profile<T>?),
+-	MessageAsync: (self: any, profile_key: string, message: JSONAcceptable) -> (boolean),
+-	GetAsync: (self: any, profile_key: string, version: string?) -> (Profile<T>?),
+-	VersionQuery: (self: any, profile_key: string, sort_direction: Enum.SortDirection?, min_date: DateTime | number | nil, max_date: DateTime | number | nil) -> (VersionQuery<T>),
+-	RemoveAsync: (self: any, profile_key: string) -> (boolean),
++	StartSessionAsync: (self: any, profile_key: string, params: { Steal: boolean? }) -> (
++		Profile<T>?
++	),
++	MessageAsync: (self: any, profile_key: string, message: JSONAcceptable) -> boolean,
++	GetAsync: (self: any, profile_key: string, version: string?) -> Profile<T>?,
++	VersionQuery: (
++		self: any,
++		profile_key: string,
++		sort_direction: Enum.SortDirection?,
++		min_date: DateTime | number | nil,
++		max_date: DateTime | number | nil
++	) -> VersionQuery<T>,
++	RemoveAsync: (self: any, profile_key: string) -> boolean,
+ }
+ 
+ export type ProfileStore<T> = {
+ 	Mock: ProfileStoreStandard<T>,
+ } & ProfileStoreStandard<T>
+ 
+-type ConstantName = "AUTO_SAVE_PERIOD" | "LOAD_REPEAT_PERIOD" | "FIRST_LOAD_REPEAT" | "SESSION_STEAL"
+-| "ASSUME_DEAD" | "START_SESSION_TIMEOUT" | "CRITICAL_STATE_ERROR_COUNT" | "CRITICAL_STATE_ERROR_EXPIRE"
+-| "CRITICAL_STATE_EXPIRE" | "MAX_MESSAGE_QUEUE"
++type ConstantName =
++	"AUTO_SAVE_PERIOD"
++	| "LOAD_REPEAT_PERIOD"
++	| "FIRST_LOAD_REPEAT"
++	| "SESSION_STEAL"
++	| "ASSUME_DEAD"
++	| "START_SESSION_TIMEOUT"
++	| "CRITICAL_STATE_ERROR_COUNT"
++	| "CRITICAL_STATE_ERROR_EXPIRE"
++	| "CRITICAL_STATE_EXPIRE"
++	| "MAX_MESSAGE_QUEUE"
+ 
+ export type ProfileStoreModule = {
+ 	IsClosing: boolean,
+ 	IsCriticalState: boolean,
+-	OnError: {Connect: (self: any, listener: (message: string, store_name: string, profile_key: string) -> ()) -> ({Disconnect: (self: any) -> ()})},
+-	OnOverwrite: {Connect: (self: any, listener: (store_name: string, profile_key: string) -> ()) -> ({Disconnect: (self: any) -> ()})},
+-	OnCriticalToggle: {Connect: (self: any, listener: (is_critical: boolean) -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnError: {
++		Connect: (
++			self: any,
++			listener: (message: string, store_name: string, profile_key: string) -> ()
++		) -> { Disconnect: (self: any) -> () },
++	},
++	OnOverwrite: {
++		Connect: (
++			self: any,
++			listener: (store_name: string, profile_key: string) -> ()
++		) -> { Disconnect: (self: any) -> () },
++	},
++	OnCriticalToggle: {
++		Connect: (
++			self: any,
++			listener: (is_critical: boolean) -> ()
++		) -> { Disconnect: (self: any) -> () },
++	},
+ 	DataStoreState: "NotReady" | "NoInternet" | "NoAccess" | "Access",
+-	New: <T>(store_name: string, template: (T & JSONAcceptable)?) -> (ProfileStore<T>),
+-	SetConstant: (name: ConstantName, value: number) -> ()
++	New: <T>(store_name: string, template: (T & JSONAcceptable)?) -> ProfileStore<T>,
++	SetConstant: (name: ConstantName, value: number) -> (),
+ }
+ 
+ local Profile = {}
+ Profile.__index = Profile
+ 
+ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_token)
+-
+ 	local data = raw_data.Data or {}
+ 	local session = raw_data.MetaData and raw_data.MetaData.ActiveSession or nil
+ 
+@@ -1051,7 +1072,7 @@ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_to
+ 
+ 		FirstSessionTime = raw_data.MetaData and raw_data.MetaData.ProfileCreateTime or 0,
+ 		SessionLoadCount = raw_data.MetaData and raw_data.MetaData.SessionLoadCount or 0,
+-		Session = session and {PlaceId = session[1], JobId = session[2]},
++		Session = session and { PlaceId = session[1], JobId = session[2] },
+ 
+ 		RobloxMetaData = raw_data.RobloxMetaData or {},
+ 		UserIds = raw_data.UserIds or {},
+@@ -1073,12 +1094,10 @@ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_to
+ 		received_global_updates = received_global_updates,
+ 		message_handlers = {},
+ 		global_updates = global_updates,
+-
+ 	}
+ 	setmetatable(self, Profile)
+ 
+ 	return self
+-
+ end
+ 
+ function Profile:IsActive()
+@@ -1096,9 +1115,11 @@ function Profile:EndSession()
+ end
+ 
+ function Profile:AddUserId(user_id) -- Associates user_id with profile (GDPR compliance)
+-
+ 	if type(user_id) ~= "number" or user_id % 1 ~= 0 then
+-		warn(`[{script.Name}]: Invalid UserId argument for :AddUserId() ({tostring(user_id)}); Traceback:\n` .. debug.traceback())
++		warn(
++			`[{script.Name}]: Invalid UserId argument for :AddUserId() ({tostring(user_id)}); Traceback:\n`
++				.. debug.traceback()
++		)
+ 		return
+ 	end
+ 
+@@ -1109,13 +1130,14 @@ function Profile:AddUserId(user_id) -- Associates user_id with profile (GDPR com
+ 	if table.find(self.UserIds, user_id) == nil then
+ 		table.insert(self.UserIds, user_id)
+ 	end
+-
+ end
+ 
+ function Profile:RemoveUserId(user_id) -- Removes user_id association with profile (safe function)
+-
+ 	if type(user_id) ~= "number" or user_id % 1 ~= 0 then
+-		warn(`[{script.Name}]: Invalid UserId argument for :RemoveUserId() ({tostring(user_id)}); Traceback:\n` .. debug.traceback())
++		warn(
++			`[{script.Name}]: Invalid UserId argument for :RemoveUserId() ({tostring(user_id)}); Traceback:\n`
++				.. debug.traceback()
++		)
+ 		return
+ 	end
+ 
+@@ -1124,21 +1146,17 @@ function Profile:RemoveUserId(user_id) -- Removes user_id association with profi
+ 	if index ~= nil then
+ 		table.remove(self.UserIds, index)
+ 	end
+-
+ end
+ 
+ function Profile:SetAsync() -- Saves the profile to the DataStore and removes the session lock
+-
+ 	if self.view_mode ~= true then
+ 		error(`[{script.Name}]: :SetAsync() can only be used in view mode`)
+ 	end
+ 
+ 	SaveProfileAsync(self, nil, true)
+-
+ end
+ 
+ function Profile:MessageHandler(fn)
+-
+ 	if type(fn) ~= "function" then
+ 		error(`[{script.Name}]: fn argument is not a function`)
+ 	end
+@@ -1151,45 +1169,43 @@ function Profile:MessageHandler(fn)
+ 	table.insert(self.message_handlers, fn)
+ 
+ 	for _, update in ipairs(self.global_updates) do
+-
+ 		local index = update[1]
+ 		local update_data = update[#update] -- Backwards compatibility with ProfileService
+ 
+ 		if locked_updates[index] ~= true then
+-
+ 			local processed_callback = function()
+ 				locked_updates[index] = true
+ 			end
+-			
++
+ 			local send_update_data = DeepCopyTable(update_data)
+ 
+ 			task.spawn(fn, send_update_data, processed_callback)
+-
+ 		end
+-
+ 	end
+-
+ end
+ 
+ function Profile:Save()
+-	
+ 	if self.view_mode == true then
+-		error(`[{script.Name}]: Can't save profile in view mode; Should you be calling :SetAsync() instead?`)
++		error(
++			`[{script.Name}]: Can't save profile in view mode; Should you be calling :SetAsync() instead?`
++		)
+ 	end
+-	
++
+ 	if self:IsActive() == false then
+-		warn(`[{script.Name}]: Attempted saving an inactive profile (STORE:{self.ProfileStore.Name}; KEY:{self.Key});`
+-			.. ` Traceback:\n` .. debug.traceback())
++		warn(
++			`[{script.Name}]: Attempted saving an inactive profile (STORE:{self.ProfileStore.Name}; KEY:{self.Key});`
++				.. ` Traceback:\n`
++				.. debug.traceback()
++		)
+ 		return
+ 	end
+-	
++
+ 	-- Move the profile right behind the auto save index to delay the next auto save for it:
+ 	RemoveProfileFromAutoSave(self)
+ 	AddProfileToAutoSave(self)
+-	
++
+ 	-- Perform save in new thread:
+ 	task.spawn(SaveProfileAsync, self)
+-
+ end
+ 
+ local ProfileStore: ProfileStoreModule = {
+@@ -1200,12 +1216,10 @@ local ProfileStore: ProfileStoreModule = {
+ 	OnOverwrite = OnOverwrite, -- (store_name, profile_key)
+ 	OnCriticalToggle = Signal.New(), -- (is_critical)
+ 	DataStoreState = "NotReady", -- ("NotReady", "NoInternet", "NoAccess", "Access")
+-
+ }
+ ProfileStore.__index = ProfileStore
+ 
+ function ProfileStore.SetConstant(name, value)
+-
+ 	if type(value) ~= "number" then
+ 		error(`[{script.Name}]: Invalid value type`)
+ 	end
+@@ -1233,7 +1247,6 @@ function ProfileStore.SetConstant(name, value)
+ 	else
+ 		error(`[{script.Name}]: Invalid constant name was provided`)
+ 	end
+-
+ end
+ 
+ function ProfileStore.Test()
+@@ -1249,7 +1262,6 @@ function ProfileStore.Test()
+ end
+ 
+ function ProfileStore.New(store_name, template)
+-
+ 	template = template or {}
+ 
+ 	if type(store_name) ~= "string" then
+@@ -1290,7 +1302,7 @@ function ProfileStore.New(store_name, template)
+ 			RemoveAsync = function(_, profile_key)
+ 				MockFlag = true
+ 				return self:RemoveAsync(profile_key)
+-			end
++			end,
+ 		},
+ 
+ 		Name = store_name,
+@@ -1300,71 +1312,68 @@ function ProfileStore.New(store_name, template)
+ 		load_jobs = {},
+ 		mock_load_jobs = {},
+ 		is_ready = true,
+-
+ 	}
+ 	setmetatable(self, ProfileStore)
+ 
+ 	local options = Instance.new("DataStoreOptions")
+-	options:SetExperimentalFeatures({v2 = true})
++	options:SetExperimentalFeatures({ v2 = true })
+ 
+ 	if DataStoreState == "NotReady" then
+-
+ 		-- The module is not sure whether DataStores are accessible yet:
+ 
+ 		self.is_ready = false
+ 
+ 		task.spawn(function()
+-
+-			repeat task.wait() until DataStoreState ~= "NotReady"
++			repeat
++				task.wait()
++			until DataStoreState ~= "NotReady"
+ 
+ 			if DataStoreState == "Access" then
+ 				self.data_store = DataStoreService:GetDataStore(store_name, nil, options)
+ 			end
+ 
+ 			self.is_ready = true
+-
+ 		end)
+-
+ 	elseif DataStoreState == "Access" then
+-
+ 		self.data_store = DataStoreService:GetDataStore(store_name, nil, options)
+-
+ 	end
+ 
+ 	return self
+-
+ end
+ 
+ local function RobloxMessageSubscription(profile, unique_session_id)
+-
+ 	local last_roblox_message = 0
+-	
+-	local roblox_message_subscription = MessagingService:SubscribeAsync("PS_" .. unique_session_id, function(message)
+-		if type(message.Data) == "table" and message.Data.LoadCount == profile.SessionLoadCount then
+-			-- High reaction rate, based on numPlayers × 10 DataStore budget as of writing
+-			if os.clock() - last_roblox_message > 6 then 
+-				last_roblox_message = os.clock()
+-				if profile:IsActive() == true then
+-					if message.Data.EndSession == true then
+-						SaveProfileAsync(profile, true, false, "External")
+-					else
+-						profile:Save()
++
++	local roblox_message_subscription = MessagingService:SubscribeAsync(
++		"PS_" .. unique_session_id,
++		function(message)
++			if
++				type(message.Data) == "table"
++				and message.Data.LoadCount == profile.SessionLoadCount
++			then
++				-- High reaction rate, based on numPlayers × 10 DataStore budget as of writing
++				if os.clock() - last_roblox_message > 6 then
++					last_roblox_message = os.clock()
++					if profile:IsActive() == true then
++						if message.Data.EndSession == true then
++							SaveProfileAsync(profile, true, false, "External")
++						else
++							profile:Save()
++						end
+ 					end
+ 				end
+ 			end
+ 		end
+-	end)
++	)
+ 
+ 	if profile:IsActive() == true then
+ 		profile.roblox_message_subscription = roblox_message_subscription
+ 	else
+ 		roblox_message_subscription:Disconnect()
+ 	end
+-
+ end
+ 
+ function ProfileStore:StartSessionAsync(profile_key, params)
+-
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1374,29 +1383,31 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 	elseif string.len(profile_key) > 50 then
+ 		error(`[{script.Name}]: profile_key is too long`)
+ 	end
+-	
++
+ 	if params ~= nil and type(params) ~= "table" then
+ 		error(`[{script.Name}]: Invalid params`)
+ 	end
+-	
++
+ 	params = params or {}
+ 
+ 	if ProfileStore.IsClosing == true then
+ 		return nil
+ 	end
+-	
++
+ 	WaitForStoreReady(self)
+ 
+ 	local session_token = SessionToken(self.Name, profile_key, is_mock)
+ 
+ 	if ActiveSessionCheck[session_token] ~= nil then
+-		error(`[{script.Name}]: Profile (STORE:{self.Name}; KEY:{profile_key}) is already loaded in this session`)
++		error(
++			`[{script.Name}]: Profile (STORE:{self.Name}; KEY:{profile_key}) is already loaded in this session`
++		)
+ 	end
+ 
+ 	ActiveProfileLoadJobs = ActiveProfileLoadJobs + 1
+-	
++
+ 	local is_user_cancel = false
+-	
++
+ 	local function cancel_condition()
+ 		if is_user_cancel == false then
+ 			if params.Cancel ~= nil then
+@@ -1406,7 +1417,7 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		end
+ 		return true
+ 	end
+-	
++
+ 	local user_steal = params.Steal == true
+ 
+ 	local force_load_steps = 0 -- Session conflict handling values
+@@ -1417,7 +1428,6 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false and cancel_condition() == false do
+-
+ 		-- Load profile:
+ 
+ 		-- SPECIAL CASE - If StartSessionAsync is called for the same key again before another StartSessionAsync finishes,
+@@ -1433,7 +1443,6 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		local unique_session_id = HttpService:GenerateGUID(false)
+ 
+ 		if profile_load_job ~= nil then
+-
+ 			profile_load_job[1] = load_id -- Steal load job
+ 			while profile_load_job[2] == nil do -- Wait for job to finish
+ 				task.wait()
+@@ -1445,83 +1454,77 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil
+ 			end
+-
+ 		else
+-
+-			profile_load_job = {load_id, nil}
++			profile_load_job = { load_id, nil }
+ 			profile_load_jobs[profile_key] = profile_load_job
+ 
+-			profile_load_job[2] = table.pack(UpdateAsync(
+-				self,
+-				profile_key,
+-				{
+-					ExistingProfileHandle = function(latest_data)
+-
+-						if ProfileStore.IsClosing == true or cancel_condition() == true then
+-							return
+-						end
+-
+-						local active_session = latest_data.MetaData.ActiveSession
+-						local force_load_session = latest_data.MetaData.ForceLoadSession
++			profile_load_job[2] = table.pack(UpdateAsync(self, profile_key, {
++				ExistingProfileHandle = function(latest_data)
++					if ProfileStore.IsClosing == true or cancel_condition() == true then
++						return
++					end
+ 
+-						if active_session == nil then
+-							latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
+-							latest_data.MetaData.ForceLoadSession = nil
+-						elseif type(active_session) == "table" then
+-							if IsThisSession(active_session) == false then
+-								local last_update = latest_data.MetaData.LastUpdate
+-								if last_update ~= nil then
+-									if os.time() - last_update > ASSUME_DEAD then
+-										latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
+-										latest_data.MetaData.ForceLoadSession = nil
+-										return
+-									end
++					local active_session = latest_data.MetaData.ActiveSession
++					local force_load_session = latest_data.MetaData.ForceLoadSession
++
++					if active_session == nil then
++						latest_data.MetaData.ActiveSession = { PlaceId, JobId, unique_session_id }
++						latest_data.MetaData.ForceLoadSession = nil
++					elseif type(active_session) == "table" then
++						if IsThisSession(active_session) == false then
++							local last_update = latest_data.MetaData.LastUpdate
++							if last_update ~= nil then
++								if os.time() - last_update > ASSUME_DEAD then
++									latest_data.MetaData.ActiveSession =
++										{ PlaceId, JobId, unique_session_id }
++									latest_data.MetaData.ForceLoadSession = nil
++									return
+ 								end
+-								if steal_session == true or user_steal == true then
+-									local force_load_interrupted = if force_load_session ~= nil then not IsThisSession(force_load_session) else true
+-									if force_load_interrupted == false or user_steal == true then
+-										latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
+-										latest_data.MetaData.ForceLoadSession = nil
+-									end
+-								elseif request_force_load == true then
+-									latest_data.MetaData.ForceLoadSession = {PlaceId, JobId}
++							end
++							if steal_session == true or user_steal == true then
++								local force_load_interrupted = if force_load_session ~= nil
++									then not IsThisSession(force_load_session)
++									else true
++								if force_load_interrupted == false or user_steal == true then
++									latest_data.MetaData.ActiveSession =
++										{ PlaceId, JobId, unique_session_id }
++									latest_data.MetaData.ForceLoadSession = nil
+ 								end
+-							else
+-								latest_data.MetaData.ForceLoadSession = nil
++							elseif request_force_load == true then
++								latest_data.MetaData.ForceLoadSession = { PlaceId, JobId }
+ 							end
++						else
++							latest_data.MetaData.ForceLoadSession = nil
+ 						end
++					end
++				end,
++				MissingProfileHandle = function(latest_data)
++					local is_cancel = ProfileStore.IsClosing == true or cancel_condition() == true
+ 
+-					end,
+-					MissingProfileHandle = function(latest_data)
+-						
+-						local is_cancel = ProfileStore.IsClosing == true or cancel_condition() == true
+-
+-						latest_data.Data = DeepCopyTable(self.template)
+-						latest_data.MetaData = {
+-							ProfileCreateTime = os.time(),
+-							SessionLoadCount = 0,
+-							ActiveSession = if is_cancel == false then {PlaceId, JobId, unique_session_id} else nil,
+-							ForceLoadSession = nil,
+-							MetaTags = {}, -- Backwards compatibility with ProfileService
+-						}
+-
+-					end,
+-					EditProfile = function(latest_data)
+-
+-						if ProfileStore.IsClosing == true or cancel_condition() == true then
+-							return
+-						end
+-
+-						local active_session = latest_data.MetaData.ActiveSession
+-						if active_session ~= nil and IsThisSession(active_session) == true then
+-							latest_data.MetaData.SessionLoadCount = latest_data.MetaData.SessionLoadCount + 1
+-							latest_data.MetaData.LastUpdate = os.time()
+-						end
++					latest_data.Data = DeepCopyTable(self.template)
++					latest_data.MetaData = {
++						ProfileCreateTime = os.time(),
++						SessionLoadCount = 0,
++						ActiveSession = if is_cancel == false
++							then { PlaceId, JobId, unique_session_id }
++							else nil,
++						ForceLoadSession = nil,
++						MetaTags = {}, -- Backwards compatibility with ProfileService
++					}
++				end,
++				EditProfile = function(latest_data)
++					if ProfileStore.IsClosing == true or cancel_condition() == true then
++						return
++					end
+ 
+-					end,
+-				},
+-				is_mock
+-				))
++					local active_session = latest_data.MetaData.ActiveSession
++					if active_session ~= nil and IsThisSession(active_session) == true then
++						latest_data.MetaData.SessionLoadCount = latest_data.MetaData.SessionLoadCount
++							+ 1
++						latest_data.MetaData.LastUpdate = os.time()
++					end
++				end,
++			}, is_mock))
+ 			if profile_load_job[1] == load_id then -- Load job hasn't been stolen
+ 				loaded_data, key_info = table.unpack(profile_load_job[2])
+ 				profile_load_jobs[profile_key] = nil
+@@ -1536,19 +1539,22 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		if loaded_data ~= nil and key_info ~= nil then
+ 			local active_session = loaded_data.MetaData.ActiveSession
+ 			if type(active_session) == "table" then
+-
+ 				if IsThisSession(active_session) == true then
+-
+ 					-- Profile is now taken by this session:
+ 
+-					local profile = Profile.New(loaded_data, key_info, self, profile_key, is_mock, session_token)
++					local profile = Profile.New(
++						loaded_data,
++						key_info,
++						self,
++						profile_key,
++						is_mock,
++						session_token
++					)
+ 					AddProfileToAutoSave(profile)
+-					
++
+ 					if is_mock ~= true and DataStoreState == "Access" then
+-						
+ 						-- Use MessagingService to quickly detect session conflicts and resolve them quickly:
+ 						task.spawn(RobloxMessageSubscription, profile, unique_session_id) -- Blocking prevention
+-						
+ 					end
+ 
+ 					if ProfileStore.IsClosing == true or cancel_condition() == true then
+@@ -1559,9 +1565,7 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 
+ 					ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 					return profile
+-
+ 				else
+-					
+ 					if ProfileStore.IsClosing == true or cancel_condition() == true then
+ 						ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 						return nil
+@@ -1570,27 +1574,39 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 					-- Profile is taken by some other session:
+ 
+ 					local force_load_session = loaded_data.MetaData.ForceLoadSession
+-					local force_load_interrupted = if force_load_session ~= nil then not IsThisSession(force_load_session) else true
++					local force_load_interrupted = if force_load_session ~= nil
++						then not IsThisSession(force_load_session)
++						else true
+ 
+ 					if force_load_interrupted == false then
+-
+ 						if request_force_load == false then
+ 							force_load_steps = force_load_steps + 1
+-							if force_load_steps >= math.ceil(SESSION_STEAL / LOAD_REPEAT_PERIOD) then
++							if
++								force_load_steps >= math.ceil(SESSION_STEAL / LOAD_REPEAT_PERIOD)
++							then
+ 								steal_session = true
+ 							end
+ 						end
+-						
++
+ 						-- Request the remote server to end its session:
+ 						if type(active_session[3]) == "string" then
+ 							local session_load_count = loaded_data.MetaData.SessionLoadCount or 0
+-							task.spawn(MessagingService.PublishAsync, MessagingService, "PS_" .. active_session[3], {LoadCount = session_load_count, EndSession = true})
++							task.spawn(
++								MessagingService.PublishAsync,
++								MessagingService,
++								"PS_" .. active_session[3],
++								{ LoadCount = session_load_count, EndSession = true }
++							)
+ 						end
+-						
+-						-- Attempt to load the profile again after a delay
+-						local wait_until = os.clock() + if request_force_load == true then FIRST_LOAD_REPEAT else LOAD_REPEAT_PERIOD
+-						repeat task.wait() until os.clock() >= wait_until or ProfileStore.IsClosing == true
+ 
++						-- Attempt to load the profile again after a delay
++						local wait_until = os.clock()
++							+ if request_force_load == true
++								then FIRST_LOAD_REPEAT
++								else LOAD_REPEAT_PERIOD
++						repeat
++							task.wait()
++						until os.clock() >= wait_until or ProfileStore.IsClosing == true
+ 					else
+ 						-- Another session tried to load this profile:
+ 						ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+@@ -1598,15 +1614,12 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 					end
+ 
+ 					request_force_load = false -- Only request a force load once
+-
+ 				end
+-
+ 			else
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil -- In this scenario it is likely that this server started shutting down
+ 			end
+ 		else
+-			
+ 			-- A DataStore call has likely ended in an error:
+ 
+ 			local default_timeout = false
+@@ -1614,26 +1627,26 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 			if params.Cancel == nil then
+ 				default_timeout = os.clock() - start >= START_SESSION_TIMEOUT
+ 			end
+-			
+-			if default_timeout == true or ProfileStore.IsClosing == true or cancel_condition() == true then
++
++			if
++				default_timeout == true
++				or ProfileStore.IsClosing == true
++				or cancel_condition() == true
++			then
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil
+ 			end
+-			
+-			task.wait(exp_backoff)  -- Repeat the call shortly
++
++			task.wait(exp_backoff) -- Repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
+-			
+ 		end
+-
+ 	end
+ 
+ 	ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 	return nil -- Game started shutting down or the request was cancelled - don't return the profile
+-
+ end
+ 
+ function ProfileStore:MessageAsync(profile_key, message)
+-
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1657,81 +1670,67 @@ function ProfileStore:MessageAsync(profile_key, message)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false do
+-
+ 		-- Updating profile:
+ 
+-		local loaded_data = UpdateAsync(
+-			self,
+-			profile_key,
+-			{
+-				ExistingProfileHandle = nil,
+-				MissingProfileHandle = nil,
+-				EditProfile = function(latest_data)
+-
+-					local global_updates = latest_data.GlobalUpdates
+-					local update_list = global_updates[2]
+-					--{
+-					--	update_index,
+-					--	{
+-					--		{update_index, data}, ...
+-					--	},
+-					--},
+-
+-					global_updates[1] += 1
+-					table.insert(update_list, {global_updates[1], message})
+-
+-					-- Clearing queue if above limit:
+-
+-					while #update_list > MAX_MESSAGE_QUEUE do
+-						table.remove(update_list, 1)
+-					end
+-
+-				end,
+-			},
+-			is_mock
+-		)
++		local loaded_data = UpdateAsync(self, profile_key, {
++			ExistingProfileHandle = nil,
++			MissingProfileHandle = nil,
++			EditProfile = function(latest_data)
++				local global_updates = latest_data.GlobalUpdates
++				local update_list = global_updates[2]
++				--{
++				--	update_index,
++				--	{
++				--		{update_index, data}, ...
++				--	},
++				--},
++
++				global_updates[1] += 1
++				table.insert(update_list, { global_updates[1], message })
++
++				-- Clearing queue if above limit:
++
++				while #update_list > MAX_MESSAGE_QUEUE do
++					table.remove(update_list, 1)
++				end
++			end,
++		}, is_mock)
+ 
+ 		if loaded_data ~= nil then
+-			
+ 			local session_token = SessionToken(self.Name, profile_key, is_mock)
+-			
++
+ 			local profile = ActiveSessionCheck[session_token]
+-			
++
+ 			if profile ~= nil then
+-				
+ 				-- The message was sent to a profile that is active in this server:
+ 				profile:Save()
+-				
+ 			else
+-				
+ 				local meta_data = loaded_data.MetaData or {}
+ 				local active_session = meta_data.ActiveSession
+ 				local session_load_count = meta_data.SessionLoadCount or 0
+-				
++
+ 				if type(active_session) == "table" and type(active_session[3]) == "string" then
+ 					-- Request the remote server to auto-save sooner and receive the message:
+-					task.spawn(MessagingService.PublishAsync, MessagingService, "PS_" .. active_session[3], {LoadCount = session_load_count})
++					task.spawn(
++						MessagingService.PublishAsync,
++						MessagingService,
++						"PS_" .. active_session[3],
++						{ LoadCount = session_load_count }
++					)
+ 				end
+-				
+ 			end
+ 
+ 			return true
+-
+ 		else
+-
+ 			task.wait(exp_backoff) -- A DataStore call has likely ended in an error - repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
+-
+ 		end
+-
+ 	end
+ 
+ 	return false
+-
+ end
+ 
+ function ProfileStore:GetAsync(profile_key, version)
+-
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1755,7 +1754,6 @@ function ProfileStore:GetAsync(profile_key, version)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false do
+-
+ 		-- Load profile:
+ 
+ 		local loaded_data, key_info = UpdateAsync(
+@@ -1764,7 +1762,6 @@ function ProfileStore:GetAsync(profile_key, version)
+ 			{
+ 				ExistingProfileHandle = nil,
+ 				MissingProfileHandle = function(latest_data)
+-
+ 					latest_data.Data = DeepCopyTable(self.template)
+ 					latest_data.MetaData = {
+ 						ProfileCreateTime = os.time(),
+@@ -1773,7 +1770,6 @@ function ProfileStore:GetAsync(profile_key, version)
+ 						ForceLoadSession = nil,
+ 						MetaTags = {}, -- Backwards compatibility with ProfileService
+ 					}
+-
+ 				end,
+ 				EditProfile = nil,
+ 			},
+@@ -1785,7 +1781,6 @@ function ProfileStore:GetAsync(profile_key, version)
+ 		-- Handle load_data:
+ 
+ 		if loaded_data ~= nil then
+-
+ 			if key_info == nil then
+ 				return nil -- Load was successful, but the key was empty - return no profile object
+ 			end
+@@ -1794,22 +1789,16 @@ function ProfileStore:GetAsync(profile_key, version)
+ 			profile.view_mode = true
+ 
+ 			return profile
+-
+ 		else
+-
+ 			task.wait(exp_backoff) -- A DataStore call has likely ended in an error - repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
+-
+ 		end
+-
+ 	end
+ 
+ 	return nil -- Game started shutting down - don't return the profile
+-
+ end
+ 
+ function ProfileStore:RemoveAsync(profile_key)
+-
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" or string.len(profile_key) == 0 then
+@@ -1823,11 +1812,10 @@ function ProfileStore:RemoveAsync(profile_key)
+ 	WaitForStoreReady(self)
+ 
+ 	local wipe_status = false
+-	
++
+ 	local next_in_queue = WaitInUpdateQueue(SessionToken(self.Name, profile_key, is_mock))
+ 
+ 	if is_mock == true then -- Used when the profile is accessed through ProfileStore.Mock
+-
+ 		local mock_data_store = UserMockStore[self.Name]
+ 
+ 		if mock_data_store ~= nil then
+@@ -1839,9 +1827,7 @@ function ProfileStore:RemoveAsync(profile_key)
+ 
+ 		wipe_status = true
+ 		task.wait() -- Simulate API call yield
+-
+ 	elseif DataStoreState ~= "Access" then -- Used when API access is disabled
+-
+ 		local mock_data_store = MockStore[self.Name]
+ 
+ 		if mock_data_store ~= nil then
+@@ -1853,26 +1839,28 @@ function ProfileStore:RemoveAsync(profile_key)
+ 
+ 		wipe_status = true
+ 		task.wait() -- Simulate API call yield
+-
+ 	else -- Live DataStore
+-
+ 		wipe_status = pcall(function()
+ 			self.data_store:RemoveAsync(profile_key)
+ 		end)
+-
+ 	end
+-	
++
+ 	next_in_queue()
+ 
+ 	return wipe_status
+-
+ end
+ 
+ local ProfileVersionQuery = {}
+ ProfileVersionQuery.__index = ProfileVersionQuery
+ 
+-function ProfileVersionQuery.New(profile_store, profile_key, sort_direction, min_date, max_date, is_mock)
+-
++function ProfileVersionQuery.New(
++	profile_store,
++	profile_key,
++	sort_direction,
++	min_date,
++	max_date,
++	is_mock
++)
+ 	local self = {
+ 		profile_store = profile_store,
+ 		profile_key = profile_key,
+@@ -1892,12 +1880,10 @@ function ProfileVersionQuery.New(profile_store, profile_key, sort_direction, min
+ 	setmetatable(self, ProfileVersionQuery)
+ 
+ 	return self
+-
+ end
+ 
+ function MoveVersionQueryQueue(self) -- Hidden ProfileVersionQuery method
+ 	while #self.query_queue > 0 do
+-
+ 		local queue_entry = table.remove(self.query_queue, 1)
+ 
+ 		task.spawn(queue_entry)
+@@ -1905,7 +1891,6 @@ function MoveVersionQueryQueue(self) -- Hidden ProfileVersionQuery method
+ 		if self.is_query_yielded == true then
+ 			break
+ 		end
+-
+ 	end
+ end
+ 
+@@ -1913,7 +1898,6 @@ local VersionQueryNextAsyncStackingFlag = false
+ local WarnAboutVersionQueryOnce = false
+ 
+ function ProfileVersionQuery:NextAsync()
+-
+ 	local is_stacking = VersionQueryNextAsyncStackingFlag == true
+ 	VersionQueryNextAsyncStackingFlag = false
+ 
+@@ -1935,7 +1919,6 @@ function ProfileVersionQuery:NextAsync()
+ 	local is_finished = false
+ 
+ 	local function query_job()
+-
+ 		if self.query_failure == true then
+ 			is_finished = true
+ 			return
+@@ -1944,7 +1927,6 @@ function ProfileVersionQuery:NextAsync()
+ 		-- First "next" call loads version pages:
+ 
+ 		if self.query_pages == nil then
+-
+ 			self.is_query_yielded = true
+ 
+ 			task.spawn(function()
+@@ -1973,7 +1955,6 @@ function ProfileVersionQuery:NextAsync()
+ 			MoveVersionQueryQueue(self)
+ 
+ 			return
+-
+ 		end
+ 
+ 		local current_page = self.query_pages:GetCurrentPage()
+@@ -1989,7 +1970,6 @@ function ProfileVersionQuery:NextAsync()
+ 		-- Load next page when this page is over:
+ 
+ 		if next_item == nil then
+-
+ 			self.is_query_yielded = true
+ 			task.spawn(function()
+ 				VersionQueryNextAsyncStackingFlag = true
+@@ -2010,7 +1990,6 @@ function ProfileVersionQuery:NextAsync()
+ 			MoveVersionQueryQueue(self)
+ 
+ 			return
+-
+ 		end
+ 
+ 		-- Next page item:
+@@ -2018,7 +1997,6 @@ function ProfileVersionQuery:NextAsync()
+ 		self.query_index += 1
+ 		profile = self.profile_store:GetAsync(self.profile_key, next_item.Version)
+ 		is_finished = true
+-
+ 	end
+ 
+ 	if self.is_query_yielded == false then
+@@ -2036,11 +2014,9 @@ function ProfileVersionQuery:NextAsync()
+ 	end
+ 
+ 	return profile
+-
+ end
+ 
+ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_date)
+-
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" or string.len(profile_key) == 0 then
+@@ -2049,8 +2025,10 @@ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_da
+ 
+ 	-- Type check:
+ 
+-	if sort_direction ~= nil and (typeof(sort_direction) ~= "EnumItem"
+-		or sort_direction.EnumType ~= Enum.SortDirection) then
++	if
++		sort_direction ~= nil
++		and (typeof(sort_direction) ~= "EnumItem" or sort_direction.EnumType ~= Enum.SortDirection)
++	then
+ 		error(`[{script.Name}]: Invalid sort_direction ({tostring(sort_direction)})`)
+ 	end
+ 
+@@ -2066,15 +2044,12 @@ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_da
+ 	max_date = typeof(max_date) == "DateTime" and max_date.UnixTimestampMillis or max_date
+ 
+ 	return ProfileVersionQuery.New(self, profile_key, sort_direction, min_date, max_date, is_mock)
+-
+ end
+ 
+ -- DataStore API access check:
+ 
+ if IsStudio == true then
+-
+ 	task.spawn(function()
+-
+ 		local new_state = "NoAccess"
+ 
+ 		local status, message = pcall(function()
+@@ -2082,17 +2057,21 @@ if IsStudio == true then
+ 			DataStoreService:GetDataStore("____PS"):SetAsync("____PS", os.time())
+ 		end)
+ 
+-		local no_internet_access = status == false and string.find(message, "ConnectFail", 1, true) ~= nil
++		local no_internet_access = status == false
++			and string.find(message, "ConnectFail", 1, true) ~= nil
+ 
+ 		if no_internet_access == true then
+ 			warn(`[{script.Name}]: No internet access - check your network connection`)
+ 		end
+ 
+-		if status == false and
+-			(string.find(message, "403", 1, true) ~= nil or -- Cannot write to DataStore from studio if API access is not enabled
+-				string.find(message, "must publish", 1, true) ~= nil or -- Game must be published to access live keys
+-				no_internet_access == true) then -- No internet access
+-
++		if
++			status == false
++			and (
++				string.find(message, "403", 1, true) ~= nil -- Cannot write to DataStore from studio if API access is not enabled
++				or string.find(message, "must publish", 1, true) ~= nil -- Game must be published to access live keys
++				or no_internet_access == true
++			)
++		then -- No internet access
+ 			new_state = if no_internet_access == true then "NoInternet" else "NoAccess"
+ 			print(`[{script.Name}]: Roblox API services unavailable - data will not be saved`)
+ 		else
+@@ -2102,20 +2081,15 @@ if IsStudio == true then
+ 
+ 		DataStoreState = new_state
+ 		ProfileStore.DataStoreState = new_state
+-
+ 	end)
+-
+ else
+-	
+ 	DataStoreState = "Access"
+ 	ProfileStore.DataStoreState = "Access"
+-	
+ end
+ 
+ -- Update loop:
+ 
+ RunService.Heartbeat:Connect(function()
+-
+ 	-- Auto saving:
+ 
+ 	local auto_save_list_length = #AutoSaveList
+@@ -2185,30 +2159,25 @@ RunService.Heartbeat:Connect(function()
+ 			break
+ 		end
+ 	end
+-
+ end)
+ 
+ -- Release all loaded profiles when the server is shutting down:
+ 
+ task.spawn(function()
+-
+ 	while DataStoreState == "NotReady" do
+ 		task.wait()
+ 	end
+ 
+ 	if DataStoreState ~= "Access" then
+-
+ 		game:BindToClose(function()
+ 			ProfileStore.IsClosing = true
+ 			task.wait() -- Mock shutdown delay
+ 		end)
+ 
+ 		return -- Don't wait for profiles to properly save in mock mode so studio could end the simulation faster
+-
+ 	end
+ 
+ 	game:BindToClose(function()
+-
+ 		ProfileStore.IsClosing = true
+ 
+ 		-- Release all active profiles:
+@@ -2232,14 +2201,16 @@ task.spawn(function()
+ 		end
+ 
+ 		-- Yield until all active profile jobs are finished:
+-		while on_close_save_job_count > 0 or ActiveProfileLoadJobs > 0 or ActiveProfileSaveJobs > 0 do
++		while
++			on_close_save_job_count > 0
++			or ActiveProfileLoadJobs > 0
++			or ActiveProfileSaveJobs > 0
++		do
+ 			task.wait()
+ 		end
+ 
+ 		return -- We're done!
+-
+ 	end)
+-
+ end)
+ 
+-return ProfileStore
+\ No newline at end of file
++return ProfileStore
+diff --git a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+index d49e8cbf0..973a31f93 100644
+--- a/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/TitlesLogic.spec.luau
+@@ -29,6 +29,7 @@ return function()
+ 			"title_steady_hands",
+ 			"title_week_champion",
+ 			"title_gold_rush",
++			"title_park_regular", -- #4061
+ 			"tag_grand_opener",
+ 			"supporter",
+ 			"vip",
+-- 
+2.43.0
+
+
+From 1015e7b65717018419ec71a5d4a4d8bd057e6927 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:55:54 +0000
+Subject: [PATCH 3/5] Keep the vendored ProfileStore exactly as shipped (undo a
+ StyLua run on it)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/server/Vendor/ProfileStore.luau       | 879 +++++++++---------
+ 1 file changed, 454 insertions(+), 425 deletions(-)
+
+diff --git a/games/cat-cafe/src/server/Vendor/ProfileStore.luau b/games/cat-cafe/src/server/Vendor/ProfileStore.luau
+index a68ffd30f..1048e112f 100644
+--- a/games/cat-cafe/src/server/Vendor/ProfileStore.luau
++++ b/games/cat-cafe/src/server/Vendor/ProfileStore.luau
+@@ -187,8 +187,8 @@ local MAX_MESSAGE_QUEUE = 1000 -- Max messages saved in a profile that were sent
+ -- local Util = require(game.ReplicatedStorage.Shared.Util)
+ -- local Signal = Util.Signal
+ 
+-local Signal
+-do
++local Signal do
++
+ 	local FreeRunnerThread
+ 
+ 	--[[
+@@ -220,6 +220,7 @@ do
+ 	SignalClass.__index = SignalClass
+ 
+ 	function Connection:Disconnect()
++
+ 		if self.is_connected == false then
+ 			return
+ 		end
+@@ -239,9 +240,11 @@ do
+ 				prev.next = self.next
+ 			end
+ 		end
++
+ 	end
+ 
+ 	function SignalClass.New()
++
+ 		local self = {
+ 			head = nil,
+ 			listener_count = 0,
+@@ -249,9 +252,11 @@ do
+ 		setmetatable(self, SignalClass)
+ 
+ 		return self
++
+ 	end
+ 
+ 	function SignalClass:Connect(listener: (...any) -> ())
++
+ 		if type(listener) ~= "function" then
+ 			error(`[{script.Name}]: \"listener\" must be a function; Received {typeof(listener)}`)
+ 		end
+@@ -268,6 +273,7 @@ do
+ 		self.listener_count += 1
+ 
+ 		return connection
++
+ 	end
+ 
+ 	function SignalClass:GetListenerCount(): number
+@@ -300,6 +306,7 @@ do
+ 	Signal = table.freeze({
+ 		New = SignalClass.New,
+ 	})
++
+ end
+ 
+ ----- Private -----
+@@ -309,8 +316,8 @@ local AutoSaveList = {} -- {profile, ...} -- Loaded profile table which will be
+ local IssueQueue = {} -- {issue_time, ...}
+ 
+ local DataStoreService = game:GetService("DataStoreService")
+-local HttpService = game:GetService("HttpService")
+ local MessagingService = game:GetService("MessagingService")
++local HttpService = game:GetService("HttpService")
+ local RunService = game:GetService("RunService")
+ 
+ local PlaceId = game.PlaceId
+@@ -336,17 +343,17 @@ local MockFlag = false
+ local OnError = Signal.New() -- (message, store_name, profile_key)
+ local OnOverwrite = Signal.New() -- (store_name, profile_key)
+ 
+-local UpdateQueue =
+-	{ -- For stability sake, we won't do UpdateAsync calls for the same key until all previous calls finish
+-		--[[
++local UpdateQueue = { -- For stability sake, we won't do UpdateAsync calls for the same key until all previous calls finish
++	--[[
+ 		[session_token] = {
+ 			coroutine, ...
+ 		},
+ 		...
+ 	--]]
+-	}
++}
+ 
+ local function WaitInUpdateQueue(session_token) --> next_in_queue()
++
+ 	local is_first = false
+ 
+ 	if UpdateQueue[session_token] == nil then
+@@ -369,9 +376,11 @@ local function WaitInUpdateQueue(session_token) --> next_in_queue()
+ 			UpdateQueue[session_token] = nil
+ 		end
+ 	end
++
+ end
+ 
+ local function SessionToken(store_name, profile_key, is_mock)
++
+ 	local session_token = "L_" -- Live
+ 
+ 	if is_mock == true then
+@@ -383,6 +392,7 @@ local function SessionToken(store_name, profile_key, is_mock)
+ 	session_token ..= store_name .. "\0" .. profile_key
+ 
+ 	return session_token
++
+ end
+ 
+ local function DeepCopyTable(t)
+@@ -414,11 +424,7 @@ local function ReconcileTable(target, template)
+ end
+ 
+ local function RegisterError(error_message, store_name, profile_key) -- Called when a DataStore API call errors
+-	warn(
+-		`[{script.Name}]: DataStore API error (STORE:{store_name}; KEY:{profile_key}) - {tostring(
+-			error_message
+-		)}`
+-	)
++	warn(`[{script.Name}]: DataStore API error (STORE:{store_name}; KEY:{profile_key}) - {tostring(error_message)}`)
+ 	table.insert(IssueQueue, os.clock()) -- Adding issue time to queue
+ 	OnError:Fire(tostring(error_message), store_name, profile_key)
+ end
+@@ -429,6 +435,7 @@ local function RegisterOverwrite(store_name, profile_key) -- Called when a corru
+ end
+ 
+ local function NewMockDataStoreKeyInfo(params)
++
+ 	local version_id_string = tostring(params.VersionId or 0)
+ 	local meta_data = params.MetaData or {}
+ 	local user_ids = params.UserIds or {}
+@@ -436,14 +443,9 @@ local function NewMockDataStoreKeyInfo(params)
+ 	return {
+ 		CreatedTime = params.CreatedTime,
+ 		UpdatedTime = params.UpdatedTime,
+-		Version = string.rep("0", 16)
+-			.. "."
+-			.. string.rep("0", 10 - string.len(version_id_string))
+-			.. version_id_string
+-			.. "."
+-			.. string.rep("0", 16)
+-			.. "."
+-			.. "01",
++		Version = string.rep("0", 16) .. "."
++			.. string.rep("0", 10 - string.len(version_id_string)) .. version_id_string
++			.. "." .. string.rep("0", 16) .. "." .. "01",
+ 
+ 		GetMetadata = function()
+ 			return DeepCopyTable(meta_data)
+@@ -453,15 +455,11 @@ local function NewMockDataStoreKeyInfo(params)
+ 			return DeepCopyTable(user_ids)
+ 		end,
+ 	}
++
+ end
+ 
+-local function MockUpdateAsync(
+-	mock_data_store,
+-	profile_store_name,
+-	key,
+-	transform_function,
+-	is_get_call
+-) --> loaded_data, key_info
++local function MockUpdateAsync(mock_data_store, profile_store_name, key, transform_function, is_get_call) --> loaded_data, key_info
++
+ 	local profile_store = mock_data_store[profile_store_name]
+ 
+ 	if profile_store == nil then
+@@ -490,8 +488,7 @@ local function MockUpdateAsync(
+ 
+ 	local mock_key_info = mock_entry_was_nil == false and NewMockDataStoreKeyInfo(mock_entry) or nil
+ 
+-	local transform, user_ids, roblox_meta_data =
+-		transform_function(mock_entry and mock_entry.Data, mock_key_info)
++	local transform, user_ids, roblox_meta_data = transform_function(mock_entry and mock_entry.Data, mock_key_info)
+ 
+ 	if transform == nil then
+ 		return nil
+@@ -504,19 +501,12 @@ local function MockUpdateAsync(
+ 			mock_entry.UpdatedTime = epoch_time
+ 		end
+ 
+-		return DeepCopyTable(transform),
+-			mock_entry ~= nil and NewMockDataStoreKeyInfo(mock_entry) or nil
++		return DeepCopyTable(transform), mock_entry ~= nil and NewMockDataStoreKeyInfo(mock_entry) or nil
+ 	end
++
+ end
+ 
+-local function UpdateAsync(
+-	profile_store,
+-	profile_key,
+-	transform_params,
+-	is_user_mock,
+-	is_get_call,
+-	version
+-) --> loaded_data, key_info
++local function UpdateAsync(profile_store, profile_key, transform_params, is_user_mock, is_get_call, version) --> loaded_data, key_info
+ 	--transform_params = {
+ 	--	ExistingProfileHandle = function(latest_data),
+ 	--	MissingProfileHandle = function(latest_data),
+@@ -524,29 +514,31 @@ local function UpdateAsync(
+ 	--}
+ 
+ 	local loaded_data, key_info
+-
+-	local next_in_queue =
+-		WaitInUpdateQueue(SessionToken(profile_store.Name, profile_key, is_user_mock))
++	
++	local next_in_queue = WaitInUpdateQueue(SessionToken(profile_store.Name, profile_key, is_user_mock))
+ 
+ 	local success = true
+ 
+ 	local success, error_message = pcall(function()
+ 		local transform_function = function(latest_data)
++
+ 			local missing_profile = false
+ 			local overwritten = false
+-			local global_updates = { 0, {} }
++			local global_updates = {0, {}}
+ 
+ 			if latest_data == nil then
++
+ 				missing_profile = true
++
+ 			elseif type(latest_data) ~= "table" then
++
+ 				missing_profile = true
+ 				overwritten = true
++
+ 			else
+-				if
+-					type(latest_data.Data) == "table"
+-					and type(latest_data.MetaData) == "table"
+-					and type(latest_data.GlobalUpdates) == "table"
+-				then
++
++				if type(latest_data.Data) == "table" and type(latest_data.MetaData) == "table" and type(latest_data.GlobalUpdates) == "table" then
++
+ 					-- Regular profile structure detected:
+ 
+ 					latest_data.WasOverwritten = false -- Must be set to false if set previously
+@@ -555,20 +547,22 @@ local function UpdateAsync(
+ 					if transform_params.ExistingProfileHandle ~= nil then
+ 						transform_params.ExistingProfileHandle(latest_data)
+ 					end
+-				elseif
+-					latest_data.Data == nil
+-					and latest_data.MetaData == nil
+-					and type(latest_data.GlobalUpdates) == "table"
+-				then
++
++				elseif latest_data.Data == nil and latest_data.MetaData == nil and type(latest_data.GlobalUpdates) == "table" then
++
+ 					-- Regular structure not detected, but GlobalUpdate data exists:
+ 
+ 					latest_data.WasOverwritten = false -- Must be set to false if set previously
+ 					global_updates = latest_data.GlobalUpdates or global_updates
+ 					missing_profile = true
++
+ 				else
++
+ 					missing_profile = true
+ 					overwritten = true
++
+ 				end
++
+ 			end
+ 
+ 			-- Profile was not created or corrupted and no GlobalUpdate data exists:
+@@ -597,51 +591,45 @@ local function UpdateAsync(
+ 		end
+ 
+ 		if is_user_mock == true then -- Used when the profile is accessed through ProfileStore.Mock
+-			loaded_data, key_info = MockUpdateAsync(
+-				UserMockStore,
+-				profile_store.Name,
+-				profile_key,
+-				transform_function,
+-				is_get_call
+-			)
++
++			loaded_data, key_info = MockUpdateAsync(UserMockStore, profile_store.Name, profile_key, transform_function, is_get_call)
+ 			task.wait() -- Simulate API call yield
++
+ 		elseif DataStoreState ~= "Access" then -- Used when API access is disabled
+-			loaded_data, key_info = MockUpdateAsync(
+-				MockStore,
+-				profile_store.Name,
+-				profile_key,
+-				transform_function,
+-				is_get_call
+-			)
++
++			loaded_data, key_info = MockUpdateAsync(MockStore, profile_store.Name, profile_key, transform_function, is_get_call)
+ 			task.wait() -- Simulate API call yield
++
+ 		else
++
+ 			if is_get_call == true then
++
+ 				if version ~= nil then
++
+ 					local success, error_message = pcall(function()
+-						loaded_data, key_info =
+-							profile_store.data_store:GetVersionAsync(profile_key, version)
++						loaded_data, key_info = profile_store.data_store:GetVersionAsync(profile_key, version)
+ 					end)
+ 
+-					if
+-						success == false
+-						and type(error_message) == "string"
+-						and string.find(error_message, "not valid") ~= nil
+-					then
+-						warn(
+-							`[{script.Name}]: Passed version argument is not valid; Traceback:\n`
+-								.. debug.traceback()
+-						)
++					if success == false and type(error_message) == "string" and string.find(error_message, "not valid") ~= nil then
++						warn(`[{script.Name}]: Passed version argument is not valid; Traceback:\n` .. debug.traceback())
+ 					end
++
+ 				else
++
+ 					loaded_data, key_info = profile_store.data_store:GetAsync(profile_key)
++
+ 				end
+ 
+ 				loaded_data = transform_function(loaded_data)
++
+ 			else
+-				loaded_data, key_info =
+-					profile_store.data_store:UpdateAsync(profile_key, transform_function)
++
++				loaded_data, key_info = profile_store.data_store:UpdateAsync(profile_key, transform_function)
++
+ 			end
++
+ 		end
++
+ 	end)
+ 
+ 	next_in_queue()
+@@ -649,16 +637,24 @@ local function UpdateAsync(
+ 	if success == true and type(loaded_data) == "table" then
+ 		-- Invalid data handling:
+ 		if loaded_data.WasOverwritten == true and is_get_call ~= true then
+-			RegisterOverwrite(profile_store.Name, profile_key)
++			RegisterOverwrite(
++				profile_store.Name,
++				profile_key
++			)
+ 		end
+ 		-- Return loaded_data:
+ 		return loaded_data, key_info
+ 	else
+ 		-- Error handling:
+-		RegisterError(error_message or "Undefined error", profile_store.Name, profile_key)
++		RegisterError(
++			error_message or "Undefined error",
++			profile_store.Name,
++			profile_key
++		)
+ 		-- Return nothing:
+ 		return nil
+ 	end
++
+ end
+ 
+ local function IsThisSession(session_tag)
+@@ -678,6 +674,7 @@ local function WaitForStoreReady(profile_store)
+ end
+ 
+ local function AddProfileToAutoSave(profile)
++
+ 	ActiveSessionCheck[profile.session_token] = profile
+ 
+ 	-- Add at AutoSaveIndex and move AutoSaveIndex right:
+@@ -690,9 +687,11 @@ local function AddProfileToAutoSave(profile)
+ 		-- First profile created - make sure it doesn't get immediately auto saved:
+ 		LastAutoSave = os.clock()
+ 	end
++
+ end
+ 
+ local function RemoveProfileFromAutoSave(profile)
++
+ 	ActiveSessionCheck[profile.session_token] = nil
+ 
+ 	local auto_save_index = table.find(AutoSaveList, profile)
+@@ -706,13 +705,13 @@ local function RemoveProfileFromAutoSave(profile)
+ 			AutoSaveIndex = 1
+ 		end
+ 	end
++
+ end
+ 
+ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last_save_reason)
++
+ 	if type(profile.Data) ~= "table" then
+-		error(
+-			`[{script.Name}]: Developer code likely set "Profile.Data" to a non-table value! (STORE:{profile.ProfileStore.Name}; KEY:{profile.Key})`
+-		)
++		error(`[{script.Name}]: Developer code likely set "Profile.Data" to a non-table value! (STORE:{profile.ProfileStore.Name}; KEY:{profile.Key})`)
+ 	end
+ 
+ 	profile.OnSave:Fire()
+@@ -736,96 +735,111 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 	local exp_backoff = 1
+ 
+ 	while repeat_save_flag == true do
++
+ 		if is_ending_session ~= true then
+ 			repeat_save_flag = false
+ 		end
+ 
+-		local loaded_data, key_info = UpdateAsync(profile.ProfileStore, profile.Key, {
+-			ExistingProfileHandle = nil,
+-			MissingProfileHandle = nil,
+-			EditProfile = function(latest_data)
+-				-- Check if this session still owns the profile:
++		local loaded_data, key_info = UpdateAsync(
++			profile.ProfileStore,
++			profile.Key,
++			{
++				ExistingProfileHandle = nil,
++				MissingProfileHandle = nil,
++				EditProfile = function(latest_data)
++					
++					-- Check if this session still owns the profile:
++
++					local session_owns_profile = false
+ 
+-				local session_owns_profile = false
++					if is_overwriting ~= true then
++
++						local active_session = latest_data.MetaData.ActiveSession
++						local session_load_count = latest_data.MetaData.SessionLoadCount
+ 
+-				if is_overwriting ~= true then
+-					local active_session = latest_data.MetaData.ActiveSession
+-					local session_load_count = latest_data.MetaData.SessionLoadCount
++						if type(active_session) == "table" then
++							session_owns_profile = IsThisSession(active_session) and session_load_count == profile.load_index
++						end
+ 
+-					if type(active_session) == "table" then
+-						session_owns_profile = IsThisSession(active_session)
+-							and session_load_count == profile.load_index
++					else
++						session_owns_profile = true
+ 					end
+-				else
+-					session_owns_profile = true
+-				end
+ 
+-				-- We may only edit the profile if this server has ownership of the profile:
++					-- We may only edit the profile if this server has ownership of the profile:
+ 
+-				if session_owns_profile == true then
+-					-- Clear processed updates (messages):
++					if session_owns_profile == true then
+ 
+-					local locked_updates = profile.locked_global_updates -- [index] = true, ...
+-					local active_updates = latest_data.GlobalUpdates[2]
+-					-- ProfileService module format: {{update_id, version_id, update_locked, update_data}, ...}
+-					-- ProfileStore module format: {{update_id, update_data}, ...}
++						-- Clear processed updates (messages):
+ 
+-					if next(locked_updates) ~= nil then
+-						local i = 1
+-						while i <= #active_updates do
+-							local update = active_updates[i]
+-							if locked_updates[update[1]] == true then
+-								table.remove(active_updates, i)
+-							else
+-								i += 1
++						local locked_updates = profile.locked_global_updates -- [index] = true, ...
++						local active_updates = latest_data.GlobalUpdates[2]
++						-- ProfileService module format: {{update_id, version_id, update_locked, update_data}, ...}
++						-- ProfileStore module format: {{update_id, update_data}, ...}
++
++						if next(locked_updates) ~= nil then
++							local i = 1
++							while i <= #active_updates do
++								local update = active_updates[i]
++								if locked_updates[update[1]] == true then
++									table.remove(active_updates, i)
++								else
++									i += 1
++								end
+ 							end
+ 						end
+-					end
+ 
+-					-- Save profile data:
++						-- Save profile data:
+ 
+-					latest_data.Data = profile.Data
+-					latest_data.RobloxMetaData = profile.RobloxMetaData
+-					latest_data.UserIds = profile.UserIds
++						latest_data.Data = profile.Data
++						latest_data.RobloxMetaData = profile.RobloxMetaData
++						latest_data.UserIds = profile.UserIds
+ 
+-					if is_overwriting ~= true then
+-						latest_data.MetaData.LastUpdate = os.time()
++						if is_overwriting ~= true then
++
++							latest_data.MetaData.LastUpdate = os.time()
++
++							if is_ending_session == true then
++								latest_data.MetaData.ActiveSession = nil
++							end
++
++						else
+ 
+-						if is_ending_session == true then
+ 							latest_data.MetaData.ActiveSession = nil
++							latest_data.MetaData.ForceLoadSession = nil
++
+ 						end
+-					else
+-						latest_data.MetaData.ActiveSession = nil
+-						latest_data.MetaData.ForceLoadSession = nil
++
+ 					end
+-				end
+-			end,
+-		}, profile.is_mock)
++
++				end,
++			},
++			profile.is_mock
++		)
+ 
+ 		if loaded_data ~= nil and key_info ~= nil then
++
+ 			if is_overwriting == true then
+ 				break
+ 			end
+-
++			
+ 			repeat_save_flag = false
+-
++			
+ 			local active_session = loaded_data.MetaData.ActiveSession
+ 			local session_load_count = loaded_data.MetaData.SessionLoadCount
+ 			local session_owns_profile = false
+ 
+ 			if type(active_session) == "table" then
+-				session_owns_profile = IsThisSession(active_session)
+-					and session_load_count == profile.load_index
++				session_owns_profile = IsThisSession(active_session) and session_load_count == profile.load_index
+ 			end
+-
++			
+ 			local force_load_session = loaded_data.MetaData.ForceLoadSession
+ 			local force_load_pending = false
+ 			if type(force_load_session) == "table" then
+ 				force_load_pending = not IsThisSession(force_load_session)
+ 			end
+-
++			
+ 			local is_active = profile:IsActive()
+-
++			
+ 			-- If another server is trying to start a session for this profile - end the session:
+ 
+ 			if force_load_pending == true and session_owns_profile == true then
+@@ -834,7 +848,7 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 				end
+ 				break
+ 			end
+-
++			
+ 			-- Clearing processed update list / Detecting new updates:
+ 
+ 			local locked_updates = profile.locked_global_updates -- [index] = true, ...
+@@ -863,24 +877,26 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 
+ 			profile.KeyInfo = key_info
+ 			profile.LastSavedData = loaded_data.Data
+-			profile.global_updates = loaded_data.GlobalUpdates and loaded_data.GlobalUpdates[2]
+-				or {}
++			profile.global_updates = loaded_data.GlobalUpdates and loaded_data.GlobalUpdates[2] or {}
+ 
+ 			if session_owns_profile == true then
+ 				if is_active == true and is_ending_session ~= true then
++
+ 					-- Processing new global updates (messages):
+ 
+ 					for _, update in ipairs(new_updates) do
++
+ 						local index = update[1]
+ 						local update_data = update[#update] -- Backwards compatibility with ProfileService
+ 
+ 						for _, handler in ipairs(profile.message_handlers) do
++
+ 							local is_processed = false
+ 							local processed_callback = function()
+ 								is_processed = true
+ 								locked_updates[index] = true
+ 							end
+-
++							
+ 							local send_update_data = DeepCopyTable(update_data)
+ 
+ 							task.spawn(handler, send_update_data, processed_callback)
+@@ -888,10 +904,14 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 							if is_processed == true then
+ 								break
+ 							end
++
+ 						end
++
+ 					end
++
+ 				end
+ 			else
++				
+ 				if profile.roblox_message_subscription ~= nil then
+ 					profile.roblox_message_subscription:Disconnect()
+ 				end
+@@ -900,18 +920,23 @@ local function SaveProfileAsync(profile, is_ending_session, is_overwriting, last
+ 					RemoveProfileFromAutoSave(profile)
+ 					profile.OnSessionEnd:Fire()
+ 				end
++
+ 			end
+ 
+ 			profile.OnAfterSave:Fire(profile.LastSavedData)
++
+ 		elseif repeat_save_flag == true then
++			
+ 			-- DataStore call likely resulted in an error; Repeat the DataStore call shortly
+ 			task.wait(exp_backoff)
+-			exp_backoff =
+-				math.min(if last_save_reason == "Shutdown" then 8 else 20, exp_backoff * 2)
++			exp_backoff = math.min(if last_save_reason == "Shutdown" then 8 else 20, exp_backoff * 2)
++
+ 		end
++
+ 	end
+ 
+ 	ActiveProfileSaveJobs = ActiveProfileSaveJobs - 1
++
+ end
+ 
+ ----- Public -----
+@@ -944,41 +969,25 @@ end
+ 
+ --]]
+ 
+-export type JSONAcceptable =
+-	{ JSONAcceptable }
+-	| { [string]: JSONAcceptable }
+-	| number
+-	| string
+-	| boolean
+-	| buffer
++export type JSONAcceptable = { JSONAcceptable } | { [string]: JSONAcceptable } | number | string | boolean | buffer
+ 
+ export type Profile<T> = {
+ 	Data: T & JSONAcceptable,
+ 	LastSavedData: T & JSONAcceptable,
+ 	FirstSessionTime: number,
+ 	SessionLoadCount: number,
+-	Session: { PlaceId: number, JobId: string }?,
++	Session: {PlaceId: number, JobId: string}?,
+ 	RobloxMetaData: JSONAcceptable,
+-	UserIds: { number },
++	UserIds: {number},
+ 	KeyInfo: DataStoreKeyInfo,
+-	OnSave: { Connect: (self: any, listener: () -> ()) -> { Disconnect: (self: any) -> () } },
+-	OnLastSave: {
+-		Connect: (
+-			self: any,
+-			listener: (reason: "Manual" | "External" | "Shutdown") -> ()
+-		) -> { Disconnect: (self: any) -> () },
+-	},
+-	OnSessionEnd: { Connect: (self: any, listener: () -> ()) -> { Disconnect: (self: any) -> () } },
+-	OnAfterSave: {
+-		Connect: (
+-			self: any,
+-			listener: (last_saved_data: T & JSONAcceptable) -> ()
+-		) -> { Disconnect: (self: any) -> () },
+-	},
++	OnSave: {Connect: (self: any, listener: () -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnLastSave: {Connect: (self: any, listener: (reason: "Manual" | "External" | "Shutdown") -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnSessionEnd: {Connect: (self: any, listener: () -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnAfterSave: {Connect: (self: any, listener: (last_saved_data: T & JSONAcceptable) -> ()) -> ({Disconnect: (self: any) -> ()})},
+ 	ProfileStore: JSONAcceptable,
+ 	Key: string,
+ 
+-	IsActive: (self: any) -> boolean,
++	IsActive: (self: any) -> (boolean),
+ 	Reconcile: (self: any) -> (),
+ 	EndSession: (self: any) -> (),
+ 	AddUserId: (self: any, user_id: number) -> (),
+@@ -989,72 +998,42 @@ export type Profile<T> = {
+ }
+ 
+ export type VersionQuery<T> = {
+-	NextAsync: (self: any) -> Profile<T>?,
++	NextAsync: (self: any) -> (Profile<T>?),
+ }
+ 
+ type ProfileStoreStandard<T> = {
+ 	Name: string,
+-	StartSessionAsync: (self: any, profile_key: string, params: { Steal: boolean? }) -> (
+-		Profile<T>?
+-	),
+-	MessageAsync: (self: any, profile_key: string, message: JSONAcceptable) -> boolean,
+-	GetAsync: (self: any, profile_key: string, version: string?) -> Profile<T>?,
+-	VersionQuery: (
+-		self: any,
+-		profile_key: string,
+-		sort_direction: Enum.SortDirection?,
+-		min_date: DateTime | number | nil,
+-		max_date: DateTime | number | nil
+-	) -> VersionQuery<T>,
+-	RemoveAsync: (self: any, profile_key: string) -> boolean,
++	StartSessionAsync: (self: any, profile_key: string, params: {Steal: boolean?}) -> (Profile<T>?),
++	MessageAsync: (self: any, profile_key: string, message: JSONAcceptable) -> (boolean),
++	GetAsync: (self: any, profile_key: string, version: string?) -> (Profile<T>?),
++	VersionQuery: (self: any, profile_key: string, sort_direction: Enum.SortDirection?, min_date: DateTime | number | nil, max_date: DateTime | number | nil) -> (VersionQuery<T>),
++	RemoveAsync: (self: any, profile_key: string) -> (boolean),
+ }
+ 
+ export type ProfileStore<T> = {
+ 	Mock: ProfileStoreStandard<T>,
+ } & ProfileStoreStandard<T>
+ 
+-type ConstantName =
+-	"AUTO_SAVE_PERIOD"
+-	| "LOAD_REPEAT_PERIOD"
+-	| "FIRST_LOAD_REPEAT"
+-	| "SESSION_STEAL"
+-	| "ASSUME_DEAD"
+-	| "START_SESSION_TIMEOUT"
+-	| "CRITICAL_STATE_ERROR_COUNT"
+-	| "CRITICAL_STATE_ERROR_EXPIRE"
+-	| "CRITICAL_STATE_EXPIRE"
+-	| "MAX_MESSAGE_QUEUE"
++type ConstantName = "AUTO_SAVE_PERIOD" | "LOAD_REPEAT_PERIOD" | "FIRST_LOAD_REPEAT" | "SESSION_STEAL"
++| "ASSUME_DEAD" | "START_SESSION_TIMEOUT" | "CRITICAL_STATE_ERROR_COUNT" | "CRITICAL_STATE_ERROR_EXPIRE"
++| "CRITICAL_STATE_EXPIRE" | "MAX_MESSAGE_QUEUE"
+ 
+ export type ProfileStoreModule = {
+ 	IsClosing: boolean,
+ 	IsCriticalState: boolean,
+-	OnError: {
+-		Connect: (
+-			self: any,
+-			listener: (message: string, store_name: string, profile_key: string) -> ()
+-		) -> { Disconnect: (self: any) -> () },
+-	},
+-	OnOverwrite: {
+-		Connect: (
+-			self: any,
+-			listener: (store_name: string, profile_key: string) -> ()
+-		) -> { Disconnect: (self: any) -> () },
+-	},
+-	OnCriticalToggle: {
+-		Connect: (
+-			self: any,
+-			listener: (is_critical: boolean) -> ()
+-		) -> { Disconnect: (self: any) -> () },
+-	},
++	OnError: {Connect: (self: any, listener: (message: string, store_name: string, profile_key: string) -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnOverwrite: {Connect: (self: any, listener: (store_name: string, profile_key: string) -> ()) -> ({Disconnect: (self: any) -> ()})},
++	OnCriticalToggle: {Connect: (self: any, listener: (is_critical: boolean) -> ()) -> ({Disconnect: (self: any) -> ()})},
+ 	DataStoreState: "NotReady" | "NoInternet" | "NoAccess" | "Access",
+-	New: <T>(store_name: string, template: (T & JSONAcceptable)?) -> ProfileStore<T>,
+-	SetConstant: (name: ConstantName, value: number) -> (),
++	New: <T>(store_name: string, template: (T & JSONAcceptable)?) -> (ProfileStore<T>),
++	SetConstant: (name: ConstantName, value: number) -> ()
+ }
+ 
+ local Profile = {}
+ Profile.__index = Profile
+ 
+ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_token)
++
+ 	local data = raw_data.Data or {}
+ 	local session = raw_data.MetaData and raw_data.MetaData.ActiveSession or nil
+ 
+@@ -1072,7 +1051,7 @@ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_to
+ 
+ 		FirstSessionTime = raw_data.MetaData and raw_data.MetaData.ProfileCreateTime or 0,
+ 		SessionLoadCount = raw_data.MetaData and raw_data.MetaData.SessionLoadCount or 0,
+-		Session = session and { PlaceId = session[1], JobId = session[2] },
++		Session = session and {PlaceId = session[1], JobId = session[2]},
+ 
+ 		RobloxMetaData = raw_data.RobloxMetaData or {},
+ 		UserIds = raw_data.UserIds or {},
+@@ -1094,10 +1073,12 @@ function Profile.New(raw_data, key_info, profile_store, key, is_mock, session_to
+ 		received_global_updates = received_global_updates,
+ 		message_handlers = {},
+ 		global_updates = global_updates,
++
+ 	}
+ 	setmetatable(self, Profile)
+ 
+ 	return self
++
+ end
+ 
+ function Profile:IsActive()
+@@ -1115,11 +1096,9 @@ function Profile:EndSession()
+ end
+ 
+ function Profile:AddUserId(user_id) -- Associates user_id with profile (GDPR compliance)
++
+ 	if type(user_id) ~= "number" or user_id % 1 ~= 0 then
+-		warn(
+-			`[{script.Name}]: Invalid UserId argument for :AddUserId() ({tostring(user_id)}); Traceback:\n`
+-				.. debug.traceback()
+-		)
++		warn(`[{script.Name}]: Invalid UserId argument for :AddUserId() ({tostring(user_id)}); Traceback:\n` .. debug.traceback())
+ 		return
+ 	end
+ 
+@@ -1130,14 +1109,13 @@ function Profile:AddUserId(user_id) -- Associates user_id with profile (GDPR com
+ 	if table.find(self.UserIds, user_id) == nil then
+ 		table.insert(self.UserIds, user_id)
+ 	end
++
+ end
+ 
+ function Profile:RemoveUserId(user_id) -- Removes user_id association with profile (safe function)
++
+ 	if type(user_id) ~= "number" or user_id % 1 ~= 0 then
+-		warn(
+-			`[{script.Name}]: Invalid UserId argument for :RemoveUserId() ({tostring(user_id)}); Traceback:\n`
+-				.. debug.traceback()
+-		)
++		warn(`[{script.Name}]: Invalid UserId argument for :RemoveUserId() ({tostring(user_id)}); Traceback:\n` .. debug.traceback())
+ 		return
+ 	end
+ 
+@@ -1146,17 +1124,21 @@ function Profile:RemoveUserId(user_id) -- Removes user_id association with profi
+ 	if index ~= nil then
+ 		table.remove(self.UserIds, index)
+ 	end
++
+ end
+ 
+ function Profile:SetAsync() -- Saves the profile to the DataStore and removes the session lock
++
+ 	if self.view_mode ~= true then
+ 		error(`[{script.Name}]: :SetAsync() can only be used in view mode`)
+ 	end
+ 
+ 	SaveProfileAsync(self, nil, true)
++
+ end
+ 
+ function Profile:MessageHandler(fn)
++
+ 	if type(fn) ~= "function" then
+ 		error(`[{script.Name}]: fn argument is not a function`)
+ 	end
+@@ -1169,43 +1151,45 @@ function Profile:MessageHandler(fn)
+ 	table.insert(self.message_handlers, fn)
+ 
+ 	for _, update in ipairs(self.global_updates) do
++
+ 		local index = update[1]
+ 		local update_data = update[#update] -- Backwards compatibility with ProfileService
+ 
+ 		if locked_updates[index] ~= true then
++
+ 			local processed_callback = function()
+ 				locked_updates[index] = true
+ 			end
+-
++			
+ 			local send_update_data = DeepCopyTable(update_data)
+ 
+ 			task.spawn(fn, send_update_data, processed_callback)
++
+ 		end
++
+ 	end
++
+ end
+ 
+ function Profile:Save()
++	
+ 	if self.view_mode == true then
+-		error(
+-			`[{script.Name}]: Can't save profile in view mode; Should you be calling :SetAsync() instead?`
+-		)
++		error(`[{script.Name}]: Can't save profile in view mode; Should you be calling :SetAsync() instead?`)
+ 	end
+-
++	
+ 	if self:IsActive() == false then
+-		warn(
+-			`[{script.Name}]: Attempted saving an inactive profile (STORE:{self.ProfileStore.Name}; KEY:{self.Key});`
+-				.. ` Traceback:\n`
+-				.. debug.traceback()
+-		)
++		warn(`[{script.Name}]: Attempted saving an inactive profile (STORE:{self.ProfileStore.Name}; KEY:{self.Key});`
++			.. ` Traceback:\n` .. debug.traceback())
+ 		return
+ 	end
+-
++	
+ 	-- Move the profile right behind the auto save index to delay the next auto save for it:
+ 	RemoveProfileFromAutoSave(self)
+ 	AddProfileToAutoSave(self)
+-
++	
+ 	-- Perform save in new thread:
+ 	task.spawn(SaveProfileAsync, self)
++
+ end
+ 
+ local ProfileStore: ProfileStoreModule = {
+@@ -1216,10 +1200,12 @@ local ProfileStore: ProfileStoreModule = {
+ 	OnOverwrite = OnOverwrite, -- (store_name, profile_key)
+ 	OnCriticalToggle = Signal.New(), -- (is_critical)
+ 	DataStoreState = "NotReady", -- ("NotReady", "NoInternet", "NoAccess", "Access")
++
+ }
+ ProfileStore.__index = ProfileStore
+ 
+ function ProfileStore.SetConstant(name, value)
++
+ 	if type(value) ~= "number" then
+ 		error(`[{script.Name}]: Invalid value type`)
+ 	end
+@@ -1247,6 +1233,7 @@ function ProfileStore.SetConstant(name, value)
+ 	else
+ 		error(`[{script.Name}]: Invalid constant name was provided`)
+ 	end
++
+ end
+ 
+ function ProfileStore.Test()
+@@ -1262,6 +1249,7 @@ function ProfileStore.Test()
+ end
+ 
+ function ProfileStore.New(store_name, template)
++
+ 	template = template or {}
+ 
+ 	if type(store_name) ~= "string" then
+@@ -1302,7 +1290,7 @@ function ProfileStore.New(store_name, template)
+ 			RemoveAsync = function(_, profile_key)
+ 				MockFlag = true
+ 				return self:RemoveAsync(profile_key)
+-			end,
++			end
+ 		},
+ 
+ 		Name = store_name,
+@@ -1312,68 +1300,71 @@ function ProfileStore.New(store_name, template)
+ 		load_jobs = {},
+ 		mock_load_jobs = {},
+ 		is_ready = true,
++
+ 	}
+ 	setmetatable(self, ProfileStore)
+ 
+ 	local options = Instance.new("DataStoreOptions")
+-	options:SetExperimentalFeatures({ v2 = true })
++	options:SetExperimentalFeatures({v2 = true})
+ 
+ 	if DataStoreState == "NotReady" then
++
+ 		-- The module is not sure whether DataStores are accessible yet:
+ 
+ 		self.is_ready = false
+ 
+ 		task.spawn(function()
+-			repeat
+-				task.wait()
+-			until DataStoreState ~= "NotReady"
++
++			repeat task.wait() until DataStoreState ~= "NotReady"
+ 
+ 			if DataStoreState == "Access" then
+ 				self.data_store = DataStoreService:GetDataStore(store_name, nil, options)
+ 			end
+ 
+ 			self.is_ready = true
++
+ 		end)
++
+ 	elseif DataStoreState == "Access" then
++
+ 		self.data_store = DataStoreService:GetDataStore(store_name, nil, options)
++
+ 	end
+ 
+ 	return self
++
+ end
+ 
+ local function RobloxMessageSubscription(profile, unique_session_id)
+-	local last_roblox_message = 0
+ 
+-	local roblox_message_subscription = MessagingService:SubscribeAsync(
+-		"PS_" .. unique_session_id,
+-		function(message)
+-			if
+-				type(message.Data) == "table"
+-				and message.Data.LoadCount == profile.SessionLoadCount
+-			then
+-				-- High reaction rate, based on numPlayers × 10 DataStore budget as of writing
+-				if os.clock() - last_roblox_message > 6 then
+-					last_roblox_message = os.clock()
+-					if profile:IsActive() == true then
+-						if message.Data.EndSession == true then
+-							SaveProfileAsync(profile, true, false, "External")
+-						else
+-							profile:Save()
+-						end
++	local last_roblox_message = 0
++	
++	local roblox_message_subscription = MessagingService:SubscribeAsync("PS_" .. unique_session_id, function(message)
++		if type(message.Data) == "table" and message.Data.LoadCount == profile.SessionLoadCount then
++			-- High reaction rate, based on numPlayers × 10 DataStore budget as of writing
++			if os.clock() - last_roblox_message > 6 then 
++				last_roblox_message = os.clock()
++				if profile:IsActive() == true then
++					if message.Data.EndSession == true then
++						SaveProfileAsync(profile, true, false, "External")
++					else
++						profile:Save()
+ 					end
+ 				end
+ 			end
+ 		end
+-	)
++	end)
+ 
+ 	if profile:IsActive() == true then
+ 		profile.roblox_message_subscription = roblox_message_subscription
+ 	else
+ 		roblox_message_subscription:Disconnect()
+ 	end
++
+ end
+ 
+ function ProfileStore:StartSessionAsync(profile_key, params)
++
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1383,31 +1374,29 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 	elseif string.len(profile_key) > 50 then
+ 		error(`[{script.Name}]: profile_key is too long`)
+ 	end
+-
++	
+ 	if params ~= nil and type(params) ~= "table" then
+ 		error(`[{script.Name}]: Invalid params`)
+ 	end
+-
++	
+ 	params = params or {}
+ 
+ 	if ProfileStore.IsClosing == true then
+ 		return nil
+ 	end
+-
++	
+ 	WaitForStoreReady(self)
+ 
+ 	local session_token = SessionToken(self.Name, profile_key, is_mock)
+ 
+ 	if ActiveSessionCheck[session_token] ~= nil then
+-		error(
+-			`[{script.Name}]: Profile (STORE:{self.Name}; KEY:{profile_key}) is already loaded in this session`
+-		)
++		error(`[{script.Name}]: Profile (STORE:{self.Name}; KEY:{profile_key}) is already loaded in this session`)
+ 	end
+ 
+ 	ActiveProfileLoadJobs = ActiveProfileLoadJobs + 1
+-
++	
+ 	local is_user_cancel = false
+-
++	
+ 	local function cancel_condition()
+ 		if is_user_cancel == false then
+ 			if params.Cancel ~= nil then
+@@ -1417,7 +1406,7 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		end
+ 		return true
+ 	end
+-
++	
+ 	local user_steal = params.Steal == true
+ 
+ 	local force_load_steps = 0 -- Session conflict handling values
+@@ -1428,6 +1417,7 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false and cancel_condition() == false do
++
+ 		-- Load profile:
+ 
+ 		-- SPECIAL CASE - If StartSessionAsync is called for the same key again before another StartSessionAsync finishes,
+@@ -1443,6 +1433,7 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		local unique_session_id = HttpService:GenerateGUID(false)
+ 
+ 		if profile_load_job ~= nil then
++
+ 			profile_load_job[1] = load_id -- Steal load job
+ 			while profile_load_job[2] == nil do -- Wait for job to finish
+ 				task.wait()
+@@ -1454,77 +1445,83 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil
+ 			end
++
+ 		else
+-			profile_load_job = { load_id, nil }
++
++			profile_load_job = {load_id, nil}
+ 			profile_load_jobs[profile_key] = profile_load_job
+ 
+-			profile_load_job[2] = table.pack(UpdateAsync(self, profile_key, {
+-				ExistingProfileHandle = function(latest_data)
+-					if ProfileStore.IsClosing == true or cancel_condition() == true then
+-						return
+-					end
++			profile_load_job[2] = table.pack(UpdateAsync(
++				self,
++				profile_key,
++				{
++					ExistingProfileHandle = function(latest_data)
++
++						if ProfileStore.IsClosing == true or cancel_condition() == true then
++							return
++						end
++
++						local active_session = latest_data.MetaData.ActiveSession
++						local force_load_session = latest_data.MetaData.ForceLoadSession
+ 
+-					local active_session = latest_data.MetaData.ActiveSession
+-					local force_load_session = latest_data.MetaData.ForceLoadSession
+-
+-					if active_session == nil then
+-						latest_data.MetaData.ActiveSession = { PlaceId, JobId, unique_session_id }
+-						latest_data.MetaData.ForceLoadSession = nil
+-					elseif type(active_session) == "table" then
+-						if IsThisSession(active_session) == false then
+-							local last_update = latest_data.MetaData.LastUpdate
+-							if last_update ~= nil then
+-								if os.time() - last_update > ASSUME_DEAD then
+-									latest_data.MetaData.ActiveSession =
+-										{ PlaceId, JobId, unique_session_id }
+-									latest_data.MetaData.ForceLoadSession = nil
+-									return
++						if active_session == nil then
++							latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
++							latest_data.MetaData.ForceLoadSession = nil
++						elseif type(active_session) == "table" then
++							if IsThisSession(active_session) == false then
++								local last_update = latest_data.MetaData.LastUpdate
++								if last_update ~= nil then
++									if os.time() - last_update > ASSUME_DEAD then
++										latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
++										latest_data.MetaData.ForceLoadSession = nil
++										return
++									end
+ 								end
+-							end
+-							if steal_session == true or user_steal == true then
+-								local force_load_interrupted = if force_load_session ~= nil
+-									then not IsThisSession(force_load_session)
+-									else true
+-								if force_load_interrupted == false or user_steal == true then
+-									latest_data.MetaData.ActiveSession =
+-										{ PlaceId, JobId, unique_session_id }
+-									latest_data.MetaData.ForceLoadSession = nil
++								if steal_session == true or user_steal == true then
++									local force_load_interrupted = if force_load_session ~= nil then not IsThisSession(force_load_session) else true
++									if force_load_interrupted == false or user_steal == true then
++										latest_data.MetaData.ActiveSession = {PlaceId, JobId, unique_session_id}
++										latest_data.MetaData.ForceLoadSession = nil
++									end
++								elseif request_force_load == true then
++									latest_data.MetaData.ForceLoadSession = {PlaceId, JobId}
+ 								end
+-							elseif request_force_load == true then
+-								latest_data.MetaData.ForceLoadSession = { PlaceId, JobId }
++							else
++								latest_data.MetaData.ForceLoadSession = nil
+ 							end
+-						else
+-							latest_data.MetaData.ForceLoadSession = nil
+ 						end
+-					end
+-				end,
+-				MissingProfileHandle = function(latest_data)
+-					local is_cancel = ProfileStore.IsClosing == true or cancel_condition() == true
+ 
+-					latest_data.Data = DeepCopyTable(self.template)
+-					latest_data.MetaData = {
+-						ProfileCreateTime = os.time(),
+-						SessionLoadCount = 0,
+-						ActiveSession = if is_cancel == false
+-							then { PlaceId, JobId, unique_session_id }
+-							else nil,
+-						ForceLoadSession = nil,
+-						MetaTags = {}, -- Backwards compatibility with ProfileService
+-					}
+-				end,
+-				EditProfile = function(latest_data)
+-					if ProfileStore.IsClosing == true or cancel_condition() == true then
+-						return
+-					end
++					end,
++					MissingProfileHandle = function(latest_data)
++						
++						local is_cancel = ProfileStore.IsClosing == true or cancel_condition() == true
++
++						latest_data.Data = DeepCopyTable(self.template)
++						latest_data.MetaData = {
++							ProfileCreateTime = os.time(),
++							SessionLoadCount = 0,
++							ActiveSession = if is_cancel == false then {PlaceId, JobId, unique_session_id} else nil,
++							ForceLoadSession = nil,
++							MetaTags = {}, -- Backwards compatibility with ProfileService
++						}
++
++					end,
++					EditProfile = function(latest_data)
++
++						if ProfileStore.IsClosing == true or cancel_condition() == true then
++							return
++						end
+ 
+-					local active_session = latest_data.MetaData.ActiveSession
+-					if active_session ~= nil and IsThisSession(active_session) == true then
+-						latest_data.MetaData.SessionLoadCount = latest_data.MetaData.SessionLoadCount
+-							+ 1
+-						latest_data.MetaData.LastUpdate = os.time()
+-					end
+-				end,
+-			}, is_mock))
++						local active_session = latest_data.MetaData.ActiveSession
++						if active_session ~= nil and IsThisSession(active_session) == true then
++							latest_data.MetaData.SessionLoadCount = latest_data.MetaData.SessionLoadCount + 1
++							latest_data.MetaData.LastUpdate = os.time()
++						end
++
++					end,
++				},
++				is_mock
++				))
+ 			if profile_load_job[1] == load_id then -- Load job hasn't been stolen
+ 				loaded_data, key_info = table.unpack(profile_load_job[2])
+ 				profile_load_jobs[profile_key] = nil
+@@ -1539,22 +1536,19 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 		if loaded_data ~= nil and key_info ~= nil then
+ 			local active_session = loaded_data.MetaData.ActiveSession
+ 			if type(active_session) == "table" then
++
+ 				if IsThisSession(active_session) == true then
++
+ 					-- Profile is now taken by this session:
+ 
+-					local profile = Profile.New(
+-						loaded_data,
+-						key_info,
+-						self,
+-						profile_key,
+-						is_mock,
+-						session_token
+-					)
++					local profile = Profile.New(loaded_data, key_info, self, profile_key, is_mock, session_token)
+ 					AddProfileToAutoSave(profile)
+-
++					
+ 					if is_mock ~= true and DataStoreState == "Access" then
++						
+ 						-- Use MessagingService to quickly detect session conflicts and resolve them quickly:
+ 						task.spawn(RobloxMessageSubscription, profile, unique_session_id) -- Blocking prevention
++						
+ 					end
+ 
+ 					if ProfileStore.IsClosing == true or cancel_condition() == true then
+@@ -1565,7 +1559,9 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 
+ 					ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 					return profile
++
+ 				else
++					
+ 					if ProfileStore.IsClosing == true or cancel_condition() == true then
+ 						ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 						return nil
+@@ -1574,39 +1570,27 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 					-- Profile is taken by some other session:
+ 
+ 					local force_load_session = loaded_data.MetaData.ForceLoadSession
+-					local force_load_interrupted = if force_load_session ~= nil
+-						then not IsThisSession(force_load_session)
+-						else true
++					local force_load_interrupted = if force_load_session ~= nil then not IsThisSession(force_load_session) else true
+ 
+ 					if force_load_interrupted == false then
++
+ 						if request_force_load == false then
+ 							force_load_steps = force_load_steps + 1
+-							if
+-								force_load_steps >= math.ceil(SESSION_STEAL / LOAD_REPEAT_PERIOD)
+-							then
++							if force_load_steps >= math.ceil(SESSION_STEAL / LOAD_REPEAT_PERIOD) then
+ 								steal_session = true
+ 							end
+ 						end
+-
++						
+ 						-- Request the remote server to end its session:
+ 						if type(active_session[3]) == "string" then
+ 							local session_load_count = loaded_data.MetaData.SessionLoadCount or 0
+-							task.spawn(
+-								MessagingService.PublishAsync,
+-								MessagingService,
+-								"PS_" .. active_session[3],
+-								{ LoadCount = session_load_count, EndSession = true }
+-							)
++							task.spawn(MessagingService.PublishAsync, MessagingService, "PS_" .. active_session[3], {LoadCount = session_load_count, EndSession = true})
+ 						end
+-
++						
+ 						-- Attempt to load the profile again after a delay
+-						local wait_until = os.clock()
+-							+ if request_force_load == true
+-								then FIRST_LOAD_REPEAT
+-								else LOAD_REPEAT_PERIOD
+-						repeat
+-							task.wait()
+-						until os.clock() >= wait_until or ProfileStore.IsClosing == true
++						local wait_until = os.clock() + if request_force_load == true then FIRST_LOAD_REPEAT else LOAD_REPEAT_PERIOD
++						repeat task.wait() until os.clock() >= wait_until or ProfileStore.IsClosing == true
++
+ 					else
+ 						-- Another session tried to load this profile:
+ 						ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+@@ -1614,12 +1598,15 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 					end
+ 
+ 					request_force_load = false -- Only request a force load once
++
+ 				end
++
+ 			else
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil -- In this scenario it is likely that this server started shutting down
+ 			end
+ 		else
++			
+ 			-- A DataStore call has likely ended in an error:
+ 
+ 			local default_timeout = false
+@@ -1627,26 +1614,26 @@ function ProfileStore:StartSessionAsync(profile_key, params)
+ 			if params.Cancel == nil then
+ 				default_timeout = os.clock() - start >= START_SESSION_TIMEOUT
+ 			end
+-
+-			if
+-				default_timeout == true
+-				or ProfileStore.IsClosing == true
+-				or cancel_condition() == true
+-			then
++			
++			if default_timeout == true or ProfileStore.IsClosing == true or cancel_condition() == true then
+ 				ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 				return nil
+ 			end
+-
+-			task.wait(exp_backoff) -- Repeat the call shortly
++			
++			task.wait(exp_backoff)  -- Repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
++			
+ 		end
++
+ 	end
+ 
+ 	ActiveProfileLoadJobs = ActiveProfileLoadJobs - 1
+ 	return nil -- Game started shutting down or the request was cancelled - don't return the profile
++
+ end
+ 
+ function ProfileStore:MessageAsync(profile_key, message)
++
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1670,67 +1657,81 @@ function ProfileStore:MessageAsync(profile_key, message)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false do
++
+ 		-- Updating profile:
+ 
+-		local loaded_data = UpdateAsync(self, profile_key, {
+-			ExistingProfileHandle = nil,
+-			MissingProfileHandle = nil,
+-			EditProfile = function(latest_data)
+-				local global_updates = latest_data.GlobalUpdates
+-				local update_list = global_updates[2]
+-				--{
+-				--	update_index,
+-				--	{
+-				--		{update_index, data}, ...
+-				--	},
+-				--},
+-
+-				global_updates[1] += 1
+-				table.insert(update_list, { global_updates[1], message })
+-
+-				-- Clearing queue if above limit:
+-
+-				while #update_list > MAX_MESSAGE_QUEUE do
+-					table.remove(update_list, 1)
+-				end
+-			end,
+-		}, is_mock)
++		local loaded_data = UpdateAsync(
++			self,
++			profile_key,
++			{
++				ExistingProfileHandle = nil,
++				MissingProfileHandle = nil,
++				EditProfile = function(latest_data)
++
++					local global_updates = latest_data.GlobalUpdates
++					local update_list = global_updates[2]
++					--{
++					--	update_index,
++					--	{
++					--		{update_index, data}, ...
++					--	},
++					--},
++
++					global_updates[1] += 1
++					table.insert(update_list, {global_updates[1], message})
++
++					-- Clearing queue if above limit:
++
++					while #update_list > MAX_MESSAGE_QUEUE do
++						table.remove(update_list, 1)
++					end
++
++				end,
++			},
++			is_mock
++		)
+ 
+ 		if loaded_data ~= nil then
++			
+ 			local session_token = SessionToken(self.Name, profile_key, is_mock)
+-
++			
+ 			local profile = ActiveSessionCheck[session_token]
+-
++			
+ 			if profile ~= nil then
++				
+ 				-- The message was sent to a profile that is active in this server:
+ 				profile:Save()
++				
+ 			else
++				
+ 				local meta_data = loaded_data.MetaData or {}
+ 				local active_session = meta_data.ActiveSession
+ 				local session_load_count = meta_data.SessionLoadCount or 0
+-
++				
+ 				if type(active_session) == "table" and type(active_session[3]) == "string" then
+ 					-- Request the remote server to auto-save sooner and receive the message:
+-					task.spawn(
+-						MessagingService.PublishAsync,
+-						MessagingService,
+-						"PS_" .. active_session[3],
+-						{ LoadCount = session_load_count }
+-					)
++					task.spawn(MessagingService.PublishAsync, MessagingService, "PS_" .. active_session[3], {LoadCount = session_load_count})
+ 				end
++				
+ 			end
+ 
+ 			return true
++
+ 		else
++
+ 			task.wait(exp_backoff) -- A DataStore call has likely ended in an error - repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
++
+ 		end
++
+ 	end
+ 
+ 	return false
++
+ end
+ 
+ function ProfileStore:GetAsync(profile_key, version)
++
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" then
+@@ -1754,6 +1755,7 @@ function ProfileStore:GetAsync(profile_key, version)
+ 	local exp_backoff = 1
+ 
+ 	while ProfileStore.IsClosing == false do
++
+ 		-- Load profile:
+ 
+ 		local loaded_data, key_info = UpdateAsync(
+@@ -1762,6 +1764,7 @@ function ProfileStore:GetAsync(profile_key, version)
+ 			{
+ 				ExistingProfileHandle = nil,
+ 				MissingProfileHandle = function(latest_data)
++
+ 					latest_data.Data = DeepCopyTable(self.template)
+ 					latest_data.MetaData = {
+ 						ProfileCreateTime = os.time(),
+@@ -1770,6 +1773,7 @@ function ProfileStore:GetAsync(profile_key, version)
+ 						ForceLoadSession = nil,
+ 						MetaTags = {}, -- Backwards compatibility with ProfileService
+ 					}
++
+ 				end,
+ 				EditProfile = nil,
+ 			},
+@@ -1781,6 +1785,7 @@ function ProfileStore:GetAsync(profile_key, version)
+ 		-- Handle load_data:
+ 
+ 		if loaded_data ~= nil then
++
+ 			if key_info == nil then
+ 				return nil -- Load was successful, but the key was empty - return no profile object
+ 			end
+@@ -1789,16 +1794,22 @@ function ProfileStore:GetAsync(profile_key, version)
+ 			profile.view_mode = true
+ 
+ 			return profile
++
+ 		else
++
+ 			task.wait(exp_backoff) -- A DataStore call has likely ended in an error - repeat the call shortly
+ 			exp_backoff = math.min(20, exp_backoff * 2)
++
+ 		end
++
+ 	end
+ 
+ 	return nil -- Game started shutting down - don't return the profile
++
+ end
+ 
+ function ProfileStore:RemoveAsync(profile_key)
++
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" or string.len(profile_key) == 0 then
+@@ -1812,10 +1823,11 @@ function ProfileStore:RemoveAsync(profile_key)
+ 	WaitForStoreReady(self)
+ 
+ 	local wipe_status = false
+-
++	
+ 	local next_in_queue = WaitInUpdateQueue(SessionToken(self.Name, profile_key, is_mock))
+ 
+ 	if is_mock == true then -- Used when the profile is accessed through ProfileStore.Mock
++
+ 		local mock_data_store = UserMockStore[self.Name]
+ 
+ 		if mock_data_store ~= nil then
+@@ -1827,7 +1839,9 @@ function ProfileStore:RemoveAsync(profile_key)
+ 
+ 		wipe_status = true
+ 		task.wait() -- Simulate API call yield
++
+ 	elseif DataStoreState ~= "Access" then -- Used when API access is disabled
++
+ 		local mock_data_store = MockStore[self.Name]
+ 
+ 		if mock_data_store ~= nil then
+@@ -1839,28 +1853,26 @@ function ProfileStore:RemoveAsync(profile_key)
+ 
+ 		wipe_status = true
+ 		task.wait() -- Simulate API call yield
++
+ 	else -- Live DataStore
++
+ 		wipe_status = pcall(function()
+ 			self.data_store:RemoveAsync(profile_key)
+ 		end)
+-	end
+ 
++	end
++	
+ 	next_in_queue()
+ 
+ 	return wipe_status
++
+ end
+ 
+ local ProfileVersionQuery = {}
+ ProfileVersionQuery.__index = ProfileVersionQuery
+ 
+-function ProfileVersionQuery.New(
+-	profile_store,
+-	profile_key,
+-	sort_direction,
+-	min_date,
+-	max_date,
+-	is_mock
+-)
++function ProfileVersionQuery.New(profile_store, profile_key, sort_direction, min_date, max_date, is_mock)
++
+ 	local self = {
+ 		profile_store = profile_store,
+ 		profile_key = profile_key,
+@@ -1880,10 +1892,12 @@ function ProfileVersionQuery.New(
+ 	setmetatable(self, ProfileVersionQuery)
+ 
+ 	return self
++
+ end
+ 
+ function MoveVersionQueryQueue(self) -- Hidden ProfileVersionQuery method
+ 	while #self.query_queue > 0 do
++
+ 		local queue_entry = table.remove(self.query_queue, 1)
+ 
+ 		task.spawn(queue_entry)
+@@ -1891,6 +1905,7 @@ function MoveVersionQueryQueue(self) -- Hidden ProfileVersionQuery method
+ 		if self.is_query_yielded == true then
+ 			break
+ 		end
++
+ 	end
+ end
+ 
+@@ -1898,6 +1913,7 @@ local VersionQueryNextAsyncStackingFlag = false
+ local WarnAboutVersionQueryOnce = false
+ 
+ function ProfileVersionQuery:NextAsync()
++
+ 	local is_stacking = VersionQueryNextAsyncStackingFlag == true
+ 	VersionQueryNextAsyncStackingFlag = false
+ 
+@@ -1919,6 +1935,7 @@ function ProfileVersionQuery:NextAsync()
+ 	local is_finished = false
+ 
+ 	local function query_job()
++
+ 		if self.query_failure == true then
+ 			is_finished = true
+ 			return
+@@ -1927,6 +1944,7 @@ function ProfileVersionQuery:NextAsync()
+ 		-- First "next" call loads version pages:
+ 
+ 		if self.query_pages == nil then
++
+ 			self.is_query_yielded = true
+ 
+ 			task.spawn(function()
+@@ -1955,6 +1973,7 @@ function ProfileVersionQuery:NextAsync()
+ 			MoveVersionQueryQueue(self)
+ 
+ 			return
++
+ 		end
+ 
+ 		local current_page = self.query_pages:GetCurrentPage()
+@@ -1970,6 +1989,7 @@ function ProfileVersionQuery:NextAsync()
+ 		-- Load next page when this page is over:
+ 
+ 		if next_item == nil then
++
+ 			self.is_query_yielded = true
+ 			task.spawn(function()
+ 				VersionQueryNextAsyncStackingFlag = true
+@@ -1990,6 +2010,7 @@ function ProfileVersionQuery:NextAsync()
+ 			MoveVersionQueryQueue(self)
+ 
+ 			return
++
+ 		end
+ 
+ 		-- Next page item:
+@@ -1997,6 +2018,7 @@ function ProfileVersionQuery:NextAsync()
+ 		self.query_index += 1
+ 		profile = self.profile_store:GetAsync(self.profile_key, next_item.Version)
+ 		is_finished = true
++
+ 	end
+ 
+ 	if self.is_query_yielded == false then
+@@ -2014,9 +2036,11 @@ function ProfileVersionQuery:NextAsync()
+ 	end
+ 
+ 	return profile
++
+ end
+ 
+ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_date)
++
+ 	local is_mock = ReadMockFlag()
+ 
+ 	if type(profile_key) ~= "string" or string.len(profile_key) == 0 then
+@@ -2025,10 +2049,8 @@ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_da
+ 
+ 	-- Type check:
+ 
+-	if
+-		sort_direction ~= nil
+-		and (typeof(sort_direction) ~= "EnumItem" or sort_direction.EnumType ~= Enum.SortDirection)
+-	then
++	if sort_direction ~= nil and (typeof(sort_direction) ~= "EnumItem"
++		or sort_direction.EnumType ~= Enum.SortDirection) then
+ 		error(`[{script.Name}]: Invalid sort_direction ({tostring(sort_direction)})`)
+ 	end
+ 
+@@ -2044,12 +2066,15 @@ function ProfileStore:VersionQuery(profile_key, sort_direction, min_date, max_da
+ 	max_date = typeof(max_date) == "DateTime" and max_date.UnixTimestampMillis or max_date
+ 
+ 	return ProfileVersionQuery.New(self, profile_key, sort_direction, min_date, max_date, is_mock)
++
+ end
+ 
+ -- DataStore API access check:
+ 
+ if IsStudio == true then
++
+ 	task.spawn(function()
++
+ 		local new_state = "NoAccess"
+ 
+ 		local status, message = pcall(function()
+@@ -2057,21 +2082,17 @@ if IsStudio == true then
+ 			DataStoreService:GetDataStore("____PS"):SetAsync("____PS", os.time())
+ 		end)
+ 
+-		local no_internet_access = status == false
+-			and string.find(message, "ConnectFail", 1, true) ~= nil
++		local no_internet_access = status == false and string.find(message, "ConnectFail", 1, true) ~= nil
+ 
+ 		if no_internet_access == true then
+ 			warn(`[{script.Name}]: No internet access - check your network connection`)
+ 		end
+ 
+-		if
+-			status == false
+-			and (
+-				string.find(message, "403", 1, true) ~= nil -- Cannot write to DataStore from studio if API access is not enabled
+-				or string.find(message, "must publish", 1, true) ~= nil -- Game must be published to access live keys
+-				or no_internet_access == true
+-			)
+-		then -- No internet access
++		if status == false and
++			(string.find(message, "403", 1, true) ~= nil or -- Cannot write to DataStore from studio if API access is not enabled
++				string.find(message, "must publish", 1, true) ~= nil or -- Game must be published to access live keys
++				no_internet_access == true) then -- No internet access
++
+ 			new_state = if no_internet_access == true then "NoInternet" else "NoAccess"
+ 			print(`[{script.Name}]: Roblox API services unavailable - data will not be saved`)
+ 		else
+@@ -2081,15 +2102,20 @@ if IsStudio == true then
+ 
+ 		DataStoreState = new_state
+ 		ProfileStore.DataStoreState = new_state
++
+ 	end)
++
+ else
++	
+ 	DataStoreState = "Access"
+ 	ProfileStore.DataStoreState = "Access"
++	
+ end
+ 
+ -- Update loop:
+ 
+ RunService.Heartbeat:Connect(function()
++
+ 	-- Auto saving:
+ 
+ 	local auto_save_list_length = #AutoSaveList
+@@ -2159,25 +2185,30 @@ RunService.Heartbeat:Connect(function()
+ 			break
+ 		end
+ 	end
++
+ end)
+ 
+ -- Release all loaded profiles when the server is shutting down:
+ 
+ task.spawn(function()
++
+ 	while DataStoreState == "NotReady" do
+ 		task.wait()
+ 	end
+ 
+ 	if DataStoreState ~= "Access" then
++
+ 		game:BindToClose(function()
+ 			ProfileStore.IsClosing = true
+ 			task.wait() -- Mock shutdown delay
+ 		end)
+ 
+ 		return -- Don't wait for profiles to properly save in mock mode so studio could end the simulation faster
++
+ 	end
+ 
+ 	game:BindToClose(function()
++
+ 		ProfileStore.IsClosing = true
+ 
+ 		-- Release all active profiles:
+@@ -2201,16 +2232,14 @@ task.spawn(function()
+ 		end
+ 
+ 		-- Yield until all active profile jobs are finished:
+-		while
+-			on_close_save_job_count > 0
+-			or ActiveProfileLoadJobs > 0
+-			or ActiveProfileSaveJobs > 0
+-		do
++		while on_close_save_job_count > 0 or ActiveProfileLoadJobs > 0 or ActiveProfileSaveJobs > 0 do
+ 			task.wait()
+ 		end
+ 
+ 		return -- We're done!
++
+ 	end)
++
+ end)
+ 
+-return ProfileStore
++return ProfileStore
+\ No newline at end of file
+-- 
+2.43.0
+
+
+From fca9a861780d5a46a439763d88d2a6ff2ccc7f83 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 10:53:45 +0000
+Subject: [PATCH 4/5] Ticket Booth: the weekly Water Park shelf, six decor
+ pieces and four wearables (+5% while worn), four a week in turn (#4061)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/client/UI/Components/StyleLogic.luau  |   9 +
+ .../src/server/Services/CafeService.luau      |  24 ++-
+ .../server/Services/TicketBoothService.luau   |  24 ++-
+ games/cat-cafe/src/shared/Catalog.luau        |  69 ++++++++
+ games/cat-cafe/src/shared/Economy.luau        |   7 +
+ games/cat-cafe/src/shared/Looks.luau          |  18 ++
+ games/cat-cafe/src/shared/TicketBooth.luau    | 160 +++++++++++++++++-
+ games/cat-cafe/src/shared/Types.luau          |   8 +-
+ .../tests/specs/TicketBooth.spec.luau         |  92 ++++++++++
+ 9 files changed, 396 insertions(+), 15 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/StyleLogic.luau b/games/cat-cafe/src/client/UI/Components/StyleLogic.luau
+index 7637f4dd8..49238fab5 100644
+--- a/games/cat-cafe/src/client/UI/Components/StyleLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/StyleLogic.luau
+@@ -66,6 +66,11 @@ local NAMES: { [string]: string } = {
+ 	acc_bobble_hat = "Bobble Hat",
+ 	acc_chef_hat = "Chef Hat",
+ 	acc_bubble_helmet = "Bubble Helmet",
++	-- #4061: the Ticket Booth's weekly wearables
++	acc_snorkel_mask = "Snorkel Mask",
++	acc_swim_cap = "Swim Cap",
++	acc_sun_visor = "Sun Visor",
++	acc_starfish_shades = "Starfish Shades",
+ 	-- #1708: shared/Looks.ACCESSORIES
+ 	hat = "Tiny Hat",
+ 	glasses = "Round Glasses",
+@@ -111,6 +116,10 @@ local ICONS: { [string]: string } = {
+ 	acc_bobble_hat = "🧶",
+ 	acc_chef_hat = "🍳",
+ 	acc_bubble_helmet = "🛸",
++	acc_snorkel_mask = "🤿",
++	acc_swim_cap = "🏊",
++	acc_sun_visor = "🧢",
++	acc_starfish_shades = "⭐",
+ 	jukebox_rainy_window = "🌧️",
+ 	jukebox_catnap_waltz = "💤",
+ 	jukebox_bakery_bounce = "🥐",
+diff --git a/games/cat-cafe/src/server/Services/CafeService.luau b/games/cat-cafe/src/server/Services/CafeService.luau
+index 7be1764ec..597f95c4c 100644
+--- a/games/cat-cafe/src/server/Services/CafeService.luau
++++ b/games/cat-cafe/src/server/Services/CafeService.luau
+@@ -299,6 +299,12 @@ local function dealView(player: Player, profile: Profile, now: number): Types.Da
+ 	)
+ end
+ 
++-- #4061: the Looks items a save has: the Cafe Pass's, plus the Ticket Booth wearables it bought (TicketBooth.lookItems
++-- adds them to a copy, so profile.pass.items never holds them and CafePass.sanitize keeps working as it is).
++local function lookItems(profile: Profile): { [string]: boolean }
++	return TicketBooth.lookItems(profile.tickets, profile.pass.items)
++end
++
+ function CafeService.buildState(player: Player, profile: Profile): Types.PlayerState
+ 	-- #3666: a new save joins the intro test before its first sync says whether the intro plays itself; the answer
+ 	-- holds for the session
+@@ -404,23 +410,23 @@ function CafeService.buildState(player: Player, profile: Profile): Types.PlayerS
+ 				"theme",
+ 				profile.looks.theme,
+ 				ownsPassOf(player),
+-				profile.pass.items
++				lookItems(profile)
+ 			),
+ 			uniform = Looks.shown(
+ 				"uniform",
+ 				profile.looks.uniform,
+ 				ownsPassOf(player),
+-				profile.pass.items
++				lookItems(profile)
+ 			),
+-			themes = Looks.owned("theme", ownsPassOf(player), profile.pass.items),
+-			uniforms = Looks.owned("uniform", ownsPassOf(player), profile.pass.items),
++			themes = Looks.owned("theme", ownsPassOf(player), lookItems(profile)),
++			uniforms = Looks.owned("uniform", ownsPassOf(player), lookItems(profile)),
+ 			accessory = Looks.shown(
+ 				"accessory",
+ 				profile.looks.accessory,
+ 				ownsPassOf(player),
+-				profile.pass.items
++				lookItems(profile)
+ 			),
+-			accessories = Looks.owned("accessory", ownsPassOf(player), profile.pass.items),
++			accessories = Looks.owned("accessory", ownsPassOf(player), lookItems(profile)),
+ 		},
+ 		luck = luck, -- F88
+ 		luckSources = luckSources,
+@@ -489,7 +495,7 @@ local function shownLook(player: Player, kind: Looks.Kind): string?
+ 		then looks.uniform
+ 		elseif kind == "accessory" then looks.accessory
+ 		else looks.theme
+-	return Looks.shown(kind, pick, ownsPassOf(player), profile.pass.items)
++	return Looks.shown(kind, pick, ownsPassOf(player), lookItems(profile))
+ end
+ 
+ -- One cat's model at `at` for its `slot`, not parented yet, its Rate for an owner at `tier`. A working cat stands on
+@@ -1087,7 +1093,7 @@ end
+ -- plate (`VipPlate`, VipPlate attribute true). Everyone sees all of it; none of it changes collision or money.
+ local function refreshLooks(player: Player, plot: WorldBuilder.Plot, profile: Profile)
+ 	local owns = ownsPassOf(player)
+-	local items = profile.pass.items
++	local items = lookItems(profile)
+ 	local themeId = Looks.shown("theme", profile.looks.theme, owns, items)
+ 	local theme = if themeId ~= nil then Looks.theme(themeId) else nil
+ 	local front = if theme ~= nil and AssetRegistry.has(theme.front) then theme.front else nil
+@@ -2450,7 +2456,7 @@ local function onSetLook(player: Player, rawKind: unknown, rawId: unknown)
+ 		return
+ 	end
+ 	-- the whole check is Looks.pickFor (known kinds, owned looks only, specced in Looks.spec)
+-	local ok, pick = Looks.pickFor(rawKind, rawId, ownsPassOf(player), profile.pass.items)
++	local ok, pick = Looks.pickFor(rawKind, rawId, ownsPassOf(player), lookItems(profile))
+ 	if not ok then
+ 		Net.toast(player, "You don't have that look yet.", "warn")
+ 		return
+diff --git a/games/cat-cafe/src/server/Services/TicketBoothService.luau b/games/cat-cafe/src/server/Services/TicketBoothService.luau
+index 4f519f1be..110bfc7d4 100644
+--- a/games/cat-cafe/src/server/Services/TicketBoothService.luau
++++ b/games/cat-cafe/src/server/Services/TicketBoothService.luau
+@@ -4,7 +4,9 @@
+ -- too few tickets. Payout pays the fish, crate or potions; a Trait Token goes into the Mystic Pool's tokens. From
+ -- anywhere for now (the Water Park and its booth are not placed yet), 1 a second (Net's limiter). The tickets
+ -- themselves come from CafeService's catch path. The Booth Plush Cat prize is given as a gift cat (once), and the
+--- buy that takes the save past TicketBooth.REGULAR_SPENT shows the Park Regular title at once.
++-- buy that takes the save past TicketBooth.REGULAR_SPENT shows the Park Regular title at once. The weekly Water Park
++-- shelf's cards (TicketBooth.weekShelf) are bought the same way: a decor piece goes into decorOwned, a wearable is owned
++-- by its used once-limit.
+ 
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ 
+@@ -40,6 +42,17 @@ local function onBuy(player: Player, rawId: unknown)
+ 	if prize == nil then
+ 		return
+ 	end
++	if prize.weekly ~= nil and prize.weekly.kind == "decor" then
++		local item = prize.weekly.item
++		if Catalog.getDecor(item) == nil then
++			return -- a shelf piece the Catalog does not name: never spend tickets on it
++		end
++		if profile.decorOwned[item] == true then
++			Net.toast(player, "You have this already", "warn") -- owned another way (a trade): keep the tickets
++			CafeService.sync(player)
++			return
++		end
++	end
+ 	local now = os.time()
+ 	local save = profile.tickets
+ 	local reason = TicketBooth.blocker(save, prize, now)
+@@ -71,6 +84,15 @@ local function onBuy(player: Player, rawId: unknown)
+ 	if def ~= nil then
+ 		CafeService.addGiftCat(player, profile, def, CatStats.DEFAULT_CHARM) -- the Booth Plush Cat
+ 	end
++	local weekly = prize.weekly
++	if weekly ~= nil and weekly.kind == "decor" then
++		-- a weekly shelf piece: owned for good, and with Auto Equip on it takes a spot when it earns more (#2068)
++		profile.decorOwned[weekly.item] = true
++		if CafeService.autoEquipNewDecor(player, profile, weekly.item) then
++			CafeService.refreshPlot(player)
++		end
++	end
++	-- a weekly wearable needs nothing more: its once-limit, now used, is what owns it (TicketBooth.lookItems)
+ 	if not wasRegular and TicketBooth.regular(save) then
+ 		CafePassService.refreshTag(player, profile) -- #4061: Park Regular joins the tag choices now
+ 		Net.toast(player, "New chat title: Park Regular", "good")
+diff --git a/games/cat-cafe/src/shared/Catalog.luau b/games/cat-cafe/src/shared/Catalog.luau
+index c1976331d..cb0a7d6b6 100644
+--- a/games/cat-cafe/src/shared/Catalog.luau
++++ b/games/cat-cafe/src/shared/Catalog.luau
+@@ -5830,6 +5830,75 @@ for _, row in EVENT_DECOR do
+ 	table.insert(Catalog.eventDecor, def)
+ end
+ 
++-- #4061 (Design-Agent's booth spec 1.3): the Ticket Booth's six weekly shelf pieces (TicketBooth.WEEKLY), bought with
++-- tickets and owned for good. Model-Agent's CatCafe_Decor_<Name> models (#4061 booth models). They join
++-- Catalog.passDecor with source "booth" and pay like a crate piece of their rarity while in use.
++local BOOTH_DECOR: { { id: string, rarity: Types.Rarity, name: string, kind: Types.DecorKind, description: string } } =
++	{
++		{
++			id = "decor_flamingo_float",
++			rarity = "Rare",
++			name = "Flamingo Float",
++			kind = "decoration",
++			description = "A big pink pool float, still a little damp.",
++		},
++		{
++			id = "decor_splash_fountain",
++			rarity = "Epic",
++			name = "Splash Fountain",
++			kind = "decoration",
++			description = "Little jets that splash on and off all day.",
++		},
++		{
++			id = "decor_ticket_arch",
++			rarity = "Epic",
++			name = "Ticket Arch",
++			kind = "decoration",
++			description = "A striped arch from the Water Park's front gate.",
++		},
++		{
++			id = "decor_wave_pool_tiles",
++			rarity = "Rare",
++			name = "Wave Pool Tiles",
++			kind = "decoration",
++			description = "Blue tiles with a painted wave, cool under paws.",
++		},
++		{
++			id = "decor_lifeguard_chair",
++			rarity = "Rare",
++			name = "Lifeguard Chair",
++			kind = "furniture",
++			description = "A tall white chair for keeping an eye on things.",
++		},
++		{
++			id = "decor_snack_hut",
++			rarity = "Epic",
++			name = "Snack Hut",
++			kind = "furniture",
++			description = "A tiny hut that smells of popcorn and sun cream.",
++		},
++	}
++Catalog.boothDecor = {} :: { Types.DecorDef }
++for _, row in BOOTH_DECOR do
++	local bonus = Config.CratePieceBonus[row.rarity]
++	local def: Types.DecorDef = {
++		id = row.id,
++		name = row.name,
++		cost = 0,
++		category = KIND_CATEGORY[row.kind],
++		effect = string.format("+%d%% money while in use", math.floor(bonus * 100 + 0.5)),
++		description = row.description,
++		bonus = bonus,
++		rarity = row.rarity,
++		asset = "CatCafe_Decor_" .. (row.name:gsub("[^%w]", "")),
++		source = "booth",
++		kind = row.kind,
++	}
++	Catalog.decorById[row.id] = def
++	table.insert(Catalog.passDecor, def)
++	table.insert(Catalog.boothDecor, def)
++end
++
+ Catalog.crates = {} :: { Types.CrateDef }
+ for _, pool in CRATE_POOLS do
+ 	table.insert(Catalog.crates, {
+diff --git a/games/cat-cafe/src/shared/Economy.luau b/games/cat-cafe/src/shared/Economy.luau
+index 8cf3c940f..c7f27adf4 100644
+--- a/games/cat-cafe/src/shared/Economy.luau
++++ b/games/cat-cafe/src/shared/Economy.luau
+@@ -16,6 +16,7 @@ local Pet = require(script.Parent.Pet)
+ local Potions = require(script.Parent.Potions)
+ local StationPerks = require(script.Parent.StationPerks)
+ local StorePacks = require(script.Parent.StorePacks)
++local TicketBooth = require(script.Parent.TicketBooth)
+ local Traits = require(script.Parent.Traits)
+ local Types = require(script.Parent.Types)
+ 
+@@ -289,6 +290,12 @@ function Economy.cafeMultiplier(profile: Types.PlayerProfile): number
+ 	multiplier += Economy.lawnBonus(profile)
+ 	multiplier += Economy.passCafeBonus(profile)
+ 	multiplier += Economy.packBonus(profile)
++	-- #4061: a Ticket Booth wearable while it is the cafe's accessory
++	local looks = (profile :: any).looks
++	local tickets = (profile :: any).tickets
++	if type(looks) == "table" and type(tickets) == "table" then
++		multiplier += TicketBooth.wearBonus(tickets, looks.accessory)
++	end
+ 	return multiplier
+ end
+ 
+diff --git a/games/cat-cafe/src/shared/Looks.luau b/games/cat-cafe/src/shared/Looks.luau
+index 9af0a68de..d69e22168 100644
+--- a/games/cat-cafe/src/shared/Looks.luau
++++ b/games/cat-cafe/src/shared/Looks.luau
+@@ -222,6 +222,24 @@ local ACCESSORIES: { Accessory } = {
+ 		slot = "Head",
+ 		at = "Hat",
+ 	},
++	-- #4061 the Ticket Booth's weekly wearables (Model-Agent's booth models): no pass; owned once bought with tickets,
++	-- through the items CafeService hands Looks (TicketBooth.lookItems). Each pays TicketBooth.WEAR_BONUS while worn.
++	{
++		id = "acc_snorkel_mask",
++		name = "Snorkel Mask",
++		piece = "SnorkelMask",
++		slot = "Face",
++		at = "Glasses",
++	},
++	{ id = "acc_swim_cap", name = "Swim Cap", piece = "SwimCap", slot = "Head", at = "Hat" },
++	{ id = "acc_sun_visor", name = "Sun Visor", piece = "SunVisor", slot = "Head", at = "Hat" },
++	{
++		id = "acc_starfish_shades",
++		name = "Starfish Shades",
++		piece = "StarfishShades",
++		slot = "Face",
++		at = "Glasses",
++	},
+ }
+ for _, accessory in ACCESSORIES do
+ 	table.freeze(accessory)
+diff --git a/games/cat-cafe/src/shared/TicketBooth.luau b/games/cat-cafe/src/shared/TicketBooth.luau
+index 08c2c094f..8fdcb082b 100644
+--- a/games/cat-cafe/src/shared/TicketBooth.luau
++++ b/games/cat-cafe/src/shared/TicketBooth.luau
+@@ -40,6 +40,9 @@ export type Prize = {
+ 	prize: Types.IndexPrize?, -- paid by Payout
+ 	tokens: number?, -- Trait Tokens, into profile.traits.tokens
+ 	cat: string?, -- an exclusive cat's id, given by TicketBoothService (the Booth Plush Cat)
++	-- the weekly Water Park shelf (spec 1.3): a decor piece (Catalog.boothDecor, into decorOwned) or a wearable (a Looks
++	-- accessory, owned once its once-limit is used); only buyable the weeks it is on the shelf (weekShelf)
++	weekly: { kind: "decor" | "look", item: string }?,
+ }
+ 
+ -- In shelf order (section 1.3)
+@@ -99,6 +102,77 @@ TicketBooth.PRIZES = {
+ 	},
+ } :: { Prize }
+ 
++-- #4061 (spec 1.3): the weekly Water Park shelf, SHELF_SIZE cards a week taken in turn from WEEKLY (Monday 00:00 UTC).
++-- Decor pays like a crate piece of its rarity while in use (Rare +4%, Epic +8%); a wearable pays WEAR_BONUS while it
++-- is the cafe's accessory. Bought once, owned for good; "Owned" when it comes round again. The Water Squirter and
++-- Pool Noodle toys join the pool once their held play exists (Motion-FX).
++TicketBooth.SHELF_SIZE = 4
++TicketBooth.WEAR_BONUS = 0.05
++local function weekly(
++	id: string,
++	name: string,
++	line: string,
++	price: number,
++	kind: "decor" | "look",
++	item: string
++): Prize
++	return {
++		id = id,
++		name = name,
++		line = line,
++		price = price,
++		limit = { per = "once", n = 1 },
++		weekly = { kind = kind, item = item },
++	}
++end
++TicketBooth.WEEKLY = {
++	weekly("wFlamingoFloat", "Flamingo Float", "+4% money", 1500, "decor", "decor_flamingo_float"),
++	weekly(
++		"wSnorkelMask",
++		"Snorkel Mask",
++		"+5% money while worn",
++		1200,
++		"look",
++		"acc_snorkel_mask"
++	),
++	weekly(
++		"wSplashFountain",
++		"Splash Fountain",
++		"+8% money",
++		3000,
++		"decor",
++		"decor_splash_fountain"
++	),
++	weekly("wSwimCap", "Swim Cap", "+5% money while worn", 1500, "look", "acc_swim_cap"),
++	weekly("wTicketArch", "Ticket Arch", "+8% money", 2500, "decor", "decor_ticket_arch"),
++	weekly("wSunVisor", "Sun Visor", "+5% money while worn", 1800, "look", "acc_sun_visor"),
++	weekly(
++		"wWavePoolTiles",
++		"Wave Pool Tiles",
++		"+4% money",
++		1800,
++		"decor",
++		"decor_wave_pool_tiles"
++	),
++	weekly(
++		"wStarfishShades",
++		"Starfish Shades",
++		"+5% money while worn",
++		2000,
++		"look",
++		"acc_starfish_shades"
++	),
++	weekly(
++		"wLifeguardChair",
++		"Lifeguard Chair",
++		"+4% money",
++		2000,
++		"decor",
++		"decor_lifeguard_chair"
++	),
++	weekly("wSnackHut", "Snack Hut", "+8% money", 3000, "decor", "decor_snack_hut"),
++} :: { Prize }
++
+ -- #4061 (spec 1.3): the "Park Regular" chat title, held for good once a save has spent this many tickets
+ -- (CafePassService adds it to the tag choices from profile.tickets.spent)
+ TicketBooth.REGULAR_SPENT = 10000
+@@ -112,6 +186,9 @@ local byId: { [string]: Prize } = {}
+ for _, prize in TicketBooth.PRIZES do
+ 	byId[prize.id] = prize
+ end
++for _, prize in TicketBooth.WEEKLY do
++	byId[prize.id] = prize
++end
+ 
+ function TicketBooth.prize(id: string): Prize?
+ 	return byId[id]
+@@ -221,6 +298,61 @@ function TicketBooth.left(save: Types.TicketSave, prize: Prize, now: number): nu
+ 	return math.max(0, limit.n - used)
+ end
+ 
++-- #4061: this week's SHELF_SIZE weekly cards, the next ones of WEEKLY in turn each Monday 00:00 UTC.
++function TicketBooth.weekShelf(now: number): { Prize }
++	local n = #TicketBooth.WEEKLY
++	local start = (TicketBooth.weekOf(now) * TicketBooth.SHELF_SIZE) % n
++	local out: { Prize } = {}
++	for i = 0, math.min(TicketBooth.SHELF_SIZE, n) - 1 do
++		table.insert(out, TicketBooth.WEEKLY[(start + i) % n + 1])
++	end
++	return out
++end
++
++function TicketBooth.onShelf(prize: Prize, now: number): boolean
++	return table.find(TicketBooth.weekShelf(now), prize) ~= nil
++end
++
++-- Whether the save bought weekly `prize` (its once-limit used).
++function TicketBooth.owns(save: Types.TicketSave, prize: Prize): boolean
++	local entry = save.limits[prize.id]
++	return entry ~= nil and entry.n >= 1
++end
++
++-- The weekly wearables the save owns, as Looks items (accessory id -> true), added into a copy of `items`.
++function TicketBooth.lookItems(
++	save: Types.TicketSave,
++	items: { [string]: boolean }
++): { [string]: boolean }
++	local out = table.clone(items)
++	for _, prize in TicketBooth.WEEKLY do
++		local w = prize.weekly
++		if w ~= nil and w.kind == "look" and TicketBooth.owns(save, prize) then
++			out[w.item] = true
++		end
++	end
++	return out
++end
++
++-- WEAR_BONUS when `accessory` (the cafe's worn Looks accessory) is a weekly wearable the save owns, else 0.
++function TicketBooth.wearBonus(save: Types.TicketSave, accessory: string?): number
++	if accessory == nil then
++		return 0
++	end
++	for _, prize in TicketBooth.WEEKLY do
++		local w = prize.weekly
++		if
++			w ~= nil
++			and w.kind == "look"
++			and w.item == accessory
++			and TicketBooth.owns(save, prize)
++		then
++			return TicketBooth.WEAR_BONUS
++		end
++	end
++	return 0
++end
++
+ -- Why `prize` cannot be bought now, or nil.
+ function TicketBooth.blocker(save: Types.TicketSave, prize: Prize, now: number): string?
+ 	local left = TicketBooth.left(save, prize, now)
+@@ -231,6 +363,9 @@ function TicketBooth.blocker(save: Types.TicketSave, prize: Prize, now: number):
+ 			elseif limit.per == "week" then "That's all for this week"
+ 			else "You have this already"
+ 	end
++	if prize.weekly ~= nil and not TicketBooth.onShelf(prize, now) then
++		return "Not on the shelf this week"
++	end
+ 	if save.have < prize.price then
+ 		return "Not enough tickets yet"
+ 	end
+@@ -261,14 +396,19 @@ function TicketBooth.readyCount(save: Types.TicketSave, now: number): number
+ 			n += 1
+ 		end
+ 	end
++	for _, prize in TicketBooth.weekShelf(now) do
++		if TicketBooth.blocker(save, prize, now) == nil then
++			n += 1
++		end
++	end
+ 	return n
+ end
+ 
+ -- For the booth window (PlayerState.ticketBooth).
+ function TicketBooth.view(save: Types.TicketSave, now: number): Types.TicketBoothView
+-	local rows: { Types.TicketPrizeRow } = {}
+-	for _, prize in TicketBooth.PRIZES do
+-		table.insert(rows, {
++	local function row(prize: Prize): Types.TicketPrizeRow
++		local w = prize.weekly
++		return {
+ 			id = prize.id,
+ 			name = prize.name,
+ 			line = prize.line,
+@@ -276,7 +416,18 @@ function TicketBooth.view(save: Types.TicketSave, now: number): Types.TicketBoot
+ 			left = TicketBooth.left(save, prize, now),
+ 			per = if prize.limit ~= nil then prize.limit.per :: string else nil,
+ 			blocker = TicketBooth.blocker(save, prize, now),
+-		})
++			kind = if w ~= nil then w.kind :: string else nil,
++			item = if w ~= nil then w.item else nil,
++			owned = if w ~= nil then TicketBooth.owns(save, prize) else nil,
++		}
++	end
++	local rows: { Types.TicketPrizeRow } = {}
++	for _, prize in TicketBooth.PRIZES do
++		table.insert(rows, row(prize))
++	end
++	local week: { Types.TicketPrizeRow } = {}
++	for _, prize in TicketBooth.weekShelf(now) do
++		table.insert(week, row(prize))
+ 	end
+ 	return {
+ 		tickets = save.have,
+@@ -287,6 +438,7 @@ function TicketBooth.view(save: Types.TicketSave, now: number): Types.TicketBoot
+ 		rushUsedToday = TicketBooth.dayOf(save.rushAt) == TicketBooth.dayOf(now),
+ 		weekEndsAt = TicketBooth.weekEndsAt(now),
+ 		prizes = rows,
++		week = week,
+ 		ready = TicketBooth.readyCount(save, now),
+ 	}
+ end
+diff --git a/games/cat-cafe/src/shared/Types.luau b/games/cat-cafe/src/shared/Types.luau
+index 38b678630..908758747 100644
+--- a/games/cat-cafe/src/shared/Types.luau
++++ b/games/cat-cafe/src/shared/Types.luau
+@@ -166,7 +166,7 @@ export type UpgradeDef = {
+ -- "shop" decor is bought with BuyDecor; "crate" decor (F53) only comes out of a Cafe Crate. The F48 Index pieces
+ -- became their zones' Epic crate pieces in F54, and the gold Index pieces were retired before anyone earned one.
+ -- #2486: "event", a Cafe Event's free reward piece (Catalog.passDecor holds it too, live-events.md section 2e)
+-export type DecorSource = "shop" | "crate" | "pass" | "event" -- #1645: "pass", a pass piece (a rarity and bonus since #2006)
++export type DecorSource = "shop" | "crate" | "pass" | "event" | "booth" -- booth #4061: the Ticket Booth's weekly shelf; -- #1645: "pass", a pass piece (a rarity and bonus since #2006)
+ 
+ -- What a crate piece is (F53, golden-fish.md section 4). The cafe has one wallpaper, one floor and one paint in use
+ -- at a time, and since F80 (section 4b) one door set (front and back door together) and one cat flap; furniture and
+@@ -664,6 +664,11 @@ export type TicketPrizeRow = {
+ 	left: number?, -- more that may be bought now, nil for no limit
+ 	per: string?, -- "day", "week" or "once" with a limit
+ 	blocker: string?, -- why BUY is off now, nil when it can be bought
++	-- #4061 the weekly shelf's cards only: "decor" or "look", its Catalog decor or Looks accessory id, and whether the
++	-- save bought it (the card says "Owned")
++	kind: string?,
++	item: string?,
++	owned: boolean?,
+ }
+ export type TicketBoothView = {
+ 	tickets: number,
+@@ -672,6 +677,7 @@ export type TicketBoothView = {
+ 	rushUsedToday: boolean,
+ 	weekEndsAt: number,
+ 	prizes: { TicketPrizeRow },
++	week: { TicketPrizeRow }, -- #4061: this week's Water Park shelf (TicketBooth.weekShelf), until weekEndsAt
+ 	ready: number, -- prizes that can be bought now (the "!")
+ }
+ 
+diff --git a/games/cat-cafe/tests/specs/TicketBooth.spec.luau b/games/cat-cafe/tests/specs/TicketBooth.spec.luau
+index fcad2bcd4..3591b3d7a 100644
+--- a/games/cat-cafe/tests/specs/TicketBooth.spec.luau
++++ b/games/cat-cafe/tests/specs/TicketBooth.spec.luau
+@@ -146,6 +146,98 @@ return function()
+ 			expect(table.find(ChatTags.ORDER, TicketBooth.REGULAR_TAG)).to.be.ok()
+ 		end)
+ 	end)
++	describe("weekly Water Park shelf", function()
++		it("shows four cards a week in turn, every one named in the Catalog or Looks", function()
++			local Looks = require(Shared.Looks)
++			local seen: { [string]: boolean } = {}
++			for week = 0, 4 do
++				local shelf = TicketBooth.weekShelf(MONDAY + week * 7 * 86400 + 5)
++				expect(#shelf).to.equal(TicketBooth.SHELF_SIZE)
++				for _, prize in shelf do
++					seen[prize.id] = true
++				end
++			end
++			for _, prize in TicketBooth.WEEKLY do
++				expect(seen[prize.id]).to.equal(true) -- the whole pool comes round in five weeks
++				local w = prize.weekly :: any
++				expect((prize.limit :: TicketBooth.Limit).per).to.equal("once")
++				if w.kind == "decor" then
++					local def = Catalog.getDecor(w.item) :: any
++					expect(def).to.be.ok()
++					expect(def.source).to.equal("booth")
++				else
++					local found = false
++					for _, acc in Looks.ACCESSORIES do
++						if acc.id == w.item then
++							found = true
++						end
++					end
++					expect(found).to.equal(true)
++				end
++				expect(TicketBooth.prize(prize.id)).to.equal(prize)
++			end
++			-- the same week, all day long
++			local a = TicketBooth.weekShelf(MONDAY + 10)
++			local b = TicketBooth.weekShelf(MONDAY + 6 * 86400 + 86399)
++			expect(a[1]).to.equal(b[1])
++		end)
++
++		it("sells a card only the week it is on the shelf, once", function()
++			local save = TicketBooth.fresh()
++			save.have = 100000
++			local onNow = TicketBooth.weekShelf(MONDAY + 5)[1]
++			local offNow: TicketBooth.Prize? = nil
++			for _, prize in TicketBooth.WEEKLY do
++				if not TicketBooth.onShelf(prize, MONDAY + 5) then
++					offNow = prize
++				end
++			end
++			expect(TicketBooth.blocker(save, onNow, MONDAY + 5)).to.equal(nil)
++			expect(TicketBooth.blocker(save, offNow :: TicketBooth.Prize, MONDAY + 5)).to.equal(
++				"Not on the shelf this week"
++			)
++			TicketBooth.spend(save, onNow, MONDAY + 5)
++			expect(TicketBooth.owns(save, onNow)).to.equal(true)
++			expect(TicketBooth.blocker(save, onNow, MONDAY + 5)).to.equal("You have this already")
++			local migrated = TicketBooth.sanitize(save)
++			expect(TicketBooth.owns(migrated, onNow)).to.equal(true) -- kept through a save round trip
++		end)
++
++		it(
++			"adds owned wearables to the Looks items and pays the wear bonus only while worn",
++			function()
++				local save = TicketBooth.fresh()
++				local cap: TicketBooth.Prize? = nil
++				for _, prize in TicketBooth.WEEKLY do
++					if prize.weekly ~= nil and prize.weekly.kind == "look" then
++						cap = prize
++						break
++					end
++				end
++				local p = cap :: TicketBooth.Prize
++				local item = (p.weekly :: any).item
++				expect(TicketBooth.wearBonus(save, item)).to.equal(0)
++				save.limits[p.id] = { key = 0, n = 1 }
++				local items = { tag_maple = true }
++				local out = TicketBooth.lookItems(save, items)
++				expect(out[item]).to.equal(true)
++				expect(out.tag_maple).to.equal(true)
++				expect(items[item]).to.equal(nil) -- a copy
++				expect(TicketBooth.wearBonus(save, item)).to.equal(TicketBooth.WEAR_BONUS)
++				expect(TicketBooth.wearBonus(save, nil)).to.equal(0)
++				expect(TicketBooth.wearBonus(save, "glasses")).to.equal(0)
++			end
++		)
++
++		it("sends this week's cards with the view, owned marked", function()
++			local save = TicketBooth.fresh()
++			local view = TicketBooth.view(save, MONDAY + 5)
++			expect(#view.week).to.equal(TicketBooth.SHELF_SIZE)
++			expect(view.week[1].owned).to.equal(false)
++			expect(view.week[1].kind ~= nil).to.equal(true)
++			expect(view.prizes[1].kind).to.equal(nil)
++		end)
++	end)
+ 	describe("open", function()
+ 		it("opens from Config.TicketBoothTier (9, the Water Park)", function()
+ 			expect(TicketBooth.open(8)).to.equal(false)
+-- 
+2.43.0
+
+
+From e8730093bf28a6fc4dfbfd2aa50f514cfea1e7e8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:03:21 +0000
+Subject: [PATCH 5/5] Ticket Booth weekly cards: lines name the kind
+ (Design-Agent's wording) (#4061)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ games/cat-cafe/src/shared/TicketBooth.luau | 34 +++++++++++++++-------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/games/cat-cafe/src/shared/TicketBooth.luau b/games/cat-cafe/src/shared/TicketBooth.luau
+index 8fdcb082b..c6c14e4c3 100644
+--- a/games/cat-cafe/src/shared/TicketBooth.luau
++++ b/games/cat-cafe/src/shared/TicketBooth.luau
+@@ -126,11 +126,18 @@ local function weekly(
+ 	}
+ end
+ TicketBooth.WEEKLY = {
+-	weekly("wFlamingoFloat", "Flamingo Float", "+4% money", 1500, "decor", "decor_flamingo_float"),
++	weekly(
++		"wFlamingoFloat",
++		"Flamingo Float",
++		"Rare decor, +4% money",
++		1500,
++		"decor",
++		"decor_flamingo_float"
++	),
+ 	weekly(
+ 		"wSnorkelMask",
+ 		"Snorkel Mask",
+-		"+5% money while worn",
++		"Glasses, +5% while worn",
+ 		1200,
+ 		"look",
+ 		"acc_snorkel_mask"
+@@ -138,18 +145,25 @@ TicketBooth.WEEKLY = {
+ 	weekly(
+ 		"wSplashFountain",
+ 		"Splash Fountain",
+-		"+8% money",
++		"Epic decor, +8% money",
+ 		3000,
+ 		"decor",
+ 		"decor_splash_fountain"
+ 	),
+-	weekly("wSwimCap", "Swim Cap", "+5% money while worn", 1500, "look", "acc_swim_cap"),
+-	weekly("wTicketArch", "Ticket Arch", "+8% money", 2500, "decor", "decor_ticket_arch"),
+-	weekly("wSunVisor", "Sun Visor", "+5% money while worn", 1800, "look", "acc_sun_visor"),
++	weekly("wSwimCap", "Swim Cap", "Hat, +5% while worn", 1500, "look", "acc_swim_cap"),
++	weekly(
++		"wTicketArch",
++		"Ticket Arch",
++		"Epic decor, +8% money",
++		2500,
++		"decor",
++		"decor_ticket_arch"
++	),
++	weekly("wSunVisor", "Sun Visor", "Hat, +5% while worn", 1800, "look", "acc_sun_visor"),
+ 	weekly(
+ 		"wWavePoolTiles",
+ 		"Wave Pool Tiles",
+-		"+4% money",
++		"Rare decor, +4% money",
+ 		1800,
+ 		"decor",
+ 		"decor_wave_pool_tiles"
+@@ -157,7 +171,7 @@ TicketBooth.WEEKLY = {
+ 	weekly(
+ 		"wStarfishShades",
+ 		"Starfish Shades",
+-		"+5% money while worn",
++		"Glasses, +5% while worn",
+ 		2000,
+ 		"look",
+ 		"acc_starfish_shades"
+@@ -165,12 +179,12 @@ TicketBooth.WEEKLY = {
+ 	weekly(
+ 		"wLifeguardChair",
+ 		"Lifeguard Chair",
+-		"+4% money",
++		"Rare decor, +4% money",
+ 		2000,
+ 		"decor",
+ 		"decor_lifeguard_chair"
+ 	),
+-	weekly("wSnackHut", "Snack Hut", "+8% money", 3000, "decor", "decor_snack_hut"),
++	weekly("wSnackHut", "Snack Hut", "Epic decor, +8% money", 3000, "decor", "decor_snack_hut"),
+ } :: { Prize }
+ 
+ -- #4061 (spec 1.3): the "Park Regular" chat title, held for good once a save has spent this many tickets
+-- 
+2.43.0
+

@@ -1,18 +1,16 @@
-# Cafe work spots for Tier 9 (Water Park) and Tier 10 (Medieval Castle)
+# Cafe work spots for Tiers 8, 9 and 10
 
-Status: Design pick, 2026-11-14, under Derek's global OK (he can change it). Asked by Model-Agent for #4066 and #4067.
+Status: Design pick, 2026-11-14 03:45 UTC, under Derek's global OK (he can change it). Revised to match Gameplay-Engineer's Tier 8 build. Derek picked wall perches for the new spots (02:28 UTC); Model-Agent's perch models are PR #4117.
 
-Yes, both tiers add cafe work spots, the same way Tier 8 did (tier8-snowy-mountain.md section 1): two more slots a tier, so a new tier always has room for the new cats it brings.
+One rule every tier: the old pass-only pair opens for everyone, and two new spots become the pass-only pair. A pass holder's cats never move, and every tier gives free players two more slots.
 
-| Tier | New spots | Roles after |
+| Tier | Opens for everyone | New pass-only pair |
 |---|---|---|
-| 9 | `greeter_5`, `entertainer_5` | barista 5, greeter 5, waiter 7, entertainer 5 |
-| 10 | `barista_6`, `entertainer_6` | barista 6, greeter 5, waiter 7, entertainer 6 |
+| 8 | `entertainer_3`, `waiter_6` | `barista_5`, `greeter_4` |
+| 9 | `barista_5`, `greeter_4` | `waiter_7`, `entertainer_4` |
+| 10 | `waiter_7`, `entertainer_4` | `greeter_5` (perch over the front door), `entertainer_5` (west wall perch) |
 
-The picks even out the roles, since waiter already has 7.
+So Tier 10 uses two of the four perches. `barista_6` (back wall) and `entertainer_6` (east wall) stay built but unused, for Tier 11 and up.
 
-How it works:
-- The pass pair stays the newest two spots, as at Tier 8. Saved cats never move.
-- Snowy used the last free places in the room, so the four new spots need more floor. Model-Agent proposes an extension or an upstairs with a picture. The room stays uncluttered. The coordinator sends the picture to Derek.
 - Gameplay-Engineer wires the slot counts per tier in Catalog and Config. The Espresso machine and Lucky Cat caps go up one level a tier, at about 2 to 3% of that tier's cost, as at Tier 8.
-- The Pace check: Tier 9 and 10 times aren't set yet. When they are, the extra slots are counted in the income curve, so no tier comes early.
+- Pace: count the extra slots in each tier's income curve so no tier comes early.

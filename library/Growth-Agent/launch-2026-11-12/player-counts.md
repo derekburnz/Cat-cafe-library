@@ -10,3 +10,4 @@ Public count (games.roblox.com, field playing). Readings due 21:47, 21:57, 22:02
 | 22:06 | 23 | 4 of 6, after the 22:03 gift; visits 2,944 |
 | 22:11 to 22:13 | 16, 16, 18 | extra readings from the PC; visits 2,957 |
 | 22:31 | 16 | 5 of 6, half way through the party; visits 2,977 |
+| 23:04 | 16 | 6 of 6, party ended 23:00; visits 3,011 |

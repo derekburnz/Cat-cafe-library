@@ -77,3 +77,25 @@ Source: Growth-Agent/funnel-2026-11-15/second-cat-tier2.md. Easier Tier 2 was on
 - Leavers with 3 or more kinds (about the bait-cat group): 343. Only 50 of all leavers were ready, and 169 had 75%+ of the coins. So most bait-cat leavers had the kinds but not the coins. Part of the day still had the $7,500 price, so the Nov 15 read decides.
 
 **Next lever if the Nov 15 read agrees** (3+ kinds, not ready, coin-short leavers above 100 a day after 22:00 UTC Nov 14): make Tier 2 ready the moment the bait cat is tamed. Either the bait cat's welcome pays the gap up to $1,500, or Tier 2 drops to $1,000. I recommend the gap top-up, because it keeps the price players see on the card, needs no other tier change and only fires once. It would sit behind its own switch.
+
+## 6. Nov 16 read plan (written 11:55 UTC Nov 15)
+
+What each day holds:
+- Nov 15 UTC: easier Tier 2 ($1,500, 3 kinds) on every server all day. `rankFirst` and `checkInCalm` only on servers started after 07:14 UTC (no restart), so split Nov 15 at 07:14 by server start if the data allows, else treat it as about two thirds "after".
+- Nov 16 UTC: everything above on every server from the 20:00 UTC Nov 15 restart. The first fully clean day, read on Nov 17.
+
+Cuts to ask Growth for (Nov 16 10:17 UTC run, Nov 15 data):
+1. bait cat tamed -> Tier 2, by device (phone, tablet, PC, console). Baseline Nov 13: 31% lost, Nov 14: 56% lost.
+2. rank_up_ready_first -> rank_up_pressed_first count and median seconds; rank_spot shown and closed by device.
+3. Tier 1 leavers after the bait cat: kinds held (3+ or fewer), coins held as a share of $1,500, ready or not.
+4. first job -> second cat by route (bowl, hand), and the trail shown -> followed rate.
+5. starter_suggest shown counts (falls to near zero for Tier 1 once #4438 part 2 ships; a baseline for that change).
+
+Decision rule (from the Nov 15 data, confirmed on Nov 16 data on Nov 17):
+| What the read shows | Do |
+|---|---|
+| Coin-short leavers with 3+ kinds above 100 a day | Build the bait cat top-up: the bait cat's welcome pays the gap to Tier 2's price once, behind its own switch (Gameplay-Engineer server, Design-Agent toast words "Your cafe is ready to rank up!") |
+| Coin-short leavers 50 to 100 a day | Keep the price, add the coin bar to the goal card ("$1,240 of $1,500") so the gap reads as close (Design-Agent, client only) |
+| Ready but not pressed still above 60 a day | The spotlight is still missed: look at where those players are (zone) and make the rank up toast tappable |
+| Phone loss still twice the PC loss | Phone-only pass: goal card size and position on small screens, the bowl step on touch (#4307) |
+| Tier 2 loss at or under 30% on every device | Done here; move to the second cat (trail followed 10%) |

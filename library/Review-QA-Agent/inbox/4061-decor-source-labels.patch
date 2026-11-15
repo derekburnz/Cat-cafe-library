@@ -1,0 +1,42 @@
+From 794ab77d2e5f4e4995023410cc68d979f055d50f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 12:02:47 +0000
+Subject: [PATCH] Decor window: booth and harvest pieces say where they come
+ from (#4061, #4251)
+
+Review-QA's #4439 nit: a Ticket Booth or Harvest Stall piece read From crates.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ games/cat-cafe/src/client/UI/Screens/DecorShop.luau | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+index 4ccae311c..3dca0f67e 100644
+--- a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+@@ -902,7 +902,8 @@ function DecorShop.render(self: any, state: Types.PlayerState)
+ 			card.action:setEnabled(false)
+ 		elseif card.crateOnly then
+ 			-- F97: crate find only (hidden until owned, so this only shows for a moment after a trade or a reset); a
+-			-- Cafe Pass piece (#1721) and a Cafe Event's free reward piece (#2534) say where they really come from
++			-- Cafe Pass piece (#1721), a Cafe Event's free reward piece (#2534), a Ticket Booth piece (#4061) and a Harvest
++			-- Stall piece (#4251) say where they really come from
+ 			card.mode = "crate"
+ 			local source = (def :: any).source
+ 			local from = Theme.icons.crate .. " From crates"
+@@ -910,6 +911,10 @@ function DecorShop.render(self: any, state: Types.PlayerState)
+ 				from = "From the " .. ((def :: any).pack or "Cafe Pass")
+ 			elseif source == "event" then
+ 				from = "From a Cafe Event"
++			elseif source == "booth" then
++				from = "From the Ticket Booth" -- #4061: the weekly Water Park shelf
++			elseif source == "harvest" then
++				from = "From the Harvest Stall" -- #4251
+ 			end
+ 			card.action:setText(from)
+ 			card.action:setStyle("ghost")
+-- 
+2.43.0
+

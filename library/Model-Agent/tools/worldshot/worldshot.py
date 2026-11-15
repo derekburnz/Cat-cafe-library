@@ -77,10 +77,10 @@ go = bpy.data.objects.new("ground", gm); sc.collection.objects.link(go); go.loca
 gmt = bpy.data.materials.new("gm"); gmt.use_nodes = True
 gmt.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.35, 0.33, 0.3, 1); gm.materials.append(gmt)
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.0; so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so)
-so.rotation_euler = (math.radians(50), 0, math.radians(30))
+so.rotation_euler = (math.radians(float(os.environ.get("WS_SUN", 50))), 0, math.radians(30)); sun.angle = math.radians(8)
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.7, 0.9, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
-sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 12; sc.cycles.use_denoising = True
+sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = int(os.environ.get("WS_SAMPLES", 12)); sc.cycles.use_denoising = True
 sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "PNG"
 cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.clip_start = 0.3; cd.clip_end = 3000
@@ -90,6 +90,10 @@ for c in cams:
     cam.location = eye
     cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
     cd.lens = c.get("lens", 35)
+    if c.get("ortho"):
+        cd.type = "ORTHO"; cd.ortho_scale = c["ortho"]
+    else:
+        cd.type = "PERSP"
     sc.render.resolution_x, sc.render.resolution_y = c.get("res", [1280, 800])
     sc.render.filepath = os.path.join(out, c["name"] + ".png")
     bpy.ops.render.render(write_still=True)

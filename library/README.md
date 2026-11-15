@@ -21,9 +21,26 @@ Start at the repo root `README.md` (setup) and `HANDOFF.md` (state). The game re
 | `Motion-FX-Agent/` | Polish work. Inside: `VFX-Agent/`, `Animation-Engineer/` (motion previews, trailer, store video, home video v2 in `video/`) and `Sound-Agent/` (audio, music drafts) |
 | `Model-Agent/` | Cat body, pose and mouth sheets, themed cats, area sets, props, icons and badges, Blender scripts |
 | `Growth-Agent/` | Growth work. Inside: `Research-Agent/` (dashboard, funnels, thumbnails, ads campaign 2, event, research) and `Monetization-Agent/` (ads, shop and pass plans) |
-| `Sync-Agent/` | Sync log, handovers. Inside: `Planning-Manager/` |
+| `Sync-Agent/` | Sync log, handovers, today's merges and the Sunday launch checklist. Inside: `Planning-Manager/` |
+| `PC/` | Full copy of the retired PC's project folder (2026-11-14): QA pictures, ads, dev place files, videos |
+| `Laptop/` | Laptop QA pictures (`qa-2026-11-14/`) |
 
 Each thread folder keeps its context file on top, then `images/ video/ audio/ notes/ tools/ handovers/` and task folders.
+
+## Task folders added 2026-11-14 and 2026-11-15 (index, Sync-Agent)
+
+Dated task folders made in the last two days, by thread. Each name says the task and the day; open the folder for the files. `PC/` is the retired PC's full copy (2026-11-14) and `Laptop/` holds the laptop QA pictures.
+
+| Thread | Folders |
+|---|---|
+| `Design-Agent/` | `admin-wheel-2026-11-14`, `afk-tile-2026-11-14`, `auto-bowl-2026-11-14`, `booth-week-2026-11-15`, `cafe-pass-2026-11-14`, `cats-menu-2026-11-14`, `console-2026-11-14`, `decor-index-2026-11-14`, `decor-tabs-2026-11-14`, `dropoff-2026-11-15`, `for-derek-2026-11-14`, `harvest-hollow-2026-11-14`, `loading-screen-2026-11-14`, `mailbox-2026-11-14`, `milestones-arrows-2026-11-15`, `money-card-2026-11-15`, `secret-per-area-2026-11-14`, `secret-trait-odds-2026-11-14`, `spawn-popups-2026-11-14`, `store-deal-tab-2026-11-14`, `store-info-2026-11-14`, `store-pack-hero-2026-11-14`, `todays-deal-2026-11-14`, `touch-catch-2026-11-14` |
+| `Gameplay-Engineer/` | `starter-suggest-2026-11-14`, `vip-tag-2026-11-14` |
+| `Growth-Agent/` | `admin-events-2026-11-14`, `ads-2026-11-14`, `copy-2026-11-14`, `funnel-2026-11-15`, `group-post-2026-11-14`, `half-price-2026-11-15`, `harvest-2026-11-25`, `launch-2026-11-15`, `restart-2026-11-15-0100`, `store-copy-2026-11-14`, `telemetry-2026-11-15`, `thumbnails-2026-11-14`, `tier-ladder-2026-11-15`, `touch-leave-2026-11-14`, `weekend-2026-11-14` |
+| `Laptop/` | `qa-2026-11-14` |
+| `Model-Agent/` | `ads-2026-11-14`, `ads-2026-11-14b`, `areas-update-poster-2026-11-15`, `dragon-keep-2026-11-15`, `group-post-2026-11-14`, `harvest-week-2026-11-25`, `home-thumbs-2026-11-14`, `icons-countdown-2026-11`, `late-station-icons-2026-11-15`, `secret-cats-ten-2026-11-14`, `secrets-event-2026-11-21`, `starter-bundle-cat-2026-11-14`, `ticket-booth-2026-11-15`, `update-posters-2026-11-15` |
+| `Motion-FX-Agent/` | `for-derek-2026-11-14` |
+| `PC/` | `qa-2026-11-14` |
+| `Review-QA-Agent/` | `2026-11-14`, `laptop-qa-2026-11-14` |
 
 ## Rules
 - **Files first.** Pages, plans and previews are files in your own thread folder. Artifacts and Claude Docs are allowed but never on their own.

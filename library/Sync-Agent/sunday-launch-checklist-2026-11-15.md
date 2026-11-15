@@ -1,6 +1,6 @@
 # Sunday launch checklist: 3 New Worlds, Sun 2026-11-15 20:00 UTC (3 PM ET)
 
-Written by Sync-Agent at 10:10 UTC from the thread files, Growth's launch pack
+Written by Sync-Agent at 10:10 UTC (switch rules added 11:15 UTC) from the thread files, Growth's launch pack
 (`library/Growth-Agent/launch-2026-11-15/3-new-worlds-launch-pack.md`) and the standing rules. Owner of every
 Actions step: Gameplay-Engineer. The coordinator tells Derek before the countdown.
 
@@ -25,8 +25,12 @@ Actions step: Gameplay-Engineer. The coordinator tells Derek before the countdow
 - [ ] CCU again 30 to 60 s after the servers are back. Send both numbers to the coordinator.
 
 ## Right after (switches and events)
-- [ ] Switches on and read back: `tier8`, `tier9`, `tier10`, plus the station switches that are ready (Ticket Booth,
-      Dragon Keep). `secretAreas` stays off until Mon 03:30 UTC. `fusion` stays off unless the 16:00 check passed.
+- [ ] Switches on and read back (Review-QA's rules):
+  - `tier8`, `tier9` and `tier10` go on together after the restart, never one alone.
+  - `ticketBooth` and `dragonKeep` go on only if #4096, #4103, #4414 and #4421 are all in the build published by 18:30.
+  - `fishStore` (22:00 UTC) goes on only if #4093 is in a published build.
+  - Otherwise those three stay off. `secretAreas` stays off until Mon 03:30 UTC. `fusion` stays off unless the
+    16:00 check passed.
 - [ ] Admin events (Actions, events workflow, #4350): Cat Storm right away, then Bowl Frenzy. The 30 minute event runs
       right after the restart.
 - [ ] Live check (RESTART RULE 2): publish green, new version, switches on. Only then:

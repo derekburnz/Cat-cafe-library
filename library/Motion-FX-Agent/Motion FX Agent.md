@@ -26,27 +26,34 @@ One thread for VFX, animation and sound. Owns `games/cat-cafe/src/client/Effects
 - Wed Nov 18 20:00 UTC: Better on Every Device (controller, phone, iPad).
 - Wed Nov 25 to Sun Dec 6: Harvest Hollow limited area (#4251).
 
-## Open work (09:45 UTC Nov 15)
-Merged and live: #4332, #4353, #4333, #4366, #4297, #4312, #4370, #4399. Merged, publishing: #4387 (waiting cat calm, #4384).
+## Open work (12:15 UTC Nov 15)
+Merged since 09:45 UTC: #4387 (waiting cat calm), #4403 (effects list docs), #4432 (Ticket Booth buy moment, `Effects/BoothFx`, shows once the booth is placed and `ticketBooth` is on), #4441 (gates open in the area's colour, `Effects/Plots` dissolve, merged 12:00 UTC).
 
-| PR | Branch | Issue | State |
+| PR | Branch | For | State and next step |
 |---|---|---|---|
-| #4402 | claude/admin-drops-sound | part of #4197 | PASS, armed |
-| #4403 | claude/effects-docs-admin | docs | PASS, armed |
-| #4408 | claude/harvest-fx | part of #4251 | PASS, armed. `Effects/HarvestFx`: leaves, pumpkin pick pops, glints |
-| #4410 | claude/harvest-sound | part of #4251 | PASS, armed, stacked on #4402 and #4408 |
-| #4411 | claude/harvest-cats-fx | part of #4251 | PASS, armed. Rows cranberry, maple_leaf, harvest_moon; SOON list in `EffectsSignatureCatalog.spec` |
-| #4416 | claude/harvest-rares-fx | part of #4251 | PASS, armed, stacked on #4411 |
-| #4413 | claude/harvest-creek | part of #4251 | PASS, armed |
-| (no PR yet) | claude/harvest-music | part of #4251 | Song "Cider Lane" (`musicAreaHarvest`, sheet MusicAreas3), `HarvestFx.onArea` and the Feast Pie slice moment. Waits on upload-audio run 43699611516 for the sheet's id, then open the PR |
+| #4402 | claude/admin-drops-sound | admin events (#4197) | PASS, armed, in the checks queue |
+| #4408 | claude/harvest-fx | Harvest Hollow (#4251) | PASS, armed. `Effects/HarvestFx`: leaves, pumpkin pops, glints |
+| #4410 | claude/harvest-sound | #4251 | PASS, armed, stacked on #4402 and #4408 |
+| #4411 | claude/harvest-cats-fx | #4251 | PASS, armed. SOON list in `EffectsSignatureCatalog.spec`: drop it once the harvest cats are in the Catalog |
+| #4416 | claude/harvest-rares-fx | #4251 | PASS, armed, stacked on #4411 |
+| #4413 | claude/harvest-creek | #4251 | PASS, armed |
+| #4434 | claude/harvest-stray-puffs | #4251 | PASS, not armed: arm (MERGE) once #4408 has merged |
+| #4443 | claude/harvest-music | #4251 | PASS, not armed: arm once #4402, #4408 and #4410 have merged. Song "Cider Lane", sheet id 75995598698980 |
+| #4426 | claude/harvest-docs | #4251 docs | PASS, not armed: arm after #4443 merges (it names the song) |
+| #4445 | claude/pad-rumble | Wed Nov 18 (#4224) | PASS at 37f2d1556, not armed: arm after the Sunday 20:00 UTC release. `Effects/Rumble`, behind the `deviceFixes` switch. Never felt on a real gamepad or phone: needs Review-QA's Wednesday device check before the switch goes on |
+| #4446 | claude/cherry-grove-fx | Cherry Blossom Grove (#4386) | ON HOLD, do not arm, no review until Derek decides the area. Assumes area id `cherry` and Model-Agent's part names in #4423 |
 
-At 09:40 UTC I cancelled the queued checks of the five Harvest PRs to free the Actions queue for Sunday's PRs (run ids in my scheduled check-in): re-run them once the queue clears.
+Local commits not pushed (no pushes to the game repo until 18:30 UTC Nov 15 unless for Sunday's update). Both are saved as patches in `Motion-FX-Agent/local-commits-2026-11-15/`:
+- `harvest-arrival-on-harvest-music.patch`: branch claude/harvest-arrival on top of claude/harvest-music. A swirl of leaves when you walk into Harvest Hollow (`HarvestFx.arrive`). Apply with `git am` on claude/harvest-music, push, open a PR stacked on #4443.
+- `mix-audit-on-main.patch`: branch claude/mix-audit on main. A paper mix audit section in `docs/audio/cat-cafe/sound-list.md`; no volume changed.
 
-Harvest Hollow notes: the server names (tags `HarvestPumpkin`, `HarvestBoard`, attribute `Ready`, ReplicatedStorage `HarvestPieSlices`) come from Gameplay-Engineer's #4397 and #4401. Their harvest cats branch `claude/harvest-cats` is held for Wed Nov 25. Still to do: stray puffs in the area's colour once the strays' `Area` value is known, the strays' voices, an effects-list section for Harvest (after #4403 merges), a Studio look of all of it once #4397 is in the dev copy.
+After the new sounds are on main (#4402, #4410, #4443), run workflow `asset-permissions.yml` on main with action `grant` again. It ran at 11:02 UTC Nov 15 for the 568 ids then on main (0 failed) because Growth saw "Failed to load sound: Requester does not have permission" 108 times; Growth is comparing the error before and after.
 
-Found on the way: the Ticket Booth and Dragon Keep models were not placed in the world and their window PRs #4096 and #4103 were stale (told the coordinator 09:10 UTC). The booth's buy moment waits on that.
+Sync-Agent runs the checks queue in batches on Nov 15 (Sunday PRs first, Harvest last). Do not re-push to restart a check.
 
-Parked until after Sunday: #4168 climb fix (draft; Review-QA will do the ladder walk when I send the head), #3845 walking strays pose half (waits on a live network read), commons' prop motion. Before every push run CI's luau-lsp too (I missed it once on #4408).
+Harvest Hollow notes: the server names (tags `HarvestPumpkin`, `HarvestBoard`, attribute `Ready`, ReplicatedStorage `HarvestPieSlices`, strays' `Area` = `harvest`) come from Gameplay-Engineer's #4397, #4401 and #4428. Still to do: a Studio look of all of it once the area is in the dev copy.
+
+Parked until after Sunday: #4168 climb fix for #4073 (draft; Review-QA does the ladder walk when I send the head), #3845 walking strays pose half (waits on a live network read), commons' prop motion, the Observatory telescope and Throne Hall moments. Not started: Theme Park ambience (no concept or blockout yet). Before every push run CI's strict luau-lsp too.
 
 ## Derek's decisions and standing rules
 - **Sleep mode** (2026-11-15 01:38 UTC, every time he says he is going to sleep): keep working through issues and PRs, never stop on something stuck, park it and take another issue, go with our own recommendations, make assumptions. It does not cover restarts, posts under his account or ad budgets.

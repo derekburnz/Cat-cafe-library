@@ -1,0 +1,326 @@
+From 930c4f1c3c52e01225c2f049e1e3afd77abf6581 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:07:10 +0000
+Subject: [PATCH 1/2] Ticket Booth: This week tab for the weekly Water Park
+ shelf, Plush Cat picture (#4061)
+
+The booth window shows Prizes / This week tabs once PlayerState.ticketBooth.week
+has cards (Gameplay-Engineer's server half). Week cards use the prize card code:
+the kind and bonus on the chip, Yours once owned, SAVE UP, Tap again at 1,000,
+Model-Agent's Icon_Booth_* pictures; the line over them says when the shelf
+turns. The Booth Plush Cat prize gets its picture.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGKzBLqn9w1bnXAybtvN
+---
+ .../UI/Components/TicketBoothLogic.luau       |  24 ++++
+ .../src/client/UI/Screens/TicketBooth.luau    | 105 ++++++++++++++++--
+ .../tools/cloudcheck/uigate-scenes.luau       |  64 +++++++++++
+ 3 files changed, 185 insertions(+), 8 deletions(-)
+
+diff --git a/games/cat-cafe/src/client/UI/Components/TicketBoothLogic.luau b/games/cat-cafe/src/client/UI/Components/TicketBoothLogic.luau
+index 7b4cf3cf1..355007b79 100644
+--- a/games/cat-cafe/src/client/UI/Components/TicketBoothLogic.luau
++++ b/games/cat-cafe/src/client/UI/Components/TicketBoothLogic.luau
+@@ -85,6 +85,7 @@ export type Row = {
+ 	left: number?,
+ 	per: string?,
+ 	blocker: string?,
++	kind: string?, -- #4061 the weekly shelf's cards: "decor" or "look"
+ }
+ 
+ export type Card = {
+@@ -113,6 +114,10 @@ end
+ 
+ function TicketBoothLogic.card(row: Row, tickets: number, armed: boolean): Card
+ 	local chip = limitChip(row)
++	-- #4061: a weekly shelf card says what it is and its bonus ("Rare decor, +4% money") until it is the player's
++	if row.kind ~= nil and not (row.left ~= nil and (row.left :: number) <= 0) then
++		chip = row.line
++	end
+ 	if row.left ~= nil and (row.left :: number) <= 0 then
+ 		return {
+ 			chip = chip,
+@@ -167,4 +172,23 @@ function TicketBoothLogic.rushLine(rushEndsAt: number?, usedToday: boolean, now:
+ 	return "Ticket Rush: x2 tickets for an hour from your next catch"
+ end
+ 
++-- #4061: the line over the weekly shelf: when its cards change (Monday 00:00 UTC, the view's weekEndsAt).
++function TicketBoothLogic.weekLine(weekEndsAt: number?, now: number): string
++	if type(weekEndsAt) ~= "number" or weekEndsAt <= now then
++		return "New shelf every Monday"
++	end
++	local left = weekEndsAt - now
++	if left >= 2 * 86400 then
++		return ("New shelf in %d days"):format(math.floor(left / 86400))
++	elseif left >= 2 * 3600 then
++		return ("New shelf in %d hours"):format(math.floor(left / 3600))
++	end
++	return ("New shelf in %d min"):format(math.max(math.ceil(left / 60), 1))
++end
++
++-- #4061: a weekly card's picture name for ShopIcons.booth: the id less its "w" ("wFlamingoFloat" is "FlamingoFloat").
++function TicketBoothLogic.weekPicture(id: string): string
++	return if string.sub(id, 1, 1) == "w" then string.sub(id, 2) else id
++end
++
+ return TicketBoothLogic
+diff --git a/games/cat-cafe/src/client/UI/Screens/TicketBooth.luau b/games/cat-cafe/src/client/UI/Screens/TicketBooth.luau
+index 8d9ca89c8..d159d0c3d 100644
+--- a/games/cat-cafe/src/client/UI/Screens/TicketBooth.luau
++++ b/games/cat-cafe/src/client/UI/Screens/TicketBooth.luau
+@@ -37,6 +37,7 @@ export type Callbacks = {
+ export type TicketBooth = {
+ 	frame: Frame,
+ 	setView: (self: TicketBooth, view: Types.TicketBoothView?) -> (),
++	showTab: (self: TicketBooth, tab: string) -> (), -- #4061: "prizes" or "week"
+ 	opened: (self: TicketBooth) -> (),
+ 	closed: (self: TicketBooth) -> (),
+ 	destroy: (self: TicketBooth) -> (),
+@@ -55,6 +56,8 @@ local CELL_MIN = 140 -- a card no narrower than this (design px), so four fit on
+ local STROKE = 2
+ local EDGE = Color3.fromHex("F29A3A") -- the booth's ticket orange on its cards' edge (the station menus picture)
+ local TICK_SECONDS = 15 -- the Rush line's minutes while the window is up
++local TAB_H = 36 -- #4061: the Prizes / This week tabs under the top row (while there is a weekly shelf), at least
++local TAB_W = 150
+ 
+ -- a prize id's picture: the glyph and, once loaded, its image
+ local PICTURES: { [string]: { glyph: string, rarity: string, image: (() -> string?)?, potion: string? } } =
+@@ -83,8 +86,29 @@ local PICTURES: { [string]: { glyph: string, rarity: string, image: (() -> strin
+ 		bigGoldRush = { glyph = "💰", rarity = "Epic", potion = "big_gold_rush_potion" },
+ 		bigLucky = { glyph = "🍀", rarity = "Epic", potion = "big_lucky_potion" },
+ 		swiftPaws = { glyph = "👟", rarity = "Rare", potion = "swift_potion_big" },
++		boothPlush = { -- #4061: the Booth Plush Cat, once, 8,000 tickets
++			glyph = "🐱",
++			rarity = "Legendary",
++			image = function()
++				return ShopIcons.booth("BoothPlush")
++			end,
++		},
+ 	}
+ 
++-- #4061: a weekly shelf card's picture (Model-Agent's Icon_Booth_* renders): Epic for the +8% pieces, else Rare
++local function weekPicture(row: any): { glyph: string, rarity: string, image: (() -> string?)? }
++	local line = if type(row.line) == "string" then row.line else ""
++	return {
++		glyph = if row.kind == "look" then "🧢" else "🪑",
++		rarity = if string.find(line, "Epic", 1, true) or string.find(line, "+8%", 1, true)
++			then "Epic"
++			else "Rare",
++		image = function()
++			return ShopIcons.booth(TicketBoothLogic.weekPicture(row.id))
++		end,
++	}
++end
++
+ local TicketBooth = {}
+ TicketBooth.__index = TicketBooth
+ 
+@@ -137,6 +161,7 @@ function TicketBooth.new(callbacks: Callbacks): TicketBooth
+ 	self._view = nil :: Types.TicketBoothView?
+ 	self._cards = {} :: { [string]: any }
+ 	self._armed = nil :: string?
++	self._tab = "prizes" -- #4061: "prizes" or "week"
+ 	self._open = false
+ 	self._tick = 0
+ 	self._buyH = Scale.tapHeight(40, Theme.sizes.buttonDepth)
+@@ -194,6 +219,40 @@ function TicketBooth.new(callbacks: Callbacks): TicketBooth
+ 	ticketed(self._count, TOP_H - 10, COUNT_W - 12)
+ 	Outline.text(self._count, 1.5)
+ 
++	-- #4061: the Prizes / This week tabs, while the view has a weekly shelf
++	local tabs: Frame = Create("Frame", {
++		Name = "Tabs",
++		BackgroundTransparency = 1,
++		Position = UDim2.fromOffset(0, TOP_H + GAP),
++		Size = UDim2.new(1, 0, 0, TAB_H),
++		Visible = false,
++		Parent = content,
++	}, {
++		Create("UIListLayout", {
++			FillDirection = Enum.FillDirection.Horizontal,
++			SortOrder = Enum.SortOrder.LayoutOrder,
++			Padding = UDim.new(0, GAP),
++		}),
++	})
++	self._tabs = tabs
++	local tabH = Scale.tapHeight(TAB_H, Theme.sizes.buttonDepth)
++	tabs.Size = UDim2.new(1, 0, 0, tabH + Theme.sizes.buttonDepth)
++	self._tabButtons = {} :: { [string]: any }
++	for order, tab in { { id = "prizes", text = "Prizes" }, { id = "week", text = "This week" } } do
++		self._tabButtons[tab.id] = Button.new({
++			name = "Tab_" .. tab.id,
++			text = tab.text,
++			style = "ghost",
++			size = UDim2.fromOffset(TAB_W, tabH),
++			textSize = Theme.sizes.textBody,
++			layoutOrder = order,
++			parent = tabs,
++			onClick = function()
++				self:showTab(tab.id)
++			end,
++		})
++	end
++
+ 	-- the prize cards
+ 	local grid: ScrollingFrame = Create("ScrollingFrame", {
+ 		Name = "Prizes",
+@@ -230,7 +289,7 @@ function TicketBooth.new(callbacks: Callbacks): TicketBooth
+ end
+ 
+ -- One prize card, made the first time its prize shows.
+-function TicketBooth._card(self: any, id: string, order: number): any
++function TicketBooth._card(self: any, id: string, order: number, row: any): any
+ 	local entry = self._cards[id]
+ 	if entry then
+ 		entry.frame.LayoutOrder = order
+@@ -246,7 +305,11 @@ function TicketBooth._card(self: any, id: string, order: number): any
+ 		Create("UICorner", { CornerRadius = UDim.new(0, Theme.sizes.radius) }),
+ 		Create("UIStroke", { Color = CARD.cardStroke, Thickness = STROKE }),
+ 	})
+-	local picture = PICTURES[id]
++	local picture: any = PICTURES[id]
++	if picture == nil and row.kind ~= nil then
++		picture = weekPicture(row)
++	end
++	local image: (() -> string?)? = if picture then picture.image else nil
+ 	local icon = ItemIcon.new({
+ 		parent = frame,
+ 		size = UDim2.fromOffset(PICTURE, PICTURE),
+@@ -256,7 +319,7 @@ function TicketBooth._card(self: any, id: string, order: number): any
+ 	if picture and picture.potion then
+ 		icon:setPotion(picture.potion, picture.rarity)
+ 	elseif picture then
+-		icon:set(nil, picture.glyph, picture.rarity, if picture.image then picture.image() else nil)
++		icon:set(nil, picture.glyph, picture.rarity, if image ~= nil then image() else nil)
+ 	else
+ 		icon:set(nil, TicketBoothLogic.TICKET, "Common", nil)
+ 	end
+@@ -355,18 +418,44 @@ function TicketBooth.setView(self: any, view: Types.TicketBoothView?)
+ 	self:_paint()
+ end
+ 
++-- #4061: "prizes" (the fixed prizes) or "week" (this week's Water Park shelf)
++function TicketBooth.showTab(self: any, tab: string)
++	self._tab = if tab == "week" then "week" else "prizes"
++	self._armed = nil
++	self._grid.CanvasPosition = Vector2.zero
++	self:_paint()
++end
++
+ function TicketBooth._paint(self: any)
+ 	local view: Types.TicketBoothView? = self._view
+ 	local now = Workspace:GetServerTimeNow()
+ 	local tickets = if view then view.tickets else 0
+ 	self._count.Text = TicketBoothLogic.countText(tickets)
+-	self._rush.Text = if view
+-		then TicketBoothLogic.rushLine(view.rushEndsAt, view.rushUsedToday, now)
+-		else ""
++	-- #4061: the weekly shelf from Gameplay-Engineer's server half (a TicketPrizeRow list with kind); no tabs without it
++	local week: { any }? = if view then (view :: any).week else nil
++	local hasWeek = type(week) == "table" and #(week :: { any }) > 0
++	if not hasWeek then
++		self._tab = "prizes"
++	end
++	local onWeek = self._tab == "week"
++	self._tabs.Visible = hasWeek
++	local gridTop = TOP_H + GAP + (if hasWeek then self._tabs.Size.Y.Offset + GAP else 0)
++	self._grid.Position = UDim2.fromOffset(0, gridTop)
++	self._grid.Size = UDim2.new(1, 0, 1, -gridTop)
++	for id, button in self._tabButtons do
++		button:setStyle(if id == self._tab then "gold" else "ghost")
++	end
++	self._rush.Text = if view == nil
++		then ""
++		elseif onWeek then TicketBoothLogic.weekLine(view.weekEndsAt, now)
++		else TicketBoothLogic.rushLine(view.rushEndsAt, view.rushUsedToday, now)
+ 	local shown: { [string]: boolean } = {}
+-	local prizes: { any } = if view then view.prizes else {} -- one type, for the CI luau-lsp
++	local prizes: { any } = if view == nil
++		then {}
++		elseif onWeek then week :: { any }
++		else view.prizes -- one type, for the CI luau-lsp
+ 	for order, row in prizes do
+-		local entry = self:_card(row.id, order)
++		local entry = self:_card(row.id, order, row)
+ 		shown[row.id] = true
+ 		entry.frame.Visible = true
+ 		local card = TicketBoothLogic.card(row :: any, tickets, self._armed == row.id)
+diff --git a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+index fae7e7a03..2c218e91d 100644
+--- a/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
++++ b/games/cat-cafe/tools/cloudcheck/uigate-scenes.luau
+@@ -12369,6 +12369,70 @@ assert(side:FindFirstChild("Close", true) == nil, "uigate: the token panel has a
+ 		link:Disconnect()
+ 		assert(ok, problem)
+ 	end },
++	-- #4061: the weekly Water Park shelf on the booth's This week tab: four cards with their pictures, the kind and
++	-- bonus on the chip, Yours on an owned one, the New shelf line, and BuyTicketPrize with the week card's id
++	{ "TicketBoothWeek", function()
++		local function row(id, name, line, price, kind, owned)
++			return { id = id, name = name, line = line, price = price, left = if owned then 0 else 1, per = "once", kind = kind, item = id, owned = owned }
++		end
++		local view = {
++			tickets = 2600,
++			spent = 0,
++			rushUsedToday = true,
++			weekEndsAt = workspace:GetServerTimeNow() + 3 * 86400 + 600,
++			ready = 2,
++			prizes = { { id = "fish25", name = "25 golden fish", line = "25 golden fish", price = 300, left = 4, per = "day" } },
++			week = {
++				row("wFlamingoFloat", "Flamingo Float", "Rare decor, +4% money", 1500, "decor", false),
++				row("wSplashFountain", "Splash Fountain", "Epic decor, +8% money", 3000, "decor", false),
++				row("wSwimCap", "Swim Cap", "Hat, +5% while worn", 1500, "look", true),
++				row("wTicketArch", "Ticket Arch", "Epic decor, +8% money", 2500, "decor", false),
++			},
++		}
++		local sent = {}
++		local link = UI.events.lateStation:Connect(function(remote, id)
++			table.insert(sent, { remote = remote, id = id })
++		end)
++		local ok, problem = pcall(function()
++			UI.update({ ticketBooth = view } :: any)
++			UI.lateStations.openBooth()
++			local window = UIShim.playerGui:FindFirstChild("CatCafeModals"):FindFirstChild("TicketBooth", true) :: GuiObject
++			local tabs = window:FindFirstChild("Tabs", true) :: GuiObject
++			assert(tabs and tabs.Visible, "uigate: the booth has no This week tab with a weekly shelf (#4061)")
++			press("TicketBooth", "Tab_week")
++			local rush = window:FindFirstChild("Rush", true) :: TextLabel
++			assert(rush.Text == "New shelf in 3 days" and rush.TextFits, "uigate: the week line reads " .. rush.Text .. " (#4061)")
++			local grid = window:FindFirstChild("Prizes", true) :: GuiObject
++			assert(grid.AbsolutePosition.Y >= tabs.AbsolutePosition.Y + tabs.AbsoluteSize.Y, "uigate: the cards run under the tabs (#4061)")
++			local cards = 0
++			for _, card in grid:GetChildren() do
++				if card:IsA("Frame") and card.Visible then
++					cards += 1
++					for _, name in { "Name", "Chip", "Price" } do
++						local label = card:FindFirstChild(name) :: TextLabel
++						assert(label.Text ~= "" and label.TextFits, ("uigate: %s's %s %q does not fit (#4061)"):format(card.Name, name, label.Text))
++					end
++				end
++			end
++			assert(cards == 4, ("uigate: This week shows %d cards, not 4 (#4061)"):format(cards))
++			local float = grid:FindFirstChild("Prize_wFlamingoFloat") :: GuiObject
++			assert((float:FindFirstChild("Chip") :: TextLabel).Text == "Rare decor, +4% money", "uigate: the week chip does not say the kind and bonus (#4061)")
++			local function buyText(id)
++				return (grid:FindFirstChild("Prize_" .. id):FindFirstChild("Buy", true):FindFirstChildWhichIsA("TextLabel", true) :: TextLabel).Text
++			end
++			assert(buyText("wSwimCap") == "Yours", "uigate: the owned Swim Cap reads " .. buyText("wSwimCap") .. " (#4061)")
++			assert(buyText("wSplashFountain") == "SAVE UP", "uigate: a short week card reads " .. buyText("wSplashFountain") .. " (#4061)")
++			press("TicketBooth", "Prize_wFlamingoFloat.Buy")
++			press("TicketBooth", "Prize_wFlamingoFloat.Buy")
++			assert(#sent == 1 and sent[1].remote == "BuyTicketPrize" and sent[1].id == "wFlamingoFloat", "uigate: the week BUY sent no BuyTicketPrize wFlamingoFloat (#4061)")
++			-- back to the fixed prizes
++			press("TicketBooth", "Tab_prizes")
++			assert((grid:FindFirstChild("Prize_fish25") :: GuiObject).Visible and not float.Visible, "uigate: the Prizes tab shows the week's cards (#4061)")
++			press("TicketBooth", "Tab_week")
++		end)
++		link:Disconnect()
++		assert(ok, problem)
++	end },
+ 	-- #4062: the Dragon Keep window at stage 3 (three slots, one empty), the binder's 54 cards, a card slotted from the
+ 	-- binder, the give picker's Repeats, a special cat's second tap and the stage hand over the window
+ 	{ "DragonKeep", function()
+-- 
+2.43.0
+

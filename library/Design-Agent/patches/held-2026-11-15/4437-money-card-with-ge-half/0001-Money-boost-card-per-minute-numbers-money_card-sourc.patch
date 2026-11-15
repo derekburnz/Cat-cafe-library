@@ -1,0 +1,246 @@
+From 0a03a9bf414d6daca8cceda5fcdbfe3348be01a8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 10:39:27 +0000
+Subject: [PATCH 1/2] Money boost card: per-minute numbers, money_card source
+ and telemetry (#4437, Gameplay-Engineer half)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2uYA7RQ4DAiA1P73B
+---
+ .../src/server/Services/Telemetry.luau        | 18 +++++
+ games/cat-cafe/src/shared/MoneyCard.luau      | 67 +++++++++++++++++++
+ games/cat-cafe/src/shared/StoreFunnel.luau    | 12 +++-
+ .../cat-cafe/tests/specs/MoneyCard.spec.luau  | 60 +++++++++++++++++
+ 4 files changed, 155 insertions(+), 2 deletions(-)
+ create mode 100644 games/cat-cafe/src/shared/MoneyCard.luau
+ create mode 100644 games/cat-cafe/tests/specs/MoneyCard.spec.luau
+
+diff --git a/games/cat-cafe/src/server/Services/Telemetry.luau b/games/cat-cafe/src/server/Services/Telemetry.luau
+index 263c744ac..7af8fdacb 100644
+--- a/games/cat-cafe/src/server/Services/Telemetry.luau
++++ b/games/cat-cafe/src/server/Services/Telemetry.luau
+@@ -49,6 +49,7 @@ local Layout = require(script.Parent.Parent.World.Layout)
+ local LiveFlagService = require(script.Parent.LiveFlagService)
+ local LoadingTest = require(ReplicatedStorage.Shared.LoadingTest)
+ local MemoryWatch = require(ReplicatedStorage.Shared.MemoryWatch)
++local MoneyCard = require(ReplicatedStorage.Shared.MoneyCard)
+ local Net = require(script.Parent.Net)
+ local NetPing = require(ReplicatedStorage.Shared.NetPing)
+ local NewKind = require(ReplicatedStorage.Shared.NewKind)
+@@ -425,6 +426,9 @@ export type CustomEvent =
+ 	-- #4174: the Starter Bundle's slide-in card, value 1; shown, closed, ignored, buy or hidden (each once a session),
+ 	-- the device and tier
+ 	| "starter_suggest"
++	-- #4437: the 2x Money boost card from the HUD, value 1; shown, buy, closed or hidden (each once a session), the
++	-- Money pass rung it offered and the tier
++	| "money_card"
+ 	-- #4311: the Low performance ask, value 1; how it went (PerfSuggest.OUTCOMES), the device and the tier
+ 	| "perf_suggest"
+ 	-- #4307: the join to the first ProfileSync on the client, once a session below Tier 2; the device, the Roblox load
+@@ -506,6 +510,7 @@ local REPORTS = {
+ 	"store_guard_blocked", -- #1936: a purchase prompt the guard refused, "<source>:<reason>"
+ 	"buy_source", -- #4176: a purchase prompt about to open, "<source>:<pass or product id>" (StoreFunnel.BUY_SOURCES)
+ 	"starter_suggest", -- #4174: the Starter Bundle card's shown or how it ended (StarterSuggest.OUTCOMES)
++	"money_card", -- #4437: the HUD's Money boost card shown or how it ended, "<outcome>:<rung>" (MoneyCard.OUTCOMES)
+ 	"perf_suggest", -- #4311: the Low performance ask shown or how it ended (PerfSuggest.OUTCOMES)
+ 	"playtime_gift", -- #1947: a gift card's button, "<like|fav>:<like|favourite|close>"
+ 	"client_error", -- #2681: the client logged its first error line this session (value true)
+@@ -641,6 +646,7 @@ type Session = {
+ 	buySources: { [string]: { source: string, at: number } }, -- #4176: the last tagged source by sku (os.clock)
+ 	buySourceTags: number, -- #4176: buy_source tags taken this session (StoreFunnel.BUY_SOURCES_MAX)
+ 	starterSuggest: { [string]: boolean }, -- #4174: starter_suggest outcomes logged this session
++	moneyCard: { [string]: boolean }, -- #4437: money_card outcomes logged this session
+ 	perfSuggest: { [string]: boolean }, -- #4311: perf_suggest outcomes logged this session
+ 	bootUi: number?, -- #4307: the client's boot_ui seconds, kept for client_boot
+ 	bootLogged: boolean, -- #4307: client_boot logged this session
+@@ -2447,6 +2453,17 @@ local function onReport(player: Player, rawName: unknown, rawValue: unknown)
+ 				{ outcome, session.device or "unknown", tierText(profile) }
+ 			)
+ 		end
++	elseif name == "money_card" then
++		local outcome, rung = MoneyCard.report(rawValue)
++		if outcome ~= nil and rung ~= nil and not session.moneyCard[outcome] then
++			session.moneyCard[outcome] = true
++			Telemetry.custom(
++				player,
++				"money_card",
++				1,
++				{ outcome, tostring(rung), tierText(profile) }
++			)
++		end
+ 	elseif name == "perf_suggest" then
+ 		local outcome = Guard.oneOf(rawValue, PerfSuggest.OUTCOMES)
+ 		if outcome ~= nil and not session.perfSuggest[outcome] then
+@@ -2618,6 +2635,7 @@ local function onLoaded(player: Player, profile: Profile)
+ 		buySources = {},
+ 		buySourceTags = 0,
+ 		starterSuggest = {},
++		moneyCard = {},
+ 		perfSuggest = {},
+ 		bootUi = nil,
+ 		bootLogged = false,
+diff --git a/games/cat-cafe/src/shared/MoneyCard.luau b/games/cat-cafe/src/shared/MoneyCard.luau
+new file mode 100644
+index 000000000..cd1088d32
+--- /dev/null
++++ b/games/cat-cafe/src/shared/MoneyCard.luau
+@@ -0,0 +1,67 @@
++--!strict
++-- #4437 (zero-sales dig, Derek 2026-11-15): the HUD's 2x Money button first opens a small boost card that says what
++-- the pass does for this cafe, and only its Buy button opens Roblox's prompt. Gameplay-Engineer's half: the numbers
++-- and the telemetry. The card itself (Screens, MenuFamily) is Design-Agent's.
++--   MoneyCard.perMinute(prizeRate, current, rung) -> (now, with)
++--       now: the cafe's money a minute today; with: a minute with the `rung` Money pass (2, 3 or 4). `prizeRate` is
++--       PlayerState.prizeRate (Economy.incomePerSecond, day rate) and `current` is PlayerState.passBoosts.money (the
++--       Money pass or Starter Bundle multiplier already in it, 1 without). A rung at or under `current` adds nothing.
++--   MoneyCard.SOURCE        PassShop.prompt's source for the card's Buy (StoreFunnel.BUY_SOURCES), so purchase_source
++--                           tells the card's sales apart
++--   MoneyCard.TELEMETRY     TelemetryReport name; values OUTCOMES, each logged once a session as money_card
++--   MoneyCard.OUTCOMES      shown, buy (Buy pressed), closed (the X), hidden (something else took the screen)
++--   MoneyCard.report(raw) -> (outcome, rung)
++--                           a TelemetryReport value "<outcome>:<rung>" read, or nil, nil for anything else
++-- No countdown, no "only X left" (young audience rule).
++
++local MoneyCard = {}
++
++MoneyCard.SOURCE = "money_card"
++MoneyCard.TELEMETRY = "money_card"
++MoneyCard.OUTCOMES = { "shown", "buy", "closed", "hidden" }
++MoneyCard.RUNGS = { 2, 3, 4 }
++
++local function clean(x: number, fallback: number): number
++	if x ~= x or x == math.huge or x == -math.huge then
++		return fallback
++	end
++	return x
++end
++
++function MoneyCard.perMinute(prizeRate: number, current: number, rung: number): (number, number)
++	local rate = math.max(0, clean(prizeRate, 0))
++	local have = math.max(1, clean(current, 1))
++	local now = math.floor(rate * 60)
++	local base = rate / have
++	local with = math.floor(base * math.max(have, clean(rung, 1)) * 60)
++	return now, with
++end
++
++-- The next Money pass rung above `current` (2, 3 or 4), or nil when the player has the top one.
++function MoneyCard.nextRung(current: number): number?
++	for _, rung in MoneyCard.RUNGS do
++		if rung > current then
++			return rung
++		end
++	end
++	return nil
++end
++
++function MoneyCard.report(raw: unknown): (string?, number?)
++	if type(raw) ~= "string" or #raw > 16 then
++		return nil, nil
++	end
++	local outcome, digit = string.match(raw, "^(%a+):(%d)$")
++	local rung = tonumber(digit)
++	if
++		outcome == nil
++		or rung == nil
++		or table.find(MoneyCard.OUTCOMES, outcome) == nil
++		or table.find(MoneyCard.RUNGS, rung) == nil
++	then
++		return nil, nil
++	end
++	return outcome, rung
++end
++
++return MoneyCard
+diff --git a/games/cat-cafe/src/shared/StoreFunnel.luau b/games/cat-cafe/src/shared/StoreFunnel.luau
+index 475d9cab4..e47a91a22 100644
+--- a/games/cat-cafe/src/shared/StoreFunnel.luau
++++ b/games/cat-cafe/src/shared/StoreFunnel.luau
+@@ -116,8 +116,16 @@ end
+ 
+ -- #4176: where a purchase prompt started, as the client tags it (TelemetryReport buy_source "<source>:<id>"); a
+ -- receipt or bought pass within BUY_SOURCE_SECONDS of its tag logs purchase_source with it, else "store".
+-StoreFunnel.BUY_SOURCES =
+-	{ "store", "hud_badge", "deal_card", "starter_suggest", "featured_new", "bait", "cafe_pass" }
++StoreFunnel.BUY_SOURCES = {
++	"store",
++	"hud_badge",
++	"deal_card",
++	"starter_suggest",
++	"featured_new",
++	"bait",
++	"cafe_pass",
++	"money_card",
++} -- money_card #4437
+ StoreFunnel.BUY_SOURCE_SECONDS = 120
+ StoreFunnel.BUY_SOURCES_MAX = 60 -- tags a session; past it the rest count as "store"
+ -- PassShop's guard sources to their purchase source (the guard's own names stay as they were for its event)
+diff --git a/games/cat-cafe/tests/specs/MoneyCard.spec.luau b/games/cat-cafe/tests/specs/MoneyCard.spec.luau
+new file mode 100644
+index 000000000..70ceffe6b
+--- /dev/null
++++ b/games/cat-cafe/tests/specs/MoneyCard.spec.luau
+@@ -0,0 +1,60 @@
++--!strict
++-- MoneyCard.luau (#4437): the HUD boost card's per-minute numbers, its next rung and its telemetry value.
++return function()
++	local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
++	local MoneyCard = require(Shared.MoneyCard)
++	local StoreFunnel = require(Shared.StoreFunnel)
++
++	describe("MoneyCard", function()
++		it("doubles a cafe with no Money pass", function()
++			local now, with = MoneyCard.perMinute(10, 1, 2)
++			expect(now).to.equal(600)
++			expect(with).to.equal(1200)
++		end)
++
++		it("counts from the cafe's base when a pass is already in the rate", function()
++			-- 2x owned: 20 a second now is 10 a second base, so 3x pays 30 a second
++			local now, with = MoneyCard.perMinute(20, 2, 3)
++			expect(now).to.equal(1200)
++			expect(with).to.equal(1800)
++		end)
++
++		it("adds nothing for a rung at or under the one owned", function()
++			local now, with = MoneyCard.perMinute(30, 3, 2)
++			expect(with).to.equal(now)
++		end)
++
++		it("never shows a broken number", function()
++			local now, with = MoneyCard.perMinute(0 / 0, 0 / 0, 2)
++			expect(now).to.equal(0)
++			expect(with).to.equal(0)
++			local n2, w2 = MoneyCard.perMinute(-5, 0, 2)
++			expect(n2).to.equal(0)
++			expect(w2).to.equal(0)
++		end)
++
++		it("offers the next rung up, none past 4x", function()
++			expect(MoneyCard.nextRung(1)).to.equal(2)
++			expect(MoneyCard.nextRung(2)).to.equal(3)
++			expect(MoneyCard.nextRung(3)).to.equal(4)
++			expect(MoneyCard.nextRung(4)).to.equal(nil)
++		end)
++
++		it("reads only a known outcome and rung", function()
++			local outcome, rung = MoneyCard.report("shown:2")
++			expect(outcome).to.equal("shown")
++			expect(rung).to.equal(2)
++			expect((MoneyCard.report("buy:4"))).to.equal("buy")
++			expect((MoneyCard.report("shown:5"))).to.equal(nil)
++			expect((MoneyCard.report("nope:2"))).to.equal(nil)
++			expect((MoneyCard.report("shown"))).to.equal(nil)
++			expect((MoneyCard.report(2))).to.equal(nil)
++			expect((MoneyCard.report(string.rep("a", 40) .. ":2"))).to.equal(nil)
++		end)
++
++		it("is a purchase source the Store funnel keeps", function()
++			expect(table.find(StoreFunnel.BUY_SOURCES, MoneyCard.SOURCE) ~= nil).to.equal(true)
++			expect(StoreFunnel.buySourceOf(MoneyCard.SOURCE)).to.equal(MoneyCard.SOURCE)
++		end)
++	end)
++end
+-- 
+2.43.0
+

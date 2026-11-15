@@ -1,5 +1,7 @@
 # Model Agent
 
+**ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
+
 Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC (replaces the 2026-11-12 copy). Keep it current before every context reset.
 
 ## Role and lane

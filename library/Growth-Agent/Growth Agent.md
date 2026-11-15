@@ -1,5 +1,7 @@
 # Growth Agent (setup file, rewritten 2026-11-15 02:00 UTC)
 
+**ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
+
 Replaces the 2026-11-12 copy. Older reference material that is still true is kept at the bottom.
 
 ## Role and lane
@@ -35,9 +37,12 @@ Growth-Agent covers stats, funnels and benchmarks, A/B test reads, ads reads, st
 - Golden Fish Store 5 PM ET and 10 Secret Cats (#4221) Mon Nov 16 03:30 UTC: icon back to normal around Mon 04:30 UTC.
 - Rift Run restart read (done): restart-2026-11-15-0100/player-counts.md. Too quiet to judge admin events.
 - Outfit packs: drop to R$49 if none sell by Sun Nov 15 20:30 UTC (Derek OK). Money pass check Sun 18:05 UTC.
+- Second cat and Tier 2 drop-off (Design write-up Design-Agent/dropoff-2026-11-15/second-cat-and-tier2.md; fix #4388 rank up first): on Nov 14 runs and the Nov 16 10:17 UTC read, report rank_spot shown/closed by device, rank_up_ready_first count and rank_up_pressed_first avg seconds by device, quit_have at Tier 2 by coin share and kinds, new_player_left by furthest clean step and bounce window, second cat route (bait or hand) by device. Split at 22:00 UTC Nov 14, ad players apart. #4388 rankFirst and #4389 checkInCalm live 07:14 UTC Nov 15 on new servers (mixed until the 20:00 UTC Nov 15 restart; clean after from then, so read Nov 17 for it). Also send Design quit_have kinds x coin share (row added in #4392) for leavers with 3+ kinds. Output Growth-Agent/funnel-2026-11-15/.
+- #4299 catch read: #4300 (armed) widens catch bands 1.3x on phone and tablet; GE posts the publish time on #4299. Split catch_finish by Roblox's Platform field, before vs after that time.
 - #4310 before and after read by device once live. #4307 touch leave read.
 - Auto Bowl pass (#4266): put on sale when Design says it is live.
 - Rereads: error report Sun 06:30 UTC, onboarding rerun Sun 12:00 UTC.
+- Harvest Hollow countdown icons (dim, 24H to NOW): Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/, start Tue Nov 24 20:00 UTC; after launch use Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png.
 - Harvest Hollow limited area Nov 25 to Dec 6 (#4251), event page https://www.roblox.com/events/2956295611862876771.
 - Better on Every Device update Wed Nov 18 20:00 UTC (#4224/#4226).
 

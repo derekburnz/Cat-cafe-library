@@ -1,5 +1,7 @@
 # Gameplay Engineer (current as of 2026-11-15 01:50 UTC)
 
+**ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
+
 Older versions: `archive/Gameplay Engineer-2026-11-11.md` (full Part 1 to 3 history, UI-Engineer and Tools-Agent notes, contracts) and `archive/HANDOFF-2026-11-12.md`.
 
 ## Role and lane
@@ -79,6 +81,10 @@ Older versions: `archive/Gameplay Engineer-2026-11-11.md` (full Part 1 to 3 hist
   - #4361 save_reset event (stacked on #4360)
   - #4363 crate plural
   - #4367 Water Park coming-soon card (#4364)
+- **Harvest Hollow (#4251):** #4382 server part 1 (save version 50, stacked on #4380). HOLD UNARMED until just before the Wed Nov 18 20:00 UTC restart (version bump kicks players off older servers). Next parts: WorldBuilder placement of #4381 set (tags HarvestPumpkin, HarvestStall, HarvestArrival), hats/decor into Looks and decorOwned after #4375/#4378, catch pumpkins + earns-like after #4373, Feast Pie MemoryStore.
+- **Half-price sale (#4377) ends Dec 13 00:00 UTC (StoreSaleEnds):** if prices go back up, restore DealLogic.PRICE 25 and TOKEN_PACK_PRICE 99, Traits bundles 99/199, products.json and passes.json (#4390 changed them).
+- **Armed 02:10 to 02:37 UTC:** #4385 one check-in toast (#4384, switch checkInCalm, default on), #4390 deal and token prices.
+- **Armed 02:10 UTC:** #4376 quiet toasts, #4379 half-price Sale badges (#4377).
 - **With Review-QA:** #4255 Secret cats Catalog rows (#4221), fixed at 611b3d82c. It must merge and publish by 02:30 UTC Mon Nov 16 for the 03:30 Secrets update.
 - **Next:**
   - Area card pictures: Theme.areaPictures snowy, waterpark and castle, once Model-Agent's upload run gives the ids (#4364).
@@ -86,3 +92,10 @@ Older versions: `archive/Gameplay Engineer-2026-11-11.md` (full Part 1 to 3 hist
   - #4299 touch catch window (assumption: 1.3x bands on phone and tablet by reported device, max with the early scale, under CircleGapMin).
   - events.sh: add #4331's new admin kinds once it lands.
 - **Schedule:** Sun Nov 15 20:00 UTC 3 New Worlds; 22:00 UTC Golden Fish Store; Mon Nov 16 03:30 UTC 10 Secret Cats; Wed Nov 18 20:00 UTC devices update. My scheduled tasks hold the steps for each.
+
+## 2026-11-15 05:50 UTC: save versions
+- #4136 Fusion server (claude/fusion-server, 931acaf1) takes save version 50 and ships with the Sun Nov 15 20:00 UTC restart. Retargeted to main, main merged in, tests 5498 pass, lspcheck clean. Waiting on Review-QA.
+- #4382 Harvest also says version 50: once #4136 merges, merge main into claude/harvest-service and move Harvest to version 51 (ProfileSchema, HarvestSave header, ProfileSchema.spec and RummageBin.spec lines). Never arm #4382 before that.
+- Coordinator 05:39 UTC: #4136 lands before Sunday only with fusion switch off (it is OFF_BY_DEFAULT) AND Review-QA's version 50 migration check on a copy of a real save passed. Not fully clean by 16:00 UTC Sun = hold until after the 20:00 release. Sunday's build first.
+- 06:57 UTC: #4347 AFK button server merged. afkButton switch goes on only after #4352 (AFK tile, armed) merges and its build publishes.
+- 07:50 UTC: Harvest part 2 = #4397 (claude/harvest-world, stacked on #4382): HarvestWorld places set at (-2400,-2400), arch at (-46,30) Town Square (Model-Agent asked to check spot), Travel("harvest"). Next parts: harvest cats in strays + catch pumpkins + earns-like; Feast Pie MemoryStore.

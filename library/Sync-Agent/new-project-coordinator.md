@@ -163,6 +163,7 @@ add-only, secret scan first.
   starts about 7 jobs.
 
 ## 9. First hour in the new project
+0. **FIRST: main is not publishing (found 12:35 UTC Nov 15).** The automatic publish failed at 11:35, 12:06 and 12:28 UTC in the engine smoke test: `CatService:3535: Out of local registers ... exceeded limit 200`. CatService had 226 top-level locals. The last build that went live is e93d33a (10:22 UTC), so **tonight's 20:00 build (Ticket Booth, Dragon Keep, gates, booth rows) is NOT live until a publish passes.** Fix: game repo PR #4449 (`claude/project-thread-swrn7y`) moves 31 requires into one table `M`, 226 to 196 locals, no behaviour change. Status at 12:40 UTC: open, auto-merge armed, CI running. Check it merged, then check the next "publish after a main check" run on main is green and the place version moved. If #4449 failed CI, fix it on a new branch (Gameplay-Engineer lane). Any new top-level local in CatService must keep it under 200.
 1. Load `memory/files-2026-11-15/` into project memory and paste section 10 as the project instructions.
 2. Start the 7 threads with the brief in `2-threads-and-models.md`, each from its file in section 3.
 3. Recreate the timed duties in section 6 as scheduled reminders in the right threads.

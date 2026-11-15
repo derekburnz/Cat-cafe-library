@@ -2,7 +2,7 @@
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
-Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC (replaces the 2026-11-12 copy). Keep it current before every context reset.
+Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC, open work updated 12:15 UTC. Keep it current before every context reset.
 
 ## Role and lane
 - 3D models, renders, icons, posters and small UI or gameplay fixes that a model needs: cats, outfits, props, areas, sheets, thumbnails, event art, countdown icons. Repo role asset-artist.
@@ -32,11 +32,18 @@ Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC (replaces 
 - Claim issues (CLAUDE.md rule 15) for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, DataService, GDD).
 - Tests: `cd games/cat-cafe/tools/cloudcheck; CLOUDCHECK_JOBS=2 node run-tests.mjs [--filter X]` (full run about 11 minutes, 5405 tests on 2026-11-15) and `node analyze.mjs --tests`. Screens cannot be required in specs, so put logic in pure Components. StyLua 2.1.0 on changed Luau.
 
-## Open work on 2026-11-15 01:50 UTC
-- PR #4371 (Closes #4362): Town Square update poster (model `CatCafe_Square_UpdatePoster`, `Layout.townSquare.updatePoster`, `UI/Components/UpdatePosterLogic`, `UI/Screens/UpdatePoster`, optional `name` and `poster` on `Config.UpdateEvents`). With Review-QA. Still owed: the uploaded picture id for 3 New Worlds (`assets/cat-cafe/ui/update-posters/UpdatePoster_3NewWorlds.png`, upload run 43663433076 was queued), added as `poster = "rbxassetid://..."`.
-- #4364 cannon picker pictures: `Area_snowy.png`, `Area_waterpark.png`, `Area_castle.png` on branch `claude/area-pictures-new-worlds` (upload run 43663312781 was queued). When ids arrive: add rows to `assets/cat-cafe/ui/area-pictures/README.md`, open the PR, send the ids to Gameplay-Engineer, who adds `snowy`, `waterpark`, `castle` to `Theme.areaPictures`. Copies in `areas/cannon-cards-4364/`.
-- PR #4358 Today's Deal icons (armed). Design-Agent wires the ids in #4246.
-- Harvest Hollow (#4251, Nov 25 to Dec 6) waits on Derek's look. Final Secrets poster by Nov 20. Water Park and Castle spawn point refresh only if asked.
+## Open work on 2026-11-15 12:15 UTC
+- **Unpushed local commits are saved as git bundles in `handovers/unpushed-2026-11-15/` (read its README first).** They wait for the push hold to end at 18:30 UTC on Nov 15: the #4419 merge of main, two Cherry Blossom Grove commits for #4423, and the Water Park ground paint (no PR yet).
+- PR #4415 dragon family icons (Dragon Keep perk cards): reviewed and armed, in the check queue.
+- PR #4419 Dragon Keep hoard chest (`CatCafe_Camp_Castle_HoardChest`, `ChestSpot` attachment on the keep): reviewed and armed, conflicts with main until the saved merge is pushed.
+- PR #4423 Cherry Blossom Grove set (`cherryset.py`, `CatCafe_Cherry_Set`, issue #4386): ON HOLD, label on-hold, never arm it until Derek gives the area a date or a yes. Left to do later: moving pieces, a gate or portal model, then cats and a station once Design has a tier. Cannon card draft: `areas/cherry-blossom-grove-2026-11-15/Area_cherry_draft.png` (not in the repo, not uploaded).
+- New worlds look pass (Nov 15): all three sets pass the overlap check. Seen and left alone: Snowy is sparse round the frozen lake, Castle's tournament field corners are a little bare. Sheets in `new-worlds-polish-2026-11-15/`.
+- Better on Every Device (Wed Nov 18): four ads in `devices-event-2026-11-18/ads-2026-11-15/`, Growth has them; countdown set in `icons-countdown-2026-11/devices-2026-11-18/`. Nothing owed.
+- Harvest Hollow (#4251, Nov 25 to Dec 6): finals, 12 ads and the in-game poster are done (`harvest-week-2026-11-25/`). Final Secrets poster by Nov 20 if asked.
+- No Theme Park area: Derek merged it into the Water Park on Nov 13.
+
+## Merged on 2026-11-15
+#4371 Town Square update poster, #4391 cannon card pictures, #4358 Today's Deal icons, #4404, #4407, #4409, #4412 (Ticket Booth prize models and shelf pictures), #4417 and #4424 (clean icons for Ticket Booth, Observatory, Dragon Keep and the ticket), #4431 (Harvest Hollow in-game poster).
 
 ## Merged recently (for context)
 #4181, #4185, #4201 and #4204 (three new worlds stack: Snowy T8, Water Park T9, Castle T10), #4215 late tier costs (Tier 8 21B and 36 kinds, Tier 9 250B and 45, Tier 10 1.5T and 54), #4348 goal card gate (`GoalLines.nextTier`, `LateTiers.tierOpen`), #4240 solid new areas and lower Snowy hills.
@@ -53,6 +60,9 @@ Sun Nov 15 20:00 UTC 3 New Worlds plus Rift Run; Golden Fish Store 22:00 UTC; 10
 - Town Square sign pattern: model with a `_Screen` part, `Layout.townSquare.<prop>`, WorldBuilder places and tags it, a client Screen hangs a SurfaceGui (see PitySign and UpdatePoster).
 
 ## Key ids
+- Ticket Booth shelf pictures: FlamingoFloat 104577381956407, SplashFountain 73775856027824, TicketArch 123078102631830, WavePoolTiles 94896793871597, LifeguardChair 85047858255430, SnackHut 128018175497731, SnorkelMask 89416076906488, SwimCap 118865614034085, SunVisor 140281430991767, StarfishShades 83848413674386.
+- Dragon stages: Hatchling 99135344316065, Whelp 102034058992887, Drake 134663605479359, Elder 72176959650077, Crowned 71739636873722. Perk families: Flame 77240575634492, Claw 90005938117764, Wing 94092411571418, Hoard 131216459580695, Heart 100631268032899, Crown 91850271285128.
+- Clean icons: TicketBooth 96195139920509, Observatory 72696437397422, DragonKeep 122710978883444, Ticket 129842731005234. Harvest Hollow poster 135898934031723. New world cannon cards: snowy 78221826396063, waterpark 99110201209726, castle 101068487529770.
 - Today's Deal icons: Fish 101203726051045, Tokens 78569830646639, Crates 91039633847739, Haul 136852623730951.
 - Cannon card pictures: town 95556560149882, alley 92557770194473, park 134617053465968, neighbourhood 74723731083885, woods 134431645475819, sewer 139316344682802, desert 78191788809166, ruins 76447908818587.
 - Roblox Events: 3 New Worlds 8139939288161845916, Rift Run 3176510604057903700, Golden Fish Store 8042541751075996433, 10 Secret Cats 8700676156604678758, Better on Every Device 6810389993696133776.
@@ -101,6 +111,9 @@ Key files (Cat-Cafe repo, `assets/cat-cafe/blender/`):
 - Merge conflicts on `gates.md`/`manifest.json` header lines: merge main, take theirs, rebuild only this PR's assets, restore timestamp-only changes.
 
 ## Gotchas
+- A new area family prefix must be added in five places or the set is not solid and the checks pass against nothing: `gates.CATEGORIES`, `rbx_export.COLLIDE_PREFIXES` and `OUTDOOR_PREFIXES`, `spot_clear.SETTLE`, and `build_all.py`. After a build confirm `spot_clear.parts()` returns collidable parts.
+- The cut-out renderer does not draw `_Water` parts, so ponds and pools look like bare ground in renders.
+- The session scratch disk fills up with worktrees and renders. When commands start failing with "Disk full", remove merged worktrees (`git worktree remove --force`) and old renders.
 - Any set change that moves a cat spot: manifest `points_roblox` must match Gameplay's hand-copied tables in `Layout.luau`, so ship a paired Gameplay PR (like #2823 + #2825). `build_all` prints "spot moved" from the spot_clear settle when it happens.
 - Squashed spheres export as a Part with a Sphere SpecialMesh, which collides as a box: size barriers with that in mind. `_Barrier` parts are invisible colliders (Derek wants none in early areas).
 - Coplanar crossing boxes render black in Cycles (butte tops): offset heights by about 0.06 per piece.

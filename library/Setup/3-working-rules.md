@@ -4,6 +4,7 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 
 ## Current top rules (2026-11-15; these win over anything older below)
 
+- **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 The authoritative text is `memory/project-instructions.md` (word for word from the Project's instructions) and `memory/project-memory.md`. In short:
 - **SLEEP MODE** (Derek 2026-11-15 01:38 UTC, every time he says he is going to sleep): every thread keeps working through issues and PRs, parks anything stuck and takes another issue, makes assumptions, and acts on our recommendations without waiting for his OK.
 - **TOP RULE, NEVER STOP** (2026-11-14 11:42 UTC): no thread idles while any issue or PR is open; park stuck work with the coordinator and take the next open item in any lane.

@@ -1,35 +1,84 @@
-# Motion FX Agent (merged role, 2026-11-11)
+# Motion FX Agent (merged role, 2026-11-11; current state 2026-11-15)
 
-**Model:** Opus 5.5 medium. **On when there is polish work.** **Merges** VFX-Agent (particles, glows, world effects, tablet UI gate tools), Animation-Engineer (cat and customer motion, trailers, store videos, the Mystic Pool model and animation) and Sound-Agent (sound, music, audio uploads; audio is **on demand**).
+**Model:** Opus 5.5 unless Derek says otherwise. **Merges** VFX-Agent (particles, glows, world effects, tablet UI gate tools), Animation-Engineer (cat and customer motion, trailers, store videos, the Mystic Pool model and animation) and Sound-Agent (sound, music, audio uploads; audio is **on demand**).
 **Owns in the game repo:** `src/client/Effects/`, `src/client/Audio/`, `assets/cat-cafe/{anim,vfx,audio}/`, `docs/vfx/cat-cafe/`, `docs/audio/`.
 **Skills:** animation-vfx, roblox-characters-animation, audio-pipeline, roblox-audio.
 **Start here:** `VFX-Agent/HANDOFF.md` (station icons #3347, arcade) and `Animation-Engineer/HANDOFF.md`, `Sound-Agent/handovers/HANDOFF.md`, then the parts below. Old folders sit beside this file: `VFX-Agent/`, `Animation-Engineer/`, `Sound-Agent/`. Home video v2 (in Roblox review) is `Animation-Engineer/video/CatCafe_HomeVideo_WithMusic_v2_27s.mp4`.
 
 
-# Current state (Motion-FX-Agent thread, 2026-11-12 00:30 UTC)
+# Current state (Motion-FX-Agent thread, 2026-11-15 02:00 UTC)
 
-Read this part first in a new session. The parts below are the three old role files.
+Read this part first after a restart. The parts below it are the three old role files; where they differ from this part, this part wins.
 
-## Open work
-- **Mouse Dash (#3296)**, Derek 2026-11-11 23:30 UTC: "build mouse dash if making it high enough quality it honestly should replace the current game". Spec v2: `/mnt/project-files/Design-Agent/notes/mouse-dash-spec-3296.md`, section 5b is this lane's.
-  - Merged: Cat-Cafe #3404, `Effects/MouseDashFx.luau` (pop, catch, escape, wrong, heart, faster, best, bounce), `Presets.mouseDash`, Audio handlers for the `MouseDash*` moments with pure rules in `Audio/Logic` (`mousePopCue`, `mouseCatchCue`, `mouseMissCue`, `mouseEndCue`), sheet `CatCafe_Sheet_Mouse` id 74952684733332 (eleven parts, approved; 123049114889142 is an unused six part first upload). Derek heard the sounds: "sounds, sound fine".
-  - Merged: Cat-Cafe #3411, tuning against the window: no doubled "+1", "+3", "Zzz", "Faster!" or end words (the window draws its own), a heart pad won back pulses, and a closed run with a new best plays the fanfare.
-  - Gameplay-Engineer's window: #3405 (`claude/mouse-dash-window`) and #3412 (`claude/mouse-dash-polish`). `Screens/MouseDash.luau` calls the hooks through a guarded `fx(name, ...)`; holes Hole1 to Hole9 in Board, hearts Heart1 to Heart3, label Score. The animal's rise is driven by Position every frame, so effects use a UIScale named `FxScale`, never Position.
-  - Still owed: a look and listen in game once the `mouseDash` switch is on (sizes, timing, volumes; `mousePurr` is a quiet file played at volume 0.6). This thread cannot run the game; ask Review-QA-Agent's Studio run or a picture from Gameplay.
-- Leftovers, none claimed: Garden Nursery tab icons (the first tab sits under the Roblox menu on small phones, needs a layout fix), Mystic Pool rarity check in Studio, the Arcade win plays the borrowed `indexReward` jingle.
+## Role and lane
+One thread for VFX, animation and sound. Owns `games/cat-cafe/src/client/Effects/`, `src/client/Audio/`, `assets/cat-cafe/{anim,vfx,audio}/`, `docs/vfx/cat-cafe/`, `docs/audio/`. Effects are client only: they listen to tags, attributes and remotes, never fire remotes or change state, and cannot require the UI. Numbers live in `Effects/Presets.luau`.
 
-## Merged on 2026-11-11 (all closed)
-#3364 station ring icons (#3347); #3370 station reveal fanfare, id 119242621398873 (#2687); arcade background tile rbxassetid://103715872453589 (wired by Gameplay in #3373; 113459447086139 is an unused opaque version); #3380 `tools/opencloud/AssetCheck.luau`; #3392 Mystic Pool sounds, sheet 86210298933711 (#3389); #3387 money bag effect `Effects/MoneyBag.luau` (#3360); #3395 AssetCheck takes ids from the `run-luau.yml` `ids` input (#3394); #3397 `Shared/StationIcons.luau`, the station icon ids in one table (#3396).
+## Read first
+1. `CLAUDE.md` in the game repo, then `src/client/Effects/README.md` and `docs/vfx/cat-cafe/effects-list.md`.
+2. Project memory: the index, then `motion-fx-agent-lane`, `motion-fx-new-areas-2026-11-14`, `admin-flash-2026-11-14`, `beam-texture-trap`, `area-scenery-2026-11-14`, `derek-preferences`.
+3. Skills: animation-vfx, roblox-characters-animation, audio-pipeline, roblox-audio.
 
-## How things are done here
-- **Uploads** run through the game repo's Actions (Derek 2026-11-11 21:06: "OWNER_KEY from public repo for anything"; never print or copy the key): `upload-image.yml` (path, branch, owner=group, type=Image) and `upload-audio.yml` (ref main, branch, only=<file stem>, owner=group, dry_run=false, record=uploaded.json). The run only prints the id; add it by hand to `Cues.luau`, `uploaded.json` and the audio README.
-- **Moderation check**: dispatch `run-luau.yml` on main with script=AssetCheck.luau and ids="<id> <id>". It loads each asset on a real Roblox server and prints fetch, length and `ours=`. Put the output on the PR.
-- **Sounds**: add a builder to `assets/cat-cafe/audio/synth/synth.py`, a SOUNDS row under `sheet-parts/sfx` and a SHEETS entry; render with `python3 synth.py --only A,B`; run `python3 .claude/skills/audio-pipeline/scripts/audio_gate.py` from the repo root; the first sample must not be silent.
-- **Checks in the old container**: `cd games/cat-cafe/tools/cloudcheck && node analyze.mjs --tests && node run-tests.mjs --filter <Spec>` and `npx -y @johnnymorganz/stylua-bin@2.1.0 --check src` from `games/cat-cafe`. The full `run-tests.mjs` takes about 14 minutes. The CI gate's luau-lsp is stricter than the cloud analyzer (it refused comparing a table lookup of RBXScriptConnection with nil; type the local as optional). Derek 2026-11-12 00:44 UTC: "leave it out", so there is no local `check.sh` toolchain and no thread restart; rely on these tools and the GitHub checks.
-- **PR flow**: PR body starts with the attribution lines, subscribe to its activity, ask Review-QA-Agent, arm auto-merge (MERGE) yourself after the PASS, send a new head for SAME_CODE after merging main in. `docs/vfx/cat-cafe/effects-list.md` conflicts often because everyone appends; keep both sides and check for markers before committing.
-- **Derek's standing calls**: no server restarts on publish until he lifts it (do not dispatch `publish.yml` or `restart-servers.yml`); anything he must OK comes with a picture or sound file saved under `/mnt/project-files/Motion-FX-Agent/` and the path sent to the coordinator; keep messages to him short and plain; library repo PRs always auto-merge.
-- **Threads**: Gameplay-Engineer `cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf`, Review-QA-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5`, Design-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw`. No new threads.
-- **Library files**: `/mnt/project-files/Motion-FX-Agent/VFX-Agent/station-icons-3347/`, `.../VFX-Agent/arcade-background-3359/`, `.../Sound-Agent/mystic-pool-3389/`, `.../Sound-Agent/mouse-dash-3296/`.
+## Schedule
+- Sun Nov 15 20:00 UTC: 3 New Worlds (Snowy Tier 8, Water Park Tier 9, Castle Tier 10) plus Rift Run. All area and tier PRs are merged.
+- Mon Nov 16 03:30 UTC: 10 Secret Cats (#4221), switch `secretAreas`. Must not risk the Sunday release.
+- Wed Nov 18 20:00 UTC: Better on Every Device (controller, phone, iPad).
+- Wed Nov 25 to Sun Dec 6: Harvest Hollow limited area (#4251).
+
+## Open work (02:00 UTC Nov 15)
+| PR | Branch | Issue | State |
+|---|---|---|---|
+| #4332 | claude/admin-flash | closes #4325 | Review-QA PASS and Studio PASS, armed, waiting on checks |
+| #4353 | claude/admin-chip-quiet | follow-up of #4325 | PASS, stacked on #4332, arm it once #4332 has merged |
+| #4333 | claude/admin-drops-fx | part of #4197 | code PASS, armed; Studio look waits on server PR #4331 |
+| #4366 | claude/no-bars-on-phone | closes #4365 | PASS, armed |
+| #4297 | claude/painted-sky | #4291 | PASS, armed; look at the sky on the live build after publish |
+| #4312 | claude/lite-when-slow | #4311 | PASS, armed; tell the coordinator when it is live so `fxLite` can go on |
+| #4370 | claude/secret-signatures | closes #4369, part of #4221 | sent to Review-QA; merges before or after catalog PR #4255; once #4255 is in, empty the `SOON` list in `EffectsSignatureCatalog.spec` |
+
+Next, in order: new worlds check for unbuilt scenery or arrival effects (#4069, #4070, #4071: commons' prop motion, water flow, ride lamps, banners, gate moments), then phone and iPad motion polish for Wednesday. Parked until after Sunday: #4168 climb fix (draft), #3845 walking strays pose half, Ticket Booth moments (#4061). Unclaimed in the lane: #4073 AnimationTrack limit error report.
+
+## Derek's decisions and standing rules
+- **Sleep mode** (2026-11-15 01:38 UTC, every time he says he is going to sleep): keep working through issues and PRs, never stop on something stuck, park it and take another issue, go with our own recommendations, make assumptions. It does not cover restarts, posts under his account or ad budgets.
+- **Never stop** while any issue or PR is open. Stuck or waiting means park it with the coordinator and take the next item in any lane. No new threads.
+- **Always arm:** once Review-QA passes a PR's head, arm auto-merge (MERGE) without asking. Disarm before pushing to an armed PR, get SAME_CODE or a new PASS, arm again.
+- **Publish before restart:** main publishes itself after each passing merge (new servers only, about 20 minutes). Never dispatch publish, restart or flags workflows from this lane. A restart is Derek's call, the update must be confirmed live first, the warning announces admin events and admin events run right after.
+- **Second Claude project** (2026-11-15 01:46 UTC): before taking any issue check it has no `claim` label and no open PR from anyone else, add `claim` yourself, leave their claims alone.
+- **Event UI** (2026-11-14): the intro may be big and loud, then the screen clears to one small strip; no money numbers except in money events; never a splash over an open window. Money Storm is 4x for 5 minutes.
+- **Trait cutscene:** no black bars on a phone (`Logic.letterbox`, 0 on the low tier).
+- **Secret cats** show only as dark shapes in teasers, banners and unfound Index cards until they ship.
+- **Young audience:** nothing flashes faster than about 3 Hz, no near-miss effects, no dark patterns.
+- **Talking to Derek:** answer first, short plain words, no emojis, no dashes as punctuation. Anything he must OK comes with a picture saved under `/mnt/project-files/Motion-FX-Agent/`. This thread is at its attachment limit: give the path and ask the coordinator to post the picture.
+- Library repo PRs always merge without asking. Badges only when free. Never upload videos or store media without Derek.
+
+## Tools and how to run them
+- Worktree `/home/user/wt1`. Never a bare `git stash` (shared stack); use a WIP commit.
+- From `games/cat-cafe/tools/cloudcheck`: `node analyze.mjs --tests 2>&1 | grep -v "could not resolve"` and `node run-tests.mjs --filter <Spec>` (`--filter Effects` takes about 20 s, the full suite about 12 minutes).
+- StyLua from `games/cat-cafe`: `npx -y @johnnymorganz/stylua-bin@2.1.0 --config-path stylua.toml <paths>`. Never on `tools/cloudcheck/uigate-scenes.luau`.
+- selene is not installed locally and fails CI on unused locals and functions. CI's luau-lsp is stricter than the cloud analyzer.
+- Previews for Derek: an HTML mock plus a Playwright screenshot, saved under `Motion-FX-Agent/for-derek-<date>/`.
+- This thread cannot run the game. Studio looks go through Review-QA (laptop, Studio MCP only; it never scripts the camera or character during Play, so give high or timed effects a test attribute).
+- Uploads and the moderation check run through Actions (`upload-image.yml`, `upload-audio.yml`, `run-luau.yml` with `AssetCheck.luau`); the owner key is used only there and never printed.
+- PR flow: body starts with the attribution line, subscribe to the PR, send the head sha to Review-QA, arm on PASS. At most two replies to Derek per PR.
+
+## Gotchas
+- **Beam texture trap:** the built-in particle textures draw as nothing on a Beam or Trail. Leave the Texture empty and soften with two or three stacked faint bands (start near 0.7 to 0.8 transparency each).
+- `EffectsSignatureCatalog.spec`: every `Presets.signature` key must be a Catalog cat; `PENDING` fails when an id arrives, `SOON` does not.
+- Signature limits held by specs: emitter rate 2 or less, orbit once in 2 s or slower, arrival burst within `budget.low.maxBurst`, `minor` only on Rares.
+- HUD DisplayOrder 10, area title 12, windows 20, toasts 30. AdminFlash splash 13, strip 11.
+- `ScreenInsets = None` puts text under the notch: keep words in the inset gui and only edge art in a second gui.
+- `Particles.burst` pools one emitter per preset and tint (LRU of 48).
+- Luau weak tables are not ephemerons: drop entries by hand on `Destroying`.
+- `effects-list.md` and the README conflict often; keep both sides.
+- Check runs are sometimes cancelled in bulk to free runners; re-run the workflow once, never push an empty commit. Never cancel the CI speed-up PR's runs.
+- A new admin event kind needs one row in `AdminFlashLogic.KINDS` and one in `Presets.adminAir.kinds`. Boosted chances say LUCK, never "x10 CATS".
+
+## Key ids
+- Threads: Review-QA `cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5`, Gameplay-Engineer `cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf`, Design-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw`, Model-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkC3guhHVcovdE2EGHQNyHQL`, Growth-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb`, Sync-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkJocHG8Y6NCpk1FtmdLP47E`, this thread `cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2`.
+- Areas: `snowy`, `waterpark`, `castle`. Secret cat ids: nebula, glitch, cafe_ghost, lucky_clover, moonstag, ooze, djinn, phoenix, abyss, excalipurr.
+- Switches this lane cares about: `riftRun`, `secretTrait`, `secretAreas`, `secretCats`, `fxLite`, `tier9`, `dragonKeep`.
+- Studio test attributes: AreaAuroraTest "snowy,12", DragonRiseTest 1 to 5 or "3,ruby", DragonCardTest, FusionFxTest "gold" or "rainbow", ReduceMotionTest = true.
+- Assets: Mouse sheet 74952684733332, Mystic Pool sound sheet 86210298933711, station reveal fanfare 119242621398873, arcade background tile 103715872453589.
+- Library folders: `Motion-FX-Agent/for-derek-2026-11-12/`, `for-derek-2026-11-13/`, `for-derek-2026-11-14/` (admin event previews in `admin-flash/`), `budgets/`, and the old `VFX-Agent/`, `Animation-Engineer/`, `Sound-Agent/` folders.
 
 ---
 

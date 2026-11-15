@@ -11,3 +11,14 @@ Asked by Growth-Agent (run sheet: Growth-Agent/copy-2026-11-14/update-run-sheet.
 | rift-run (Tue Nov 17) | CatCafe_GameIcon_RiftRun_24H, _12H, _6H, _3H, _1H, _30Min, _Now, _Plain |
 
 Rebuild: src/cd.py (needs the ad toolkit modules ads.py, icon24.py, icon24four.py and their cut-outs beside it; `python3 cd.py [outfits] [worlds] [devices] [secrets]`). A new update needs one base picture and one line in `__main__`.
+
+## Dim style sets added 2026-11-15 (Derek's style since Nov 14 21:33 UTC: use these, not the badge ones)
+| Folder | Files |
+|---|---|
+| devices-2026-11-18 | CatCafe_GameIcon_Devices_24H_Dim, _12H_Dim, _6H_Dim, _3H_Dim, _1H_Dim, _30Min_Dim, _Now_Dim (sheet_dim.png) |
+| secrets-2026-11-21 | CatCafe_GameIcon_10SecretCats_24H_Dim, _12H_Dim, _6H_Dim, _3H_Dim, _1H_Dim, _30Min_Dim, _Now_Dim (sheet_dim.png; teaser icon, only the three allowed cats in colour) |
+
+Rebuild: `python3 cd.py devices_dim secrets_dim`.
+
+## Harvest Hollow (Wed Nov 25), made 2026-11-15
+`harvest-hollow-2026-11-25/`: dim style set, seven steps (24H, 12H, 6H, 3H, 1H, 30 MIN, NOW), each as 512 and `_1024`; `sheet_dim.png` shows all seven. Base picture `Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png`. Remake with `python3 src/cd.py harvest_dim`.

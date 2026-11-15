@@ -288,7 +288,10 @@ if __name__ == "__main__":
         sheet("outfit-packs-2026-11-14", [save(outfits(l), "outfit-packs-2026-11-14", "CatCafe_GameIcon_OutfitPacks_" + KEY[l]) for l in ("3H", "1H", "30 MIN", "NOW!")])
     for key, folder, name, fn, steps in (("outfits_dim", "outfit-packs-2026-11-14", "OutfitPacks", lambda: outfits(), ("3H", "1H", "30 MIN", "NOW!")),
                                          ("rift_dim", "rift-run", "RiftRun", lambda: rift_event(), STEPS),
-                                         ("worlds_dim", "3-new-worlds-2026-11-15", "3NewWorlds", lambda: worlds(), STEPS)):
+                                         ("worlds_dim", "3-new-worlds-2026-11-15", "3NewWorlds", lambda: worlds(), STEPS),
+                                         ("devices_dim", "devices-2026-11-18", "Devices", lambda: over("/mnt/project-files/Model-Agent/devices-event-2026-11-18/CatCafe_Event_BetterOnEveryDevice_1200x1200.png", None, 0, 0, 1), STEPS),
+                                         ("secrets_dim", "secrets-2026-11-21", "10SecretCats", lambda: over("/mnt/project-files/Model-Agent/secrets-event-2026-11-21/CatCafe_Icon_10SecretCats_1024.png", None, 0, 0, 1), STEPS),
+                                         ("harvest_dim", "harvest-hollow-2026-11-25", "HarvestHollow", lambda: over("/mnt/project-files/Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png", None, 0, 0, 1), STEPS)):
         if key in which:
             keep = os.path.join(ROOT, folder, "sheet.png"); old = open(keep, "rb").read() if os.path.exists(keep) else None
             oldc = open(os.path.join(ROOT, folder, "check_150.png"), "rb").read() if old else None

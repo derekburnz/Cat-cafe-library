@@ -44,7 +44,7 @@ Strays: about 14 spawn points across the patch, orchard, barn and maze, spread s
 
 ## 3b. Harvest cats: kept, scaled to you (Derek)
 
-The 8 harvest cats (odds shown like every area): Common Hay Bale and Acorn; Rare Apple Pie, Cornstalk and Pumpkin Spice; Epic Cranberry; Legendary Maple Leaf; Mythical Harvest Moon. (Growth's draft had Uncommon, which the game does not have; those two move to Rare.)
+The 8 harvest cats (odds shown like every area): Common Hay Bale and Acorn Cap (key AcornCap: the Woods already has an Acorn); Rare Apple Pie, Cornstalk and Pumpkin Spice; Epic Cranberry; Legendary Maple Leaf; Mythical Harvest Moon. (Growth's draft had Uncommon, which the game does not have; those two move to Rare.)
 
 Every harvest cat you catch is **yours to keep**. It earns like the cat **two rarities lower in your newest area**, and never less than your newest area's Common. It follows you: when you open a new area it earns like that area's cats.
 
@@ -67,18 +67,20 @@ Where the player sees it: the catch card and the cat card say "Yours to keep · 
 | Item | Kind | Pumpkins |
 |---|---|---|
 | Acorn Hat | outfit | 40 |
-| Autumn Scarf | outfit | 50 |
-| Leaf Crown | outfit | 60 |
+| Sunflower Hat (CatCafe_Accessory_SunflowerHat) | outfit, hat | 50 |
+| Wheat Wreath (CatCafe_Accessory_WheatWreath) | outfit, hat | 60 |
 | Pumpkin Hat | outfit | 70 |
 | Feather Cap | outfit | 80 |
-| Hay Bale Seat | decor | 25 |
-| Pumpkin Lamp | decor | 30 |
-| Apple Crate | decor | 30 |
+| Hay Bale Sofa (CatCafe_Decor_HayBaleSofa) | decor | 25 |
+| Paw Pumpkin (CatCafe_Decor_PawPumpkin, glowing paw print) | decor | 30 |
+| Apple Bushel (CatCafe_Decor_AppleBushel) | decor | 30 |
 | Corn Sheaf | decor | 25 |
 | Pie Counter | decor | 40 |
 | Harvest Wreath | decor | 30 |
 
 Total 480. One window, MenuFamily cocoa style, two tabs (Outfits, Decor), each card with the item's picture, name and a pumpkin price button; owned shows "Owned". No golden fish or Robux prices here. The optional Robux Harvest Outfit Pack stays a direct buy in the Store only (different outfits, never a pop-up).
+
+Model-Agent changes (2026-11-15 01:58 UTC, PR #4375): Sunflower Hat replaces Autumn Scarf (wearables never sit on the neck) and Wheat Wreath replaces Leaf Crown (Season 1 already has an Autumn Leaf Crown); all five outfits are hats on the Outfit_Hat spot. Decor (PR #4378, renamed because Season 1 already has a Hay Bale Seat, a Pumpkin Lantern and an Apple Crate Shelf): CatCafe_Decor_HayBaleSofa, PawPumpkin, AppleBushel, CornSheaf, PieCounter, HarvestWreath, and the Feast Pie CatCafe_Decor_FeastPie.
 
 ## 5. Feast Pie (shared goal, all servers)
 

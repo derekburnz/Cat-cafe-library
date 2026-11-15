@@ -1,8 +1,8 @@
 diff --git a/assets/cat-cafe/blender/cats.py b/assets/cat-cafe/blender/cats.py
-index 4a222797e..60f194600 100644
+index 4a222797e..d2a7487cc 100644
 --- a/assets/cat-cafe/blender/cats.py
 +++ b/assets/cat-cafe/blender/cats.py
-@@ -372,6 +372,19 @@ ROSTER = {
+@@ -372,6 +372,32 @@ ROSTER = {
                        muzzle=None, glow_eyes=True, lids=True, curl=True, short_legs=True),
  }
  
@@ -16,6 +16,19 @@ index 4a222797e..60f194600 100644
 +ROSTER["MapleLeaf"] = dict(rarity="Legendary", fur="fur_ginger", second="eye_amber", third="bowl_red", eyes="rarity_legend",
 +                           pattern="gradient", muzzle=None, glow_eyes=True, leafy=True, socks="bowl_red", tip="eye_amber",
 +                           mane=("eye_amber", "bowl_red"), nose="nose_dark", eye_k=1.08, ear_tufts=True)
++# Harvest Hollow (the limited area, Growth-Agent plan 2026-11-14): five more
++ROSTER["HayBale"] = dict(rarity="Common", fur="fur_sand", second="fur_toffee", eyes="eye_green", pattern="stripes",
++                         muzzle="fur_vanilla", socks="fur_vanilla", tip="fur_toffee")
++ROSTER["Acorn"] = dict(rarity="Common", fur="fur_acorn", second="fur_toffee", eyes="eye_amber", pattern="patches",
++                       muzzle="fur_oat", socks="fur_oat", tip="fur_seal")
++ROSTER["ApplePie"] = dict(rarity="Uncommon", fur="fur_croissant", second="fur_croissant_dark", third="bowl_red",
++                          eyes="eye_green", pattern="stripes", muzzle="fur_vanilla", socks="fur_vanilla", tip="bowl_red",
++                          blaze="fur_vanilla")
++ROSTER["Cornstalk"] = dict(rarity="Uncommon", fur="fur_golden", second="fur_custard", third="leaf_green", eyes="eye_green",
++                           pattern="spots", muzzle="fur_vanilla", socks="leaf_green", tip="leaf_green", ear_tufts=True)
++ROSTER["HarvestMoon"] = dict(rarity="Mythical", fur="night_sky", second="eye_amber", third="rarity_legend", eyes="eye_amber",
++                             pattern="gradient", muzzle=None, glow_eyes=True, sparkle=True, socks="eye_amber",
++                             tip="rarity_legend", nose="nose_dark", eye_k=1.08, mane=("eye_amber", "rarity_legend"))
 +for _k in ("HarvA", "HarvB", "HarvC", "HarvD", "HarvE"):
 +    ROSTER[_k] = {k: v for k, v in ROSTER["Tabby"].items() if k != "bag"}
 +
@@ -23,10 +36,10 @@ index 4a222797e..60f194600 100644
  
  
 diff --git a/assets/cat-cafe/blender/props.py b/assets/cat-cafe/blender/props.py
-index 85c54e245..54972df9d 100644
+index 85c54e245..c33a9f12e 100644
 --- a/assets/cat-cafe/blender/props.py
 +++ b/assets/cat-cafe/blender/props.py
-@@ -3107,9 +3107,160 @@ def dragon_armour(ctx):
+@@ -3107,9 +3107,236 @@ def dragon_armour(ctx):
              S.box((0.0, 0.0, z - 0.065), (w * 0.8, 0.03, 0.03), "fur_orange")
  
  
@@ -110,6 +123,80 @@ index 85c54e245..54972df9d 100644
 +        _leaf(G, (x, y, z), 0.1, sw, rot=_rz(30) @ _ry(20))
 +
 +
++def straw_hat(ctx):
++    """Hay Bale (Harvest Hollow, Common): a floppy straw hat with a red band and straws sticking out."""
++    P, w = ctx.pen("head"), ctx.hw
++    P.cyl((0, 0, 0.04), w + 0.2, 0.06, "fur_sand", segments=12)
++    P.cyl((0, 0, 0.16), w - 0.1, 0.2, "fur_sand", r2=w - 0.2, segments=12)
++    P.cyl((0, 0, 0.09), w - 0.08, 0.07, "bowl_red", segments=12)
++    for k, (x, y, ang) in enumerate(((0.3, 0.1, 30), (-0.34, -0.05, -35), (0.1, 0.3, 15))):
++        P.box((x, y, 0.16), (0.03, 0.03, 0.3), "fur_custard", rot=_ry(ang))
++
++
++def acorn_top(ctx):
++    """Acorn (Harvest Hollow, Common): one fat acorn sits between its ears with an oak leaf beside it."""
++    P = ctx.pen("head")
++    P.ico((0, 0, 0.16), 0.17, "fur_oat", scale=(1, 1, 1.25))
++    P.cyl((0, 0, 0.3), 0.2, 0.12, "fur_seal", r2=0.12, segments=10)
++    P.box((0.02, 0, 0.4), (0.05, 0.05, 0.1), "fur_seal", rot=_ry(15))
++    _leaf(P, (0.28, 0.04, 0.14), 0.16, "fur_ginger", rot=_ry(35))
++
++
++def pie_top(ctx):
++    """Apple Pie (Harvest Hollow, Uncommon): a little lattice pie rides on its head with a red apple on top."""
++    P, w = ctx.pen("head"), ctx.hw
++    P.cyl((0, 0, 0.07), 0.3, 0.14, "fur_pewter", r2=0.36, segments=12)
++    P.cyl((0, 0, 0.16), 0.38, 0.06, "fur_croissant", segments=12)
++    P.cyl((0, 0, 0.19), 0.3, 0.04, "fur_marmalade", segments=12)
++    for o in (-0.16, 0, 0.16):
++        P.box((o, 0, 0.215), (0.07, 0.56 - abs(o), 0.03), "fur_croissant_dark")
++        P.box((0, o, 0.23), (0.56 - abs(o), 0.07, 0.03), "fur_croissant")
++    P.ico((0, 0, 0.36), 0.13, "bowl_red")
++    P.box((0.02, 0, 0.5), (0.03, 0.03, 0.08), "fur_seal")
++    P.box((0.1, 0, 0.5), (0.14, 0.07, 0.03), "leaf_green", rot=_ry(-20))
++
++
++def corn_husk(ctx):
++    """Cornstalk (Harvest Hollow, Uncommon): an ear of corn stands on its head in a wrap of green husk leaves."""
++    P = ctx.pen("head")
++    P.cyl((0, 0, 0.26), 0.13, 0.5, "fur_golden", r2=0.07, segments=8)
++    for k in range(4):
++        P.ring((0, 0, 0.1 + 0.11 * k), 0.135 - 0.012 * k, 0.03, 0.03, "fur_custard", segments=8)
++    for ang, tilt in ((0, 28), (90, 34), (180, 28), (270, 34)):
++        a = math.radians(ang)
++        P.box((0.17 * math.cos(a), 0.17 * math.sin(a), 0.2), (0.05, 0.2, 0.42), "leaf_green", rot=_rz(ang) @ _ry(tilt))
++    for k in range(4):
++        P.box((0.02 * (k - 1.5), 0, 0.55 + 0.02 * (k % 2)), (0.02, 0.02, 0.12), "fur_toffee", rot=_ry(12 * (k - 1.5)))
++
++
++def moon_disc(ctx):
++    """Harvest Moon (Harvest Hollow, Mythical): a great glowing harvest moon rises behind its head, with a wheat
++    sheaf either side and stars drifting off it."""
++    P = ctx.pen("head")
++    G = ctx.piece("Glow", "head", (0, 0, 0.3))
++    G.cyl((0, 0.12, 0.42), 0.46, 0.06, "eye_amber", rot=_rx(90), segments=14)
++    G.cyl((0.1, 0.085, 0.5), 0.12, 0.03, "rarity_legend", rot=_rx(90), segments=8)
++    G.cyl((-0.16, 0.085, 0.34), 0.08, 0.03, "rarity_legend", rot=_rx(90), segments=8)
++    for sx in (-1, 1):
++        P.bar((sx * 0.3, 0.0, 0.0), (sx * 0.5, 0.0, 0.5), 0.035, 0.035, "fur_sand")
++        for k in range(4):
++            P.box((sx * (0.4 + 0.035 * k), 0.0, 0.3 + 0.08 * k), (0.1, 0.05, 0.1), "fur_golden", rot=_ry(45))
++    for x, z in ((0.55, 0.75), (-0.5, 0.85), (0.2, 1.0)):
++        G.star((x, 0.1, z), 0.08, 0.035, 0.03, "sparkle", rot=_rx(90))
++
++
++def wheat_cloak(ctx):
++    """Harvest Moon's second prop: sheaves of glowing wheat lie along its back."""
++    P = ctx.pen("back")
++    G = ctx.piece("Wheat_Glow", "back", (0, 0, 0.2))
++    hw, L = ctx.back_w / 2, ctx.back_len
++    for ix in (-1, 0, 1):
++        P.bar((ix * hw * 0.55, -L * 0.3, 0.05), (ix * hw * 0.7, L * 0.3, 0.2), 0.04, 0.04, "fur_sand")
++        for k in range(4):
++            G.box((ix * hw * (0.6 + 0.03 * k), L * (0.0 + 0.09 * k), 0.14 + 0.03 * k), (0.11, 0.07, 0.11), "rarity_legend",
++                  rot=_rx(45))
++
++
 +def acorn_hat(ctx):
 +    """Harvest outfit: an acorn cap, a ribbed brown dome with a curled stalk."""
 +    P, w = ctx.pen("head"), ctx.hw
@@ -182,24 +269,27 @@ index 85c54e245..54972df9d 100644
      "Nebula": ("Head", orbit_ring), "Glitch": ("Head", glitch_pixels),   # #3470, Derek 2026-11-12: more unique
      "CafeGhost": ("Head", chef_hat),   # #3470
 +    "PumpkinSpice": ("Head", spice_swirl), "Cranberry": ("Head", berry_sprig), "MapleLeaf": ("Head", maple_crest),
++    "HayBale": ("Head", straw_hat), "Acorn": ("Head", acorn_top), "ApplePie": ("Head", pie_top),
++    "Cornstalk": ("Head", corn_husk), "HarvestMoon": ("Head", moon_disc),
 +    "HarvA": ("Head", acorn_hat), "HarvB": ("Head", autumn_scarf), "HarvC": ("Head", pumpkin_hat),
 +    "HarvD": ("Head", feather_cap), "HarvE": ("Head", leaf_crown),   # Harvest Week drafts
      "Calico": ("Face", eye_patch), "Tortie": ("Back", guitar), "Sphynx": ("Head", headphones),
      "MaineCoon": ("Face", bandit_mask), "Void": ("Head", ninja_band), "Midnight": ("Head", wizard_hat),
      "Siamese": ("Face", round_glasses), "Bengal": ("Head", safari_hat), "Ragdoll": ("Head", nightcap),
-@@ -3166,6 +3317,7 @@ PROPS = {
+@@ -3166,6 +3393,7 @@ PROPS = {
  # object is `..._Prop2` and the model's PropSlot2 attribute names its slot.
  PROPS2 = {
      "Nebula": ("Back", star_trail), "Glitch": ("Back", error_sprite),   # #3470
-+    "MapleLeaf": ("Back", leaf_cape),
++    "MapleLeaf": ("Back", leaf_cape), "HarvestMoon": ("Back", wheat_cloak),
      "Neon": ("Back", saxophone), "Gardener": ("Back", watering_can), "Gnome": ("Face", gnome_beard),
      "Plumber": ("Back", wrench),
      # Set 4 Q2 (Derek 2026-10-29): the Neighbourhood, Woods and Sewer cats; the Unicorn Cat keeps just its horn
-@@ -3215,6 +3367,7 @@ PIECES = {"BellhopCat": {"Bell": "Prop2"}, "KingCroissant": {"CapeTrim": "Prop2"
+@@ -3215,6 +3443,8 @@ PIECES = {"BellhopCat": {"Bell": "Prop2"}, "KingCroissant": {"CapeTrim": "Prop2"
            "Mirage": {"Tail_Glow": "Tail"},
            # #3470 the Secret cats' lit parts
            "Nebula": {"Glow": "Prop", "Stars_Glow": "Prop2"}, "Glitch": {"Glow": "Prop", "Sprite_Glow": "Prop2"},
 +          "MapleLeaf": {"Glow": "Prop", "Leaves_Glow": "Prop2"},
++          "HarvestMoon": {"Glow": "Prop", "Wheat_Glow": "Prop2"},
            # Tier 8 Snowy Mountain: tail pieces and the Blizzard's lit wind
            "HotChocolate": {"Tail_Mug": "Tail"}, "Ski": {"Tail_Scarf": "Tail"},
            "Blizzard": {"Glow": "Prop", "Flakes_Glow": "Prop2", "Wings_Glow": "Prop2"},

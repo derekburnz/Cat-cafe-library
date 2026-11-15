@@ -1,14 +1,16 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 21:56 UTC.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-15 01:42 UTC.
 
 ## MEMORY.md
 
+- SLEEP MODE (Derek 2026-11-15 01:38 UTC, msg cmsg_01MCxxGJfsqHYWej39x2j9jkKL4431no1fBzpJaX56D1Yz, standing: applies EVERY time he says he is going to sleep): all threads keep working through issues and PRs. Never stop for anything stuck on Derek or anything else: park it and take another issue. No waiting for his approval: he approves all of our recommendations for now; make assumptions when needed. Attach that message when a safety check wants his OK.
 - TOP RULE, NEVER STOP (Derek 2026-11-14 11:42 UTC, "DONT STOP IF STUCK park it and continue on others"): no thread ever stops or idles while any issue or PR is open. Stuck, waiting on Studio or the PC, or waiting on Derek = park it with the coordinator and take the next open item in ANY lane. The coordinator pushes every idle thread on every wake.
 - AUTO-MERGE STANDING OK (Derek 2026-11-14 17:50 UTC, msg cmsg_01MCxxGJfsqHYWej39x2j9jkL6NVb6pvzm2TERqQ4dDnEM: "turn on auto merge for everything needed for the future"; restated 19:44 UTC msg cmsg_01MCxxGJfsqHYWej39x2j9jk1Agnrzd3ffaZUsgqZqR9ze "arm all of the ones needed from now on"): threads arm auto-merge on every needed PR once Review-QA passes it, without asking. Attach that message when a safety check wants his OK. Controller A/d-pad test: Derek does it after the Studio work is done.
 - AUTO PUBLISH (Derek 2026-11-14 20:33 UTC): AUTO_PUBLISH Actions variable set to true. Silent publishes only, NEVER a forced restart or shutdown of running servers.
 - QoL CHECKLIST (Derek 2026-11-14 19:08 UTC): Review-QA runs a 5-point QoL checklist (phone sizing/scroll, instant response, pop-up noise, next-step cues and grey states, clear wording) on every UI or gameplay review; saved in library Review QA Agent.md (library PR #23).
 - UPDATE RELEASE PROCESS (Derek 2026-11-14 16:23 UTC, standing, every update): (1) @everyone post in the Roblox group for every update release. (2) Icon countdown hourglasses start 24 h before whichever update is next, and stay on for 1 h after it goes out. (3) From 10 min after an update ends, prompt players to tap Notify Me / get interested in the NEXT update, all the way until it starts (every event teases the next one: banner, poster, card line, in-game strip). (4) Confirm every update actually went live (publish green, new place version, PRs in, switches on). (5) Never delay a scheduled restart: have the build ready well in advance. (6) Banners before every restart say admin abuse events are coming, and admin abuse events run after every restart.
+- RIFT RUN LIVE 2026-11-15 01:00 UTC restart (Rift Run + Mythic trait on 01:02, Cat Storm then Bowl Frenzy via remote admin events #4350). Notify Me prompts for 3 New Worlds live from 01:10 UTC. Reset my save back for all players (#4360). Open fixes: map tip bubble removal #4318, trait cutscene no black bars on phone #4366, all locked areas on every cannon #4367 (area card renders pending from Model-Agent).
 - SCHEDULE (as of 2026-11-14 17:41 UTC): Sun Nov 15 20:00 UTC 3 New Worlds (Snowy T8, Water Park T9, Castle T10, tier gated) plus Rift Run, separate event cards, both Sunday (Derek). Rift Run: yellow cat-outline bubbles removed (#4233). 10 Secret Cats (#4221) MOVED to Sun Nov 15 10:30 PM ET = Mon Nov 16 03:30 UTC (Derek 17:40 UTC: "move it anyways, I will delay it if we don't make it"); behind secretAreas switch, must not risk the 3 PM release. Wed Nov 18 20:00 UTC Better on Every Device (controller #4224/#4226, phone and iPad). Harvest Hollow limited area Wed Nov 25 to Sun Dec 6 (#4251); event page live https://www.roblox.com/events/2956295611862876771 (created 19:18 UTC Nov 14 on Derek's OK). Easier Tier 2 + new-kind first bait cat (#4199) live 17:19 UTC Nov 14; clean playtime "after" from 22:00 UTC restart. Shoe/backpack @everyone group post at 22:00 UTC Nov 14 by Growth with multi-colour picture (Derek OK 19:10 UTC). Outfit packs: featured big Store card; drop to R$49 if none sell by Nov 15 20:30 UTC (Derek OK).
 - Pending Derek asks (Nov 14 afternoon): VIP +50% money and head tag (#4236, priority, tag fix pending); Today's Deal no potion packs (#4246, better item pictures asked); new areas solid + lower Snowy hills (#4240); codes 5000VISITS, 30LIKES, UPDATE3, UPDATE4, playtest code removed (#4243 armed; Growth edits description after live); What's New refresh (#4247); CI speed-up (Sync-Agent, #4241, merges after 22:00 UTC window); Starter Bundle Store card wording (#4234); full stats update with A/B, ads, monetization PNGs (Growth).
 - LAPTOP MOVE (Derek 2026-11-14): PC fully synced to the library incl. final 53 QA pictures (library main fc8233f); PC can be off. Derek on laptop; Review-QA tests there in C:\Users\Derek\Documents\cat-cafe (main synced 16:53 UTC), laptop is the default device. Test only through the Studio MCP. Never say a test works until its result is in.
@@ -27,7 +29,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 21:56
 - Library repo PRs (derekburnz/Cat-cafe-library) always auto merge, do not ask. Asset moderation checks: Claude checks itself.
 - Lane and state files: [cat-cafe-current-state](cat-cafe-current-state.md), [cat-cafe-setup-2026-11-11](cat-cafe-setup-2026-11-11.md), [design-agent-lane](design-agent-lane.md), [design-agent-asks-2026-11-12](design-agent-asks-2026-11-12.md), [growth-agent-lane](growth-agent-lane.md), [motion-fx-agent-lane](motion-fx-agent-lane.md).
 - OWNER_KEY: threads may use the public game repo's OWNER_KEY secret through Actions only, never printed or copied.
-- Project instructions: current word-for-word copy at setup/project-instructions-current.txt (TOP RULE added 2026-11-14).
+- Project instructions: current word-for-word copy at setup/project-instructions-current.txt (TOP RULE added 2026-11-14; SLEEP MODE added 2026-11-15).
 - Mouse Dash (#3296) replaced Circle Streak (vaulted); daily prizes, leaderboard and Arcade Legend title must keep working.
 - Stats: every stats update includes six benchmark tiles (average playtime, D1, D7, payer conversion, revenue per paying user, qualified play-through) with value, percentile, change and genre 50th/90th, plus the funnels. Baseline Growth-Agent/Research-Agent/dashboard/dashboard-2026-11-12-0015.png.
 - The local code checker is dropped. Threads rely on GitHub checks. Do not raise it again.
@@ -35,6 +37,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 21:56
 - PC sessions: Review-QA-Agent Remote Control on DESKTOP-DFOGFG7 (Downloads\catch a cat cafe); Growth-Agent PC session is Chrome only and changes his Roblox account only on his own OK. PC session cannot git push or open Google Drive in auto mode. Never drive a Studio window he might be playing in.
 - Badges: only the 5 free badges a day, never pay. Cafe Party Guest badge removed (Derek 19:17 UTC Nov 14, #4285).
 - Branch cleanup: run the repo's own branch-cleanup job (dry run first) when the list grows (Sync-Agent).
+- CI: never cancel Sync-Agent's CI speed-up PR #4341 during mass cancels of queued checks.
 - [derek-decisions-2026-11-12-afternoon](derek-decisions-2026-11-12-afternoon.md), [derek-decisions-2026-11-12-evening](derek-decisions-2026-11-12-evening.md), [derek-ok-2026-11-12-1903](derek-ok-2026-11-12-1903.md), [facts-2026-11-12-coordinator](facts-2026-11-12-coordinator.md), [facts-2026-11-12-evening](facts-2026-11-12-evening.md), [facts-2026-11-12-before-launch](facts-2026-11-12-before-launch.md), [launch-notes-2026-11-12-issues-and-answers](launch-notes-2026-11-12-issues-and-answers.md), [launch-notes-2026-11-12-icon-ads-friday](launch-notes-2026-11-12-icon-ads-friday.md), [rummage-bin-and-yard-sale-2026-11-12](rummage-bin-and-yard-sale-2026-11-12.md)
 - More files: [ci-and-actions-traps](ci-and-actions-traps.md), [design-agent-overnight-2026-11-12](design-agent-overnight-2026-11-12.md), [gameplay-engineer-lane](gameplay-engineer-lane.md), [half-price-sale-2026-11-12](half-price-sale-2026-11-12.md), [model-agent-lane](model-agent-lane.md), [model-agent-open-work-2026-11-12](model-agent-open-work-2026-11-12.md), [review-qa-agent-notes](review-qa-agent-notes.md), [secret-cats-dark-shape-rule](secret-cats-dark-shape-rule.md), [store-and-afk-2026-11-12](store-and-afk-2026-11-12.md), [funnel-tracking-changes](funnel-tracking-changes.md)
 - [funnel-changes-2026-11-13](funnel-changes-2026-11-13.md), [funnel-changes-2026-11-14](funnel-changes-2026-11-14.md)
@@ -49,6 +52,8 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-14 21:56
 - [mailbox-2026-11-14](mailbox-2026-11-14.md): Mailbox design OK'd by Derek, Feedback into the Menu list (#4249)
 - [auto-bowl-pass-2026-11-14](auto-bowl-pass-2026-11-14.md): Auto Bowl pass (#4266) R$19 pick, switches, client contract with GE
 - [touch-and-loading-ab-2026-11-14](touch-and-loading-ab-2026-11-14.md): touch leave read #4307 and loading screen A/B #4314 plan
+- [admin-flash-2026-11-14](admin-flash-2026-11-14.md): louder admin events (#4325/#4332), Derek's event UI rules (big intro, then one small strip, money only in money events), Money Storm 4x
+- [model-agent-2026-11-15-night](model-agent-2026-11-15-night.md): new worlds stack merged, Tier 8 to 10 costs, goal card gate (GoalLines.nextTier), dim countdown icons
 
 ## admin-events-2026-11-14.md
 
@@ -108,6 +113,28 @@ Snowy aurora (#4216): night closes the areas, so area effects must not be night 
 StormFall lesson (Review-QA Studio 14:45 UTC): a stray Model is tagged before its parts replicate (about 20 of 57 present), so anything done to 'all its parts' on arrival must follow DescendantAdded (fixed in #4211).
 
 LiveFlags count (15:52 UTC Nov 14): #4200 merged, main has 39 off. Agreed with Gameplay-Engineer: Motion-FX merges main down the tier chain (#4088, #4089, #4135, #4181, #4185, then tell Model-Agent for #4201) AFTER the 22:00 UTC Nov 14 build is live (Gameplay-Engineer says when), re-reading main's count before each push since #4222, #4226 and #4180 also add a switch; post the new heads to Review-QA and Gameplay-Engineer for SAME_CODE.
+
+## admin-flash-2026-11-14.md
+
+---
+name: admin-flash-2026-11-14
+description: Louder admin events (#4325, PR #4332): Derek's rules for event UI (big intro, then one small strip, money only in money events), Money Storm 4x for 5 min, who owns which piece
+metadata:
+  type: project
+  modified: 2026-11-14T23:49:09.150Z
+---
+
+Derek 2026-11-14 22:06 UTC: "I think the admin events are not flashy enough because people always leave". 22:09: "make it like 4x money for a little bit and yeah those look better" (preview OK). 22:54: "the ui is still on the screen too much in the events and the intro can over the top for event but the money amount everywhere on screen is too much". 22:55: "no need for the money showing on the events not related to money".
+
+**Rules that follow (standing for event UI):** the intro may be big and loud; after it the screen clears to ONE small readout; no coins or money numbers all over the screen; money amounts only in money events (Money Storm); never a splash over an open window.
+
+**Built (Motion-FX, Effects/ and Audio/ only):** `Effects/AdminFlash.luau` + `AdminFlashLogic.luau` (PR #4332): 3, 2, 1, name splash, world tint (ColorCorrectionEffect), one small strip at DisplayOrder 11 (bonus, time left, earned amount only when `KINDS` row has `money = true`), red last minute at 1 Hz, short end card. `AdminFlashLogic.KINDS` is the one table a new admin kind needs a row in (head words, stay line, look, drift). Boosted chances say LUCK ("x10 MYTHICAL LUCK"), never "x10 CATS" (Review-QA). `EventBanner.skipWhen("admin", ...)` drops the old start card while the splash shows. `AdminFlash.quietWhen(probe)` is wired by Gameplay-Engineer (`UI.isOpen() ~= nil or UI.catch.circlesActive()`) in a PR of theirs after #4332. Follow-up #4353: the Cafe Event chip no longer repeats a running admin event.
+
+**Agreed with others:** Money Storm = 4x for its whole run, 5 min default, effect `moneyStorm` (number), server PR #4331 (Design-Agent), own cap `CafeEvents.ADMIN.moneyStormMax = 5`, replaces the event money slot. Design-Agent closed the admin bar #4217 and cut #4210 to the Admin Wheel window only; the AdminFlash strip owns the persistent readout. Nothing in Effects is tappable, so the wheel's spin prompt stays in Design-Agent's window.
+
+**Numbers to judge by (Growth):** three logged restarts (Nov 12 14:09, Nov 12 19:10, Nov 13 02:42) recovered within about 5 min and grew during the event; the loss is the first minute after the kick. Growth logs every restart from 10 min before to 30 min after.
+
+See [[admin-events-lane]] and [[admin-events-2026-11-14]].
 
 ## all-ages-unlock-2026-11-14.md
 
@@ -426,6 +453,31 @@ metadata:
 **How to apply:** arm each PR after Review-QA's PASS; retarget #4210 to main once #4204 merges.
 
 Related: [[design-specs-2026-11-14]], [[design-agent-lane]]
+
+## design-agent-2026-11-14-night.md
+
+---
+name: design-agent-2026-11-14-night
+description: Design-Agent PRs from 21:13 UTC Nov 14: catch nudge, loading screen, Cats menu, Decor index scroll, live secret odds, AFK tile
+metadata:
+  type: project
+  modified: 2026-11-15T01:32:00Z
+---
+Asks from Derek on 2026-11-14 night, all under the standing auto-merge OK once Review-QA passes them:
+
+- **#4316 touch catch nudge**, **#4318** idea bubble removed (closes #4257; parked mailbox branch still references FeedbackCallout, drop it when merging), **#4321 cute loading screen** (WHAT'S NEW card list is Components/LoadingNews.ENTRIES, edit each update), **#4322** "Smooth mode" (key stays lowPerformance).
+- **#4342** Cats menu (#4256): AUTO its own button beside Equip Best, gaps between tabs.
+- **#4345** crate pressed short of fish flashes grey (#4274). Review-QA QoL idea, not asked: grey before the tap too (#1818 chose no greyed button).
+- **#4349** Decor Index is one scroll of sections like the Cats index (#4265); cells build lazily as sections near view.
+- **#4351** Mystic Pool odds redraw when `secretTrait` flips live (it flips at 01:00 UTC Nov 15 with Rift Run). Before it, players already in kept the old odds until rejoin. Must be live before the flip (GE hand-publishes).
+- **#4352** AFK tile (#4346 client; server GE #4347 behind `afkButton`). Stacked on Mailbox #4334. UI.afk is bound by UI.update (UI.bindAfk); Feedback moves into the Menu list while the Mailbox or AFK tile shows (HUD._feedbackInMenu).
+- Admin event UI (Derek 22:54/22:55 UTC, too much on screen, money only on money events): Motion-FX's AdminFlash splash plus one strip owns the readout (#4332, chip quiet follow-up claude/admin-chip-quiet, wheel KINDS row on effect key `wheel`). **#4210** cut to the Admin Wheel window only (AdminEventBar deleted, opens itself once per event 4 s after the wheel comes up), retargeted to main, with Review-QA. #4217 closed. #4352 armed 23:51 UTC.
+
+**Why:** Derek's asks this evening; #4351 is an odds-disclosure fix (monetization-policy 2.1).
+- After midnight (Nov 15): **#4351 merged** ~01:00 UTC (GE publishes). **#4349** armed after it. **#4354** milestones ◀ ▶ (shared Components/SidePager, Cafe Pass uses it too), Studio PASS, armed; **#4357** stacked follow-up: row ends on a whole card. **#4355** Pick a cat faces kept between opens (Components/FaceShelf), merged. **#4356** Store Packs tab turns through pack icons with a light sweep, icon 72% of button height. #4210 Spun edge fix in; the "5 ... Crate" plural is GE's Payout.pay line. Model-Agent renders Today's Deal pictures (#4246, ids to ShopIcons Icon_Deal_Fish/Tokens/Crates/Haul, card in Store._fillDeal).
+
+- 01:00 to 01:30 UTC Nov 15: luau-lsp 1.70.1 in CI rejects `for _, x in maybeList or {} do` (cast `(list or {}) :: { T }`) and Selene rejects one-argument assert; fixed on #4321, #4327, #4331, #4334, #4349, #4352. Local luau-lsp and rojo binaries: scratchpad tools/ (lsp.sh). **#4318** map theme bubble removal: Derek 01:19 UTC "remove it asap", no switch exists, main merged in and armed; tell him when the publish carrying it is green. **#4246** deal pictures in (ShopIcons.deal), Review-QA PASS, armed; after merge run Dev products set (fromFile=deal_1..4) so prompts show new names. **#4368** What's new NEXT row from Config.UpdateEvents (Growth ask), with Review-QA.
+**How to apply:** arm #4349 only after #4351 merges (keeps #4351's CI from re-running). Related: [[auto-bowl-pass-2026-11-14]], [[mailbox-2026-11-14]].
 
 ## design-agent-asks-2026-11-12.md
 
@@ -819,7 +871,7 @@ How things are done:
 - Typed player feedback: bug-reports.yml (inputs day YYYYMMDD, count), read the job log. Last read 2026-11-12 03:00 UTC covered all of Nov 11.
 - Daily stats read 10:45 UTC: one-shot reminder each day, re-armed after each read. Every stats update has six benchmark tiles (playtime, D1, D7, payer conversion, revenue per paying user, qualified play-through). Baseline: Research-Agent/dashboard/dashboard-2026-11-12-0015.png. Audience averages in the report are unweighted; read per-day rows before quoting a split.
 - Ads judged on cost per play: keep under $0.15, cut over $0.25 at 15+ plays. CTR is flat across ads. "What the game is" ads win. Reads: Research-Agent/ads/, ads-log.md.
-- Roblox facts: event title and subtitle limit about 25 characters, description 1,000; English icon and thumbnails only via Creator Hub; group announcement notify box exists only when posting; icon countdowns are hand swaps, each moderated.
+- Roblox facts: event title and subtitle limit about 25 characters, description 1,000; English icon and thumbnails only via Creator Hub; group announcement notify box exists only when posting; icon countdowns are hand swaps, each moderated. Game description (Nov 15 01:10 UTC): a save that runs the text near 870 characters with emojis is dropped silently (Save greys out, nothing changes); keep it shorter and check develop.roblox.com/v2/places/119569792798199 after each save. Group post image upload: crop the viewer screenshot to the picture area (0 to 1176 px wide) in a change interceptor.
 
 Thursday update 2026-11-12 22:00 UTC (tracking #3424):
 - Event card live: https://www.roblox.com/events/4928565040176562804. Group announcement posted with notify. Issue #3421 open only for after-launch lines (update line, store description).
@@ -1057,6 +1109,8 @@ Update 18:20 UTC Nov 14: #4240 PASS (code and Studio, all 3 areas) at ab1d707dd 
 
 Update 21:35 UTC Nov 14: merged #4240 (solid new areas), #4250 (7 Secret models), #4275 (Cat Arcade corner built into CatCafe_Town_ArcadeCabinet, issue #4272; the daily play "!" is Gameplay-Engineer's, on the existing BangAnchor). #4204 Admin Wheel re-merged with main beside Cat Storm (AdminEffects = bowlSpeed, catStorm, wheel), PASS at d02abc57b, armed. Derek 19:44 UTC: arm every reviewed PR from now on. Home thumbnails: Derek picked set A with changes (no avatar, bigger, wizard cat casting a trait, cats in the bag, Castle gatehouse, 3 Secrets side by side, Aurora cat on the Rift path), at Model-Agent/home-thumbs-2026-11-14/ (src/home_a2.py; cutf.py adds CUT_FRAME to the cut script). Derek's art rule via coordinator: no placeholder characters in renders. Group post picture at Model-Agent/group-post-2026-11-14/ (2D colour swap by slot, src/colours.py). Countdown sets added: fish-store (1H, Now, Plain), outfit packs 3H and 30Min. Sky is now Motion-FX's painted sky (#4291): never run blender/sky.py.
 
+Later notes: [[model-agent-2026-11-15-night]].
+
 ## model-agent-2026-11-14-midday.md
 
 ---
@@ -1108,6 +1162,19 @@ Model-Agent, 2026-11-14 about 14:25 UTC. Follows [[model-agent-2026-11-14-aftern
 **10 Secret cats** (Derek 15:03 UTC: "finish with drafting the 10 secrets and make sure they are super cool and special"; issue #4221, own update event Sat Nov 21 20:00 UTC): sheet sent, folder `/mnt/project-files/Model-Agent/secret-cats-ten-2026-11-14/` (README, sheet, cut-outs, `src/secret-cats-ten.diff` for cats.py and props.py; local worktree branch claude/secret-cats-ten is NOT pushed, new names stay out of the public repo until they ship). Roster: Cafe Ghost, Lucky Clover, Glitch, Moonstag, Ooze, Djinn, Phoenix, Nebula, Abyss, Excalipurr. Deadlines: 7 models with gold and rainbow merged Thu Nov 19; event poster Fri Nov 20 (all 10 as black shapes with a "?", brief in Growth-Agent/copy-2026-11-14/secrets-update-event-plan.md). Waiting on Derek's look at the sheet.
 
 Later updates: [[model-agent-2026-11-14-evening]].
+
+## model-agent-2026-11-15-night.md
+
+---
+name: model-agent-2026-11-15-night
+description: Model-Agent state at 01:00 UTC Nov 15: new worlds stack merged, late tier costs, goal card gate, countdown icon style
+metadata:
+  type: project
+---
+
+**Update 01:00 UTC Nov 15.** Merged: #4181, #4185 (Water Park, merged directly by Model-Agent on Review-QA SAME_CODE, Gameplay-Engineer's arm calls were refused), #4204 Admin Wheel, #4201 Castle Tier 10, #4348 goals gate, #4215 late tier costs (carried #4329). Tiers 8, 9, 10 now 21B/36 kinds, 250B/45, 1.5T/54; upgrade levels 8 to 10 halved; Pace 2 h 27, 3 h 40, 6 h 09. "Your goals" (Derek 22:49 UTC Nov 14) = the HUD goal card (Screens/GoalCard, RankUp.progress): data driven from Catalog.tiers; `GoalLines.nextTier` gates it, the recap, FoodOdds and ReturnGoals on LateTiers.tierOpen. Goal card pictures: laptop Documents\cat-cafe\qa-2026-11-14\goal-tier7-summit.png etc, not yet in /mnt/project-files. Countdown icon style (Derek's reference): `_Dim` files (cd.py `dim()`), Rift Run set uses the event art (`rift_event()`, "RACE THE RIFT!"); `_Dark` files are superseded. Icon uploads are Growth-Agent's.
+
+Earlier: [[model-agent-2026-11-14-evening]].
 
 ## model-agent-countdown-icons.md
 
@@ -1389,6 +1456,9 @@ Roblox UI facts proved in Studio, 2026-11-14 (#4158, #4161, #4156):
 - The PC Studio session cannot fake touch (Scale.isTouch stays false), so phone-only code paths are checked by code or by Derek with Studio's device emulator. The console's Luau Heap can't list threads by script:line.
 
 - Laptop Studio MCP clicks (2026-11-14): the MCP mouse uses screenshot coordinates, 1.25x the 1350x632 viewport. Click at the viewport point x 1.25 or catches and buttons miss. Studio window can't be brought to front (no desktop control): captures time out or render black; Play camera can't be turned. Local rojo copies have no DataStore, so arcade rounds (Mouse Dash "Waking up") can't start.
+
+- Cloud container (2026-11-15): the full `uigate.mjs --devices --tablets` run on main never finishes inside the 2 h background limit (killed twice; two at once ran out of memory). Do not run it here; rely on CI's device gate and run `--profile X --scene A,B` for the scenes a PR touches. Kill orphans with `pkill -f uigate.mjs`.
+- Laptop RC pictures stay on the laptop (qa-2026-11-14) until a library sync; the laptop cannot push, so give owners the laptop paths.
 
 ## review-qa-qol-checklist.md
 

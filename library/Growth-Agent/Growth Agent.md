@@ -1,4 +1,4 @@
-# Growth Agent (setup file, rewritten 2026-11-15 02:00 UTC)
+# Growth Agent (setup file, rewritten 2026-11-15 02:00 UTC, open work updated 12:20 UTC)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -31,20 +31,27 @@ Growth-Agent covers stats, funnels and benchmarks, A/B test reads, ads reads, st
 - Style: no emojis, no em or en dashes, no Oxford commas, lead with the answer, short. Every post that says "here is" a picture carries the file.
 - Auto-merge: arm auto-merge on needed PRs once Review-QA passes them. Library PRs always auto-merge.
 
-## Open work (as of 2026-11-15 02:00 UTC)
-- Loading screen A/B #4314 (code PR #4317, still open): config key `loadingScreenArm` (string, base "none") is STAGED in Creator Hub Configs, not published. When #4317 is in a live build: publish the config, then create Experiment `loading_screen_nov14` (In-experience, Default metric set, goal Playtime (cumulative), 14 days, 100% rollout, filter New vs returning = New, arms "on" and "off" at 50/50). Read at 48 h, excluding save_reset players (#4360/#4361 telemetry).
-- 3 New Worlds update Sun Nov 15 20:00 UTC (event 8139939288161845916): 24H dim icon swap at 02:00 UTC, then 12H, 6H, 3H, 1H, 30MIN, NOW (`_Dim` files from Model-Agent, viewer letters w24, w12, w6, w3, w1, w30, wn). @everyone post at release. Player-count log around the restart (task Sun 19:48). Notify Me push live in game since 01:10 UTC; What's New NEXT row PR #4368; Town Square poster #4362; loading screen shows 3 New Worlds (#4321).
-- Golden Fish Store 5 PM ET and 10 Secret Cats (#4221) Mon Nov 16 03:30 UTC: icon back to normal around Mon 04:30 UTC.
-- Rift Run restart read (done): restart-2026-11-15-0100/player-counts.md. Too quiet to judge admin events.
-- Outfit packs: drop to R$49 if none sell by Sun Nov 15 20:30 UTC (Derek OK). Money pass check Sun 18:05 UTC.
-- Second cat and Tier 2 drop-off (Design write-up Design-Agent/dropoff-2026-11-15/second-cat-and-tier2.md; fix #4388 rank up first): on Nov 14 runs and the Nov 16 10:17 UTC read, report rank_spot shown/closed by device, rank_up_ready_first count and rank_up_pressed_first avg seconds by device, quit_have at Tier 2 by coin share and kinds, new_player_left by furthest clean step and bounce window, second cat route (bait or hand) by device. Split at 22:00 UTC Nov 14, ad players apart. #4388 rankFirst and #4389 checkInCalm live 07:14 UTC Nov 15 on new servers (mixed until the 20:00 UTC Nov 15 restart; clean after from then, so read Nov 17 for it). Also send Design quit_have kinds x coin share (row added in #4392) for leavers with 3+ kinds. Output Growth-Agent/funnel-2026-11-15/.
-- #4299 catch read: #4300 (armed) widens catch bands 1.3x on phone and tablet; GE posts the publish time on #4299. Split catch_finish by Roblox's Platform field, before vs after that time.
-- #4310 before and after read by device once live. #4307 touch leave read.
-- Auto Bowl pass (#4266): put on sale when Design says it is live.
-- Rereads: error report Sun 06:30 UTC, onboarding rerun Sun 12:00 UTC.
-- Harvest Hollow countdown icons (dim, 24H to NOW): Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/, start Tue Nov 24 20:00 UTC; after launch use Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png.
-- Harvest Hollow limited area Nov 25 to Dec 6 (#4251), event page https://www.roblox.com/events/2956295611862876771 (picture swapped 09:41 UTC Nov 15 to Model-Agent's final from the built area, harvest-week-2026-11-25/final-2026-11-15; group post uses its 1200x1200).
-- Better on Every Device update Wed Nov 18 20:00 UTC (#4224/#4226).
+## Open work (as of 2026-11-15 12:20 UTC; the 02:00 list is replaced)
+### Today, Sun Nov 15 (3 New Worlds 20:00 UTC, Golden Fish Store 22:00, 10 Secret Cats Mon 03:30)
+- Run sheet: launch-2026-11-15/3-new-worlds-launch-pack.md (posts at 20:00, 22:00 and 03:30, description stages at 20:05, 22:05 and 03:35, ad picks, Secrets tease, UPDATE5 in the CODES line).
+- What's New: #4418 and #4440 merged at 11:51 UTC (rows gated by `startsAt`, see below). #4448 (Ticket Booth, Dragon Keep and 10 Secret Cats rows, gated to 20:00 and 03:30) has auto-merge on and must merge by 18:30 UTC. CI freeze until 18:30: only Sunday-update pushes.
+- WhatsNew.luau has an optional `startsAt` per row (#4440). `WhatsNew.latest(now)` hides a row until then, so release rows can merge early.
+- UPDATE5 is on by the clock at 20:00 UTC (Catalog.codes.update5, startsAt 1794772800).
+- GE flips secretAreas at 03:30 UTC Mon and tells Growth.
+- Scheduled reminders: 13:55 icon swaps (6H, 3H, 1H, 30 MIN, NOW), 15:30 merge check of #4448, 17:05 error read (sound permission grant at 11:02 UTC; partyGuest warning), 19:55 group post, 20:05 description, 22:30 sales read, 22:32 #4436 decision (2x Money back at its entry price if no sales 20:00 to 22:30), 21:00 Secrets icons, 03:25 Secrets post, 03:35 description, Mon 09:10 push of the Nov 18 rows branch.
+### Sales and telemetry (#4436, #4437, #4438)
+- Sales by day (group Sale transactions): Nov 12 41, Nov 13 30, Nov 14 8, Nov 15 2 by 11:40. Private reads: Research-Agent/key-stats-private/half-price-sales-reads.md.
+- #4438: robux_purchase undercounted because of a pass purchase race (GE #4442, armed) plus passes bought on the website. The 100-custom-event cap is NOT the cause (145 names logged data Nov 13 to 14). Name lists: telemetry-2026-11-15/. Side-by-side read from Nov 17, in-game sales only.
+- #4437: Design built the 2x Money card (moneyCard switch, source money_card); PR after 18:30.
+### Next updates
+- Nov 18 Better on Every Device: launch-2026-11-18/better-on-every-device-launch-pack.md. Rows and UPDATE6 committed locally on branch claude/device-update-rows (commit f83386a38, not pushed; push Monday after the freeze). GE confirms by Tue 20:00 which parts ship. The ads D1 to D4, poster and icons are done (Model-Agent/devices-event-2026-11-18/). The event card's last line now teases Harvest Hollow.
+- Nov 25 Harvest Hollow: harvest-2026-11-25/harvest-hollow-launch-pack.md plus ads-and-notify-plan.md (UPDATE7, rows gated to 1795636800). Open question for Derek: which update comes after it.
+### Reads
+- Weekly stats update (six tiles): Research-Agent/key-stats-private/dashboard-2026-11-15-1145.png and its data JSON (renderer copy with ads optional in the scratch folder; the stock template needs `ads`).
+- Onboarding drops Nov 14: Gameplay-Engineer/onboarding/onboarding-drops-2026-11-15.md (after the all-ages unlock, first_move and near_stray leavers nearly tripled).
+- Tier ladder inputs for #4192: tier-ladder-2026-11-15/inputs.md. Nov 17: rerun, plus the #4307 touch read (trig Nov 17 05:00) and the ads read.
+- Loading screen A/B #4314: the config key `loadingScreenArm` is staged; once #4317 is live, publish the config and create experiment `loading_screen_nov14` (details in the 02:00 copy of this file in git history).
+- #4073: AnimationTrack errors are down to 15 a day; recommended closing.
 
 ## Key ids
 - Universe 10773193456, place 119569792798199, group Creampuff Games 107520049.

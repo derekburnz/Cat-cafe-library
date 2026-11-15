@@ -1,0 +1,330 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-12 13:05 UTC",
+ "window": "Before = Nov 10 UTC (186 and 190 players). After = Nov 11 UTC (949 and 861 players), from the game's own tracking. Checked against Creator Hub's rolling last day at 12:30 UTC Nov 12 (969 players), which shows the same shape. The store funnel is the Nov 11 day against Creator Hub's last day.",
+ "sampleNote": "949 players. One player moves a step by about 0.1 points, so these are solid numbers",
+ "headline": "More players get further, and the losses are now in three places: right after the bait cat (140 players never start a rescue), the first 30 seconds (104 leave, 12% against 9% the day before) and the next day (about 2% return). First move held at 88% and every mark after 2 minutes is better than Nov 10.",
+ "funnels": [
+  {
+   "name": "Onboarding: the tutorial step by step",
+   "sub": "How many new players reach each tutorial step. \"Of start\" is the share of everyone who joined.",
+   "before": "Nov 10, 186 players",
+   "after": "Nov 11, 949 players",
+   "steps": [
+    [
+     "Joined",
+     186,
+     949
+    ],
+    [
+     "Loaded",
+     180,
+     923
+    ],
+    [
+     "First move",
+     165,
+     839
+    ],
+    [
+     "First cannon flight",
+     159,
+     814
+    ],
+    [
+     "Near a stray",
+     158,
+     798
+    ],
+    [
+     "Close enough to catch (prompt shown)",
+     151,
+     769
+    ],
+    [
+     "First circle hit",
+     149,
+     757
+    ],
+    [
+     "First catch",
+     149,
+     757
+    ],
+    [
+     "Brought first cat home",
+     150,
+     748
+    ],
+    [
+     "Cats served the first customer (automatic)",
+     139,
+     713
+    ],
+    [
+     "Second cat",
+     105,
+     633
+    ],
+    [
+     "Tutorial 3: bought a table upgrade",
+     93,
+     607
+    ],
+    [
+     "Cats earned the first tip (automatic)",
+     93,
+     606
+    ],
+    [
+     "Tutorial 5: put Kibble in the bowl",
+     88,
+     582
+    ],
+    [
+     "First rescue started",
+     75,
+     442
+    ],
+    [
+     "First rescue (not a tutorial step)",
+     72,
+     408
+    ],
+    [
+     "Tamed or let go the bait cat",
+     68,
+     404
+    ],
+    [
+     "Five cats",
+     61,
+     353
+    ],
+    [
+     "Tier 2",
+     59,
+     320
+    ],
+    [
+     "First park catch",
+     47,
+     259
+    ]
+   ],
+   "extra": "Losses ranked (Nov 11): bait cat to rescue started 140 (24%, was 15%); first customer to second cat 80 (11%, was 24%); Tier 2 to first Park catch 61 (19%); stalls before five cats 51 (13%, was 10%); rescue started but not finished 34, 25 of them on phones; can rank up but does not 33 (9%, was 3%); near a stray with no catch prompt 29, 20 on phones; never fires the cannon 25 (PC loses 6% there, phone 2%). By device, joined to Tier 2: PC 35%, console 33%, phone 32%, tablet 34%. Returned next day: 21 of 949 here, 15 of 969 in Creator Hub. Leavers before Tier 2 (534): after the bait cat 127, intro 84, after first customer 70.",
+   "good": [
+    "First customer to second cat: 713 to 633 (89%, was 76%; target 90%)",
+    "First table 64% (▲ 14), bait 61% (▲ 14), Tier 2 34% (▲ 2)",
+    "Tablets now match phones at every step"
+   ],
+   "bad": [
+    "Bait cat to first rescue: 582 to 442, 24% never start a rescue (was 15%)",
+    "83 players (9%) leave between loading and the first move",
+    "About 2% come back the next day"
+   ],
+   "todo": [
+    [
+     "First rescue",
+     "Pointer and call-out are built (#3515, #3528); on after tonight's launch."
+    ],
+    [
+     "Intro and loading",
+     "Skip the opening cutscene for new players (#3513, needs Derek's yes); tutorial that fails to load gets a Skip (#3550)."
+    ],
+    [
+     "New this morning",
+     "Park gate pointer after Tier 2 (#3554), rank up pulse (#3555), bigger catch reach on touch (#3556), NEW tag for five cats (#3529)."
+    ]
+   ]
+  },
+  {
+   "name": "First hour: how long new players stay",
+   "sub": "Share of new players still in the game at each time mark (first session).",
+   "before": "Nov 10, 190 players",
+   "after": "Nov 11, 861 players",
+   "steps": [
+    [
+     "Joined",
+     190,
+     861
+    ],
+    [
+     "30 s",
+     173,
+     757
+    ],
+    [
+     "60 s",
+     155,
+     671
+    ],
+    [
+     "2 min",
+     125,
+     549
+    ],
+    [
+     "3 min (first_hour_v3 logged nothing on Nov 11)",
+     null,
+     null
+    ],
+    [
+     "4 min (first_hour_v3 logged nothing on Nov 11)",
+     null,
+     null
+    ],
+    [
+     "5 min",
+     90,
+     427
+    ],
+    [
+     "10 min",
+     61,
+     326
+    ],
+    [
+     "20 min",
+     35,
+     233
+    ],
+    [
+     "30 min",
+     22,
+     159
+    ]
+   ],
+   "extra": "First 30 seconds: 104 left (12%, was 9%), about 27 more than Nov 10's rate would give. Of those, 26 never finished loading (16 phones, 6 tablets). 45 min: 97 players (11%). 60 min: 63 players (7%). Creator Hub's last day (708 players): 30 s 87%, 60 s 75%, 5 min 46%, 10 min 35%, 30 min 16%. Frame rate fell from 63 to 50 fps over the same days.",
+   "good": [
+    "10 min 38% (▲ 6), 20 min 27% (▲ 9), 30 min 18% (▲ 7)",
+    "2 to 5 min loses 22% (was 28%)",
+    "63 players stayed a full hour"
+   ],
+   "bad": [
+    "First 60 s loses 22% (was 18%): 30 s 88%, 60 s 78%",
+    "2 to 5 min is still the steepest stretch after the first minute"
+   ],
+   "todo": [
+    [
+     "First 30 seconds",
+     "Likely loading and the intro on phones from ads, plus the frame rate drop. Bugs are possible but not proven; reread the first day after the fixes ship."
+    ],
+    [
+     "3 and 4 min marks",
+     "first_hour_v3 was dropped by Roblox's 10 funnel limit; returns after tonight's restart (#3530)."
+    ]
+   ]
+  },
+  {
+   "name": "Store: from opening the Store to a purchase (store_v1)",
+   "sub": "How many Store opens reach each step. Counts are opens, not players.",
+   "before": "Nov 11 day, 414 opens",
+   "after": "Last day to 11:00 UTC Nov 12, 402 opens",
+   "steps": [
+    [
+     "Store opened",
+     414,
+     402
+    ],
+    [
+     "A tab viewed",
+     266,
+     270
+    ],
+    [
+     "Buy pressed",
+     9,
+     13
+    ],
+    [
+     "Robux prompt closed",
+     9,
+     13
+    ],
+    [
+     "Purchase completed",
+     4,
+     7
+    ]
+   ],
+   "extra": "Only 3% of Store opens reach Buy. What has sold in 28 days: Starter Bundle twice, Potion Pack L once. Nothing else. The Featured tab is what almost everyone sees first.",
+   "good": [
+    "Completed purchases 7 in the last day (4 the day before)",
+    "More than half of Buy presses complete"
+   ],
+   "bad": [
+    "402 opens, 13 Buy presses: the Featured tab is not selling",
+    "Potion bundles take Featured space and have sold once"
+   ],
+   "todo": [
+    [
+     "Featured order",
+     "Cat bundles and the cheap 2x money first, potion bundles last (Derek, Nov 12; #3562)."
+    ],
+    [
+     "Reread",
+     "Store by item on the first full day after the new order ships."
+    ]
+   ]
+  },
+  {
+   "name": "First five minutes: is the player ready for each step (new)",
+   "sub": "For accounts below Tier 2 on Nov 11: when a player can afford or reach the next step.",
+   "before": "Nov 11, first read",
+   "after": "Nov 11, players",
+   "steps": [
+    [
+     "Joined (below Tier 2)",
+     null,
+     829
+    ],
+    [
+     "Could afford the table upgrade",
+     null,
+     460
+    ],
+    [
+     "Could afford the bait bowl",
+     null,
+     514
+    ],
+    [
+     "Second stray was waiting",
+     null,
+     576
+    ],
+    [
+     "Stalled 30 s waiting to start the first rescue",
+     null,
+     310
+    ],
+    [
+     "Stalled 60 s waiting to start the first rescue",
+     null,
+     240
+    ],
+    [
+     "Stalled 120 s waiting to start the first rescue",
+     null,
+     160
+    ]
+   ],
+   "extra": "Average account seconds when ready: second stray waiting 73 s, table affordable 90 s, bowl affordable 105 s. Players reach each buy on time, so money is not what stops them. Session feedback thumbs: 8 answers (2 ok, 1 no, 5 skipped), too few to read. In-game feedback ask: shown 268 times, a face picked 102 times (38%). Other 30 s stalls: first move 159, five cats 147, second cat 145, rank up card 143, first window 79.",
+   "good": [
+    "Second stray is up at 73 s and both first buys are affordable by 105 s",
+    "576 of 829 new accounts had a second stray waiting"
+   ],
+   "bad": [
+    "First rescue is the step players stall on most: 160 waited over 2 minutes",
+    "Session thumbs: only 8 answers"
+   ],
+   "todo": [
+    [
+     "First rescue",
+     "Is a trapped cat up and pointed out right after the bait cat? Design-Agent is on it."
+    ]
+   ]
+  }
+ ]
+}

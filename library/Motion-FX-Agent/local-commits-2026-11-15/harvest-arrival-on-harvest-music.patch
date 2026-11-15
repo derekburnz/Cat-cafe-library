@@ -1,0 +1,158 @@
+From cd88b845a0f9fabad0188adfa873322feb61950b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 15 Nov 2026 11:09:46 +0000
+Subject: [PATCH] Harvest Hollow: a swirl of leaves round you when you walk in
+ (#4251)
+
+HarvestFx.arrive plays it when you enter the area, not again within 90 s.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtKGL2g7GvLgpYeWDmYmUU
+---
+ .../src/client/Effects/HarvestFx.luau         | 48 +++++++++++++++++++
+ .../cat-cafe/src/client/Effects/Presets.luau  | 10 ++++
+ games/cat-cafe/src/client/Effects/README.md   |  2 +-
+ .../tests/specs/EffectsHarvestFx.spec.luau    | 13 +++++
+ 4 files changed, 72 insertions(+), 1 deletion(-)
+
+diff --git a/games/cat-cafe/src/client/Effects/HarvestFx.luau b/games/cat-cafe/src/client/Effects/HarvestFx.luau
+index 70119488a..26556c386 100644
+--- a/games/cat-cafe/src/client/Effects/HarvestFx.luau
++++ b/games/cat-cafe/src/client/Effects/HarvestFx.luau
+@@ -35,6 +35,7 @@ local emitter: ParticleEmitter? = nil
+ local inside = false -- whether you were in the area at the last look
+ local slices: number? = nil -- the Feast Pie's slices as last seen
+ local areaListeners: { (inside: boolean) -> () } = {}
++local arrivedAt: number? = nil -- os.clock() of the last arrival swirl
+ local sinceGlint = 0
+ 
+ -- What a pumpkin's `Ready` change means: "pick" when it was ready and is not now, "regrow" the other way, nil for
+@@ -92,6 +93,15 @@ function HarvestFx.pie(was: number?, now: unknown, full: number): string?
+ 	return if now >= full then "full" else "slice"
+ end
+ 
++-- Whether walking in plays the arrival swirl: you were outside (or not yet looked at), are inside now, and the last
++-- swirl was at least `gap` seconds ago (`since` is nil before the first), so pacing the edge does not repeat it.
++function HarvestFx.arrive(was: boolean?, now: boolean, since: number?, gap: number): boolean
++	if not now or was == true then
++		return false
++	end
++	return since == nil or since >= gap
++end
++
+ -- Whether you are in the area: within `within` studs of its middle. `distance` is nil while it is not in the world.
+ function HarvestFx.within(distance: number?, within: number): boolean
+ 	return distance ~= nil and distance <= within
+@@ -179,6 +189,34 @@ local function middle(): Vector3?
+ 	return nil
+ end
+ 
++-- The arrival swirl: `arriveSpots` puffs of leaves in a circle `arriveRadius` studs round you, one after another,
++-- and a few gold sparkles over your head. None in Low performance; half the leaves with Reduce Motion.
++local function swirl(at: Vector3)
++	if Context.lowPerformance then
++		return
++	end
++	local p = Presets.harvestFx
++	local count = if Context.reducedMotion() then math.ceil(p.arriveCount / 2) else p.arriveCount
++	for i = 1, p.arriveSpots do
++		task.delay((i - 1) * p.arriveStep, function()
++			local turn = (i - 1) / p.arriveSpots * math.pi * 2
++			local spot = at
++				+ Vector3.new(
++					math.cos(turn) * p.arriveRadius,
++					p.arriveLift,
++					math.sin(turn) * p.arriveRadius
++				)
++			Particles.burst(p.air, spot, count)
++		end)
++	end
++	Particles.burst(
++		p.pieBurst,
++		at + Vector3.new(0, p.arriveLift + 2, 0),
++		p.arriveSparkles,
++		Presets.palette.golden
++	)
++end
++
+ local function stepAir()
+ 	local p = Presets.harvestFx
+ 	local at = middle()
+@@ -186,6 +224,16 @@ local function stepAir()
+ 	local distance = if at ~= nil then Context.distance(at) else nil
+ 	local now = HarvestFx.within(distance, p.airWithin)
+ 	if now ~= inside then
++		local clock = os.clock()
++		local last = arrivedAt
++		if
++			HarvestFx.arrive(inside, now, if last ~= nil then clock - last else nil, p.arriveGap)
++		then
++			arrivedAt = clock
++			if focus ~= nil then
++				swirl(focus)
++			end
++		end
+ 		inside = now
+ 		for _, listener in areaListeners do
+ 			task.spawn(listener, now)
+diff --git a/games/cat-cafe/src/client/Effects/Presets.luau b/games/cat-cafe/src/client/Effects/Presets.luau
+index c1e519d6e..11389300e 100644
+--- a/games/cat-cafe/src/client/Effects/Presets.luau
++++ b/games/cat-cafe/src/client/Effects/Presets.luau
+@@ -3742,6 +3742,16 @@ Presets.harvestFx = {
+ 	pieBeamWidth = 1.2,
+ 	pieBeamHeight = 14,
+ 	pieBeamSeconds = 1.2,
++	-- walking in: `arriveSpots` puffs of `arriveCount` leaves in a circle `arriveRadius` studs round you, `arriveLift`
++	-- studs up, `arriveStep` seconds apart (each spot puffs once), with `arriveSparkles` gold
++	-- sparkles; not again within `arriveGap` seconds
++	arriveSpots = 6,
++	arriveCount = 4,
++	arriveRadius = 5,
++	arriveLift = 3,
++	arriveStep = 0.12,
++	arriveSparkles = 8,
++	arriveGap = 90,
+ }
+ 
+ -- #4325 (Effects/AdminFlash): an admin event takes the screen and the world. The 3, 2, 1 begins `countFrom` seconds
+diff --git a/games/cat-cafe/src/client/Effects/README.md b/games/cat-cafe/src/client/Effects/README.md
+index 5acd5b051..7a7b97f8c 100644
+--- a/games/cat-cafe/src/client/Effects/README.md
++++ b/games/cat-cafe/src/client/Effects/README.md
+@@ -69,7 +69,7 @@ Everything here runs on this client only. Effects read replicated world state (t
+ | `StormFall.luau` | #4197: a Cat Storm's strays fall out of the sky. A stray the server marked `StormCat` (shared/CatStorm) that appears within 140 studs gets a streak of light dropping 60 studs onto the spot in 0.55 s, then a ring and a sparkle puff; `StormFall.onLand` tells Audio (cue `stormLand`). At most `budget.areaPuffs` falls a second. While the storm runs (ReplicatedStorage's AdminEvent* attributes, `AdminEventLogic.read`), slow sparkles drift down round you. Reduce Motion and Low performance keep only the puff. Numbers in `Presets.stormFall`. |
+ | `AdminAir.luau` | #4197: the air of an admin event. While Golden Hour (`goldBoost`) or Money Storm (`moneyStorm`) runs, slow gold motes or quicker coin glints fall round you from one emitter on an unseen part over the camera's focus (`Presets.adminAir`, `AdminEventLogic.airOf`, `AdminAir.pick`). None with Reduce Motion or in Low performance. The words for all of part 2's effects are in `AdminEventLogic.EXTRA`. |
+ | `AdminDrops.luau` | #4197: what admin events drop into `Workspace.AdminDrops` arrives instead of popping in. A Fish Fountain fish (`AdminFish`, `From`) is hidden on this client while a gold blob arcs to it from the Town Square plinth (0.8 s), then glints. A Crate Drop crate (`AdminCrate`, `LandsAt`) is hidden while a box under a parachute comes down on its spot, landing at the server's `LandsAt`, then a ring and a puff. Within 160 studs only; no arc and no sway with Reduce Motion; nothing in Low performance (`Presets.adminDrops`; `arc`, `hang`, `sway`, `plan` are pure). |
+-| `HarvestFx.luau` | #4251 Harvest Hollow: amber leaves fall round you while you are within 130 studs of the Thankful Board (tag `HarvestBoard`); a patch pumpkin (tag `HarvestPumpkin`) whose `Ready` goes false pops in orange with a ring (`HarvestFx.onPick` tells Audio), one that regrows sprouts green sparkles, and every 5 s the nearest 3 ready pumpkins glint. Leaves a fifth with Reduce Motion and none in Low performance; no glint in either. A Feast Pie slice baked while you are there (`HarvestPieSlices` on ReplicatedStorage rises) pops gold sparkles and a ring at the board, the last slice with confetti and a gold beam. `HarvestFx.onArea` tells Audio when you walk in or out, for the area's song. Idle until the tags exist. Numbers in `Presets.harvestFx`; `change`, `air`, `within`, `pie` and `glinters` are pure. |
++| `HarvestFx.luau` | #4251 Harvest Hollow: amber leaves fall round you while you are within 130 studs of the Thankful Board (tag `HarvestBoard`); a patch pumpkin (tag `HarvestPumpkin`) whose `Ready` goes false pops in orange with a ring (`HarvestFx.onPick` tells Audio), one that regrows sprouts green sparkles, and every 5 s the nearest 3 ready pumpkins glint. Leaves a fifth with Reduce Motion and none in Low performance; no glint in either. A Feast Pie slice baked while you are there (`HarvestPieSlices` on ReplicatedStorage rises) pops gold sparkles and a ring at the board, the last slice with confetti and a gold beam. `HarvestFx.onArea` tells Audio when you walk in or out, for the area's song. Idle until the tags exist. Numbers in `Presets.harvestFx`; `change`, `air`, `within`, `pie` and `glinters` are pure. Walking in swirls 6 puffs of leaves round you with a few gold sparkles (`HarvestFx.arrive`; not again within 90 s, none in Low performance). |
+ | `NetHold.luau` | The net in each player's hand (Derek 2026-10-28; F93, catch-rework.md section 1): at all times, alive, with no cat in its arms (`CarryingCatId` or `NetHidden`), not flagged `IntroNoNet` when staged (the intro's copy, #1252) and not in a cannon flight (`Launching`), a character in range holds its player's net, `CatCafe_Item_Net_L1` to `L4` from `ReplicatedStorage.Assets` by the player's `NetLevel` (a missing model: the next one down), a copy made on this client and pivoted by its `Grip` attachment into the hand each frame before it draws (PreRender). Tackle.luau asks `NetHold.weight` how far to raise the arm and `NetHold.arm` for the smack's arm. The smack starts at the press on the swinger's screen (`Moments.NetSmackPress`) and from the server's `Moments.NetSwung(userId, hit)` elsewhere, a miss bouncing the net back up. Local only. |
+ | `NetPin.luau` | The net pins the cat (#2005 section 1): while a stray has the server's `NetDown`, every client draws the catcher's net (their `NetLevel`, as in the hand) upside down over it, its hoop on the floor round the stray's pivot and its bag over the cat, the handle lying back toward the catcher (`LockedBy`), scaled to the cat's box. It drops in from above, stays while the catch runs, wobbles twice on the catch finish (CatchReact calls `NetPin.wobble`; an older server's catch with no net down still gets the closing ball) and lifts off and fades when `NetDown` clears or the stray goes. The catcher's hand net is put away while theirs is down (`NetPin.pinning`, read by NetHold). Strays within `animRadius`. Reduce Motion: no drop, rise or wobble. Numbers in `Presets.netPin`. |
+ | `NetTrail.luau` | The net swing's whoosh (F93, catch-rework.md section 5): over each smack's downswing a short pale trail sweeps off the net between its hoop and a point partway down the handle (`NetHold.net` gives the net), from your own press (`Moments.NetSmackPress`) and others' `Moments.NetSwung`; yours always, the nearest others within 60 studs up to `budget.netTrails`; none with Reduce Motion. |
+diff --git a/games/cat-cafe/tests/specs/EffectsHarvestFx.spec.luau b/games/cat-cafe/tests/specs/EffectsHarvestFx.spec.luau
+index c84f20ae7..fa1d0bbc7 100644
+--- a/games/cat-cafe/tests/specs/EffectsHarvestFx.spec.luau
++++ b/games/cat-cafe/tests/specs/EffectsHarvestFx.spec.luau
+@@ -64,6 +64,19 @@ return function()
+ 			expect(#HarvestFx.glinters({ 5 }, 60, 3)).to.equal(1)
+ 		end)
+ 
++		it("swirls leaves when you walk in, not when you pace the edge", function()
++			expect(HarvestFx.arrive(nil, true, nil, 90)).to.equal(true) -- the first look finds you inside
++			expect(HarvestFx.arrive(false, true, nil, 90)).to.equal(true)
++			expect(HarvestFx.arrive(false, true, 30, 90)).to.equal(false)
++			expect(HarvestFx.arrive(false, true, 90, 90)).to.equal(true)
++			expect(HarvestFx.arrive(true, true, 500, 90)).to.equal(false)
++			expect(HarvestFx.arrive(true, false, 500, 90)).to.equal(false)
++			local p = Presets.harvestFx
++			expect(p.arriveSpots * p.arriveCount <= 24).to.equal(true)
++			expect(p.arriveSparkles <= Presets.budget.low.maxBurst).to.equal(true)
++			expect(p.arriveGap >= 60).to.equal(true)
++		end)
++
+ 		it("keeps its numbers calm and its presets real", function()
+ 			local p = Presets.harvestFx
+ 			expect(Presets.emitters[p.air]).to.be.ok()
+-- 
+2.43.0
+

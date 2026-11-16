@@ -20,6 +20,7 @@
 - Features ship behind LiveFlags (`LiveFlag_<key>` attributes) so they can be turned on without a publish. Pick the switch route when something must change fast, and say plainly when a fix needs a publish.
 - Young audience: no dark patterns, no fake timers or discounts. Paid random items always show odds (monetization-policy). Secret cats stay dark shapes outside the game; new Secret names stay out of the public repo until they ship.
 - Public repo: never write a player's name or id anywhere in it. Secrets stay in env vars. Money and sales numbers stay out of the repo.
+- **ART RULE, BANNED PICTURE** (Derek 2026-11-16 16:51 UTC, banned twice): never use the wooden crate with the gold cat coin icon (`assets/cat-cafe/ui/icons-clean-2026-11-03/Icon_Clean_Crate.png`, old asset 81784091360384) in the game, previews, mockups or posters. Use the Classic Crate (`exports/icons/CatCafe_Icon_Crate_Classic*.png`, Crate_Classic 72888217681662) or the area crates. Game fix: Cat-Cafe #4887.
 - Menus use the cocoa MenuFamily style (`menu-theme-black` memory) and must work on phone, small phone, A06, tablet, console and desktop.
 - Every post that says "here is" a picture carries the file (under `/mnt/project-files`). Write to Derek as if he is impatient: answer first, plain words, no emojis, no em or en dashes, no Oxford commas.
 

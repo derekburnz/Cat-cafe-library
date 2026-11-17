@@ -1,4 +1,4 @@
-# Review QA Agent (merged role; this file rewritten 2026-11-15 01:50 UTC, open work updated 12:15 UTC)
+# Review QA Agent (merged role; rewritten 2026-11-15 01:50 UTC, open work updated for the handover 2026-11-17 11:35 UTC)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -44,19 +44,40 @@ Derek: "put a standing checklist for these things ... so it ... will happen less
 - Pictures go to `qa-2026-11-14\` on the laptop. The laptop cannot git push, so pictures reach `/mnt/project-files` only through a library sync; give owners the laptop paths.
 - Limits: Studio cannot emulate touch or a real gamepad (phone-only and pad paths are checked by code, the gate's smallphone and console profiles, or Derek); local places never save data (rejoin persistence needs a published server); captures may time out when the laptop is loaded. MCP clicks use screenshot coordinates (1.25x the viewport).
 
-## Open work (2026-11-15 12:15 UTC)
-- **Tonight 20:00 UTC (3 New Worlds):** run `live-test-plan-2026-11-15-2000.md` in this folder (part 0 from 19:30 UTC). Switch plan: tier8, tier9 and tier10 on together after the restart; ticketBooth and dragonKeep on (their windows #4096 and #4103 are in main; #4414 kiosk merged, #4421 Keep placement re-armed 12:04 UTC); fishStore only if #4093 merges; fusion stays off (#4136 and #4107 arm after 20:00).
-- **Integration check 12:05 UTC:** main f5b421d1c merged with #4414, #4421, #4093, #4442 and #4448: no conflicts, analyze 0 errors, full suite 5568 pass, 0 fail.
-- **Freeze until 18:30 UTC:** no game-repo pushes or new PRs unless for tonight. Owners hold local work as patches in `/mnt/project-files/Review-QA-Agent/inbox/`. All passed by code read, to push at 18:31; SAME_CODE the pushed heads after that:
-  - GE 4447 Dragon Keep card effects (head eed306c14 on 56e0ccc94) and the booth stack claude/booth-plush-prize plus claude/booth-weekly-shelf (head e8730093b on 497687db6). Both first reformatted the vendored `src/server/Vendor/ProfileStore.luau`; GE added a revert, so the net Vendor diff is nil. Check that again on the pushed heads. Whichever of the booth stack and #4439 merges second must combine the CafeService lookItems and the new DecorSource values ("booth", "harvest").
-  - Design #4437 money card (moneyCard switch defaults on, goes live from the publish after merge), #4438 Starter Bundle moment (45 s after a rank up to Tier 2+, or 2 min into a later-day session), #4061 booth This week tab plus the DecorShop "From the Ticket Booth" / "From the Harvest Stall" labels (794ab77d2), #4224 pad Luck card (ecefdbd77, hint gated on GamepadNav.on and isGamepad).
-- **Passed today, owners arm:** #4420, #4103, #4421, #4422, #4424, #4425, #4426, #4427, #4428, #4429, #4430, #4431, #4432, #4433, #4434, #4435, #4439, #4440, #4441, #4442, #4443, #4444, #4448, #4093, #4107; #4445 arms after 20:00 (Wednesday work, real-device check owed). SAME_CODE #4136, #4086. On hold, do not review: #4423, #4446.
-- **Laptop:** asleep; Studio looks still owed when it wakes: Secret signature, Ticket Booth kiosk and Dragon Keep spots, the Keep window.
-- **Older items still open:** #4350 dev-store Bowl Frenzy banner look; #4347 AFK rejoin needs a published server; #4224 real pad test is Derek's; #3921 and #3918 error and crash reads; #3024 tablet check.
+## Open work (handover 2026-11-17 11:35 UTC; Derek is remaking the project on another account)
+Latest live: publish runs 3244 (06:35 UTC, #5057) and 3245 (09:04 UTC, #5024); main publishes itself after each merge. Tonight Tue Nov 17 20:00 UTC restart (Motion-FX's #5066 must be in by about 18:00 UTC). Wed Nov 18 20:00 UTC restart: Better on Every Device plus the Harvest Hollow stack.
 
-## Key ids
-- Threads: Gameplay-Engineer cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf; Design-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw; Motion-FX cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2; Model-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkC3guhHVcovdE2EGHQNyHQL; Sync-Agent cmsg_01MCxxGJfsqHYWej39x2j9jkJocHG8Y6NCpk1FtmdLP47E; Growth-Agent cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb.
-- Laptop Remote Control session cse_01QtKGKyvS9NJk5KkKAo7giq.
+**PRs passed at these heads (owners arm under Derek's standing OK; SAME_CODE any newer head before it merges):**
+- #5063 cafe grows server half (GE, cafeGrows off): PASS at a095478ca, armed. #5062 "Your cafe grew!" line (Motion-FX): PASS at 5d0059ca4, merged. #5064 sized theme models (Model): PASS at 1e5055e8d.
+- #5066 Water Park rides budget (Motion-FX, phones 1 ride at 15 Hz, no switch): PASS at c842ecdc8. For tonight.
+- #5067 back door night sign no longer built (Model): PASS at 0e3c9bc27 (about 1,450 fewer Assets instances per device).
+- #5069 Effects/LoadGate behind fxAfterLoad (Motion-FX): PASS at a6769c921. #5071 fxAfterLoad key plus LoadGate.done() in IntroController (GE, stacked): PASS at 7f9fa496d; #5069 merges first. #5073 RankUpPulse reads RankUpReady at start: PASS at cbaaf5f0f.
+- #5070 join pass lookups 8 at once via shared/Parallel (GE, no switch): PASS at 1681497b7. Studio join owed (owner test mode off: passes, chat tag, Long Nap offline pay, console).
+- #5072 Pal Day waves and hearts (Motion-FX, rides palDay, off until after Wed): PASS at 42e039028.
+- #5058 late fish, #5059 What's New rows, #5060/#5061 Store fish lines: PASS (check merged).
+- #4763 tables spread: SAME_CODE at c3d14e8eb; Model arms it Thu Nov 19 about 06:00 UTC, then tell Growth the live minute.
+- On hold, do not review or arm: #4423, #4446. #3092 (friend PR) superseded by #4771; commented.
+
+**Harvest Hollow fold check (Wed Nov 18, before the 20:00 UTC restart):** SAME_CODE the folded stack (#4382 to #4439) against the passed heads: #4439 at 2af256e4a and the board #4435 at 6deb671d1. Save version 51, LiveFlags count grows with harvestPieLow. Plan in project memory `harvest-hollow-merge-plan`.
+
+**Switch-on Studio checks queued with Sync (none done yet unless Sync says so):**
+- cafeGrows: Model wall_fit passed; Sync look at all five rooms (rank up across a size step, day and night, release and re-claim), a player standing in the yard during a grow, Garden and Grand themes at 48x37 and 60x46.
+- fxAfterLoad: phone read on vs off: client_load, time the loading screen goes, first bait card straight after (#4821), and whether a Pal Day gift paid under the loading screen is missed (PalDayFx is in the later list).
+- tier3Path (#5049), areaOnly (#5027 two-player check), #5053 basket hop, #5051 phone, #5066 phone ride choppiness at 15 Hz.
+
+**Issues:** all open issues are claimed or standing (only #2718 What's New and #4913 Design unclaimed). Closed this session with notes: #2768, #2745, #4061.
+
+**Live switch read (flags workflow "show", run 91, 01:03 UTC Nov 17):** on awayNotes, tradeFish, ticketBooth, fishStore, swiftPaws10; off storeRework, parkGateTrail. Main LiveFlags count 43 after #5063, 44 with #5071.
+
+## Review routine notes (2026-11-17)
+- Clones in this container: `/home/claude/Cat-Cafe` and `/home/claude/Cat-cafe-library`; review worktree in the scratchpad (`wmain`). `git fetch -q -f origin pull/N/head:zN`; diff with `git diff origin/main...zN`; then `git checkout -q --detach zN`, run analyze and `run-tests.mjs --filter X` in tools/cloudcheck, and go back to `origin/main`.
+- Temporary uigate scene for a measurement: add it to uigate-scenes.luau, print numbers via an assert message, then `git checkout uigate-scenes.luau`.
+- Model PRs: grep the model.json files for Script/LocalScript/ModuleScript classes, and grep client code for any name the PR removes (e.g. Effects match the chandelier by its exact `Asset` attribute; `_Glow` suffix finds the flames).
+- WorldBuilder.removeDoorSign strips back door signs at placement, so back door sign parts never reached devices (#5067 now drops them from the models).
+
+## Key ids (this project, until Derek deletes it)
+- Threads: GE cmsg_016pRP8hSbRwRYsCUkxnF8qhSoViZ2AiTtAoGKXTNExS7q; Sync cmsg_016pRP8hSbRwRYsCUkxnF8qh3PBczsgyov96ofP6BKCwv9; Design cmsg_016pRP8hSbRwRYsCUkxnF8qh3wG3kbayyHLwvXMArXYJTX; Model cmsg_016pRP8hSbRwRYsCUkxnF8qhFHMvEhn84gcaXSmajTYTi4; Motion-FX cmsg_016pRP8hSbRwRYsCUkxnF8qhYEDJpUViTyTjFFSeLvjAv8; Growth cmsg_016pRP8hSbRwRYsCUkxnF8qhVH7buWue2ScK11ybSMpkgG. A new project gets new ids: use list_threads.
+- PC for Studio: Remote Control on Derek's PC (DESKTOP-DFOGFG7, Downloads\catch a cat cafe) or laptop; test only through the Studio MCP and never drive a window Derek may be using.
 
 ## Gotchas learned
 - LiveFlags.shown: keys in OFF_BY_DEFAULT need an explicit true; others count as on unless false. LateTiers.TOGETHER: Tiers 8 to 10 open only with tier8, tier9 and tier10 all on.
@@ -67,6 +88,8 @@ Derek: "put a standing checklist for these things ... so it ... will happen less
 - Active = true on a Frame does not stop buttons under it; popovers need a sink button.
 - StyLua on a whole tree reformats `src/server/Vendor/` (.styluaignore only covers the check). Any PR that touches Vendor files without reason is CHANGES NEEDED; revert with `git checkout origin/main -- <file>`.
 - A PR that is all green but "blocked" can have its required checks stuck on "expected" because a cancelled run is the newest; re-arming auto-merge starts a fresh run (seen on #4414).
+- A one-line luau-lsp fix like `if not t[k] then` for a CFrame map is SAME_CODE (CI's luau-lsp rejects comparing CFrame with nil).
+- Never send stray placeholder message_thread notes; check the thread id before sending (a typo gives "not a valid thread id").
 - To test tonight's build before it exists, merge main with every PR still due in a scratch worktree and run the full suite (about 15 minutes).
 
 # History (older role files, may be stale)

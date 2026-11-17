@@ -1,10 +1,20 @@
-# Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
+# Catch a Cat Cafe: project memory (Derek's project, remade 2026-11-17)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 11:45 UTC (final copy before the project remake). MEMORY.md first (including the lines from memory-tail-2026-11-17-1140), then every other .md sorted. Files over the 4 KB recall limit are copied in full.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 13:23 UTC. MEMORY.md first, then every other .md sorted. Files over the 4 KB recall limit are copied in full.
 
 ## MEMORY.md
 
-# Catch a Cat Cafe (Roblox)
+# Catch a Cat Cafe (Roblox) project memory
+Project remade 2026-11-17 (old project deleted). Seeded from START-HERE handoff; full old memory imported 2026-11-17 12:20 UTC by Sync-Agent from Cat-cafe-library `memory/project-memory.md` (121 topic files below, word for word). Project instructions word for word: library `memory/project-instructions.md`.
+
+- Repos: derekburnz/Cat-Cafe (game, source of truth), derekburnz/Cat-cafe-library (library, memory, setup).
+- Derek: impatient, answer first, plain words, no emojis, no dashes, no Oxford commas. No decision cards in project chat: ask in plain text with options and a recommended pick. Never name the friend collaborator in public repo. No secrets anywhere.
+- Derek's rule: no new threads unless he says so in his own words. Plan: 7 role threads (Gameplay-Engineer, Design-Agent, Review-QA-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent, Sync-Agent) on Opus 5.5, each reads `library/<Thread>/<Name>.md` then `library/Setup/3-working-rules.md`.
+- Standing: always continue, never wait for Derek; 20 min idle check pushing idle threads; auto-merge OK after Review-QA passes; library PRs merge directly.
+- Today Nov 17 UTC: 12:05 rankUpRightAway on, 14:00 storeRework on, 19:55 group post, 20:00 Better on Every Device restart (Derek starts), CCU before/after. Schedule table: `library/Coordinator/scheduled-tasks-2026-11-17.md`.
+- Old thread ids (cmsg_016pRP8h..., cmsg_01MCxx...) in imported files are dead; use list_threads.
+
+## Imported index from the old project (as of 2026-11-17 11:45 UTC)
 - Derek's live Roblox game. Repos: derekburnz/Cat-Cafe (public, source of truth), derekburnz/Cat-cafe-library (private library + memory).
 - Started 2026-11-15 from the new-project coordinator guide Derek uploaded. Project instructions = guide section 10. Full old memory lives in library memory/files-2026-11-15/ (Sync-Agent loads it).
 - Derek: plain short replies, answer first, no emojis, no em/en dashes, no Oxford commas, no decision cards (ask as plain text). Knows networking/Linux, not Luau/Studio.
@@ -94,6 +104,8 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 11:45
 - [cafe-grows-4543](cafe-grows-4543.md): #4543 cafe grows on rank up, server PR #5063 behind cafeGrows (off), client line #5062, checks before switch-on
 - [cafe-grows-model-side](cafe-grows-model-side.md): #4543 sized _WxD cafe models, placing rule, Layout point rules, wall_fit --sizes, what is left
 - MODEL-AGENT HANDOVER 2026-11-17: library/Model-Agent/Model Agent.md block 'HANDOVER 2026-11-17 11:35 UTC' (library main db8fcc0, PR #44). First jobs: arm #4763 Thu Nov 19 about 06:00 UTC; retire storeRework after the flip and the Harvest fold (#3572); PC looks owed on the lighter area sets, sized themes and back doors.
+- [model-agent-state](model-agent-state.md): Model-Agent open items, storeRework retire branch ready, timed arms.
+- [design-agent-2026-11-17](design-agent-2026-11-17.md): come back tomorrow card #5079 (tomorrowCard, on ~Nov 22 after D1 read), Harvest Index closed note, storeGuard waits on Growth by-tier read
 
 ## admin-events-2026-11-14.md
 
@@ -839,6 +851,29 @@ Design-Agent work, night of 2026-11-16 UTC (Derek asleep, "get through all of th
 - TRAP: run StyLua only from games/cat-cafe (cd there first). From the repo root it ignores games/cat-cafe/.styluaignore and reformats src/server/Vendor/ProfileStore.luau (hit #4742 and #4779).
 - #4779 (tutorial: no Park teleport after rank up, Cannon button dim and arrow after bowl cat; #4776/#4777) Studio PASS. #4782 closed for GE's #4781 (loading screen on for everyone, A/B ended).
 
+## design-agent-2026-11-17.md
+
+---
+name: design-agent-2026-11-17
+description: Design-Agent Nov 17 (new project): come back tomorrow card #5079 (tomorrowCard switch), Harvest Index closed note, #4438 storeGuard waits on Growth by-tier read
+metadata:
+  type: project
+  modified: 2026-11-17T12:55:02.485Z
+---
+Design-Agent, 2026-11-17 (first day of the remade project).
+
+- #3951 BUILT (Growth 12:30 UTC read: D1 Nov 12 6.54%, Nov 13 4.70%, Nov 14 2.74%, under the 6% line). PR #5079 (claude/tomorrow-card), Review-QA PASS at 0641aa8b, auto-merge armed 12:51 UTC. Switch `tomorrowCard`, OFF_BY_DEFAULT (count 45). Card: "Golden crate tomorrow!", line "Come back tomorrow and it is yours.", Classic gold crate picture, OK + X. First UTC day only, tomorrowHook kind "gift", after UI.firstCat holds, popPace, 30 s into session, not if Tutorial tile X'd. Replaces the minute 6 line (#4626) that session. Telemetry `tomorrow_card` (shown/ok/closed/hidden, device), analytics.sh rows added.
+- Switch-on plan: only after Growth's D1 read of the Nov 16 and 17 cohorts (minute 6 line on since 04:58 UTC Nov 16), proposed Sun Nov 22 12:05 UTC (no funnel switch that day). Read: D1 of tomorrow_card shown vs return_hook_early_shown.
+- AskCard on phone: the title sits right of the picture, about 110 px; long titles wrap to 3 lines and fail the gate. Keep picture card titles to about 22 characters.
+- Harvest #5025 leftover done: Index page note "Yours to keep · back next autumn" after HarvestHollow.CLOSES_AT, on claude/harvest-owned (#4439) head 6e9d5c97, rides the Wed Nov 18 fold.
+- #4438 part 2: Starter Bundle timing already done (StarterSuggest). storeGuard (money badge quiet 30 min) stays OFF until Growth's money pass buys by tier and first day read; few Tier 1 first-day buys = turn on.
+- Growth caveat 12:46 UTC: bowl-first players log steps in_cannon to first_checkin within 1 s of the tame; the real leak is bowl tame (~50 s) to Rank Up shown (~102 s). Do not spec on the step 14 to 15 number.
+- Pal Day: Motion-FX built a pink heart over up to 4 pals while the gift can still be earned (PR #5081, needs GE's PalDayDue attribute). No glow, no join sound (Design's call).
+- Arming from this thread works with `gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/<n>/ccr/auto_merge -f merge_method=merge`.
+- See [[design-agent-2026-11-16-night]], [[harvest-hollow-merge-plan]].
+- Park switch dates moved (13:05 UTC, plan library Design-Agent/specs-2026-11-17/park-switches-read-plan.md, PR #52): parkRingEarly Thu Nov 19, tier3Path Sat Nov 21, parkTrailBack+parkGateTrail Mon Nov 23, all 12:05 UTC; each read on its clean next UTC day; off same day if a device gets >5 points worse.
+- Tier 7 fallback (2.5B) is BAD in Pace: saves 12 min, Tier 8 +2h14 to +5h53. Do not cut Tier 7 coins; read quit_have at Tier 6 instead.
+
 ## design-agent-asks-2026-11-12.md
 
 ---
@@ -1162,6 +1197,24 @@ Facts of 2026-11-12 as the coordinator sent them at 18:12 UTC:
 
 **How to apply:** the 19:10 UTC restart is a third restart Derek OK'd himself, beside 22:00 UTC today and Friday 22:00 UTC; no other restarts. See [[derek-decisions-2026-11-12-evening]] and [[facts-2026-11-12-coordinator]].
 
+## first-bait-cut-5074.md
+
+---
+name: first-bait-cut-5074
+description: Issue #5074 first bait cutscene "none" plus frozen Scriptable camera after Tame: audit result, Effects PR #5075, what GE and Sync trace
+metadata:
+  type: project
+  modified: 2026-11-17T12:28:52.536Z
+---
+
+2026-11-17 12:30 UTC, Motion-FX with Gameplay-Engineer (GE claimed #5074).
+
+- Audit: no Effects cut runs on the first Tame. Every Effects camera holder has a cap (FirstBaitCut, ContextCut, BigTraitCut, MysticIntroCut) or needs a live cannon flight (CannonGlide). UI sets no camera type. The only uncapped Scriptable holders are IntroController's park step and the tackle lesson's lessonStep (GE's). GE's guess: the tackle lesson playing while the PC 3D view is black. Sync logs park and lesson state on a real first bait.
+- "none" cause on the Effects side: server puts the first bait cat out at Bait.catOutAt = placedAt + 1 (whole os.time seconds, 1 s BaitService loop), so 1 to 2 s after the food plus Atomic streaming; FirstBaitCut gave up at waitCat 2.0. PR #5075 (branch claude/first-bait-wait): waitCat 3.0, cap 5.5. GE agreed; server timing stays.
+- PC results file: C:\Users\Derek\Downloads\catch a cat cafe\qa-2026-11-15\fxafterload\results.txt (folder access granted to this thread 2026-11-17).
+
+Related: [[motion-fx-agent-lane]], [[load-time-and-streaming-2026-11-17]]
+
 ## friday-update-2026-11-13.md
 
 ---
@@ -1287,6 +1340,8 @@ Built 2026-11-17 02:40 to 03:00 UTC (Derek asleep, sleep mode):
 
 Switch-on order agreed with Design-Agent (06:59 UTC Nov 17): rankUpRightAway Tue Nov 17 no earlier than 12:00 UTC (after Growth's 10:30 and 12:00 baseline reads) and only after Sync's Studio look passes; skip Wed Nov 18 (Harvest fold and restart); parkRingEarly Thu Nov 19; tier3Path Fri Nov 20. Send Growth and Design the exact minute each goes on.
 
+UPDATE 2026-11-17 13:00 UTC (Design-Agent read plan, library Design-Agent/specs-2026-11-17/park-switches-read-plan.md; schedule table updated, library a50518a): cafeGrows Wed Nov 18 and parkRingEarly Thu Nov 19 unchanged; tier3Path moves to Sat Nov 21 12:05 UTC; tomorrowCard (#5079) Sun Nov 22 12:05 UTC; parkTrailBack plus parkGateTrail move to Mon Nov 23 12:05 UTC. This wins over the dates above.
+
 ## funnel-tracking-changes.md
 
 ---
@@ -1309,6 +1364,32 @@ Related: [[growth-agent-lane]]
 - Built in #3697 (Gameplay-Engineer 01:50 UTC Nov 13, live ~20 min after merge, no restart): onboarding_v7 26 steps: joined, loaded, first_move, first_cannon, entered_alley, near_stray, catch_started, first_catch, first_checkin, first_role_assigned, second_cat (step 11, 27 steps total), first_table, bowl_bought, first_bait, first_bait_resolved, tier_2, park_catch, tier_3, neighbourhood_catch, tier_4, woods_catch, tier_5, sewer_catch, tier_6, desert_catch, tier_7, ruins_catch. playtime_v1: joined, moved, played_30s, 1m..5m, 10m, 15m, 30m, 1h, 2h, 3h, 6h, 12h (time steps wait for moved). Only players who start on them count; v6 and first_hour_v3 stop on that build (baseline).
 - Data caveat (#3779, fix #3780 on the ~02:45 UTC Nov 13 restart): the launch gift never ended, so every new account from 22:03 UTC Nov 12 to that restart got 100 golden fish; golden fish balances and spend from new accounts in that window are inflated. #3760 merged ~01:57 UTC: in-game Interested ask points at the next unstarted event (menus, then 5 PM).
 - Coming (Design-Agent 03:28 UTC Nov 13): #3795 bright Skip + intro_skip event changes intro_on half of #3666 from its restart (likely Fri 22:00 UTC); #3772 recap 15 to 8 min for all new accounts + return_gift_paid (switch returnGift). Split reads before/after each.
+
+## gameplay-engineer-2026-11-17.md
+
+---
+name: gameplay-engineer-2026-11-17
+description: Gameplay-Engineer state in the new project on Nov 17: rankUpRightAway on 12:22 UTC, place v863 live, #5074 repro asked of Sync, reminders set
+metadata:
+  type: project
+  modified: 2026-11-17T12:26:12.181Z
+---
+New project, Gameplay-Engineer thread started 12:16 UTC Nov 17.
+
+- rankUpRightAway ON in every server at 12:22 UTC Nov 17 (flags run 44082473747). Growth and Design told. This is the before/after split, not 12:05.
+- Live: place version 863 from main 2b3cb5f5 (publish run 44080684389, 12:11 UTC), includes #5069 to #5073.
+- Reminders set (send_later in this thread): 14:00 UTC storeRework then fxAfterLoad on (close #5068, tell Model, Growth, ask Sync for Deal and Potions look); 19:40 UTC Better on Every Device restart prep.
+- #5074 (first bait cut "none", camera stuck Scriptable after Tame): claimed by GE. FirstBaitCut.play refuses when the camera is not Custom and always restores Custom, so another holder is suspected (IntroController park step forces Scriptable each frame while parked). On Nov 16 night the cut played fine (2.1 s, Motion-FX note on #4821). Sync runs a real first bait repro with trace /mnt/project-files/Gameplay-Engineer/5074/camera-trace.client.luau. Review-QA told to leave it to Sync (one Studio).
+
+- #5074 CLOSED 12:45 UTC: not reproducible, 3 real first bait runs by Sync (cut shown, camera Custom after a real Tame); it was the Debug baitReady shortcut. Motion-FX raises FirstBaitCut waitCat 2.0 to 3.0.
+- Park phone leak = #5034. Fixes built: parkRingEarly Thu, tier3Path Fri; PR #5078 adds park_left telemetry (seconds in Park, device, closest free stray bucket), sent to Review-QA. Motion-FX #5077 parkFinder (wider Park gems) needs a LiveFlags key from GE; slot Sun Nov 22 earliest.
+- Bowl-first tame logs every Alleyway onboarding step in one second (Sync run C); Growth told to check the v8 funnel.
+
+- SWITCH DATES MOVED (Design 12:57 UTC Nov 17): cafeGrows Wed Nov 18, parkRingEarly Thu Nov 19, tier3Path Sat Nov 21 (was Fri), parkGateTrail plus parkTrailBack Mon Nov 23 (was Sat), all 12:05 UTC. Reminders set in the GE thread. Plan: /mnt/project-files/Design-Agent/reads-2026-11-17/park-switches-read-plan.md.
+- PR #5082 (armed): onboarding_v8 steps 9, 11 to 14 from real moments (bowl tame's first_role_assigned had backfilled the Alleyway ledger). Growth's rankUp baseline is now step 7 to 15 (32.1% loss before 12:22). PR #5083: PalDayDue attribute for Motion-FX #5081. Harvest fold LiveFlags.spec count 46 (tomorrowCard #5079 plus harvestPieLow).
+
+**Why:** a new thread must know the real switch-on minute and what is pending.
+**How to apply:** use 12:22 UTC for Growth's rankUpRightAway split; check #5074 results from Sync before building a fix. See [[gameplay-engineer-lane]], [[area-only-and-funnel-switches-2026-11-17]].
 
 ## gameplay-engineer-lane.md
 
@@ -1399,6 +1480,25 @@ Rereads owed (2026-11-12): feedback_v1 a few days after #3657's fix is live (aim
 Evening read Nov 12 (with the 23:10 UTC frame rate read): #3656 sound permission error row (asset sheetLate): can it be split by place version or platform, and did it grow after 18:00 UTC? Motion-FX says the permission is granted (492 of 492) and suspects Studio or team test sessions; it uploads the sheet again only if the count keeps growing with no Studio session open.
 Funnel reading notes: from the Friday Nov 13 release (#3660, PR #3679) new saves start with one table, so tut_3_shown and first_table are logged at once for every new save and are not drop points; table_afford is never logged for them. Intro 50/50 test (#3666): plan and tags in Growth-Agent/tests/intro-split-2026-11-12.md (group in custom field 3 on onboarding and first_hour steps; switch introSplit on about 23:10 UTC Nov 12; calls on day 3 and day 6 to 7).
 
+## growth-reads-2026-11-17.md
+
+---
+name: growth-reads-2026-11-17
+description: Growth-Agent Nov 17 reads (rank-up baseline by device, D1, ads) plus working URLs for funnels by device and Ads Manager
+metadata:
+  type: project
+---
+- rankUpRightAway ON 12:22 UTC Nov 17 (GE). USE step 7 to 15 baseline: all 32.1%, phone 35.1%, tablet 33.4% (PR #5082 changes steps 9 to 14). Before baseline step 14 to 15 churn: all 25.2%, phone 27.3%, tablet 25.9%, PC 21.6% (7 days to the Nov 17 5 AM refresh). Target under 10%. After read Nov 18 noon UTC. File Growth-Agent/funnel-v8-2026-11-17/v8-read-1230utc-by-device.md.
+- Park land-and-never-catch: phone 35.9%, tablet 29.3%, PC 14.2% (#5034, touch first).
+- D1 latest filled: Nov 12 6.54%, Nov 13 4.70%, Nov 14 2.74%. #3951 told Design: BUILD.
+- v8 steps 8 to 14 are logged at the bowl tame on live (step_time 44 to 51 s), so 14 to 15 leak = bowl tame to rank up window.
+- Tier 6 to 7 after ladder #5056 not readable until Nov 18 refresh.
+- Ads read Nov 17: only Rescue Me has 30+ plays (0.037/play, keep). Cat Spa Day ate 13.16 of 29.84 credits for 10 plays: recommended Derek pause it. Nov 16 Female 18+ (started 21:30 UTC Nov 16) no plays reported yet. File Growth-Agent/ads-2026-11-16/ads-read-2026-11-17-1240utc.md.
+- URLs: Ads Manager is create.roblox.com/advertise/manage?universeId=10773193456 (ads.roblox.com errors). Funnel device split: add &filter_Platform=Phone|Computer|Tablet to the funnels ?tab=onboarding_v8 URL. Table is paged 10 rows; click aria-label "Next page". Creative names are not in page text; read them from a screenshot.
+- Claude in Chrome on DESKTOP-DFOGFG7 works from this thread (signed in to Roblox).
+Related: [[checkin-to-rankup-2026-11-17]], [[growth-agent-lane]]
+- Nov 18 Tier 6 to 7 read: if loss over 40%, send Design quit_have at Tier 6 (first missing need: kinds, coins or rarity). Coin cut ruled out by Design.
+
 ## half-price-2026-11-15.md
 
 ---
@@ -1450,7 +1550,7 @@ main <- #4382 harvest-service <- #4397 harvest-world <- #4401 harvest-pie; harve
 Server parts are Gameplay-Engineer's; client branches (cats, strays, reward, owned, board) are being kept up by Design-Agent.
 
 - Save goes to version 51, so nothing merges to main until just before the Wed Nov 18 20:00 UTC restart (live by 18:30 UTC).
-- Main gained `toys` (#4756, count 34), but Derek had the toys removed at 10:42 UTC Nov 16 (Model's PR #4768 drops the key, back to 33). The stack adds `harvestPieLow`, so the combined count is main's count plus 1: 34 once #4768 is in, 35 if not. Recount on Tue Nov 17 when merging main in before Sync's Studio run; Model says #4768 leaves TicketBooth.lookItems alone, but drops the HeldToy line in Scenes.close and the TicketBoothToys uigate scene, so #4435's Scenes.close may conflict: keep the harvest side, drop HeldToy.
+- LiveFlags count: recount from main at the fold (toys was removed by #4768).
 - Wed: fold the stack top down into harvest-service, then #4382 to main as one merge (one check, one publish), SAME_CODE check, takes the flag queue slot.
 - 2026-11-16 12:17 UTC: Sync Studio rerun PASS on all 7 steps. Then owned got 6c24f7f87 (TravelService gives the +10 as a harvest trip lands; PivotTo fires no Touched), Review-QA PASS. Tue SAME_CODE check: fold head against owned 6c24f7f87 plus board fbc1f082. Sync Studio PASS on 6c24f7f87 12:23 UTC (+10 once a day by Travel; pie gives exactly 1 spin, the other came at join).
 - Full steps: https://github.com/derekburnz/Cat-Cafe/issues/4251#issuecomment-6911649969
@@ -1459,11 +1559,13 @@ Server parts are Gameplay-Engineer's; client branches (cats, strays, reward, own
 **Why:** a newer save on an older server kicks the player, so the save bump must ride a restart.
 **How to apply:** do not arm any stack PR before Wed; check the count and the publish version before the restart. See [[cat-cafe-current-state]].
 
-Nov 17 02:30 UTC: Design-Agent pushed #5025 phone gap fixes on top of claude/harvest-owned (44955e925: keep line on found and hover cards, Harvest Hollow Index page counted toward nothing, pumpkins in the Bag subtitle, Stall More below pill). Push only on top of stack branches, never rebase (GE). Still open: the Index page's "Back next autumn" note after Dec 6.
+Nov 17 02:30 UTC: Design pushed #5025 phone gap fixes on owned (push only on top of stack branches, never rebase).
 
 Nov 17 05:20 UTC (GE): step 1 done. main 35576125d (incl. #5027 areaOnly) merged into owned (1c441e255) and board (6deb671d1); main retired spawnQueue and checkInCalm, stack keeps harvestHollow and harvestPieLow. LiveFlags.spec count 43 (main 42 plus harvestPieLow); recheck on Wed fold if main gains keys. Save 51 vs main 50. Sync's Studio run uses test-only branch claude/harvest-run ea786cbcd (owned plus board, no PR). 5975 cloud tests pass.
 Nov 17 05:40 UTC (GE): Sync's run found a Harvest catch could never go home (no camp, busyReason blocks travel while carrying). Fix on owned 6bbac57bc: CatService M.homeFromCampless checks in 1 s after a net catch or pick-up in an added area with camp nil. Run branch now cabad0a4d. Review-QA PASS; nit added at owned b2a2ad4a2 (areaGates guard). Then 2af256e4a: caught hooks skip a recaught stray (double pumpkins on drop and re-catch). Wed SAME_CODE check against owned 2af256e4a (or later) plus board 6deb671d1.
 Nov 17 05:32 UTC Sync run ba4545e34: carry fix, arch, pumpkins, board, pie, save 50 to 51 PASS, 0 errors. Open (with GE): no "+N pumpkins" toast, "baked" toast unseen, scripted dropped-cat pick-up said "It got away!" (hand check), board prompt one side only, Stall Buy click untested.
+Nov 17 12:50 UTC (Motion-FX, GE OK): main 2b3cb5f5 merged into owned (bf049f9e) and board (88d0a21a), pushed on top. LiveFlags.spec count 45 (main 44 incl. cafeGrows, fxAfterLoad, plus harvestPieLow). Fold rule: Types.luau PlayerProfile.harvest conflict at harvest-pie, keep owned's (pieReward). Combined tree full suite 6007 pass. Comment on #4251 6948263071.
+Nov 17 12:56 UTC (Review-QA, new project): owned #4439 PASS at 6e9d5c979 (closed Index note 9d18ba14, main merge SAME_CODE, count 45). After #5079 tomorrowCard merges the fold count is 46. Fold test plan: /mnt/project-files/Review-QA-Agent/harvest-fold-test-plan-2026-11-18.md (Sync queued its Studio section for Wed 13:00 UTC).
 
 ## harvest-hollow-models-2026-11-15.md
 
@@ -2154,6 +2256,11 @@ Model-Agent/tools: rbx_shot.py (renders), manifest_order.py and gates_order.py (
 - TOYS REMOVED (Derek 2026-11-16 10:42 UTC: no player toys or random cosmetics, only cat cosmetics fit): PR #4768 reverts #4755/#4756/#4759 and deletes the Water Squirter and Pool Noodle models; LiveFlags count back to 33. Do not rebuild player toys.
 - 2026-11-16 town part cuts (#4783): #4798 paving as 3 tiling pictures (first use of Texture in the export) is held until Roblox approves the pictures and someone looks by eye; Sync's PC can GET the thumbnails API, cloud cannot. Yard fence must keep pointed pickets (Review-QA). Cafe shell and hero pieces left alone.
 
+## New project, 2026-11-17 12:30 UTC
+- storeRework retire (#3572) is PREPARED on game branch `claude/project-thread-ubuagx` (pushed, no PR yet): LiveFlags key and OFF_BY_DEFAULT row gone (spec count 44 to 43), StoreLogic REWORK_FLAG/REWORK_RAIL/railTabs gone (TABS now Cats above Passes), every self._rework branch gone, flags.sh lines gone. StoreLogic and LiveFlags specs pass. Open the PR only after a clean storeRework day AND the Harvest stack merge (Wed Nov 18); merge main in first and recount the spec.
+- Reminders in this thread: 14:10 UTC Nov 17 storeRework flip check; 21:30 UTC Nov 18 retire PR; 06:00 UTC Nov 19 arm #4763.
+- Derek's Desktop folder is granted to Model-Agent; it holds only shortcuts. No unclaimed model issues on Nov 17.
+
 ## model-agent-store-packs-2026-11-13.md
 
 ---
@@ -2434,6 +2541,26 @@ Instance facts for any trim: a builder `ring` is one part per segment; a scaled 
 
 Other area sets, same idea (2026-11-17, each a LIGHT switch on only inside the F85 or set build_set): Woods #5036 7,552 to 6,319 (pines 3 tiers, a cone exports as 3 stacked bands; fern one blade; palisade flat tops, Review-QA: keep flat), Ruins #5037 8,810 to 7,312 (moss tuft, rubble chips), Sewer #5042 7,162 to 6,584 (light crate stack, wall dressing), Water Park #5043 7,688 to 6,920 (ring stacks, balloons, palms, plushies). Castle #5052 5,365 to 4,761 (palisade flat tops, haystack straws). Looked at and left: Neighbourhood 6,147, Desert 5,436 (both already lean, long tail), Snowy 7,207 (ridges are climbable dunes; only pines 4 to 3 tiers would save about 250). Compare script idea: count Parts by path+properties against main to prove nothing moved.
 
+## park-phone-leak-fx.md
+
+---
+name: park-phone-leak-fx
+description: Motion-FX side of the Park phone leak (#5034): parkFinder gem reach PR #5077, the switch-on order with GE's Park switches, and what is left
+metadata:
+  type: project
+  modified: 2026-11-17T12:45:12.783Z
+---
+
+Park phone leak (coordinator, 2026-11-17 12:40 UTC): Growth Nov 16 split park_arrived to park_catch phone 133 to 84, tablet 96 to 68, console 55 to 35, PC 57 to 53 (run 44049999925). Phone leavers stay 3 to 10 min and give up: finding a stray is the gap.
+
+- GE's side (do not overlap): parkRingEarly Thu Nov 19, tier3Path Fri Nov 20, parkGateTrail plus parkTrailBack Sat Nov 21, server park_left event (seconds in Park, device, closest free stray distance). The existing ring is ParkFirstController (StepTarget Highlight plus edge arrow).
+- Motion-FX PR #5077 (branch claude/park-finder-gems): switch `parkFinder`, read straight from `LiveFlag_parkFinder` (off until GE lists it in LiveFlags, after Friday's read so Growth can split). Before the first Park cat, Park strays' rarity gems reach 160 studs (was 80), 40 px min, AlwaysOnTop past 30 studs. Presets.rarityMark.finder, Logic.rarityFinder.
+- Left: Park Effects cost on phones, catch circle size on small screens.
+
+Related: [[load-time-and-streaming-2026-11-17]], [[area-only-and-funnel-switches-2026-11-17]]
+- 12:46 UTC: #5077 Review-QA PASS, armed. GE lists parkFinder on Sun Nov 22 (after Sat's parkTrailBack slot). GE's park_left telemetry PR #5078 has a closest-stray field to judge it. Sync does the phone Studio look first.
+- Pal Day (#4913, Design's only Wed ask): PR #5081 claude/pal-day-heart-over, still pink heart over nearest 4 pals in 120 studs while player attribute PalDayDue and palDay are true. GE asked to set PalDayDue in PalDayService.
+
 ## pc-folder-in-library.md
 
 ---
@@ -2452,6 +2579,21 @@ Final passes: 45340e2, 74b6728 (13 Cat Cafe videos from the PC's Videos folder i
 
 **Why:** once he is on the laptop, anything left only on the PC is lost to the project.
 **How to apply:** before Derek leaves the PC, run one more pass for files written after 12:00 UTC (Review-QA keeps adding to qa-2026-11-14). The clone on the PC at C:\Users\Derek\cat-cafe-library-sync is set up for it. Push adds only. Related: [[derek-preferences]]
+
+## pc-studio-driver-sync-only.md
+
+---
+name: pc-studio-driver-sync-only
+description: Only Sync-Agent drives Studio on Derek's PC (DESKTOP-DFOGFG7); other threads send PC tests to Sync, never open their own Remote Control there (coordinator 2026-11-17)
+metadata:
+  type: feedback
+  modified: 2026-11-17T12:25:22.723Z
+---
+
+Coordinator 2026-11-17 12:25 UTC (new project): Sync-Agent is the only Studio driver on the PC. Review-QA-Agent and every other thread send PC Studio checks to Sync with message_thread and get results back; they never call start_remote_control on that PC.
+
+**Why:** two Remote Control sessions on one Studio collide (Review-QA started one for #5074 while Sync already had it queued; stopped at once).
+**How to apply:** before any Studio test, message Sync with the exact steps. Older notes saying Review-QA runs Studio via Remote Control are out of date. See [[review-qa-agent-notes]].
 
 ## phone-perf-and-streaming-2026-11-16.md
 
@@ -2494,7 +2636,7 @@ TOP RULE (Derek 2026-11-14 11:42 UTC): "DONT STOP IF STUCK park it and continue 
 Full current state (passed PRs with heads, Mouse Dash open items, CI failure study) is in the library role file `library/Review-QA-Agent/Review QA Agent.md`, section "Current state, 2026-11-12 00:30 UTC" (library PR #13, merged to main 2026-11-12 00:31 UTC).
 
 - Derek, 2026-11-12 00:44 UTC: "leave it out". The local code checker (luau-lsp, rojo, selene, StyLua in the cloud environment) is dropped: no restart for it, no `./check.sh` run, rely on the GitHub checks. The role file's "first thing after a restart" line is out of date on this point.
-- The reviewer thread cannot arm or merge PRs (refused as "Merge Without Review"), in the game repo or the library repo. Owners arm their own PRs after a PASS on the exact head. Running downloaded tools or installers is also refused.
+- UPDATE 2026-11-17: in the new project the reviewer thread CAN mark ready and arm (ccr ready_for_review then ccr auto_merge merge, worked on #5075). Old note: The reviewer thread cannot arm or merge PRs (refused as "Merge Without Review"), in the game repo or the library repo. Owners arm their own PRs after a PASS on the exact head. Running downloaded tools or installers is also refused.
 - Verdicts: owners ask with `message_thread` and get PASS, CHANGES NEEDED or SAME_CODE directly; the coordinator gets one line. Every verdict says whether a restart is needed (Derek 2026-11-11 21:10 UTC: no restarts for now).
 - Review routine additions: run `node uigate.mjs --scene <Name>` for every UI file a PR touches, with main merged in. Count Telemetry.custom fields: only three are sent (FIELD_KEYS), a fourth is dropped silently (#3413 and mouse_dash_run from #3403 had four).
 - cloudcheck: full `run-tests.mjs` takes about 15 minutes and 2 GB; never more than one at a time. Use `--filter <Spec>`. One `npm ci` in the main clone, symlink `node_modules` into each worktree. `get_job_logs` with `failed_only` and small `tail_lines` reads CI failures.
@@ -2789,6 +2931,23 @@ Run `stylua --respect-ignores src` from games/cat-cafe, never from the repo root
 **Why:** On Nov 16 this slipped into #4953 and #4904 (an 879-line diff in the save path). Review-QA blocked it.
 
 **How to apply:** If it happens, restore the file with `git checkout origin/main -- games/cat-cafe/src/server/Vendor/ProfileStore.luau` and push. Related: [[ci-and-actions-traps]].
+
+## sync-agent-new-project-2026-11-17.md
+
+---
+name: sync-agent-new-project-2026-11-17
+description: Sync-Agent state in the remade project (Nov 17): memory import done, instructions file path, PC Remote Control running, folder copy
+metadata:
+  type: project
+  modified: 2026-11-17T12:21:25.629Z
+---
+- 2026-11-17 12:20 UTC: Sync-Agent imported the old project memory (library `memory/project-memory.md`) as 121 topic files plus a merged MEMORY.md index. Files over 4 KB were kept in full (word for word).
+- Project instructions word for word: `/mnt/project-files/setup/project-instructions-current.txt` (same as library `memory/project-instructions.md`). Coordinator pastes it into the project box.
+- PC Remote Control running from 12:17 UTC on DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\catch a cat cafe` (Derek asked 12:15 and 12:21 UTC). Sync-Agent owns all PC Studio tests; other threads send test jobs to Sync-Agent. While RC runs, Sync's folder tools are withheld.
+- Library thread folders (Coordinator, Setup, the 7 role folders; not Archive) copied into `/mnt/project-files/<Thread>/` with cp -n.
+- At 12:20 UTC #5066 #5067 #5069 to #5073 were merged; main publish green on 2b3cb5f.
+**Why:** next Sync-Agent or coordinator needs to know what is already done after the remake.
+**How to apply:** do not re-import memory; route PC test jobs to the Sync-Agent thread. See [[update-release-process]].
 
 ## tables-spread-4763.md
 

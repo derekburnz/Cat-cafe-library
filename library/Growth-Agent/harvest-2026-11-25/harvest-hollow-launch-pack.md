@@ -6,7 +6,7 @@ Event: Harvest Hollow 2956295611862876771 (Nov 25 20:00 UTC). The area is open f
 
 ## 1. @everyone group posts
 ### Wed Nov 25 20:00 UTC (launch)
-Picture: Model-Agent/harvest-week-2026-11-25/final-2026-11-15/CatCafe_Event_HarvestHollow_1920x1080.png (or the 1200x1200)
+Picture: Model-Agent/harvest-launch-2026-11-25/CatCafe_Post_HarvestHollow_1200x1200.png (new Rescue-style art, Nov 17; old poster harvest-week-2026-11-25/final-2026-11-15/ as fallback). Thumbnail CatCafe_Thumb_HarvestHollow_1920x1080.png and icon CatCafe_Icon_HarvestHollow_512.png in the same folder: swap in at 20:05 UTC Nov 25, back to normal after Dec 6.
 ```
 @everyone HARVEST HOLLOW is open for 12 days!
 

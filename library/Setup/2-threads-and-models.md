@@ -22,7 +22,7 @@ A Sonnet thread that hits breakage it cannot explain (a CI or publish failure) a
 - **All 7 threads run continuously** under NEVER STOP and SLEEP MODE (see `3-working-rules.md`, top). The "on demand" column above is the fresh-project default.
 - **Models:** every thread on Opus 5.5 unless Derek says otherwise (Derek, 2026-11-14); the coordinator on Opus 5.5. Fable 5.2 only when Derek asks for it on a thread.
 - **Who does what now:** Gameplay-Engineer also owns CI and every publish, restart and upload run (and the mass cancel of queued PR checks when a publish is late). Review-QA-Agent reviews every PR (code plus the Standing QoL checklist) and runs Studio checks on Derek's laptop through Remote Control. Sync-Agent keeps the library, memory and instructions copies (rule 29), cleanup (rule 28) and CI speed work.
-- **Derek's machines:** laptop LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe` (QA pictures in `qa-<date>` there). The PC (DESKTOP-DFOGFG7) is retired; everything from it is in `library/PC/`.
+- **Derek's machines:** laptop LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe` (QA pictures in `qa-<date>` there). The PC (DESKTOP-DFOGFG7) is also used for Studio tests through Remote Control (as of 2026-11-17); its old files are in `library/Archive/Derek-machines/PC/`.
 
 ## Starter sets (start only what the owner OKs)
 - **Day one:** Gameplay-Engineer, Design-Agent, Review-QA-Agent. That covers build, spec and review.

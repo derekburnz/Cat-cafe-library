@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: project memory (Derek's project, set up 2026-11-11)
 
-Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 11:40 UTC (final copy before the project remake). Source: the shared memory folder, MEMORY.md first, then every other .md sorted. Files over the 4 KB recall limit are copied in full.
+Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 11:45 UTC (final copy before the project remake). MEMORY.md first (including the lines from memory-tail-2026-11-17-1140), then every other .md sorted. Files over the 4 KB recall limit are copied in full.
 
 ## MEMORY.md
 
@@ -93,6 +93,7 @@ Word-for-word copy of the project memory files (rule 29), as of 2026-11-17 11:40
 - [tables-spread-4763](tables-spread-4763.md): #4763 tables spread hold lifted; arm Thu Nov 19 about 06:00 UTC, then tell Growth the live minute
 - [cafe-grows-4543](cafe-grows-4543.md): #4543 cafe grows on rank up, server PR #5063 behind cafeGrows (off), client line #5062, checks before switch-on
 - [cafe-grows-model-side](cafe-grows-model-side.md): #4543 sized _WxD cafe models, placing rule, Layout point rules, wall_fit --sizes, what is left
+- MODEL-AGENT HANDOVER 2026-11-17: library/Model-Agent/Model Agent.md block 'HANDOVER 2026-11-17 11:35 UTC' (library main db8fcc0, PR #44). First jobs: arm #4763 Thu Nov 19 about 06:00 UTC; retire storeRework after the flip and the Harvest fold (#3572); PC looks owed on the lighter area sets, sized themes and back doors.
 
 ## admin-events-2026-11-14.md
 

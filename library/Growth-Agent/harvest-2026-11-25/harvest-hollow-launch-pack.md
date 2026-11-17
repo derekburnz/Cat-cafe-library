@@ -59,7 +59,7 @@ Give it no end date, because the area closing must not take a code away.
 - End, 21:00 UTC: `ADMIN EVENTS are over, thanks for playing! Harvest Hollow is open until Sun Dec 6.`
 
 ## 6. Countdown, restart and Notify Me
-- Hourglass icons from Tue Nov 24 20:00 UTC (Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/): 24H, 6H, 3H, 1H, 30 MIN and NOW, with NOW kept until 21:00 UTC Nov 25.
+- NO hourglass icons (Derek 21:49 UTC Nov 15, overrides the release process). Old line: Hourglass icons from Tue Nov 24 20:00 UTC (Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/): 24H, 6H, 3H, 1H, 30 MIN and NOW, with NOW kept until 21:00 UTC Nov 25.
 - The restart at 20:00 UTC is hand-started. The banners before it say admin events are coming, and the admin events run right after. Have the build live well before 20:00.
 - In game, the Notify Me ask has to roll to the next event 10 min after the launch. That needs the next event's Roblox Event and UpdateEvents entry. If none exists by Nov 24, ask Derek which update comes next (Cherry Blossom Grove #4386 is the candidate; Derek said its timing is decided later).
 
@@ -69,5 +69,5 @@ Give it no end date, because the area closing must not take a code away.
 
 ## Open items
 1. Gameplay-Engineer: whether the Feast Pie board ships, the UpdateEvents entry (with poster asset 135898934031723), and the switch plan, by Nov 24 20:00.
-2. Growth: the rows and UPDATE7 PR (open after the Nov 18 release, arm by 16:00 UTC Nov 25).
+2. Growth: the rows and UPDATE7 PR (open after the Nov 17 release, arm by 16:00 UTC Nov 25).
 3. Derek: which update comes after Harvest Hollow, so every event teases the next one.

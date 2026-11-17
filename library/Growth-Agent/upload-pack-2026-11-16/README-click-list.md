@@ -6,3 +6,5 @@ Icon click: Creator Hub > Catch a Cat Cafe > Game Icon > Upload > pick the J1 fi
 Home thumbnails A to E: approved-bacon drafts from Model-Agent home-thumbs-2026-11-17/drafts (DRAFT_SHEET_icons_and_thumbnails). Older Nov 16 files moved to the old-nov16 subfolder (20:42 UTC).
 Derek's click: Creator Hub > Catch a Cat Cafe > Detail Page set first (wait for moderation), then Home Page set, icon last (after the new Excalipurr render is OK'd). Log the UTC time of each.
 Description paste: LIVE (verified by reload). Saved between 20:38 and 20:43 UTC Nov 16, full new text with "Tue 3 PM ET".
+## Status (Derek, 22:53 UTC Nov 16)
+- Icon: uploaded (done before 22:53). Home thumbnails: 4 uploaded. Detail Page set: Derek is doing it now. 18+ female campaign: already started (exact UTC start still to read from Ads Manager; ask Derek only if the page does not show it).

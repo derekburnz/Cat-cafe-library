@@ -1,0 +1,42 @@
+# body part materials; colours from Body Colors; clothing is classic Shirt/Pants templates (see notes)
+newmtl LeftHand
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightHand
+Kd 0.9176 0.9176 0.9176
+
+newmtl LeftLowerArm
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightLowerArm
+Kd 0.9176 0.9176 0.9176
+
+newmtl LeftUpperArm
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightUpperArm
+Kd 0.9176 0.9176 0.9176
+
+newmtl LeftFoot
+Kd 0.9176 0.9176 0.9176
+
+newmtl LeftLowerLeg
+Kd 0.9176 0.9176 0.9176
+
+newmtl UpperTorso
+Kd 0.9176 0.9176 0.9176
+
+newmtl LeftUpperLeg
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightFoot
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightLowerLeg
+Kd 0.9176 0.9176 0.9176
+
+newmtl LowerTorso
+Kd 0.9176 0.9176 0.9176
+
+newmtl RightUpperLeg
+Kd 0.9176 0.9176 0.9176

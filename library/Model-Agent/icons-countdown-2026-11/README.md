@@ -24,3 +24,10 @@ Rebuild: `python3 cd.py devices_dim secrets_dim`.
 `harvest-hollow-2026-11-25/`: dim style set, seven steps (24H, 12H, 6H, 3H, 1H, 30 MIN, NOW), each as 512 and `_1024`; `sheet_dim.png` shows all seven. Base picture `Model-Agent/harvest-week-2026-11-25/CatCafe_Event_HarvestHollow_1200x1200.png`. Remake with `python3 src/cd.py harvest_dim`.
 
 Note 2026-11-15: the secrets-2026-11-21 folder keeps its old name, but the 10 Secret Cats update goes out Mon Nov 16 03:30 UTC (Sun 10:30 PM ET). Its hourglass steps run from Nov 15 03:30 UTC and stay on for 1 hour after.
+
+## 3 New Worlds, small corner hourglass (2026-11-15 15:20 UTC)
+Derek 15:15 UTC Nov 15: the icon shows the 3 New Worlds picture at full brightness, with only a little hourglass and
+the hours in the top right corner (no dim, no shadow background). Files in `3-new-worlds-2026-11-15/small/`:
+`CatCafe_GameIcon_3NewWorlds_<6H|3H|1H|30Min|Now>_Small.png` (512) and `_Small_1024.png`, `sheet_small.png`.
+Made by `src/small.py <out dir> TR` (self-contained: the plain icon plus the chip). The `_Dim` set is superseded for
+this update. After the update goes live the icon is `CatCafe_GameIcon_3NewWorlds_Plain`.

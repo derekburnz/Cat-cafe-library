@@ -2,7 +2,7 @@
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
-Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC, open work updated 12:15 UTC. Keep it current before every context reset.
+Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC, handover block added 2026-11-17 11:35 UTC. Keep it current before every context reset.
 
 ## Role and lane
 - 3D models, renders, icons, posters and small UI or gameplay fixes that a model needs: cats, outfits, props, areas, sheets, thumbnails, event art, countdown icons. Repo role asset-artist.
@@ -22,15 +22,62 @@ Setup file for the Model-Agent thread. Rewritten 2026-11-15 01:50 UTC, open work
 - Second Claude project (2026-11-15 01:46 UTC): before taking an issue check it has no claim label and no open PR from anyone else, add the claim label yourself and leave anything they claimed alone.
 - No new threads. No store page, ad campaign or budget changes. Nothing posted under Derek's Roblox account. Creator Hub is read-only for this thread (icon uploads to the game page are Growth-Agent's).
 - Secrets stay in repo secrets or environment variables. OWNER_KEY only through Actions. The game repo is public: no player names, user ids or sales counts in it or in GitHub comments. Call the collaborator "friend".
-- Art rules: secret cats show only as a dark shape outside the game, except Phoenix, Moonstag and Excalipurr which may be shown in colour as teasers. Keep new cat names out of GitHub text. Never the word "free" in ads. No dragon in Home thumbnails. Harvest Hollow: autumn and harvest only, no historical or cultural costumes. Renders never use placeholder characters. Key subject big; check every picture at about 150 px and icons at 48 px. Menus are cocoa brown (MenuFamily tokens), no violet.
+- Art rules: secret cats show only as a dark shape outside the game, except Phoenix, Moonstag and Excalipurr which may be shown in colour as teasers. Keep new cat names out of GitHub text. Never the word "free" in ads. No dragon in Home thumbnails. Harvest Hollow: autumn and harvest only, no historical or cultural costumes. Renders never use placeholder characters. Key subject big; check every picture at about 150 px and icons at 48 px. Menus are cocoa brown (MenuFamily tokens), no violet. Never use the wooden crate with the gold cat coin icon (Derek banned it twice, last 2026-11-16 16:51 UTC): file assets/cat-cafe/ui/icons-clean-2026-11-03/Icon_Clean_Crate.png, old asset id 81784091360384; the crate glyph is Crate_Classic 72888217681662 (#4887).
 - Badges only if free. Image uploads are free; nothing paid.
 - Talking to Derek: answer first, short plain prose, no emojis, no em or en dashes, no Oxford commas. Never say a test works until its result is in. This thread is at its 24 attachment limit: give `/mnt/project-files/...` paths and ask the coordinator to show pictures.
 
 ## PR flow (current)
-- Branch `claude/<topic>`, ready PR (not draft). Body opens with the `claude-projects-attribution` comment for login `derekburnz` and "Requested by **Derek**" plus the project thread link, and ends with the Claude Code line and session link.
+- Branch `claude/<topic>`, ready PR (not draft). Body opens with the `claude-projects-attribution` comment and "Requested by" line exactly as the session context gives them (they change with the project and account), and ends with the Claude Code line and session link.
 - After opening: labels from `.github/labels.json`, assign derekburnz, subscribe to PR activity, message Review-QA. On PASS arm auto-merge. A commit after PASS needs Review-QA to confirm it. If an armed PR stays open, update its branch from main. Never force-push; merge main in to fix conflicts.
 - Claim issues (CLAUDE.md rule 15) for multi-PR work or shared files (`Config.luau`, `Remotes.luau`, DataService, GDD).
 - Tests: `cd games/cat-cafe/tools/cloudcheck; CLOUDCHECK_JOBS=2 node run-tests.mjs [--filter X]` (full run about 11 minutes, 5405 tests on 2026-11-15) and `node analyze.mjs --tests`. Screens cannot be required in specs, so put logic in pure Components. StyLua 2.1.0 on changed Luau.
+
+## HANDOVER 2026-11-17 11:35 UTC (the project is being remade on another account: read this block first)
+
+Derek deletes this project and remakes it to keep context fresh. Everything a fresh Model-Agent needs is here, in the project memory files named below (Sync-Agent saves them to the library `memory/`), and in the game repo.
+
+### Do these first
+1. **Arm PR #4763** (tables spread, branch `claude/tables-spread`, Tier 2 to 5 table caps 3, 4, 5, 6) on **Thu Nov 19 about 06:00 UTC**, not before. Review-QA passed it SAME_CODE at c3d14e8eb. Design wants it a day apart from the ladder cuts (#4192 / #5056, Growth's read runs from 07:27 UTC Nov 17) and after the Wed Harvest fold and restart. Then tell Growth-Agent the minute it is live. The reminder set in the old project dies with it. If main moved, merge main in (only `Catalog.spec` conflicted last time: keep main's costs and kinds, this PR's table counts) and ask Review-QA for SAME_CODE again. Memory `tables-spread-4763`.
+2. **Store rework #3572** (my lane: `src/client/UI/Screens/Store.luau`, `Components/StoreLogic.luau`): parts 1 to 3 plus the fixes #5060 and #5061 are merged and published. Gameplay-Engineer flips `storeRework` on at **14:00 UTC Nov 17** (ask them for the minute; Deal and Potions tabs still need a Studio look after the flip, they were hidden in Sync's test). After a clean day AND after the Harvest fold on Wed Nov 18, open the PR that retires the switch (`LiveFlags.luau` entry and OFF_BY_DEFAULT row, `StoreLogic.REWORK_FLAG` and `railTabs`, every `self._rework` branch in Store.luau, the two LiveFlags spec lines, the StoreLogic spec block) and say "Closes #3572". Do not remove a LiveFlags key before the Harvest stack merges: it counts on the key count.
+3. **Looks still owed on the PC** (its screen was black all night, so only data checks ran): the lighter area sets (Woods, Ruins, Sewer, Water Park, Castle, Park pass 4: hedge top bumps, hedge railing without gold tips, the 4-post glasshouse lantern), the sized Garden and Grand themes at 48x37 and 60x46 before `cafeGrows` goes on, and back doors after #5067. Ask Sync-Agent or Review-QA when the screen is awake.
+4. If Derek says so, bring back the pointed palisade stakes (Woods, Castle) or the crate letters (Sewer): he asked "they look the same tho right" at 08:44 UTC and was told almost. The switches are `woods.LIGHT`, `castleset.LIGHT`, `sewerset.LIGHT` and `alleyway.build_crate_stack(light=)`.
+
+### Merged in this project's last two days (all on main)
+- Lighter area sets for #5026 / #4857 / #4788, about 4,900 fewer instances: Park passes 1 to 4 (#5011 and others, last #5024: 4,400 to 4,182), Woods #5036 (7,552 to 6,319), Ruins #5037 (8,810 to 7,312), Sewer #5042 (7,162 to 6,584), Water Park #5043 (7,688 to 6,920), Castle #5052 (5,365 to 4,761), camp basket pivot #5053 (`basket["hinge"]`, pivot now at the basket). Looked at and left: Neighbourhood and Desert (lean), Snowy (only about 250 from pines). Before and after pictures: `<area>-lighter-2026-11-17/before-after.png`. Memory `park-landing-stall-models`.
+- Back door night sign no longer built, #5067: `WorldBuilder.removeDoorSign` took it off every placed door, so about 1,460 instances left `ReplicatedStorage.Assets` (Sync measured 237,080 to 235,620).
+- Cafe grows with rank ups #4543 (switch `cafeGrows`, off; Gameplay-Engineer's #5063): sized `_WxD` shells, interior, tiers, yard fence (#4598) and theme fronts and chandelier (#5064). Rules, placing and `wall_fit.py --sizes` in memory `cafe-grows-model-side`.
+- Store rework fixes #5060 and #5061 (header line follows the Robux / Fish switch, Cats tab line, shorter outfit pack lines).
+- Home thumbnails, icon and ads redo, and the 5 Experience Detail Page pictures: memory `home-thumbs-2026-11-17`, `detail-page-2026-11-16`, `bacon-3d-files`. After Derek uploads the Detail Page set, run `store-media.yml` with `list` on main to confirm.
+
+### Closed or vaulted, do not reopen without Derek
+- Cherry Blossom Grove: issue #4386 and PRs #4423 and #4446 closed unmerged on Nov 16, branches kept, build starts next month (memory `cherry-blossom-grove-area`).
+- Ticket Booth player toys: removed by Derek Nov 16. Never rebuild player toys or random cosmetics.
+- Harvest models: leave alone until the Harvest merge plan runs (memory `harvest-hollow-merge-plan`).
+
+### Facts and traps learned Nov 16 and 17
+- **Instance costs:** a cone (`radius2`) exports as up to 3 stacked cylinder bands (`rbx_export._cyl_parts`: taper under 0.12 one band, under 0.35 two, else three). A builder `ring` is one part a segment. A scaled ball is a Part plus a SpecialMesh (2 instances), a plain ball 1. Block letters and pixel art should go through `common._glyph_rects` (whole rectangles).
+- **LIGHT switch pattern:** module-level `LIGHT = False`, set True only inside the set's `build_set` wrapper (try / finally round `_build_set`), so camps, nooks and standalone pieces that share the helpers keep the old look.
+- **What a client downloads:** everything in `ReplicatedStorage.Assets` except what `src/server/World/ServerOnlyAssets.luau` stows (area sets, backdrops, camps, gates, shells, `_Work` and `_Sit` cat bodies, every `CatCafe_Plot_*_<W>x<D>`). About 49,900 instances reach a client on Nov 17; cats are 25,900 of it. Stems the client builds names from must stay: `_Cat_`, `_Decor_`, `_Door_`, `_CatFlap_`, `_Item_`, `_Prop_`, `_NPC_`, `_Lawn_`, `_Furniture_`, `_Style_`, `_Menu_`, `_Accessory_`.
+- **Build:** run `build_all.py --only <Name> --out <temp>/out --docs <temp>/docs` from `assets/cat-cafe/blender/`; it writes `assets/cat-cafe/rbx/<Name>.model.json` in place. `--only` is a prefix match (`CatCafe_Camp_Desert` also rebuilds its stations and growth: revert what you did not mean to change).
+- **Manifest and gates by hand:** `tools/session-2026-11-17/cmp.py <Asset> <tempdir>` (run from the repo root) compares the model against origin/main (instances, Model names, parts removed and added by group), patches that asset's entry in `exports/manifest.json` and copies its fbx and glb from `<tempdir>/out`. Then edit only that asset's row in `exports/gates.md` (triangles, size). New assets: insert their manifest entries and gates rows by hand and fix the `files` paths to `assets/cat-cafe/exports/...`.
+- **Renders:** `tools/session-2026-11-17/rurender.py` and its siblings (`worender*.py`, `serender.py`, `wprender.py`, `carender.py`, `thrender.py`): Cycles CPU, import the glb, hide everything but the target group, four directions. Bad framing was the usual fault: hide all but the target object.
+- **StyLua** only from `games/cat-cafe` (memory `stylua-vendor-trap`). No local Luau checker here: rely on CI and Review-QA.
+- **PR conflicts** on model PRs are nearly always adjacent rows in `gates.md`: merge main, keep both rows. Never push a merge of main without a real conflict; never cancel CI.
+- GitHub MCP tools drop out of the session now and then: reload with ToolSearch `select:mcp__github__create_pull_request,mcp__claude-code-remote__subscribe_pr_activity,mcp__github__enable_pr_auto_merge`. `gh api` REST works for reads and for comments, labels and PATCH.
+- The cloud shell's working directory resets: start each command with `cd /home/claude/Cat-Cafe`.
+
+### Memory files to read (project memory, mirrored in the library `memory/`)
+`park-landing-stall-models`, `cafe-grows-model-side`, `tables-spread-4763`, `home-thumbs-2026-11-17`, `home-thumbs-2026-11-16`, `detail-page-2026-11-16`, `bacon-3d-files`, `banned-wooden-crate-icon`, `cherry-blossom-grove-area`, `load-time-and-streaming-2026-11-17`, `area-only-and-funnel-switches-2026-11-17`, `ci-stuck-required-checks`, `ci-queue-and-publish-2026-11-15`, `stylua-vendor-trap`, `model-agent-lane`, `model-agent-countdown-icons` (hourglass icons are OFF for now: `icons-and-ads-2026-11-15`).
+
+### New folders since the Nov 15 copy (all under `Model-Agent/`)
+`park-lighter-2026-11-17`, `woods-lighter-2026-11-17`, `ruins-lighter-2026-11-17`, `sewer-lighter-2026-11-17`, `waterpark-lighter-2026-11-17`, `castle-lighter-2026-11-17`, `town-backdrop-lighter-2026-11-17`, `town-part-cuts-2026-11-16`, `phone-lag-2026-11-16`, `cafe-grows-themes-2026-11-17`, `plots-cap-4543`, `home-thumbs-2026-11-16`, `home-thumbs-2026-11-17` (170 MB), `detail-page-2026-11-16` (37 MB), `store-pack-corners-4593`, `town-square-4532`, `town-square-4667`, `dragon-in-keep-4567`, `fusion-dome-2026-11-15`, `decor-stand-2026-11-15`, `coin-cart-2026-11-15`, `crate-drop-2026-11-16`, `fish-fountain-2026-11-16`, `late-game-foods-2026-11-16`, `mystery-sign-2026-11-15`, `mystic-pool-sign-2026-11-15`, `tools/session-2026-11-17`.
+
+## Open work, update 2026-11-15 13:26 UTC (older, kept for history)
+- New project: PR bodies now open with the attribution comment for login `2573351` and "Requested by **Derek2**" (the session context gives the exact lines). `subscribe_pr_activity` is refused on PRs the old project opened, so check those by hand.
+- #4419 and #4415: main merged in, Review-QA SAME_CODE on both, armed, waiting on CI.
+- Hold lifted 13:29 UTC (Derek wants testers early). All bundles pushed: #4423 Cherry Grove (on hold, never arm), #4457 Snowy lake shore and Castle corners, #4458 Water Park dots, #4460 Harvest pumpkin picture (after merge: upload-image.yml, id to Design-Agent for the pumpkin emoji). Arm each on Review-QA PASS.
+- Checked and already on main, nothing owed: Fusion Observatory `_Slit_Glow`, the 10 Secret cat models, the six #3618 badge pictures, Store v2 pack art. #4068 waits on Derek's look at the 30 cats sheet.
+- Tooling this session: bpy 5.3.0 venv built with uv in the scratchpad; `tools/arearender.py` works after changing its repo path; to keep manifest order after a build, splice only the rebuilt assets' entries into HEAD's manifest (indent 2) and edit only their rows in gates.md.
 
 ## Open work on 2026-11-15 12:15 UTC
 - **Unpushed local commits are saved as git bundles in `handovers/unpushed-2026-11-15/` (read its README first).** They wait for the push hold to end at 18:30 UTC on Nov 15: the #4419 merge of main, two Cherry Blossom Grove commits for #4423, and the Water Park ground paint (no PR yet).

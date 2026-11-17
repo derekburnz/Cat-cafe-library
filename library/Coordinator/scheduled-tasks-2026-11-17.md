@@ -29,13 +29,14 @@ Common rules for every row: never restart or force-restart servers (only Derek s
 | Any time (read PASSED 2026-11-17 11:55 UTC) | Gameplay-Engineer | fxAfterLoad: Studio read already PASSED (see library/Coordinator/handover-results-2026-11-17.md; needs #5073, which is in main). Turn it on with `flags set fxAfterLoad true` at the next 12:05 UTC slot that is free, tell Growth the minute, close #5068. Also check bug #5074 (first bait cutscene, frozen camera). | "12:05 UTC: fxAfterLoad on, tell Growth, close #5068; look at #5074." |
 | (old row, done) Mon-Wed | Motion-FX, Sync | fxAfterLoad: Sync runs the phone-layout on vs off read in the dev copy (result goes to Motion-FX); only after a good read does anyone turn fxAfterLoad on live, then tell Growth the minute and close #5068. | "fxAfterLoad read: ask Sync for the phone on vs off read (loading screen gone, first bait card, Cats, CafeWalk, first bait cutscene, Pal Day gift under the loading screen), fresh join after each flip." |
 
-## Thursday 2026-11-19 to Saturday 2026-11-21
+## Thursday 2026-11-19 to Monday 2026-11-23 (switch dates per Design-Agent/reads-2026-11-17/park-switches-read-plan.md)
 | Time (UTC) | Owner | Action | Prompt text to reuse |
 |---|---|---|---|
 | Thu about 06:00 | Model-Agent | Arm #4763 (tables spread, branch claude/tables-spread, review SAME_CODE at c3d14e8eb). Not before. Merge main in if it moved (only Catalog.spec conflicted last time: keep main's costs and kinds, this PR's table counts) and ask Review-QA for SAME_CODE again. Tell Growth the live minute. | "Thu 06:00 UTC: arm #4763 if Review-QA SAME_CODE still holds, tell Growth the minute." |
 | Thu 12:05 | Gameplay-Engineer | `flags set parkRingEarly true`; tell Growth and Design. | "12:05 UTC: parkRingEarly on, tell Growth and Design." |
-| Fri 12:05 | Gameplay-Engineer | `flags set tier3Path true`; tell Growth and Design. | "12:05 UTC: tier3Path on, tell Growth and Design." |
-| Sat 12:05 | Gameplay-Engineer | `flags set parkGateTrail true` and `parkTrailBack true` (trail needs both). | "12:05 UTC: parkGateTrail and parkTrailBack on, tell Growth." |
+| Sat Nov 21 12:05 (moved from Fri, Design 2026-11-17) | Gameplay-Engineer | `flags set tier3Path true`; tell Growth and Design. | "12:05 UTC: tier3Path on, tell Growth and Design." |
+| Sun Nov 22 12:05 (Design 2026-11-17) | Gameplay-Engineer | `flags set tomorrowCard true` (#5079); tell Growth and Design. | "12:05 UTC: tomorrowCard on, tell Growth and Design." |
+| Mon Nov 23 12:05 (moved from Sat, Design 2026-11-17) | Gameplay-Engineer | `flags set parkGateTrail true` and `parkTrailBack true` (trail needs both). | "12:05 UTC: parkGateTrail and parkTrailBack on, tell Growth." |
 | Fri Nov 20 | Growth | Second ads read (same rule as Nov 17). | "Nov 20 ads read." |
 
 ## Standing and recurring

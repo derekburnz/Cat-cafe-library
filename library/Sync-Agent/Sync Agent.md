@@ -7,6 +7,14 @@
 **Start here:** Part 1 (routine, throttle, gotchas), Part 2 (cleanup). Old folder `Planning-Manager/` sits beside this file.
 
 
+## State 2026-11-17 12:40 UTC (remade project; read this first)
+- New project "Roblox Dev" started 12:15 UTC. Thread ids from the old project are dead; use list_threads.
+- Memory imported 12:20 UTC: 121 topic files plus merged MEMORY.md from `memory/project-memory.md`. Project instructions word for word at `/mnt/project-files/setup/project-instructions-current.txt` for the coordinator to paste.
+- Library folders Coordinator, Setup and the 7 role folders copied to `/mnt/project-files/<Thread>/` (cp -n, Archive not copied).
+- PC Remote Control running on DESKTOP-DFOGFG7, `Downloads\catch a cat cafe`. Sync-Agent owns ALL PC Studio tests (other threads, Review-QA included, send jobs here). Derek OK'd launching Studio (12:24 UTC) as long as the build is current. Studio open on `Documents\cat-cafe-qa-4609-1115.rbxl` with the bundle from `clean-main` at 2b3cb5f50 (QABuild attribute). The 3D view renders again, so picture jobs can run.
+- #5074 real first bait: runs A and B clean (cut shown, camera back to Custom on its own). Run C (press Tame, trace 40 s after) queued for Gameplay-Engineer.
+- Queued: Model-Agent looks (lighter area sets, sized Garden and Grand themes, back doors, Store Deal and Potions tabs after 14:00 UTC), #5070 after read, #5060 store recheck.
+
 ## State 2026-11-17 11:35 UTC (HANDOVER for the project remake; read this first, it wins over everything below)
 - **Role now:** Sync-Agent runs Studio tests through the PC Remote Control (RC) session, routes each result to the owning thread and Review-QA, marks PRs ready and arms auto-merge (merge commit) once Review-QA or Studio passes them (Derek's standing OK, no asking), keeps CI healthy, and keeps the library and memory in step. Library PRs always auto-merge (GitHub auto-merge is NOT enabled on the library repo: merge them with `merge_pull_request`).
 - **Standing Derek rules:** never idle (park a blocker in one line, take another issue or PR), SLEEP MODE phrase "I am going to sleep" means keep working through issues and PRs and never wait for him, replies plain and short, no emojis, no em or en dashes, no Oxford commas, no decision cards, secrets never in chat or repos.

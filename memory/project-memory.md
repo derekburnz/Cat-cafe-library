@@ -11,7 +11,9 @@ Project remade 2026-11-17 (old project deleted). Seeded from START-HERE handoff;
 - Derek: impatient, answer first, plain words, no emojis, no dashes, no Oxford commas. No decision cards in project chat: ask in plain text with options and a recommended pick. Never name the friend collaborator in public repo. No secrets anywhere.
 - Derek's rule: no new threads unless he says so in his own words. Plan: 7 role threads (Gameplay-Engineer, Design-Agent, Review-QA-Agent, Motion-FX-Agent, Model-Agent, Growth-Agent, Sync-Agent) on Opus 5.5, each reads `library/<Thread>/<Name>.md` then `library/Setup/3-working-rules.md`.
 - Standing: always continue, never wait for Derek; 20 min idle check pushing idle threads; auto-merge OK after Review-QA passes; library PRs merge directly.
-- Today Nov 17 UTC: 12:05 rankUpRightAway on, 14:00 storeRework on, 19:55 group post, 20:00 Better on Every Device restart (Derek starts), CCU before/after. Schedule table: `library/Coordinator/scheduled-tasks-2026-11-17.md`.
+- Derek Nov 17 20:17 UTC (standing): full permission, go with our recommendations and make assumptions where needed. For all future updates and restarts, do NOT wait for Derek; the team runs them itself and keeps them on time. CCU before/after still recorded.
+- Derek Nov 17 20:12 UTC: first Rank Up cannot be closed without ranking up; dim screen and point at Rank Up button (GE, behind switch).
+- Today Nov 17 UTC: 12:05 rankUpRightAway on, 14:00 storeRework on, 19:55 group post, 20:00 Better on Every Device restart (Derek did not start it; team proceeding on v896), CCU before/after. Schedule table: `library/Coordinator/scheduled-tasks-2026-11-17.md`.
 - Old thread ids (cmsg_016pRP8h..., cmsg_01MCxx...) in imported files are dead; use list_threads.
 
 ## Imported index from the old project (as of 2026-11-17 11:45 UTC)

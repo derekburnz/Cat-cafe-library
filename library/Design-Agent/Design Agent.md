@@ -1,4 +1,4 @@
-# Design Agent (updated 2026-11-15 12:25 UTC)
+# Design Agent (updated 2026-11-17 11:35 UTC, handover)
 
 **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC, top rule):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 
@@ -7,7 +7,7 @@
 
 ## Read first, in order
 1. The game repo's `CLAUDE.md` (rule 15: claims and the second project).
-2. Project memory `MEMORY.md`, then `design-agent-2026-11-14-night.md` (newest lane file), `design-agent-lane.md`, `derek-preferences.md`.
+2. Project memory `MEMORY.md`, then `checkin-to-rankup-2026-11-17.md` and `design-agent-2026-11-16-night.md` (newest lane files), `design-agent-lane.md`, `derek-preferences.md`.
 3. This file. Older history: `HANDOFF.md`, `handovers/`, `notes/`, `Tutorial-Agent/` beside this file.
 4. For any spec: `docs/design/cat-cafe/` on main and the newest part of `docs/decisions.md`.
 
@@ -24,23 +24,35 @@
 - Menus use the cocoa MenuFamily style (`menu-theme-black` memory) and must work on phone, small phone, A06, tablet, console and desktop.
 - Every post that says "here is" a picture carries the file (under `/mnt/project-files`). Write to Derek as if he is impatient: answer first, plain words, no emojis, no em or en dashes, no Oxford commas.
 
-## Open work (2026-11-15 12:25 UTC)
-**Held, never pushed (patches in `patches/held-2026-11-15/`, README there says base, head and how to land):** #4437 money boost card (UI half, stacks on GE's #4444), #4438 part 2 Starter Bundle moment, #4061 Ticket Booth This week tab plus decor source labels (stack on GE's `claude/booth-weekly-shelf`), #4224 gap 4 luck card on controller. All four passed Review-QA and apply to main `907c98a02` with `git am -3`. They were held by the coordinator's freeze (no game repo pushes before 18:30 UTC Nov 15 unless for the 20:00 update).
+## Open work (handover 2026-11-17 11:35 UTC, Derek is remaking the project on another account)
 
-**Open PRs on the game repo:**
-- #4093 Store Robux / Fish switch (#4055): Review-QA PASS, armed; Sync-Agent was asked to put it in a Sunday batch.
-- #4107 Fusion Observatory window: PASS at `5a805f79b`; arm together with GE's #4136 (server) after the Sunday 20:00 UTC update.
-- #4435 Harvest Hollow Thankful Board face and note picker (#4251): arm with GE's #4401 chain for Wed Nov 18.
-- #4323 What's New (3 new worlds, Tiers 8 to 10): merge only after the Sunday 20:00 update is live.
-- GE's #4444 (money card server half) is armed; the UI half above stacks on it.
+**Funnel switches.** GE flips each one at 12:05 UTC, a UTC day apart, and sends Growth and Design the exact minute. All four passed Sync's PC check.
+- Tue Nov 17: `rankUpRightAway`, #5031, PR #5039 with Motion-FX cue #5032. Fixes the first check-in to Rank Up drop, 27 to 34%.
+- Wed Nov 18: `cafeGrows`, #4543.
+- Thu Nov 19: `parkRingEarly`, #5034, PR #5035. Model-Agent also arms Tables spread #4763 (#3867) about 06:00 UTC that day.
+- Fri Nov 20: `tier3Path`, #5038, PR #5049. Fixes park_catch to tier_3, 36% lost.
+- Sat Nov 21: `parkTrailBack` plus `parkGateTrail`.
+- `fxOneAdded` went on at 09:30 UTC Nov 17 (Park landing hitch, perf only).
 
-**After 20:00 UTC Nov 15:** arm #4107 with #4136; merge #4323; run the Dev products workflow `set` for the #4246 Today's Deal products after the restart so Roblox prompts show the new names.
+**Live today.**
+- Pal Day (#4913, PR #5007): code live since 02:29 UTC Nov 17, `palDay` OFF. It goes ON right after the Wed Nov 18 20:00 UTC Harvest restart (line added to the restart plan on #4251). Growth takes the friend vs alone D1 and D7 baseline first.
+- Tier ladder #5056, live 06:27 UTC Nov 17: Tier 4 needs 10 kinds, Tier 5 needs 13 kinds and 12M, Tier 6 needs 150M, Tier 7 stays 3.125B. #4192 is closed. The one item left is the Tier 6 to 7 read: Tier 6 to 7 is now a 20x coin step, and Growth's after window starts 07:27 UTC Nov 17. If that step loses over 40% short on coins, set Tier 7 to 2.5B and check Pace keeps Tier 8 in band (plan section 8).
+- Better on Every Device update is TODAY, Tue Nov 17 20:00 UTC, not Wed. The content was already released quietly Nov 16 22:04. The restart banner text "then better controls and ADMIN EVENTS!" is already in RestartNotice. Notify Me rolls to Harvest Hollow (Nov 25) by itself.
 
-**Nov 16:** the second cat and Tier 2 drop-off read (plan in `/mnt/project-files/Design-Agent/dropoff-2026-11-15/second-cat-and-tier2.md` section 6: cuts and decision table; fixes #4388 rankFirst and #4389/#4385 checkInCalm went in for it) and the #3951 decision. **Nov 17:** #4192.
+**Waiting on a read.**
+- #3951 come-back reason: build only if Nov 16 D1 is under about 6%, otherwise close. Roblox had not filled D1 by 10:50 UTC Nov 17. Growth's 12:00 and 12:30 UTC reads have it.
+- After rankUpRightAway: step 14 to 15 churn by device. The target is under 10%.
 
-**Accepted card texts from GE's #4447:** Sky Mail "Tip piles pay 10% more", Hoarder "Crate repeats give 25% more fish", Bait Whisperer "Bait cats come 15% sooner".
+**Harvest Hollow** (#4251): stack #4382 to #4439 folds right before the Wed Nov 18 20:00 UTC restart (see `harvest-hollow-merge-plan` memory). claude/harvest-owned holds Design's #5025 UI fixes plus GE's harvest exclusions. Harvest cats count toward no kinds, quests or badges (spec 3b), and a harvest catch checks in after 1 s. Left: Index "Back next autumn" note after Dec 6.
 
-**Next issues in this lane** (check `claim` labels first): #4364 cannon picker coming-soon cards, #4277 Store i buttons, #4267 Bowl tile "!", #4225 Rummage Bin phone layout, #4221 Index Secret tab (after GE), #4251 rest of the Harvest Hollow UI (by Nov 23), #4062 Dragon Keep UI, #4311 low performance suggestion card.
+**Other open issues.**
+- #5050 timed-run fixes, GE: stale strip, carry pointer, Bait Bowl 10m text, Alleyway title twice.
+- #4224 console, needs Derek.
+- #2718 What's New: a standing refresh every 20 to 50 changes. #5059 is open from Motion-FX.
+
+**Specs and reads** (copied beside this file in `specs-2026-11-17/`): checkin-to-rankup.md, park-to-tier3.md, tier ladder plan-draft.md (sections 1 to 8), nov-17-read-plan.md.
+
+**Analytics:** run 44002569974 (Nov 15 to 16), run 44049999925 (Nov 16). Dispatch: `gh api -X POST repos/derekburnz/Cat-Cafe/actions/workflows/analytics.yml/dispatches -f ref=main -f 'inputs[days]=N'`. Read the log with `gh run view <id> --log`. Useful sections: onboarding_v8 by Platform, quit_have ready and first need missing (t<N>_kinds/coins/rarity), new_player_left by device, step_stall last hint.
 
 ## Tools and how to run them (cloud container)
 - Worktree per PR: `git worktree add -q -b claude/<topic> <scratch>/wt-x origin/main`. Each worktree is about 1.2 GB; the disk fills after about 15 (commands then fail with "No space left on device"), so remove pushed ones (`git worktree remove --force`); their commits stay in the main checkout's `.git`.
@@ -50,6 +62,9 @@
 - Gate pictures: the gate draws ScreenGuis to SVG (emoji in place of uploaded images; SurfaceGuis are not drawn). Convert with a small Playwright script to PNG.
 
 ## Gotchas
+- Funnel reads: a ready Rank Up window closed inside 5 s never logged step 15 (throttled screen report); #5039 reports it at once. onboarding_v8 event steps are filled in by any later non-event step.
+- Pace tool: `node run-tests.mjs --filter Pace` (about 2 min) prints `[Pace ...]` tier times; Catalog.spec has the tier table to update with any ladder change.
+- A worktree's branch cannot be checked out in the main checkout; work in a fresh `git worktree add --detach` and `git push origin HEAD:<branch>`.
 - The spec shim cannot load Theme (no Roblox types): pure logic modules use `ShortNumber` plus "$" instead of Format. A modal close slides out, so wait `UIShim.advance(0.6)` before asserting it is hidden. A nil in a spec override table is skipped; clear the field after building.
 - AskCard on a phone is compact and hides its line, so a card that needs its words on a phone is a centred Panel modal.
 - luau-lsp 1.70.1 rejects `for _, x in maybeList or {} do`: write `(maybeList or {}) :: { T }`. Calling a value whose type is a union of two function types also fails: annotate the local.
@@ -66,9 +81,9 @@
 - Subscribe to every PR you open. Ask Review-QA to review the exact head, arm on PASS.
 
 ## Key ids
-- Project `chan_01MCxxGJfsqHYWej39x2j9jk`. Thread ids share the prefix `cmsg_01MCxxGJfsqHYWej39x2j9jk`: Design-Agent `...PLZP7qMpebFMmjtM1UJtJw`, Gameplay-Engineer `...RceKfPpTMbdcBeJfbWjUPf`, Review-QA-Agent `...5SFFx6iyzrxqoPEvMMm1p5`, Model-Agent `...C3guhHVcovdE2EGHQNyHQL`, Motion-FX-Agent `...Nrad4YEGJyBhNwtniFXoh2`, Growth-Agent `...3utQiHH2TzPj7jiwhsYeNb`, Sync-Agent `...JocHG8Y6NCpk1FtmdLP47E`.
+- The ids below are from the first project; the Nov 15 to 17 project was `chan_016pRP8hSbRwRYsCUkxnF8qh`, and the new project after Nov 17 has new ids (read them from list_threads). Old project `chan_01MCxxGJfsqHYWej39x2j9jk`. Thread ids share the prefix `cmsg_01MCxxGJfsqHYWej39x2j9jk`: Design-Agent `...PLZP7qMpebFMmjtM1UJtJw`, Gameplay-Engineer `...RceKfPpTMbdcBeJfbWjUPf`, Review-QA-Agent `...5SFFx6iyzrxqoPEvMMm1p5`, Model-Agent `...C3guhHVcovdE2EGHQNyHQL`, Motion-FX-Agent `...Nrad4YEGJyBhNwtniFXoh2`, Growth-Agent `...3utQiHH2TzPj7jiwhsYeNb`, Sync-Agent `...JocHG8Y6NCpk1FtmdLP47E`.
 - Repos: `derekburnz/Cat-Cafe` (public game), `derekburnz/Cat-cafe-library` (private library).
-- Schedule: 3 New Worlds Sun Nov 15 20:00 UTC; Golden Fish Store Sun 22:00 UTC; 10 Secret Cats Mon Nov 16 03:30 UTC; Better on Every Device Wed Nov 18 20:00 UTC; Harvest Hollow Nov 25 to Dec 6. The update list the game teases from is `Config.UpdateEvents`.
+- Schedule: 3 New Worlds Sun Nov 15 20:00 UTC; Golden Fish Store Sun 22:00 UTC; 10 Secret Cats Mon Nov 16 03:30 UTC; Better on Every Device Tue Nov 17 20:00 UTC (moved by Derek); Harvest fold restart Wed Nov 18 20:00 UTC; Harvest Hollow Nov 25 to Dec 6. The update list the game teases from is `Config.UpdateEvents`.
 
 ## Rules held from earlier (still true)
 - Same rarity odds everywhere; odds always shown; nothing truly limited (free event rewards return no sooner than 4 weeks later).

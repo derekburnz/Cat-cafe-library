@@ -24,6 +24,13 @@
 - Menus use the cocoa MenuFamily style (`menu-theme-black` memory) and must work on phone, small phone, A06, tablet, console and desktop.
 - Every post that says "here is" a picture carries the file (under `/mnt/project-files`). Write to Derek as if he is impatient: answer first, plain words, no emojis, no em or en dashes, no Oxford commas.
 
+## Update 2026-11-17 13:00 UTC (new project, Design-Agent thread)
+- #3951 built: PR #5079, switch `tomorrowCard` (off), Review-QA PASS, auto-merge armed. Turn on only after Growth's D1 read of the Nov 16 and 17 cohorts, proposed Sun Nov 22 12:05 UTC. Read: D1 of `tomorrow_card` shown vs `return_hook_early_shown`.
+- Harvest Index "back next autumn" note done on claude/harvest-owned (#4439), rides the Wed fold.
+- #4438 part 2: Starter Bundle timing already done; `storeGuard` waits on Growth's money pass buys by tier and first day.
+- Growth caveat: bowl-first players log in_cannon to first_checkin within 1 s of the tame. The real leak is bowl tame (~50 s) to Rank Up shown (~102 s). Do not spec on step 14 to 15.
+- Arming works from this thread: `gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/<n>/ccr/auto_merge -f merge_method=merge`.
+
 ## Open work (handover 2026-11-17 11:35 UTC, Derek is remaking the project on another account)
 
 **Funnel switches.** GE flips each one at 12:05 UTC, a UTC day apart, and sends Growth and Design the exact minute. All four passed Sync's PC check.

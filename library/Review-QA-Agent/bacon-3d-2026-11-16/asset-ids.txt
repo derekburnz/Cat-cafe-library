@@ -1,0 +1,10 @@
+Shirt asset 382538295 ShirtTemplate http://www.roblox.com/asset/?id=382538294
+Pants asset 398633812 PantsTemplate http://www.roblox.com/asset/?id=398633811
+Hair accessory 63690008 (Pal Hair) Handle MeshId http://www.roblox.com/asset/?id=83293901 TextureID rbxassetid://6858317867
+Head MeshId https://assetdelivery.roblox.com/v1/asset/?id=123480233606534
+
+Default boy outfit (fetched 2026-11-16 via assetdelivery, names from economy.roblox.com asset details):
+Shirt asset 144076358 "Blue and Black Motorcycle Shirt" (Roblox) -> ShirtTemplate image 144076357 -> shirt-template-144076357.png (585x559)
+Pants asset 144076760 "Dark Green Jeans" (Roblox) -> PantsTemplate image 144076759 -> pants-template-144076759.png (585x559)
+Face asset 144075659 "Smile" (Roblox) -> Decal texture 144080495 -> face-144080495.png (128x128)
+bacon-hair.obj UVs: written as vt u (1 - v), i.e. Roblox's V flipped for OBJ (bottom-up) convention.

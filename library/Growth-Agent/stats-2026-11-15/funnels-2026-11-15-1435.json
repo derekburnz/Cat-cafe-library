@@ -1,0 +1,238 @@
+{
+ "title": "Catch a Cat Cafe funnels in detail",
+ "asOf": "2026-11-15 14:35 UTC",
+ "window": "onboarding_v7, the game's own tracking. The funnel only started on Nov 13 (about 1,007 players that day from the rollout), so there is no earlier day on the same steps. Before = Nov 13 from the rollout (1,007 players). After = Nov 14 UTC (1,276 players, the first full day after the all-ages unlock). Later tiers need hours to reach, so Nov 14's deeper steps are still filling in. Nov 15 lands in tomorrow's read.",
+ "sampleNote": "1,276 and 1,007 players. One player moves a step by about 0.1 points, so these are solid",
+ "headline": "Getting worse at the start, steady in the middle. After the all-ages unlock, firing the cannon fell from 96% to 87% of those who moved, and starting a catch from 96% to 88% of those near a stray (mostly phones and tablets). Everything from the first cat to the bowl cat holds (98 to 100% per step). The second cat is still the biggest early loss (about 1 in 5), and Tier 2 is the next (33% leave after the bowl cat on Nov 13, 57% on Nov 14, partly because Tier 2 got easier at 22:00 UTC on Nov 14 and that is not in this data yet).",
+ "funnels": [
+  {
+   "name": "Onboarding v7: every must-do step",
+   "sub": "Players reaching each step. Of start is the share of those who joined that day.",
+   "before": "Nov 13 from rollout, 1,007 players",
+   "after": "Nov 14, 1,276 players",
+   "steps": [
+    [
+     "Joined",
+     1007,
+     1276
+    ],
+    [
+     "Loaded",
+     973,
+     1235
+    ],
+    [
+     "First move",
+     896,
+     1139
+    ],
+    [
+     "In the cannon",
+     859,
+     990
+    ],
+    [
+     "Landed in the Alleyway",
+     858,
+     981
+    ],
+    [
+     "Near a stray",
+     838,
+     941
+    ],
+    [
+     "Net swung (catch started)",
+     804,
+     828
+    ],
+    [
+     "Caught the first cat",
+     799,
+     819
+    ],
+    [
+     "Saved it at camp",
+     785,
+     783
+    ],
+    [
+     "First job given",
+     784,
+     780
+    ],
+    [
+     "Second cat caught",
+     636,
+     591
+    ],
+    [
+     "First table",
+     634,
+     588
+    ],
+    [
+     "Bowl bought",
+     629,
+     582
+    ],
+    [
+     "Bait in the bowl",
+     621,
+     572
+    ],
+    [
+     "Bowl cat claimed",
+     614,
+     568
+    ],
+    [
+     "Tier 2 (rank up)",
+     409,
+     247
+    ],
+    [
+     "Park catch",
+     356,
+     188
+    ],
+    [
+     "Tier 3",
+     252,
+     112
+    ],
+    [
+     "Neighbourhood catch",
+     205,
+     82
+    ],
+    [
+     "Tier 4",
+     123,
+     44
+    ],
+    [
+     "Woods catch",
+     112,
+     40
+    ],
+    [
+     "Tier 5",
+     74,
+     26
+    ],
+    [
+     "Sewer catch",
+     63,
+     22
+    ],
+    [
+     "Tier 6",
+     31,
+     13
+    ],
+    [
+     "Desert catch",
+     29,
+     11
+    ],
+    [
+     "Tier 7",
+     12,
+     6
+    ],
+    [
+     "Ruins catch",
+     9,
+     6
+    ]
+   ],
+   "extra": "Biggest losses on Nov 14: bowl cat to Tier 2 (321 players, 57%), second cat (189 after the first job, 24%), cannon (149 after first move, 13%), catch started (113 after near a stray, 12%). Per step conversion, Nov 13 then Nov 14: cannon 96 to 87, catch started 96 to 88, second cat 81 to 76, Tier 2 67 to 43, Park catch 87 to 76.",
+   "good": [
+    "Loaded 97%, first move 92% of loaded, both steady",
+    "From first cat to bowl cat every step is 98 to 100%",
+    "Players who reach Tier 2 mostly go on to the Park (76 to 87%)"
+   ],
+   "bad": [
+    "Cannon 87% (was 96%) and catch started 88% (was 96%): the new younger audience on touch",
+    "Second cat: 1 in 4 never get it (76%, was 81%)",
+    "Bowl cat to Tier 2: 43% on Nov 14 (was 67%), though the easier Tier 2 only went live at 22:00 UTC"
+   ],
+   "todo": [
+    [
+     "Touch start",
+     "#4307 and the easier touch catches went live at the 01:00 UTC Nov 15 restart, so the Nov 15 day is the first read."
+    ],
+    [
+     "Tier 2",
+     "Easier Tier 2 (3 kinds, 1,500 coins) reached every server at 22:00 UTC Nov 14. First clean read is the Nov 16 run."
+    ],
+    [
+     "New funnel",
+     "Proposal for more exact tutorial steps is in funnel-v8-proposal-2026-11-15.md."
+    ]
+   ]
+  },
+  {
+   "name": "By device, 7 days (Nov 13 and 14 together)",
+   "sub": "Players reaching each step on each device.",
+   "before": "Phone",
+   "after": "Tablet",
+   "steps": [
+    [
+     "Joined",
+     965,
+     683
+    ],
+    [
+     "First move",
+     854,
+     606
+    ],
+    [
+     "Caught the first cat",
+     621,
+     473
+    ],
+    [
+     "Second cat caught",
+     462,
+     365
+    ],
+    [
+     "Bowl cat claimed",
+     449,
+     351
+    ],
+    [
+     "Tier 2",
+     218,
+     173
+    ],
+    [
+     "Park catch",
+     180,
+     141
+    ],
+    [
+     "Tier 3",
+     119,
+     78
+    ]
+   ],
+   "extra": "Computer and console, same steps: Joined 379 and 236; First move 343 and 217; Caught the first cat 319 and 192; Second cat caught 255 and 135; Bowl cat claimed 245 and 127; Tier 2 175 and 82; Park catch 150 and 67; Tier 3 115 and 48.",
+   "good": [
+    "Computer keeps the most players to Tier 2 (46%)"
+   ],
+   "bad": [
+    "Phone and tablet lose about half between the bowl cat and Tier 2"
+   ],
+   "todo": [
+    [
+     "Phones",
+     "Touch work (#4307) is the lever."
+    ]
+   ]
+  }
+ ]
+}

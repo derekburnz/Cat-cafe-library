@@ -1,0 +1,214 @@
+{
+ "title": "Catch a Cat Cafe weekly stats update",
+ "asOf": "2026-11-15 13:25 UTC",
+ "benchmarkTitle": "Genre benchmarks (Simulation, 7 day averages)",
+ "window": "Creator Hub overview (7 day averages, read 13:20 UTC Nov 15), group Sale transactions to 13:20 UTC, public counters at 13:20 UTC, onboarding_v7 tier steps from analytics run 60 (Nov 8 to 14). Changes are against the Nov 12 21:10 report.",
+ "sampleNote": "2,283 joiners in the 7 day tier funnel (Nov 8 to 14; the day 15 data lands tomorrow). Creator Hub snapshot: 245 new users and 183 daily active users on the 7 day average. Ads are read on Nov 17, so there is no ad section this week.",
+ "headline": "Day 1 return is up from 3.7% to 5.6% (61st percentile), and payer conversion is 1.2%, in the top 6% of the genre. Playtime holds at 19.3 min (89th). The weak spots are sales and depth. Sales fell from 41 on Nov 12 to 30, then 8, and the half-price sale has brought 2 by 13:20 today (none since 02:29). Only 2.4% of Tier 2 players reach Tier 7, and day 7 return is 0% (4th percentile). The 3 New Worlds update and admin events at 20:00 UTC today are the next test.",
+ "tiles": [
+  {
+   "label": "Playing now",
+   "value": "10",
+   "sub": "13:20 UTC Sunday (morning US time). 19 at the Nov 12 21:00 read"
+  },
+  {
+   "label": "Visits",
+   "value": "6,701",
+   "sub": "\u25b2 3,869 since Nov 12 21:01 (2,832)"
+  },
+  {
+   "label": "Favourites and likes",
+   "value": "317",
+   "sub": "favourites (\u25b2 177 from 140). Likes 35, dislikes 7 (83% liked, was 81%)"
+  },
+  {
+   "label": "Sales, last 4 days",
+   "value": "81",
+   "sub": "Nov 12 41, Nov 13 30, Nov 14 8, Nov 15 2 by 13:20 (half price since 02:39 UTC). 91 sales in total"
+  },
+  {
+   "label": "Tier 7 reach",
+   "value": "0.7%",
+   "sub": "16 of 2,283 joiners, 2.4% of Tier 2 players (Nov 8 to 14). New worlds T8 to T10 open today"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "Average playtime",
+   "unit": "min",
+   "ours": 19.3,
+   "pct": 89,
+   "p50": 12.2,
+   "p90": 30.2,
+   "change": "= 0",
+   "sub": "Held through the week. Between the genre 50th and 90th."
+  },
+  {
+   "name": "Day 1 retention",
+   "unit": "%",
+   "ours": 5.56,
+   "pct": 61,
+   "p50": 7.88,
+   "p90": 14.91,
+   "change": "\u25b2 1.8",
+   "sub": "Up from 3.74%, still under the genre middle (7.88%)."
+  },
+  {
+   "name": "Day 7 retention",
+   "unit": "%",
+   "ours": 0.0,
+   "pct": 4,
+   "p50": 0.7,
+   "p90": 2.45,
+   "change": null,
+   "sub": "Roblox shows 0.00% on the 7 day average. The first full day 7 cohorts are landing now, so read again on Nov 17."
+  },
+  {
+   "name": "Payer conversion rate",
+   "unit": "%",
+   "ours": 1.2,
+   "pct": 94,
+   "p50": 0.37,
+   "p90": 1.81,
+   "change": "\u25b2 0.61",
+   "sub": "Twice the Nov 12 value (0.59%), driven by the cheap 2x Money buys on Nov 12 and 13."
+  },
+  {
+   "name": "Average revenue per paying user",
+   "unit": "R$",
+   "ours": 35.1,
+   "pct": 23,
+   "p50": 61.4,
+   "p90": 256.8,
+   "change": "\u25b2 31",
+   "sub": "Many small buys. Bigger packs (outfit packs, Starter Bundle) rarely sell."
+  },
+  {
+   "name": "Qualified play-through rate",
+   "unit": "%",
+   "ours": 0.0,
+   "pct": null,
+   "p50": 2.23,
+   "p90": 4.39,
+   "change": null,
+   "sub": "1st percentile. Still 0%. Roblox barely shows the game on Home, so nearly all players come from ads."
+  }
+ ],
+ "benchmarkNote": "Percentiles are the ones Roblox shows on the overview (Simulation genre, 7 day averages). The Nov 12 report used newest-day values, so the change marks are approximate.",
+ "funnels": [
+  {
+   "name": "How far players climb (onboarding_v7, Nov 8 to 14)",
+   "note": "The biggest losses are at Tier 2 to 3 (45%) and Tier 3 to 4 (54%). Tier 3 leavers were short on cat kinds, not coins (31 against 2). Tier 4 leavers were short on kinds (10) and rarity (4). The fix plan is in #4192.",
+   "steps": [
+    [
+     "Tutorial done",
+     1180,
+     null
+    ],
+    [
+     "Tier 2",
+     654,
+     null
+    ],
+    [
+     "Tier 3",
+     360,
+     null
+    ],
+    [
+     "Tier 4",
+     167,
+     null
+    ],
+    [
+     "Tier 5",
+     98,
+     null
+    ],
+    [
+     "Tier 6",
+     42,
+     null
+    ],
+    [
+     "Tier 7",
+     16,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Tablets climb least (onboarding_v7, Nov 8 to 14)",
+   "note": "Tablet players reach Tier 2 as often as phones (49%) but fall away fastest after it: 22% of tablet finishers reach Tier 3, against 26% on phone and 47% on computer, and 1 tablet player reached Tier 7. Computer keeps 71% to Tier 2. The Nov 18 phone and tablet work (#4307, #4311) targets this.",
+   "steps": [
+    [
+     "Tablet, tutorial done",
+     351,
+     null
+    ],
+    [
+     "Tier 2",
+     173,
+     null
+    ],
+    [
+     "Tier 3",
+     77,
+     null
+    ],
+    [
+     "Tier 4",
+     32,
+     null
+    ],
+    [
+     "Tier 5",
+     18,
+     null
+    ],
+    [
+     "Tier 6",
+     6,
+     null
+    ],
+    [
+     "Tier 7",
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "acquisition": null,
+ "acquisitionNote": "Not read this week. Ads and sources get read together on Nov 17.",
+ "good": [
+  "Day 1 return is up to 5.6% (61st percentile)",
+  "Payer conversion is 1.2% (94th percentile)",
+  "Playtime is steady at 19.3 min (89th)",
+  "Likes are up to 35 (83%), and favourites more than doubled to 317"
+ ],
+ "bad": [
+  "Sales slid from 41 to 8 a day in three days, and half price has brought 2 by 13:20",
+  "Only 2.4% of Tier 2 players reach Tier 7",
+  "Day 7 return and play-through are both 0%, because Home barely shows us",
+  "Purchase telemetry missed most pass buys (the race is fixed in #4442)"
+ ],
+ "improve": [
+  [
+   "Tonight, 20:00 UTC: ",
+   "3 New Worlds, admin events and UPDATE5. Read sales from 20:00 to 22:30, and put 2x Money back at its entry price if none sell (#4436)."
+  ],
+  [
+   "2x Money card: ",
+   "shows the player's own income before Roblox's prompt (#4437, ships after the freeze)."
+  ],
+  [
+   "Tier ladder: ",
+   "more cat kinds before Tiers 3 and 4, where leavers were short on kinds (#4192, Design)."
+  ],
+  [
+   "Nov 18: ",
+   "better phone, tablet and controller play, with 4 new device ads from 20:30 UTC."
+  ]
+ ]
+}

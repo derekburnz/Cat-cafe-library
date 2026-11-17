@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#3a2c22;font-family:Fredoka,sans-serif;color:#F6EBDD;padding:24px;width:1500px}
+h1{font-size:26px;margin:0 0 4px} p.sub{margin:0 0 18px;color:#d8c6b2;font-size:15px}
+.row{display:flex;gap:28px;align-items:flex-start}
+.cap{font-size:16px;font-weight:600;margin:0 0 8px;color:#ffe9a8}
+.win{background:#2b201a;border:4px solid #2A1C15;border-radius:18px;box-shadow:0 6px 0 #1a120d;overflow:hidden}
+.bar{background:#5E4634;padding:8px 14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;border-bottom:3px solid #2A1C15}
+.bar small{font-weight:500;font-size:13px;color:#e6d4bf;margin-left:6px}
+.bar .x{margin-left:auto;background:#F0524F;border:3px solid #2A1C15;border-radius:8px;width:26px;height:26px;text-align:center;line-height:24px;font-size:16px}
+.body{display:flex;gap:12px;padding:12px}
+.side{flex:1;display:flex;flex-direction:column;gap:3px}
+.side .h{font-size:13px;color:#cdb9a3;font-weight:600;margin-bottom:2px}
+.r{display:flex;align-items:center;gap:8px;background:#3d2e24;border-radius:7px;padding:0 8px 0 4px;font-weight:600;font-size:14px}
+.r img{width:24px;height:24px}
+.r .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .o{font-weight:700;font-size:16px}
+.r.j{background:linear-gradient(90deg,#5a3f1d,#3d2e24);box-shadow:inset 0 0 0 2px #FFC94D}
+.spin{margin-top:6px;background:#7BE85A;color:#173a0c;border:3px solid #2A1C15;border-radius:12px;text-align:center;font-weight:700;font-size:24px;padding:7px 0;box-shadow:0 5px 0 #3f8a2a}
+.line{text-align:center;font-size:12px;color:#cdb9a3;margin-top:4px}
+.notes{font-size:15px;line-height:1.45;color:#eadbc8;max-width:1440px;margin-top:18px}
+.notes b{color:#ffe9a8}
+</style></head><body>
+<h1>Admin Wheel: new look (preview for #4881)</h1>
+<p class="sub">Same eight prizes and odds. Only the look changes. Left: PC/tablet window. Right: phone (short screen).</p>
+<div class="row">
+ <div><div class="cap">PC and tablet (720 x 470)</div><div class="win" style="width:720px;height:470px" id="w1"></div></div>
+ <div><div class="cap">Phone (short screen)</div><div class="win" style="width:600px;height:330px" id="w2"></div></div>
+</div>
+<div class="notes">
+<b>What is new:</b> a gold rim with 16 bulbs that chase while it spins and all flash when it lands &nbsp;|&nbsp; a white peg on every slice line, and the red pointer flicks back as each peg passes &nbsp;|&nbsp; each slice shows its prize picture (tokens, golden fish, golden crate, potion, 3x money, Mythical cat; the Secret slice is a dark cat shape) with short words under it &nbsp;|&nbsp; a soft shine on the slices and a raised gold hub with the paw &nbsp;|&nbsp; jackpot slices (50 + 500 and Secret) get a thin gold edge, and the same rows in the odds list glow gold &nbsp;|&nbsp; the odds list shows the same small pictures instead of plain colour chips.<br>
+<b>Phone:</b> the wheel keeps its full height; the side list uses the smaller row size it already has. The Secret slice (2%) is too thin for words, so it shows only its small dark cat shape. Words on the lower half turn so none read upside down.<br>
+<b>Not changed:</b> prizes, odds, free spins, the prize card after each spin (#4876).
+</div>
+<script>
+const P=[
+ {s:"20 rerolls",n:"20 Trait Rerolls",w:22,c:"#FFC94D",i:"token.png"},
+ {s:"200 fish",n:"200 Golden Fish",w:22,c:"#5CC8FF",i:"fish.png"},
+ {s:"5 crates",n:"5 Golden Crates",w:15,c:"#F2679E",i:"crate.png"},
+ {s:"Potions",n:"Potion Chest",w:15,c:"#8FD3C1",i:"potion.png"},
+ {s:"3x money",n:"3x Money for 1 Hour",w:10,c:"#7BE85A",i:"money.png"},
+ {s:"Mythical",n:"Mythical Cat",w:8,c:"#7A3FC4",i:"myth.png"},
+ {s:"50 + 500",n:"50 Rerolls + 500 Golden Fish",w:6,c:"#E07A3A",i:"mega",j:1},
+ {s:"Secret",n:"Secret Cat",w:2,c:"#1E1430",i:"secret",j:1},
+];
+const secretSvg=(x,y,s)=>`<g transform="translate(${x-s/2},${y-s/2}) scale(${s/100})"><path d="M20 40 L22 10 L40 28 Q50 24 60 28 L78 10 L80 40 Q92 60 80 80 Q50 98 20 80 Q8 60 20 40Z" fill="#0b0712" stroke="#000" stroke-width="5"/><text x="50" y="72" font-family="Fredoka" font-weight="700" font-size="40" text-anchor="middle" fill="#b9a6ff">?</text></g>`;
+function light(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return (0.299*r+0.587*g+0.114*b)/255>0.5}
+function wheel(D,rot){
+ const R=D/2,cx=R,cy=R,rim=R*0.86,face=R*0.80;let o=`<svg width="${D}" height="${D+10}" viewBox="0 -10 ${D} ${D+10}">`;
+ o+=`<defs><radialGradient id="sh"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".25"/></radialGradient>
+ <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="gold"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".7" stop-color="#FFC94D"/><stop offset="1" stop-color="#C98A1E"/></radialGradient>
+ <radialGradient id="halo"><stop offset=".7" stop-color="#FFC94D" stop-opacity=".35"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/></radialGradient></defs>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#halo)"/>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${rim+R*0.08}" fill="url(#gold)" stroke="#2A1C15" stroke-width="4"/>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${rim}" fill="#5E4634" stroke="#2A1C15" stroke-width="3"/>`;
+ // bulbs
+ for(let k=0;k<16;k++){const t=k/16*2*Math.PI,r=rim+R*0.04;const x=cx+r*Math.sin(t),y=cy-r*Math.cos(t);const on=k%2==0;
+  o+=`<circle cx="${x}" cy="${y}" r="${R*0.03+3}" fill="${on?'#FFF7C8':'#FFE08A'}" opacity="${on?.45:0}"/><circle cx="${x}" cy="${y}" r="${R*0.025}" fill="${on?'#FFFDF0':'#E8B54A'}" stroke="#2A1C15" stroke-width="1.5"/>`;}
+ o+=`<g transform="rotate(${rot} ${cx} ${cy})">`;
+ let a=0;const pt=(ang,r)=>[cx+r*Math.sin(ang*Math.PI/180),cy-r*Math.cos(ang*Math.PI/180)];
+ P.forEach(p=>{const sp=p.w*3.6,a2=a+sp,[x1,y1]=pt(a,face),[x2,y2]=pt(a2,face);
+  o+=`<path d="M${cx} ${cy} L${x1} ${y1} A${face} ${face} 0 ${sp>180?1:0} 1 ${x2} ${y2}Z" fill="${p.c}" stroke="#2A1C15" stroke-width="2.5"/>`;
+  if(p.j){const fi=face-4,[a1x,a1y]=pt(a+1.2,fi),[b1x,b1y]=pt(a2-1.2,fi);o+=`<path d="M${a1x} ${a1y} A${fi} ${fi} 0 0 1 ${b1x} ${b1y}" fill="none" stroke="#FFD35C" stroke-width="4"/>`;}
+  a=a2;});
+ o+=`<circle cx="${cx}" cy="${cy}" r="${face}" fill="url(#sh)"/>`;
+ o+=`<path d="M${cx-face} ${cy} A${face} ${face} 0 0 1 ${cx+face} ${cy} Z" fill="url(#gl)" opacity=".6"/>`;
+ a=0;P.forEach(p=>{const sp=p.w*3.6,m=a+sp/2;const isz=Math.min(face*0.30, face*0.62*Math.sin(sp/2*Math.PI/180)*1.6);
+  const [ix,iy]=pt(m,face*0.70),[tx,ty]=pt(m,face*0.43);
+  o+=`<g transform="rotate(${m} ${ix} ${iy})">`;
+  if(sp>=15){ if(p.i=="mega"){o+=`<image href="token.png" x="${ix-isz*0.62}" y="${iy-isz*0.55}" width="${isz*0.75}" height="${isz*0.75}"/><image href="fish.png" x="${ix-isz*0.2}" y="${iy-isz*0.2}" width="${isz*0.75}" height="${isz*0.75}"/>`;}
+   else o+=`<image href="${p.i}" x="${ix-isz/2}" y="${iy-isz/2}" width="${isz}" height="${isz}"/>`;}
+  else if(p.i=="secret") o+=secretSvg(ix,iy+face*0.02,face*0.12);
+  o+=`</g>`;
+  const fs=Math.max(9,Math.min(R*0.075, sp*0.7));
+  if(sp>=10) o+=`<text transform="rotate(${m} ${tx} ${ty}) rotate(${m>180?90:-90} ${tx} ${ty})" x="${tx}" y="${ty}" font-family="Fredoka" font-weight="700" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="${light(p.c)?'#2A1C15':'#fff'}" stroke="${light(p.c)?'none':'#2A1C15'}" stroke-width="${light(p.c)?0:3}" paint-order="stroke">${p.s}</text>`;
+  a+=sp;});
+ // pegs
+ a=0;P.forEach(p=>{const [x,y]=pt(a,face-R*0.02);o+=`<circle cx="${x}" cy="${y}" r="${R*0.028}" fill="#fff" stroke="#2A1C15" stroke-width="2"/>`;a+=p.w*3.6;});
+ o+=`</g>`;
+ // hub
+ const h=face*0.2;o+=`<circle cx="${cx}" cy="${cy+3}" r="${h}" fill="#2A1C15" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="${h}" fill="url(#gold)" stroke="#2A1C15" stroke-width="3.5"/><circle cx="${cx}" cy="${cy}" r="${h*0.72}" fill="none" stroke="#C98A1E" stroke-width="2"/>`;
+ const s=h/18;o+=`<g fill="#5E4634" transform="translate(${cx},${cy}) scale(${s})"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>`;
+ // pointer
+ const pw=R*0.13,ph=R*0.2,py=cy-rim-R*0.12;
+ o+=`<g transform="rotate(-8 ${cx} ${py})"><path d="M${cx-pw/2} ${py} Q${cx} ${py-pw*0.45} ${cx+pw/2} ${py} L${cx} ${py+ph} Z" fill="#F0524F" stroke="#2A1C15" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${py+pw*0.12}" r="${pw*0.2}" fill="url(#gold)" stroke="#2A1C15" stroke-width="2"/></g>`;
+ return o+`</svg>`;}
+function win(el,W,H,short){const bodyH=H-48-24,D=Math.min(bodyH,W*0.5);
+ const rowH=short?18:26;
+ let side=`<div class="side"><div class="h">Odds for your one free spin</div>`;
+ P.forEach(p=>{const img=p.i=="mega"?"token.png":p.i=="secret"?null:p.i;
+  side+=`<div class="r${p.j?' j':''}" style="height:${rowH}px;font-size:${short?11:14}px">${img?`<img src="${img}" style="width:${rowH-2}px;height:${rowH-2}px">`:`<svg width="${rowH-2}" height="${rowH-2}" viewBox="0 0 100 100">${secretSvg(50,50,100)}</svg>`}<span class="n">${p.n}</span><span class="o" style="font-size:${short?12:16}px">${p.w}%</span></div>`;});
+ side+=`<div class="spin" style="font-size:${short?18:24}px;padding:${short?3:7}px 0">SPIN (free)</div><div class="line">2 free spins left &middot; ends in 1:42</div></div>`;
+ el.innerHTML=`<div class="bar">🎡 Admin Wheel<small>One free spin for everyone online</small><span class="x">✕</span></div><div class="body"><div>${wheel(D,0)}</div>${side}</div>`;}
+win(document.getElementById('w1'),720,470,false);win(document.getElementById('w2'),600,330,true);
+</script></body></html>

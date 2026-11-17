@@ -1,0 +1,2 @@
+# 2. RDC 2023 "Discovery on Roblox" (V1uFFUUCLpo) OUTDATED (2023, pre Home rework)
+https://www.youtube.com/watch?v=V1uFFUUCLpo. The transcript did not load in the browser; the page description says it covers hyper-personalised recommendations and the inputs to them. Not relied on: the 2026 RDC talk (file 01) and Roblox's June 15 2026 Home change supersede it. If Derek wants it read, retry later with a different caption path. No decisions depend on it.

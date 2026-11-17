@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stats Update</title>
+<style>
+:root{--surface:#fcfcfb;--page:#f9f9f7;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--base:#c3c2b7;
+--s1:#2a78d6;--s1light:#86b6ef;--good:#0ca30c;--warn:#fab219;--serious:#ec835a;--crit:#d03b3b;}
+*{box-sizing:border-box}body{margin:0;background:var(--page);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#app{width:1600px;padding:28px}
+h1{font-size:26px;margin:0}h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.meta{color:var(--ink2);margin-top:4px}.chip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:12px;background:#fff4d6;border:1px solid var(--warn);font-size:13px}
+.headline{font-size:19px;font-weight:600;margin:14px 0 18px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.row{display:grid;gap:16px;margin-bottom:16px}.r4{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r2{grid-template-columns:1fr 1fr}.r5{grid-template-columns:repeat(5,1fr)}
+.tile .l{color:var(--ink2);font-size:13px}.tile .v{font-size:30px;font-weight:700;margin:2px 0}.tile .s{color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+.bench .v{font-size:26px;font-weight:700}.track{position:relative;height:8px;background:var(--grid);border-radius:4px;margin:22px 0 26px}
+.mk{position:absolute;top:-4px;width:2px;height:16px;background:var(--base)}.mk span{position:absolute;top:18px;left:-30px;width:60px;text-align:center;font-size:11px;color:var(--ink2)}
+.dot{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--s1);border:2px solid var(--surface)}
+.bar{display:grid;grid-template-columns:240px 1fr 70px;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.bar .t{height:16px;background:var(--grid);border-radius:0 4px 4px 0}.bar .f{height:16px;background:var(--s1);border-radius:0 4px 4px 0}
+.bar .f.low{background:var(--s1light)}.bar .n{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.bar .drop{color:var(--crit);font-weight:600}
+.pill{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid var(--base);color:var(--ink2);margin-left:6px}
+ul{margin:0;padding-left:0;list-style:none}li{margin:6px 0;padding-left:24px;position:relative}
+.gd li:before{content:"\2713";position:absolute;left:0;color:var(--good);font-weight:700}
+.bd li:before{content:"\2715";position:absolute;left:0;color:var(--crit);font-weight:700}
+.imp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.imp b{display:block;margin-bottom:4px}
+.empty{color:var(--muted);font-style:italic;padding:18px 0}
+</style></head><body><div id="app"></div>
+<script src="data.js"></script>
+<script>
+const D=window.DATA, el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let h=`<div><h1>${esc(D.title)}</h1><div class="meta">${esc(D.asOf)} · ${esc(D.window)}</div>${D.sampleNote?`<div class="chip">&#9888; ${esc(D.sampleNote)}</div>`:''}</div>
+<div class="headline">${esc(D.headline)}</div>`;
+h+=`<div class="row r4">${D.tiles.map(t=>`<div class="card tile"><div class="l">${esc(t.label)}</div><div class="v">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>`;
+// benchmarks (six items since 2026-11-12: playtime, D1, D7, payer conversion, revenue per payer, qualified play-through)
+h+=`<div class="card" style="margin-bottom:16px"><h2>${esc(D.benchmarkTitle||'Genre benchmarks (simulation)')}</h2><div class="row r3" style="margin:0;row-gap:22px">`+D.benchmarks.map(b=>{
+ const has=b.p50!=null&&b.p90!=null, max=has?b.p90*1.25:1, pos=v=>Math.min(100,v/max*100);
+ const u=v=>b.unit==='%'?`${v}%`:b.unit==='R$'?`R$ ${v}`:`${v} ${b.unit}`;
+ const ours=b.ours==null?'<span style="color:var(--muted)">not read yet</span>':u(b.ours);
+ const pct=b.pct==null?'':` <span class="pill">${b.pct}th percentile</span>`;
+ const ch=b.change==null?'':` <span style="font-size:13px;font-weight:600;color:${String(b.change).trim().startsWith('\u25bc')?'var(--crit)':'var(--good)'}">${esc(b.change)}</span>`;
+ return `<div class="bench"><div class="l" style="color:var(--ink2)">${esc(b.name)}</div><div class="v">${ours}${pct}${ch}</div>
+ <div class="track">${has?`<div class="mk" style="left:${pos(b.p50)}%"><span>50th ${b.p50}</span></div><div class="mk" style="left:${pos(b.p90)}%"><span>90th ${b.p90}</span></div>`:`<div class="mk" style="left:50%"><span style="white-space:nowrap">genre 50th and 90th not read yet</span></div>`}
+ ${b.ours==null||!has?'':`<div class="dot" style="left:${pos(b.ours)}%"></div>`}</div>${b.sub?`<div class="note" style="margin-top:-4px">${esc(b.sub)}</div>`:''}</div>`}).join('')+`</div>${D.benchmarkNote?`<div class="note">${esc(D.benchmarkNote)}</div>`:''}</div>`;
+// funnels
+const funnel=f=>{const top=f.steps[0][1];let worst=-1,wi=-1;f.steps.forEach((s,i)=>{if(i){const l=f.steps[i-1][1]-s[1];if(l>worst){worst=l;wi=i}}});
+ return `<div class="card"><h2>${esc(f.name)}</h2>`+f.steps.map((s,i)=>`<div class="bar"><div>${esc(s[0])}${i===wi?` <span class="drop">&#9660; biggest drop</span>`:''}</div><div class="t"><div class="f" style="width:${s[1]/top*100}%"></div></div><div class="n">${s[1]} · ${Math.round(s[1]/top*100)}%${(i>0&&s[2]!=null&&f.baseTop)?(()=>{const d=Math.round(s[1]/top*100)-Math.round(s[2]/f.baseTop*100);return ` <span style="color:var(${d>=0?'--good':'--crit'})">${d>=0?'\u25b2':'\u25bc'} ${Math.abs(d)} pts</span>`})():''}</div></div>`).join('')+`<div class="note">${esc(f.note)}</div></div>`};
+h+=`<div class="row r2">${D.funnels.map(funnel).join('')}</div>`;
+// ads
+const A=D.ads, maxc=A?Math.max(...A.creatives.map(c=>c[1])):1;
+if(A)h+=`<div class="card" style="margin-bottom:16px"><h2>Ads · ${esc(A.campaign)}</h2><div class="row r5">${A.tiles.map(t=>`<div class="tile"><div class="l">${esc(t.label)}</div><div class="v" style="font-size:24px">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>
+<div style="font-size:13px;color:var(--ink2);margin-bottom:4px">Click rate by creative</div>`+A.creatives.map(c=>`<div class="bar" style="grid-template-columns:260px 1fr 160px"><div>${esc(c[0])}${c[3]!=='on'?`<span class="pill">${esc(c[3])}</span>`:''}</div><div class="t"><div class="f ${c[3]!=='on'?'low':''}" style="width:${c[1]/maxc*100}%"></div></div><div class="n">${c[1].toFixed(1)}% · ${c[2].toLocaleString()} seen</div></div>`).join('')+`</div>`;
+// ad tests (11-10): one card per running campaign, each creative judged on day 4 (off under 1.5%) and day 7 (2.5%)
+((D.ads||{}).tests||[]).forEach(T=>{const R=T.rules||{cut:1.5,keep:2.5},mx=Math.max(3.5,...T.creatives.map(c=>c[1]||0));
+const pct=v=>Math.min(100,v/mx*100);
+h+=`<div class="card" style="margin-bottom:16px"><h2>Ad test · ${esc(T.name)}</h2><div class="meta" style="margin:-4px 0 10px">${esc(T.setup)}</div>`+
+(T.tiles?`<div class="row r5">${T.tiles.map(t=>`<div class="tile"><div class="l">${esc(t.label)}</div><div class="v" style="font-size:24px">${esc(t.value)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>`:'')+
+`<div style="font-size:13px;color:var(--ink2);margin-bottom:4px">Click rate by creative · day 4 (${esc(T.day4)}) off under ${R.cut}% · day 7 (${esc(T.day7)}) keep at ${R.keep}%+</div>`+
+T.creatives.map(c=>{const ctr=c[1],col=ctr==null?'':ctr<R.cut?'background:var(--crit)':ctr>=R.keep?'background:var(--good)':'';
+return `<div class="bar" style="grid-template-columns:260px 1fr 300px"><div>${esc(c[0])}${c[5]&&c[5]!=='on'?`<span class="pill">${esc(c[5])}</span>`:''}</div><div class="t" style="position:relative">${ctr==null?'':`<div class="f" style="width:${pct(ctr)}%;${col}"></div>`}<div style="position:absolute;top:-2px;left:${pct(R.cut)}%;width:2px;height:20px;background:var(--crit)"></div><div style="position:absolute;top:-2px;left:${pct(R.keep)}%;width:2px;height:20px;background:var(--good)"></div></div><div class="n">${ctr==null?'waiting for first read':`${ctr.toFixed(1)}% · ${c[2]==null?"clicks —":c[2].toLocaleString()+" clicks"} · ${c[3]==null?'plays —':c[3]+' plays'} · ${esc(c[4]||'')}`}</div></div>`}).join('')+
+(T.note?`<div class="note">${esc(T.note)}</div>`:'')+`</div>`});
+// acquisition
+h+=`<div class="card" style="margin-bottom:16px"><h2>Where players come from</h2>`+(D.acquisition?Object.entries(D.acquisition).sort((a,b)=>b[1]-a[1]).map(([k,v],_,arr)=>{const tot=arr.reduce((s,x)=>s+x[1],0);return `<div class="bar"><div>${esc(k)}</div><div class="t"><div class="f" style="width:${v/tot*100}%"></div></div><div class="n">${v} · ${Math.round(v/tot*100)}%</div></div>`}).join(''):`<div class="empty">No acquisition data yet.</div>`)+`<div class="note">${esc(D.acquisitionNote||'')}</div></div>`;
+// good / bad
+h+=`<div class="row r2"><div class="card gd"><h2>Doing well</h2><ul>${D.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card bd"><h2>Needs work</h2><ul>${D.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+h+=`<div class="card"><h2>What to improve and how</h2><div class="imp">${D.improve.map(i=>`<div><b>${esc(i[0])}</b>${esc(i[1])}</div>`).join('')}</div></div>`;
+document.getElementById('app').innerHTML=h;
+</script></body></html>

@@ -1,6 +1,6 @@
 # Catch a Cat Cafe: memory index (rewritten 2026-11-11)
 
-**Start with `../HANDOFF.md` (state and open work), then these three, in order:**
+**Start with `../library/START-HERE-new-project.md` (the one handoff file), then these three, in order:**
 1. [project-instructions](project-instructions.md): the standing rules (NEVER STOP RULE, TOP RULE, rules 1 to 29). Word for word the project instructions.
 2. [project-memory](project-memory.md): Derek's preferences and the state of the game and threads at the last sync. Word for word the project memory.
 3. [cat-cafe-standing-rules-2026-11-09](cat-cafe-standing-rules-2026-11-09.md): OWNER_KEY, ads, restart-publish rules, NEVER STOP quote.

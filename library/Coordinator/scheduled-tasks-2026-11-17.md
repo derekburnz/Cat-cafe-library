@@ -54,4 +54,17 @@ Common rules for every row: never restart or force-restart servers (only Derek s
 2. Recheck of Model-Agent's #5060 store fixes (Fish header, Winter Pack line, Cats header).
 3. Harvest fold run on the final merged head if GE asks.
 4. Picture jobs wait until Derek wakes the PC display: #5024 look, #5042 vents and grout, #5041 phone strip, #5052 and #5053 looks, Store Winter Pack clip, fxOneAdded bunting and glint look.
-5. Parked for Derek: #5027 2-player areaOnly test, Stall Buy click, real rejoin test, a pass-owned account read for #5070.
+5. Parked for Derek: #5027 2-player areaOnly test (DONE 15:22 UTC Nov 17 by Sync in Studio: PASS), Stall Buy click, real rejoin test, a pass-owned account read for #5070.
+
+## Switch-on dates (copied 15:53 UTC Nov 17 from Design-Agent/reads-2026-11-17/switch-timeline.md)
+Live already (Derek's ASAP override): rankUpRightAway 12:22, storeRework and fxAfterLoad 14:01, parkRingEarly 15:05, parkGateTrail 15:06, parkTrailBack 15:06, tier3Path 15:07, tomorrowCard 15:07, cannonCue 15:43 UTC Nov 17 (takes effect on servers running #5109's build). Strip RANK UP button removed in #5108 (minute on publish). Read them together: 14:00 to 15:00 before, from 16:00 after.
+
+| When (UTC) | Switch or change | Condition |
+|---|---|---|
+| Wed Nov 18 about 12:05 | cafeGrows (#4543) | after Model-Agent's wall fit at four sizes and Sync's look |
+| Wed Nov 18 20:00 | Harvest fold, Better on Every Device restart | Derek starts the restart |
+| Wed Nov 18 after the 20:00 restart | palDay (#4913) | after Growth's friend vs alone baseline |
+| Thu Nov 19 about 06:00 | tables spread (#3867, PR #4763) | if it merges behind a switch |
+| When review passes | stationCut (#5112) | after Review-QA passes #5116 and GE's trigger |
+| When review passes | goalToAlley | after Review-QA passes |
+| Wed Nov 25 20:00 | Harvest Hollow opens | event window to Dec 6 |

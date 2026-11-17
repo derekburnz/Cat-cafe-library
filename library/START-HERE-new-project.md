@@ -57,7 +57,9 @@ Routing table and reasons: `library/Setup/2-threads-and-models.md`. Each new thr
 - **Tue Nov 17**: 12:05 rankUpRightAway on (GE, after Growth's 12:00 read); 14:00 storeRework on; 18:00 and 19:00 publish checks; 19:55 Growth confirms live and posts the @everyone group copy (`library/Growth-Agent/copy-2026-11-16/better-on-every-device-drop-in-copy.md`); 20:00 **Better on Every Device restart** (Derek starts it), admin events after it, CCU before and after. Any FPS-driven cut must merge before about 18:00 UTC.
 - **Wed Nov 18**: 12:05 cafeGrows on; 13:00 Harvest Hollow fold (stack #4382, #4397, #4401, #4420, #4428, #4433, #4435, #4439 as one merge, save version 51, plan in memory `harvest-hollow-merge-plan` and on issue #4251); live by 18:30; restart about 19:49 to 20:00; palDay (Pal Day #4913) on right after that restart.
 - **Thu Nov 19**: about 06:00 arm #4763 (tables spread) and tell Growth the minute; 12:05 parkRingEarly on. **Fri Nov 20** 12:05 tier3Path on. **Sat Nov 21** 12:05 parkGateTrail and parkTrailBack on. Ads reads Nov 17 and Nov 20. Harvest Hollow runs Nov 25 to Dec 6.
-- fxAfterLoad (#5069, #5071, off by default): on only after Sync's phone on vs off Studio read; then tell Growth.
+- fxAfterLoad (#5069, #5071, off by default): Sync's phone on vs off Studio read PASSED 2026-11-17 (loading screen gone 8.16 to 7.80 s, #5073 in main fixes the RANK UP glow), so it can be switched on: GE turns it on, tell Growth the minute, close #5068. Details `library/Coordinator/handover-results-2026-11-17.md`.
+- **Open bug, issue #5074** (game repo): the first bait cutscene did not play and the camera stayed Scriptable and frozen 20+ s after Tame (same with fxAfterLoad off; may be a Debug baitReady artifact). Check on a real first bait; assign to Gameplay-Engineer with Motion-FX.
+- #5070 (parallel pass lookups) PASSED: join to CafeService loaded 8,130 to 3,077 ms; an account that owns a pass is still needed to test owned-pass reads.
 - Daily: analytics workflow at 10:17 UTC; Sync library sync and memory rebuild.
 
 ## What waits on Derek

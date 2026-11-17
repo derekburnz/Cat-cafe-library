@@ -1,4 +1,4 @@
-# Motion FX Agent (merged role, 2026-11-11; current state 2026-11-15)
+# Motion FX Agent (merged role, 2026-11-11; current state 2026-11-17)
 
 > **ALWAYS CONTINUE (Derek, 2026-11-15 08:58 UTC, "this is the 6th time dont let it happen again"):** always keep working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains. Waiting on checks or review is not work: start the next issue before the turn ends.
 
@@ -8,55 +8,64 @@
 **Start here:** `VFX-Agent/HANDOFF.md` (station icons #3347, arcade) and `Animation-Engineer/HANDOFF.md`, `Sound-Agent/handovers/HANDOFF.md`, then the parts below. Old folders sit beside this file: `VFX-Agent/`, `Animation-Engineer/`, `Sound-Agent/`. Home video v2 (in Roblox review) is `Animation-Engineer/video/CatCafe_HomeVideo_WithMusic_v2_27s.mp4`.
 
 
-# Current state (Motion-FX-Agent thread, 2026-11-15 02:00 UTC; restarted in Derek's new project 13:07 UTC)
+# Current state (Motion-FX-Agent thread, handover 2026-11-17 11:35 UTC, before Derek remakes the project on another account)
 
-13:12 UTC: closed #4073 (AnimationTrack spike over, 15 a day). Reminder set for 18:30 UTC to push the saved patches; all three are applied on local branches ready to push.
-
-Read this part first after a restart. The parts below it are the three old role files; where they differ from this part, this part wins.
+Read this part first after a restart. The parts below it are older; where they differ, this part wins. Older dated detail lives in project memory (copied into the library by Sync): `motion-fx-agent-lane`, `motion-fx-evening-2026-11-15`, `motion-fx-open-prs-2026-11-15`, `harvest-hollow-motion-fx`, `load-time-and-streaming-2026-11-17`, `area-only-and-funnel-switches-2026-11-17`, `funnel-switches-2026-11-17`, `cafe-grows-4543`, `luau-local-limit`, `ci-spec-typecheck`, `ci-and-actions-traps`.
 
 ## Role and lane
-One thread for VFX, animation and sound. Owns `games/cat-cafe/src/client/Effects/`, `src/client/Audio/`, `assets/cat-cafe/{anim,vfx,audio}/`, `docs/vfx/cat-cafe/`, `docs/audio/`. Effects are client only: they listen to tags, attributes and remotes, never fire remotes or change state, and cannot require the UI. Numbers live in `Effects/Presets.luau`.
+One thread for VFX, animation and sound. Owns `games/cat-cafe/src/client/Effects/`, `src/client/Audio/`, `assets/cat-cafe/{anim,vfx,audio}/`, `docs/vfx/cat-cafe/`, `docs/audio/`. Effects are client only: they listen to tags, attributes and remotes, never fire remotes or change state, and cannot require the UI. Numbers live in `Effects/Presets.luau`. I may touch small UI pieces when the coordinator asks (What's New rows #2718, the Rank Up card line #4543).
 
 ## Read first
 1. `CLAUDE.md` in the game repo, then `src/client/Effects/README.md` and `docs/vfx/cat-cafe/effects-list.md`.
-2. Project memory: the index, then `motion-fx-agent-lane`, `motion-fx-new-areas-2026-11-14`, `admin-flash-2026-11-14`, `beam-texture-trap`, `area-scenery-2026-11-14`, `derek-preferences`.
+2. Project memory index, then the files named above and `derek-preferences`.
 3. Skills: animation-vfx, roblox-characters-animation, audio-pipeline, roblox-audio.
 
 ## Schedule
-- Sun Nov 15 20:00 UTC: 3 New Worlds (Snowy Tier 8, Water Park Tier 9, Castle Tier 10) plus Rift Run. All area and tier PRs are merged.
-- Mon Nov 16 03:30 UTC: 10 Secret Cats (#4221), switch `secretAreas`. Must not risk the Sunday release.
-- Wed Nov 18 20:00 UTC: Better on Every Device (controller, phone, iPad).
+- Tue Nov 17 20:00 UTC: Better on Every Device restart (phone, iPad, controller). Effects side checked: EventBanner fine on small phones and gamepad; AdminFlash strip and end card fixed (#5041, live).
+- Wed Nov 18 20:00 UTC: Harvest stack merges right before the restart (see `harvest-hollow-merge-plan`); palDay goes on right after it.
+- Wed Nov 18 12:05 UTC: cafeGrows may go on (GE).
 - Wed Nov 25 to Sun Dec 6: Harvest Hollow limited area (#4251).
 
-## Open work (12:15 UTC Nov 15)
-Merged since 09:45 UTC: #4387 (waiting cat calm), #4403 (effects list docs), #4432 (Ticket Booth buy moment, `Effects/BoothFx`, shows once the booth is placed and `ticketBooth` is on), #4441 (gates open in the area's colour, `Effects/Plots` dissolve, merged 12:00 UTC).
+## Open work at handover (11:35 UTC Nov 17)
+All four PRs below have Review-QA PASS and are armed (merge commit) by Sync. Merge order: #5069 first, then GE's #5071 (stacked on it), then the others in any order.
 
-| PR | Branch | For | State and next step |
+| PR | Branch | For | Next step |
 |---|---|---|---|
-| #4402 | claude/admin-drops-sound | admin events (#4197) | PASS, armed, in the checks queue |
-| #4408 | claude/harvest-fx | Harvest Hollow (#4251) | PASS, armed. `Effects/HarvestFx`: leaves, pumpkin pops, glints |
-| #4410 | claude/harvest-sound | #4251 | PASS, armed, stacked on #4402 and #4408 |
-| #4411 | claude/harvest-cats-fx | #4251 | PASS, armed. SOON list in `EffectsSignatureCatalog.spec`: drop it once the harvest cats are in the Catalog |
-| #4416 | claude/harvest-rares-fx | #4251 | PASS, armed, stacked on #4411 |
-| #4413 | claude/harvest-creek | #4251 | PASS, armed |
-| #4434 | claude/harvest-stray-puffs | #4251 | PASS, not armed: arm (MERGE) once #4408 has merged |
-| #4443 | claude/harvest-music | #4251 | PASS, not armed: arm once #4402, #4408 and #4410 have merged. Song "Cider Lane", sheet id 75995598698980 |
-| #4426 | claude/harvest-docs | #4251 docs | PASS, not armed: arm after #4443 merges (it names the song) |
-| #4445 | claude/pad-rumble | Wed Nov 18 (#4224) | PASS at 37f2d1556, not armed: arm after the Sunday 20:00 UTC release. `Effects/Rumble`, behind the `deviceFixes` switch. Never felt on a real gamepad or phone: needs Review-QA's Wednesday device check before the switch goes on |
-| #4446 | claude/cherry-grove-fx | Cherry Blossom Grove (#4386) | ON HOLD, do not arm, no review until Derek decides the area. Assumes area id `cherry` and Model-Agent's part names in #4423 |
+| #5069 | claude/fx-after-load | #5068 slow load on phones | Armed. `Effects/LoadGate.luau`: `whenLoaded(fn)`, `done()`, `isDone()`, `holds()`, CAP 15 s. With switch `fxAfterLoad` on, Effects.start runs only Intro, IntroCut, cannon and Sky starts under the loading screen and the other ~95 after; Audio's cue preload waits too. Switch is read once per client (first call), missing counts as off |
+| #5071 (GE) | claude/fx-after-load-hooks | #5068 | Armed after #5069. Adds `fxAfterLoad` to LiveFlags (OFF_BY_DEFAULT, count 44) and calls `LoadGate.done()` in IntroController's unpark() and play() |
+| #5072 | claude/pal-day-hearts | #4913 Pal Day | Armed. `Effects/PalDayFx.luau`: on `PalDayPaid` you wave with pink hearts, pals within 120 studs wave back 0.45 s later; heart chime `mouseHeart` (require inside Audio `followPetCat`). Shows nothing until `palDay` is on |
+| #5073 | claude/rankup-pulse-late-start | #5068 follow-up | Armed. RankUpPulse.start reads RankUpReady once (button glow only) so a late start still glows |
 
-Local commits not pushed (no pushes to the game repo until 18:30 UTC Nov 15 unless for Sunday's update). Both are saved as patches in `Motion-FX-Agent/local-commits-2026-11-15/`:
-- `harvest-arrival-on-harvest-music.patch`: branch claude/harvest-arrival on top of claude/harvest-music. A swirl of leaves when you walk into Harvest Hollow (`HarvestFx.arrive`). Apply with `git am` on claude/harvest-music, push, open a PR stacked on #4443.
-- `commons-prop-bounce-on-main.patch` (13:15 UTC Nov 15, new project): branch claude/commons-prop-bounce on main. The 11 new-area commons' head props bounce as they walk (`motion.propBounce`, `Logic.propBounce`, spec EffectsPropBounce). Refs #4069, #4070, #4071. Needs a Studio look of a walking Elf Cat (props pivot at the neck; if they lift off the head, ask Model-Agent to pivot props at the hat base).
-- `mix-audit-on-main.patch`: branch claude/mix-audit on main. A paper mix audit section in `docs/audio/cat-cafe/sound-list.md`; no volume changed.
+Waiting after those merge:
+- Tell Sync when #5069 and #5071 are both on main. Sync then runs the phone-layout Studio read with fxAfterLoad on vs off: time to loading screen gone, time to first bait card, Cats, CafeWalk and the first bait cutscene behave after the screen lifts, a Pal Day gift paid under the loading screen (hearts missed, loot card still shows), fresh join after each flip. Only after a good read does anyone turn fxAfterLoad on. Then tell Growth the live minute. Close #5068 when done (remove `claim`).
+- GE owns the save-wait half of the slow load (#5070 pass lookups in parallel, #4783/#4307 telemetry). Do not touch Main.client.luau ordering; ask GE.
 
-After the new sounds are on main (#4402, #4410, #4443), run workflow `asset-permissions.yml` on main with action `grant` again. It ran at 11:02 UTC Nov 15 for the 568 ids then on main (0 failed) because Growth saw "Failed to load sound: Requester does not have permission" 108 times; Growth is comparing the error before and after.
+Merged and live today (Nov 17): #5041 admin strip and end card readable on small phones (publish run 44011238013); #5066 Water Park rides budget per device (publish run 44070132672, phone Rides time down 72 to 84%). Merged: #5047 Park trail comes back 30 s into a rest (switch `parkTrailBack`, off, on after Sync looks at a Park rest), #5059 What's New six rows dated 2026-11-17, #5062 Rank Up card line "Your cafe grew!" (client half of #4543; `cafeGrows` off until Wed 12:05 UTC).
 
-Sync-Agent runs the checks queue in batches on Nov 15 (Sunday PRs first, Harvest last). Do not re-push to restart a check.
+## Switches this lane cares about (LiveFlags, read as `LiveFlag_<key>` attributes on ReplicatedStorage)
+- `fxOneAdded`: ON since 09:30 UTC Nov 17, stays on.
+- `fxAfterLoad`: off; on only after Sync's on vs off read (above).
+- `parkTrailBack`: off; on after Sync's look at a Park rest.
+- `palDay`: off; on right after the Wed Nov 18 20:00 UTC restart (Design).
+- `cafeGrows`: off; GE turns on Wed 12:05 UTC; my Rank Up line rides it.
+- `deviceFixes`: Tue Nov 17 device update; rumble (#4445, merged) rides it. Rumble never felt on a real pad or phone.
+- `swiftPaws10`: on only after a restart once no older server runs.
+- I never flip switches myself; GE or Sync does, on Derek's or the coordinator's word.
 
-Harvest Hollow notes: the server names (tags `HarvestPumpkin`, `HarvestBoard`, attribute `Ready`, ReplicatedStorage `HarvestPieSlices`, strays' `Area` = `harvest`) come from Gameplay-Engineer's #4397, #4401 and #4428. Still to do: a Studio look of all of it once the area is in the dev copy.
+## Facts learned this week (gotchas)
+- `Audio/init.luau` is at exactly 200 top-level locals since #5069: a new top-level `local X = require(...)` fails with "Out of local registers". Require inside the function. UI/init.luau is the same.
+- Run `node analyze.mjs --tests`: CI type-checks the specs too (a loop over `{budgets.high, budgets.console}` failed "does not have key").
+- Cloud test shim: `task.delay` runs at once and there is no `SetAttribute` on services and no `CFrame.identity` (anything requiring Effects/Avatar or Pose fails to load). Keep specs to pure modules and Presets; give modules a `_reset` test hook.
+- Every Budget field must exist in all five budgets: low, high, console, lite, lowPerformance.
+- Effects find cafe pieces by name, door or bounding box, so the bigger grown rooms (#4543) break nothing; the chandelier matches its Asset base name.
+- Phone FPS pass Nov 17: Snowy, Castle, Alley fine; Water Park was 3 to 5x the Alley's Effects time from Rides (fixed in #5066). Landing hitches of 69 to 215 ms happen in every area and are not Effects.
+- Telemetry for a new client event: add the name to Telemetry.luau's CustomEvent union and its Guard.oneOf list (server).
+- Never say "live" until a "publish after a main check" run's upload job succeeded on a head that contains the merge commit.
 
-Parked until after Sunday: #4168 climb fix for #4073 (draft; Review-QA does the ladder walk when I send the head), #3845 walking strays pose half (waits on a live network read), commons' prop motion, the Observatory telescope and Throne Hall moments. Not started: Theme Park ambience (no concept or blockout yet). Before every push run CI's strict luau-lsp too.
+## Key ids (this project; the new project will have new thread ids)
+- Old project thread ids (dead after the remake): Review-QA `cmsg_016pRP8hSbRwRYsCUkxnF8qhDpxPYu4aQC2qLBKiX6LoDV`, Sync `cmsg_016pRP8hSbRwRYsCUkxnF8qh3PBczsgyov96ofP6BKCwv9`, Gameplay-Engineer `cmsg_016pRP8hSbRwRYsCUkxnF8qhSoViZ2AiTtAoGKXTNExS7q`, Design `cmsg_016pRP8hSbRwRYsCUkxnF8qh3wG3kbayyHLwvXMArXYJTX`, Model `cmsg_016pRP8hSbRwRYsCUkxnF8qhFHMvEhn84gcaXSmajTYTi4`, Growth `cmsg_016pRP8hSbRwRYsCUkxnF8qhVH7buWue2ScK11ybSMpkgG`.
+- Flow: open draft PR, subscribe, send head sha to Review-QA, on PASS ask Sync to mark ready and arm (this thread's own ready/arm calls are blocked).
+- Areas: `snowy`, `waterpark`, `castle`, `harvest`. Studio test attributes: AreaAuroraTest "snowy,12", DragonRiseTest 1 to 5 or "3,ruby", DragonCardTest, FusionFxTest "gold" or "rainbow", ReduceMotionTest = true.
 
 ## Derek's decisions and standing rules
 - **Sleep mode** (2026-11-15 01:38 UTC, every time he says he is going to sleep): keep working through issues and PRs, never stop on something stuck, park it and take another issue, go with our own recommendations, make assumptions. It does not cover restarts, posts under his account or ad budgets.
@@ -93,7 +102,7 @@ Parked until after Sunday: #4168 climb fix for #4073 (draft; Review-QA does the 
 - Check runs are sometimes cancelled in bulk to free runners; re-run the workflow once, never push an empty commit. Never cancel the CI speed-up PR's runs.
 - A new admin event kind needs one row in `AdminFlashLogic.KINDS` and one in `Presets.adminAir.kinds`. Boosted chances say LUCK, never "x10 CATS".
 
-## Key ids
+## Key ids (older, Nov 15; assets still valid, thread ids dead)
 - Threads: Review-QA `cmsg_01MCxxGJfsqHYWej39x2j9jk5SFFx6iyzrxqoPEvMMm1p5`, Gameplay-Engineer `cmsg_01MCxxGJfsqHYWej39x2j9jkRceKfPpTMbdcBeJfbWjUPf`, Design-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkPLZP7qMpebFMmjtM1UJtJw`, Model-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkC3guhHVcovdE2EGHQNyHQL`, Growth-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jk3utQiHH2TzPj7jiwhsYeNb`, Sync-Agent `cmsg_01MCxxGJfsqHYWej39x2j9jkJocHG8Y6NCpk1FtmdLP47E`, this thread `cmsg_01MCxxGJfsqHYWej39x2j9jkNrad4YEGJyBhNwtniFXoh2`.
 - Areas: `snowy`, `waterpark`, `castle`. Secret cat ids: nebula, glitch, cafe_ghost, lucky_clover, moonstag, ooze, djinn, phoenix, abyss, excalipurr.
 - Switches this lane cares about: `riftRun`, `secretTrait`, `secretAreas`, `secretCats`, `fxLite`, `tier9`, `dragonKeep`.

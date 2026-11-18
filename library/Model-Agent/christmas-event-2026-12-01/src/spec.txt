@@ -1,0 +1,1 @@
+CatCafe_Decor_StoneFireplace@0,2.2,0,0,1;CatCafe_Decor_FiresideRug@0.3,-0.6,0,0,1.4;CatCafe_Decor_GiantSnowGlobe@4.4,1.5,0,-20,1;CatCafe_Cat_HotChocolate_Sit@-1.1,-1.0,0,10,1.25;CatCafe_Cat_Elf_Sit@0.4,-1.5,0,0,1.25;CatCafe_Cat_SnowBoots_Sit@1.9,-1.0,0,-10,1.25;CatCafe_Cat_Flurry@3.5,-1.0,0,-30,1.25

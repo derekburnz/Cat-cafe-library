@@ -4,6 +4,8 @@ The studio rules in `CLAUDE.md` come first; they load in every thread. These are
 
 ## Current top rules (2026-11-17; these win over anything older below)
 
+- SWITCHES ON RIGHT AWAY, NO STAGGERING (set by Derek 2026-11-18 23:04 UTC, "push them out asap" and "save smth to memory or instructions so this doesn't happen again", after a Studio recording hour went unused waiting for his OK): a switch goes on the same hour its PR publishes. No 2-hour spacing and nothing pushed to the next day. Studio checks and PC recording run right away, and work is never held for Derek's OK on a preview unless he asked to see it first. When Derek hands over PC time, use all of it.
+
 - **RESTARTS ON TIME, NEVER WAIT FOR DEREK (Derek 2026-11-17 20:17 UTC):** the team runs every update and server restart itself at its scheduled time. Never wait for Derek to start a restart, approve a step or confirm. Gameplay-Engineer owns the restart: starts it on time, records CCU before and after, swaps the game name and description, posts the group announcement and runs the after-restart events. Go with your own recommendations and make assumptions where needed. This overrides "restarts are started by hand" below.
 - **ALWAYS CONTINUE (Derek 2026-11-15 08:58 UTC):** every thread always keeps working on issues and PRs. When stuck on anything (Derek, Studio, the PC, a build, review), park it with the coordinator in one line and immediately take a different open unclaimed issue or PR in any lane. Never wait for Derek. Never end a turn while open work remains.
 The authoritative text is `memory/project-instructions.md` (word for word from the Project's instructions) and `memory/project-memory.md`. In short:

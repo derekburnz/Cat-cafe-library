@@ -46,13 +46,13 @@ def make(W, H, name):
     ImageDraw.Draw(g).ellipse((W * 0.5 - H * 0.6, cy - H * 0.35, W * 0.5 + H * 0.6, cy + H * 0.35), fill=120)
     im.paste(Image.new("RGB", (W, H), (255, 236, 170)), (0, 0), g.filter(ImageFilter.GaussianBlur(H * 0.12)))
     # bacon in front on the left, the cat trotting behind on the right, both facing left
-    bc = Image.open(S + "real_run.png").convert("RGBA"); bc = bc.crop(bc.getbbox())
+    bc = Image.open(S + "real_walk.png").convert("RGBA"); bc = bc.crop(bc.getbbox())
     ct = Image.open(S + "cat_exc.png").convert("RGBA"); ct = ct.crop(ct.getbbox())
-    bh = H * (0.6 if wide else 0.64); bc = bc.resize((int(bc.width * bh / bc.height), int(bh)), Image.LANCZOS)
-    ch = bh * 0.7; ct = ct.resize((int(ct.width * ch / ct.height), int(ch)), Image.LANCZOS)
-    gap = W * (0.03 if wide else 0.0)
+    bh = H * (0.7 if wide else 0.66); bc = bc.resize((int(bc.width * bh / bc.height), int(bh)), Image.LANCZOS)
+    ch = bh * (0.88 if wide else 0.78); ct = ct.resize((int(ct.width * ch / ct.height), int(ch)), Image.LANCZOS)
+    gap = W * (0.0 if wide else 0.01)
     tot = bc.width + gap + ct.width; bx = int((W - tot) / 2 - W * 0.02); by = int(H * 0.95 - bc.height)
-    cx = int(bx + bc.width + gap); cy = int(H * 0.9 - ct.height)
+    cx = int(bx + bc.width + gap); cy = int(H * 0.96 - ct.height)
     pl = Image.new("L", (W, H), 0); pd = ImageDraw.Draw(pl)
     for i in range(4):
         x = cx + ct.width * 0.95 + W * 0.045 * i; y = cy + ct.height * 0.97 - H * 0.02 * i + (H * 0.016 if i % 2 else -H * 0.016)

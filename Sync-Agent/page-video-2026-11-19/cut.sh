@@ -13,7 +13,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 FONT=${FONT:-/mnt/project-files/Model-Agent/social-covers-2026-11-19/src/FredokaOne-Regular.ttf}
 BROWN=0x4A2E1E
 OUT=${OUT:-$HERE/page-video.mp4}
+# both absolute: ffmpeg reads concat entries relative to the list's own folder, so a relative OUT would break them
+mkdir -p "$(dirname "$OUT")"
+OUT=$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")
 WORK=$(mktemp -d "${WORK_ROOT:-$(dirname "$OUT")}/cut-work.XXXXXX")
+WORK=$(cd "$WORK" && pwd)
 # the concat list holds paths ffmpeg reads itself, so on Git Bash they are written as C:/... (cygpath -m)
 LISTDIR=$WORK
 if command -v cygpath > /dev/null; then LISTDIR=$(cygpath -m "$WORK"); fi

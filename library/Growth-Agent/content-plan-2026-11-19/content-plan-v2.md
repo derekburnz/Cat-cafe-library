@@ -23,6 +23,13 @@ These are short real recordings cut with the existing `story.py`. Each Lane A vi
 - **Honest odds and money:** odds appear only as the real game number (Mythical 0.09%, Mythic trait 4.9%). Never say "first try" or "free", and never show Robux prices.
 - **One objection per video,** answered in a single line (for example "No Robux. Just one bowl of food.").
 
+## Layout and shot rules (Derek, Nov 19 02:42 UTC)
+- The video fills the whole screen. The talking narrator cat is a small overlay in the bottom left (about 340 px tall), not half the screen. The headline sits over the top of the video on a soft dark fade, and the caption pill sits in the lower middle.
+- No blank shots: no sky-only flight, no empty white snow, no dark night shots where you can't see the action, and no frame where the character just stands still (for example a burst effect over an idle avatar).
+- Every shot has to show something happening and be readable on a phone. When in doubt, cut it.
+- Crop the side UI and the bottom HUD out of every gameplay shot. Recordings hide the side UI with its arrow first.
+- Tool: `story_full.py` in Growth-Agent/story-videos-2026-11-19 (a full-screen layout, with a per-beat 9:16 crop).
+
 ## Pipeline and owners
 | Step | Owner | Output |
 |---|---|---|

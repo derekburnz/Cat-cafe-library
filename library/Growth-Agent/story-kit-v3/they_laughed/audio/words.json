@@ -1,0 +1,497 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.19
+},
+{
+"word": "this",
+"start": 0.19,
+"end": 0.38
+},
+{
+"word": "world,",
+"start": 0.38,
+"end": 0.57
+},
+{
+"word": "cats",
+"start": 0.57,
+"end": 0.761
+},
+{
+"word": "run",
+"start": 0.761,
+"end": 0.95
+},
+{
+"word": "your",
+"start": 0.95,
+"end": 1.141
+},
+{
+"word": "cafe,",
+"start": 1.141,
+"end": 1.33
+},
+{
+"word": "and",
+"start": 1.33,
+"end": 1.521
+},
+{
+"word": "you",
+"start": 1.521,
+"end": 1.711
+},
+{
+"word": "have",
+"start": 1.711,
+"end": 1.901
+},
+{
+"word": "to",
+"start": 1.901,
+"end": 2.091
+},
+{
+"word": "catch",
+"start": 2.091,
+"end": 2.281
+},
+{
+"word": "every",
+"start": 2.281,
+"end": 2.743
+},
+{
+"word": "single",
+"start": 2.743,
+"end": 2.933
+},
+{
+"word": "one.",
+"start": 2.933,
+"end": 3.259
+},
+{
+"word": "On",
+"start": 3.421,
+"end": 3.625
+},
+{
+"word": "day",
+"start": 3.625,
+"end": 3.829
+},
+{
+"word": "one,",
+"start": 3.829,
+"end": 4.18
+},
+{
+"word": "my",
+"start": 4.18,
+"end": 4.384
+},
+{
+"word": "cafe",
+"start": 4.384,
+"end": 4.589
+},
+{
+"word": "had",
+"start": 4.589,
+"end": 4.793
+},
+{
+"word": "one",
+"start": 4.793,
+"end": 5.144
+},
+{
+"word": "table",
+"start": 5.144,
+"end": 5.348
+},
+{
+"word": "and",
+"start": 5.348,
+"end": 5.552
+},
+{
+"word": "zero",
+"start": 5.552,
+"end": 5.903
+},
+{
+"word": "cats.",
+"start": 5.903,
+"end": 6.107
+},
+{
+"word": "Everyone",
+"start": 6.268,
+"end": 6.615
+},
+{
+"word": "in",
+"start": 6.615,
+"end": 6.758
+},
+{
+"word": "my",
+"start": 6.758,
+"end": 6.901
+},
+{
+"word": "server",
+"start": 6.901,
+"end": 7.145
+},
+{
+"word": "laughed",
+"start": 7.145,
+"end": 7.39
+},
+{
+"word": "at",
+"start": 7.39,
+"end": 7.532
+},
+{
+"word": "it.",
+"start": 7.532,
+"end": 7.675
+},
+{
+"word": "So",
+"start": 7.837,
+"end": 7.964
+},
+{
+"word": "I",
+"start": 7.964,
+"end": 8.092
+},
+{
+"word": "climbed",
+"start": 8.092,
+"end": 8.311
+},
+{
+"word": "into",
+"start": 8.311,
+"end": 8.53
+},
+{
+"word": "a",
+"start": 8.53,
+"end": 8.657
+},
+{
+"word": "cannon.",
+"start": 8.657,
+"end": 8.876
+},
+{
+"word": "Boom!",
+"start": 9.038,
+"end": 9.374
+},
+{
+"word": "Right",
+"start": 9.536,
+"end": 9.737
+},
+{
+"word": "across",
+"start": 9.737,
+"end": 10.084
+},
+{
+"word": "town.",
+"start": 10.084,
+"end": 10.286
+},
+{
+"word": "The",
+"start": 10.447,
+"end": 10.587
+},
+{
+"word": "alley.",
+"start": 10.587,
+"end": 10.826
+},
+{
+"word": "The",
+"start": 10.988,
+"end": 11.202
+},
+{
+"word": "park.",
+"start": 11.202,
+"end": 11.417
+},
+{
+"word": "The",
+"start": 11.578,
+"end": 11.812
+},
+{
+"word": "woods.",
+"start": 11.812,
+"end": 12.046
+},
+{
+"word": "Every",
+"start": 12.207,
+"end": 12.583
+},
+{
+"word": "cat",
+"start": 12.583,
+"end": 12.738
+},
+{
+"word": "I",
+"start": 12.738,
+"end": 12.893
+},
+{
+"word": "caught",
+"start": 12.893,
+"end": 13.048
+},
+{
+"word": "came",
+"start": 13.048,
+"end": 13.203
+},
+{
+"word": "home",
+"start": 13.203,
+"end": 13.357
+},
+{
+"word": "to",
+"start": 13.357,
+"end": 13.512
+},
+{
+"word": "work.",
+"start": 13.512,
+"end": 13.667
+},
+{
+"word": "One",
+"start": 13.828,
+"end": 14.149
+},
+{
+"word": "table",
+"start": 14.149,
+"end": 14.336
+},
+{
+"word": "became",
+"start": 14.336,
+"end": 14.657
+},
+{
+"word": "four.",
+"start": 14.657,
+"end": 14.844
+},
+{
+"word": "Four",
+"start": 15.005,
+"end": 15.198
+},
+{
+"word": "became",
+"start": 15.198,
+"end": 15.529
+},
+{
+"word": "eight.",
+"start": 15.529,
+"end": 15.722
+},
+{
+"word": "My",
+"start": 15.883,
+"end": 16.054
+},
+{
+"word": "cats",
+"start": 16.054,
+"end": 16.226
+},
+{
+"word": "carried",
+"start": 16.226,
+"end": 16.519
+},
+{
+"word": "food",
+"start": 16.519,
+"end": 16.691
+},
+{
+"word": "on",
+"start": 16.691,
+"end": 16.862
+},
+{
+"word": "their",
+"start": 16.862,
+"end": 17.033
+},
+{
+"word": "heads.",
+"start": 17.033,
+"end": 17.204
+},
+{
+"word": "Then",
+"start": 17.366,
+"end": 17.521
+},
+{
+"word": "I",
+"start": 17.521,
+"end": 17.678
+},
+{
+"word": "caught",
+"start": 17.678,
+"end": 17.834
+},
+{
+"word": "a",
+"start": 17.834,
+"end": 17.989
+},
+{
+"word": "Legendary,",
+"start": 17.989,
+"end": 18.479
+},
+{
+"word": "and",
+"start": 18.479,
+"end": 18.635
+},
+{
+"word": "the",
+"start": 18.635,
+"end": 18.79
+},
+{
+"word": "line",
+"start": 18.79,
+"end": 18.946
+},
+{
+"word": "went",
+"start": 18.946,
+"end": 19.103
+},
+{
+"word": "out",
+"start": 19.103,
+"end": 19.258
+},
+{
+"word": "the",
+"start": 19.258,
+"end": 19.414
+},
+{
+"word": "door.",
+"start": 19.414,
+"end": 19.57
+},
+{
+"word": "Coins,",
+"start": 19.731,
+"end": 19.917
+},
+{
+"word": "every",
+"start": 19.917,
+"end": 20.367
+},
+{
+"word": "second.",
+"start": 20.367,
+"end": 20.685
+},
+{
+"word": "And",
+"start": 20.847,
+"end": 21.009
+},
+{
+"word": "the",
+"start": 21.009,
+"end": 21.171
+},
+{
+"word": "players",
+"start": 21.171,
+"end": 21.333
+},
+{
+"word": "who",
+"start": 21.333,
+"end": 21.495
+},
+{
+"word": "laughed?",
+"start": 21.495,
+"end": 21.774
+},
+{
+"word": "Now",
+"start": 21.935,
+"end": 22.105
+},
+{
+"word": "they",
+"start": 22.105,
+"end": 22.275
+},
+{
+"word": "want",
+"start": 22.275,
+"end": 22.445
+},
+{
+"word": "a",
+"start": 22.445,
+"end": 22.614
+},
+{
+"word": "job",
+"start": 22.614,
+"end": 22.785
+},
+{
+"word": "at",
+"start": 22.785,
+"end": 22.955
+},
+{
+"word": "my",
+"start": 22.955,
+"end": 23.124
+},
+{
+"word": "cafe.",
+"start": 23.124,
+"end": 23.294
+}
+]

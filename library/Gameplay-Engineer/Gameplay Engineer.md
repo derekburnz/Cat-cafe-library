@@ -1,5 +1,11 @@
 # Gameplay Engineer (current as of 2026-11-17 11:40 UTC, handover to the new project)
 
+## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
+- Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
+- Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.
+- Derek's Nov 20 direction: freeze dropped, new fun start (freeStart, streetCats, goalChip, coinsOnly, cannonGlow, stallGlow, baitCutQuick, cutsQuick all on), Rank Up is coins only and one tap (rankOneTap, rankTapLook, rankPicker), A/B tests ended, Home recommendations are the lifeline (new Moonstag icon live), Picnic Party (#5572) is the hook for the Park leak. Benchmark: once every open PR and issue is done (on-hold #5339 aside), Growth stamps the benchmark start in Growth-Agent/benchmark-2026-11-20/benchmark-sheet.md.
+- GE now: #5595 cannon to the Neighbourhood fixed by #5600 (rankPicker: picker opens after Rank Up with the Park ringed) and #5603 (no relight on a second Rank Up); Codes circle hidden by StationCircles fixed by #5607 (codesRingTown); Picnic Party server and Park strays seating (#5572), hide the old Pick one treat card, billboard and Need a hand card at the basket (treat card icons load blank on first open); cat name tags queued. Sync PC passes Nov 20: new start PC and phone all pass on main 70aa37d76.
+
 Older versions are in `archive/`: `Gameplay Engineer-2026-11-15.md` has the full Nov 15 state, the Dragon Keep and Ticket Booth notes and the local patches, and `HANDOFF-2026-11-12*.md` has the restart history. This file wins wherever they differ.
 
 ## Top rules (Derek, standing)
@@ -60,6 +66,7 @@ Older versions are in `archive/`: `Gameplay Engineer-2026-11-15.md` has the full
 ## Dates
 - **Tue Nov 17 20:00 UTC: Better on Every Device.** padControls and deviceFixes are already on. The build must be live by 18:30 UTC.
   - The coordinator runs publish checks at 18:00 and 19:00. Growth posts at 19:55.
+  - Admin events after tonight's restart (Derek 14:07 UTC Nov 17): Secret Hunt first (events admin `hunt`), then Bowl Frenzy (`bowl`). No Cat Storm tonight.
   - At 20:00, tell Growth which parts shipped: #4224 controller, padControls, #4311 lighter low perf, #4307/#4314 loading screen.
   - Ask the coordinator whether tonight includes a restart. Any restart follows the routine above.
 - **Wed Nov 18: Harvest Hollow fold and restart (#4251).** Plan: memory `harvest-hollow-merge-plan` and https://github.com/derekburnz/Cat-Cafe/issues/4251#issuecomment-6911649969.

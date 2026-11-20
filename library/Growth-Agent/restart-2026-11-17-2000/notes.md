@@ -6,3 +6,10 @@
 - CCU before and after: fill in below.
 | Time UTC | playing |
 |---|---|
+| 15:52 (baseline, 4h before) | 7 |
+| Same hour last 7 days (peak, ET 10 AM) | Nov 16: 14, Nov 15: 28, Nov 14: 24, Nov 13: 34 |
+| 19:50 | |
+| 20:30 | |
+| 21:00 | |
+- #5082 live 13:24 UTC (v866).
+20:05 description HELD: restart onto v896 not done yet (Derek away), old servers may not take UPDATE6. Apply description-2005utc.txt and [UPDATE6] title right after the restart.

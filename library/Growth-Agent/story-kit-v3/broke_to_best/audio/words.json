@@ -1,0 +1,432 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.17
+},
+{
+"word": "this",
+"start": 0.17,
+"end": 0.339
+},
+{
+"word": "world,",
+"start": 0.339,
+"end": 0.508
+},
+{
+"word": "one",
+"start": 0.508,
+"end": 0.798
+},
+{
+"word": "cat",
+"start": 0.798,
+"end": 0.968
+},
+{
+"word": "can",
+"start": 0.968,
+"end": 1.138
+},
+{
+"word": "change",
+"start": 1.138,
+"end": 1.307
+},
+{
+"word": "everything.",
+"start": 1.307,
+"end": 1.839
+},
+{
+"word": "I",
+"start": 1.994,
+"end": 2.169
+},
+{
+"word": "had",
+"start": 2.169,
+"end": 2.344
+},
+{
+"word": "forty",
+"start": 2.344,
+"end": 2.645
+},
+{
+"word": "coins",
+"start": 2.645,
+"end": 2.82
+},
+{
+"word": "left.",
+"start": 2.82,
+"end": 2.995
+},
+{
+"word": "That's",
+"start": 3.15,
+"end": 3.358
+},
+{
+"word": "it.",
+"start": 3.358,
+"end": 3.565
+},
+{
+"word": "No",
+"start": 3.72,
+"end": 3.979
+},
+{
+"word": "cats.",
+"start": 3.979,
+"end": 4.238
+},
+{
+"word": "No",
+"start": 4.393,
+"end": 4.585
+},
+{
+"word": "customers.",
+"start": 4.585,
+"end": 5.055
+},
+{
+"word": "Nothing.",
+"start": 5.21,
+"end": 5.584
+},
+{
+"word": "So",
+"start": 5.739,
+"end": 5.885
+},
+{
+"word": "I",
+"start": 5.885,
+"end": 6.031
+},
+{
+"word": "spent",
+"start": 6.031,
+"end": 6.176
+},
+{
+"word": "every",
+"start": 6.176,
+"end": 6.529
+},
+{
+"word": "coin",
+"start": 6.529,
+"end": 6.675
+},
+{
+"word": "on",
+"start": 6.675,
+"end": 6.82
+},
+{
+"word": "cat",
+"start": 6.82,
+"end": 6.965
+},
+{
+"word": "food.",
+"start": 6.965,
+"end": 7.111
+},
+{
+"word": "My",
+"start": 7.266,
+"end": 7.421
+},
+{
+"word": "friends",
+"start": 7.421,
+"end": 7.575
+},
+{
+"word": "said",
+"start": 7.575,
+"end": 7.73
+},
+{
+"word": "I",
+"start": 7.73,
+"end": 7.885
+},
+{
+"word": "was",
+"start": 7.885,
+"end": 8.039
+},
+{
+"word": "crazy.",
+"start": 8.039,
+"end": 8.303
+},
+{
+"word": "I",
+"start": 8.458,
+"end": 8.617
+},
+{
+"word": "put",
+"start": 8.617,
+"end": 8.776
+},
+{
+"word": "the",
+"start": 8.776,
+"end": 8.935
+},
+{
+"word": "bowl",
+"start": 8.935,
+"end": 9.093
+},
+{
+"word": "down",
+"start": 9.093,
+"end": 9.252
+},
+{
+"word": "and",
+"start": 9.252,
+"end": 9.411
+},
+{
+"word": "held",
+"start": 9.411,
+"end": 9.57
+},
+{
+"word": "my",
+"start": 9.57,
+"end": 9.728
+},
+{
+"word": "breath.",
+"start": 9.728,
+"end": 9.886
+},
+{
+"word": "One",
+"start": 10.041,
+"end": 10.271
+},
+{
+"word": "minute.",
+"start": 10.271,
+"end": 10.501
+},
+{
+"word": "Two",
+"start": 10.655,
+"end": 10.789
+},
+{
+"word": "minutes.",
+"start": 10.789,
+"end": 11.113
+},
+{
+"word": "Then",
+"start": 11.268,
+"end": 11.417
+},
+{
+"word": "a",
+"start": 11.417,
+"end": 11.565
+},
+{
+"word": "comet",
+"start": 11.565,
+"end": 11.82
+},
+{
+"word": "streaked",
+"start": 11.82,
+"end": 12.075
+},
+{
+"word": "across",
+"start": 12.075,
+"end": 12.329
+},
+{
+"word": "the",
+"start": 12.329,
+"end": 12.478
+},
+{
+"word": "sky...",
+"start": 12.478,
+"end": 12.626
+},
+{
+"word": "and",
+"start": 12.781,
+"end": 12.945
+},
+{
+"word": "a",
+"start": 12.945,
+"end": 13.11
+},
+{
+"word": "cat",
+"start": 13.11,
+"end": 13.274
+},
+{
+"word": "landed",
+"start": 13.274,
+"end": 13.555
+},
+{
+"word": "right",
+"start": 13.555,
+"end": 13.718
+},
+{
+"word": "next",
+"start": 13.718,
+"end": 13.882
+},
+{
+"word": "to",
+"start": 13.882,
+"end": 14.047
+},
+{
+"word": "my",
+"start": 14.047,
+"end": 14.211
+},
+{
+"word": "bowl.",
+"start": 14.211,
+"end": 14.375
+},
+{
+"word": "Gold",
+"start": 14.53,
+"end": 14.687
+},
+{
+"word": "Mythical!",
+"start": 14.687,
+"end": 15.07
+},
+{
+"word": "Point",
+"start": 15.225,
+"end": 15.4
+},
+{
+"word": "zero",
+"start": 15.4,
+"end": 15.702
+},
+{
+"word": "nine",
+"start": 15.702,
+"end": 15.877
+},
+{
+"word": "percent!",
+"start": 15.877,
+"end": 16.177
+},
+{
+"word": "The",
+"start": 16.332,
+"end": 16.475
+},
+{
+"word": "best",
+"start": 16.475,
+"end": 16.618
+},
+{
+"word": "cat",
+"start": 16.618,
+"end": 16.76
+},
+{
+"word": "in",
+"start": 16.76,
+"end": 16.903
+},
+{
+"word": "the",
+"start": 16.903,
+"end": 17.045
+},
+{
+"word": "whole",
+"start": 17.045,
+"end": 17.188
+},
+{
+"word": "server.",
+"start": 17.188,
+"end": 17.432
+},
+{
+"word": "Now",
+"start": 17.587,
+"end": 17.745
+},
+{
+"word": "everyone",
+"start": 17.745,
+"end": 18.131
+},
+{
+"word": "is",
+"start": 18.131,
+"end": 18.289
+},
+{
+"word": "jealous.",
+"start": 18.289,
+"end": 18.561
+},
+{
+"word": "And",
+"start": 18.716,
+"end": 18.916
+},
+{
+"word": "my",
+"start": 18.916,
+"end": 19.116
+},
+{
+"word": "cafe?",
+"start": 19.116,
+"end": 19.316
+},
+{
+"word": "Never",
+"start": 19.471,
+"end": 19.726
+},
+{
+"word": "empty",
+"start": 19.726,
+"end": 19.98
+},
+{
+"word": "again.",
+"start": 19.98,
+"end": 20.235
+}
+]

@@ -1,0 +1,74 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    170,
+    560,
+    910,
+    728
+  ],
+  "headline": [
+    "They laughed at",
+    "my cafe..."
+  ],
+  "beats": [
+    {
+      "line": "day 1: my cafe was empty",
+      "say": "On day one, my cafe was so empty that everyone laughed at it.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-empty-pan.mp4",
+      "start": 1
+    },
+    {
+      "line": "one net, one plain Tabby",
+      "say": "All I had was one tiny net and one plain Tabby.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-net1.mp4",
+      "start": 2,
+      "crop": [
+        170,
+        680,
+        910,
+        728
+      ]
+    },
+    {
+      "line": "so I flew across town",
+      "say": "So every single day, I flew across town hunting for cats.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 1.2
+    },
+    {
+      "line": "every single day",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 3.6,
+      "min": 2.0
+    },
+    {
+      "line": "one by one, it filled up",
+      "say": "One by one, my cafe filled up with cats.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-full-pan-trim.mp4",
+      "start": 1
+    },
+    {
+      "line": "customers everywhere",
+      "say": "Now customers line up out the door.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-push.mp4",
+      "start": 3
+    },
+    {
+      "line": "now they want to work here",
+      "say": "And the ones who laughed? They want a job at my cafe.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-coins.mp4",
+      "start": 0,
+      "crop": [
+        0,
+        1560,
+        450,
+        360
+      ]
+    }
+  ]
+}

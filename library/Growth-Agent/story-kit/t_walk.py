@@ -1,0 +1,11 @@
+import sys, time; sys.path.insert(0, "/mnt/project-files/Growth-Agent/story-kit")
+import story_kit as sk
+k = sk.Kit(samples=8)
+k.sun(2.5); k.sky((0.95,0.9,0.85),0.8)
+k.box((0,0,-0.1),(30,30,0.2),"floor_tile")
+k.box((0,8,4),(30,0.4,8),"cream")
+t = k.cat("Tabby", (0,2,0), 0)
+k.walk(t, (0,2,0), (0,-2,0), 0, 30)
+k.wag(t, 0, 30)
+k.camera([(0,(2.5,-7,1.6)),(30,(1.5,-5.5,1.2))], [(0,(0,0,0.6)),(30,(0,-1.5,0.6))])
+t0=time.time(); k.render("/tmp/sk/walk", 0, 30); print("anim", time.time()-t0)

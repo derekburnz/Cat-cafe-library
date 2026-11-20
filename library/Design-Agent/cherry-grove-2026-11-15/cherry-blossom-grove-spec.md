@@ -1,5 +1,7 @@
 # Cherry Blossom Grove: one week event area, cats and station (draft spec)
 
+**MOVED 2026-11-17 (Derek 14:29 UTC):** now proposed for Sat Mar 27 2027 20:00 UTC to Sat Apr 3 2027 20:00 UTC, after a Christmas update. The Dec 5 dates below are old. See ../schedule-2026-11-17/cherry-move-and-christmas-slot.md.
+
 Design-Agent, 2026-11-15 16:45 UTC. For issue #4386. Release placeholder: Sat Dec 5, 2026 (Derek 16:17 UTC). Nothing may be playable or visible in the game before then.
 
 ## Decided (Derek 2026-11-15 16:19 UTC: "do all 1 week long dec 5 start", no group announcement)

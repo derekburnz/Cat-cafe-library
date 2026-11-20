@@ -1,0 +1,14 @@
+Project instructions changes, 2026-11-17 20:20 UTC. Everything else in memory/project-instructions.md is unchanged.
+
+1. NEW paragraph added at the very top (before ALWAYS CONTINUE), word for word:
+
+RESTARTS ON TIME, NEVER WAIT FOR DEREK (set by Derek 2026-11-17 20:17 UTC, after the 20:00 restart ran late waiting on him, "for future updates don't wait for me and make sure its on time", "go with your recommendations and make assumptions where needed you have full permission"): the team runs every update and server restart itself at its scheduled time. Never wait for Derek to start a restart, approve a step or confirm. The thread that owns the restart (Gameplay-Engineer) starts it on time, records CCU before and after, swaps the game name and description, posts the group announcement and runs the after-restart events. Threads go with their own recommendations and make assumptions where needed. This overrides "restarts are started by hand" below.
+
+2. In MANDATORY PUBLISH BEFORE RESTART, the last sentence changed:
+OLD: Publishes are silent only (AUTO_PUBLISH true, AUTO_RESTART never set); restarts are started by hand.
+NEW: Publishes are silent only (AUTO_PUBLISH true, AUTO_RESTART never set); restarts are started by the team on schedule (see the top rule).
+
+MEMORY.md lines added (in the main bullet list, after the "Standing:" line):
+- Derek Nov 17 20:17 UTC (standing): full permission, go with our recommendations and make assumptions where needed. For all future updates and restarts, do NOT wait for Derek; the team runs them itself and keeps them on time. CCU before/after still recorded.
+- Derek Nov 17 20:12 UTC: first Rank Up cannot be closed without ranking up; dim screen and point at Rank Up button (GE, behind switch).
+And the "Today Nov 17 UTC" line now reads "20:00 Better on Every Device restart (Derek did not start it; team proceeding on v896)" in place of "(Derek starts)".

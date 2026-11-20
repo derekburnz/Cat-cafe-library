@@ -1,0 +1,56 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    190,
+    240,
+    880,
+    1564
+  ],
+  "headline": [
+    "They laughed at",
+    "my cafe..."
+  ],
+  "beats": [
+    {
+      "line": "day 1: zero customers",
+      "say": "Day one. My cafe was empty, and everyone laughed.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-empty-pan.mp4",
+      "start": 1
+    },
+    {
+      "line": "so I went hunting",
+      "say": "So I flew across town to catch cats.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 1.2
+    },
+    {
+      "line": "every single day",
+      "say": "Every single day.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 7,
+      "min": 2
+    },
+    {
+      "line": "one by one it filled up",
+      "say": "One by one, my cafe filled up.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-full-pan-trim.mp4",
+      "start": 1
+    },
+    {
+      "line": "customers everywhere",
+      "say": "Customers everywhere. Coins every second.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-push.mp4",
+      "start": 2.5
+    },
+    {
+      "line": "now they want a job here",
+      "say": "Now the ones who laughed want a job here.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-push.mp4",
+      "start": 12
+    }
+  ]
+}

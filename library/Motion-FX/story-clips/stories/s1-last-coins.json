@@ -1,0 +1,47 @@
+{
+  "headline": [
+    "In this",
+    "world..."
+  ],
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "beats": [
+    {
+      "line": "I had my last coins",
+      "say": "In this world, I had my last coins.",
+      "clip": "RAW/coins.mp4",
+      "start": 0
+    },
+    {
+      "line": "I spent them on the cheapest food",
+      "say": "So I spent them on the cheapest food...",
+      "clip": "RAW/kibble.mp4",
+      "start": 0
+    },
+    {
+      "line": "and then it happened",
+      "say": "and then it happened.",
+      "clip": "RAW/wait.mp4",
+      "start": 0,
+      "hold": 0.8
+    },
+    {
+      "line": "a MYTHICAL cat. 0.09%",
+      "say": "",
+      "clip": "RAW/reveal.mp4",
+      "start": 0,
+      "min": 3.0,
+      "hit": true
+    },
+    {
+      "line": "0.09% from the cheapest food",
+      "say": "",
+      "clip": "RAW/reveal.mp4",
+      "start": 3.0,
+      "min": 2.0
+    }
+  ]
+}

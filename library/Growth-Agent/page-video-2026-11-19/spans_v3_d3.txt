@@ -1,0 +1,12 @@
+# page video v3 draft 3 (Nov 19 17:00 UTC). Derek 16:25 + 16:51: first person pet; close waiter carry, then pull back through the upgrades.
+01-swing.mp4 0.8 2.0
+02-minigame.mp4 0.3 3.0
+03-catch-end.mp4 0.1 1.0
+04-safezone.mp4 1.0 3.0
+05-night-pet.mp4 0.5 4.0
+06-companion.mp4 0.5 5.0
+07-small-cafe.mp4 0.3 3.0
+07-small-cafe.mp4 4.6 1.0
+08a-cafe-tier1.mp4 0.5 2.0 zoom=1.6:1.35
+08b-cafe-tier5.mp4 0.5 2.0 zoom=1.35:1.15
+08c-cafe-tier10.mp4 0.5 2.0 zoom=1.15:1.0

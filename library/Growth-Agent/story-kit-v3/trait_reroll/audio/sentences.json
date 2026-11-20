@@ -1,0 +1,321 @@
+[
+ {
+  "text": "I dropped the saddest cat in my cafe into a magic pool, and he came out glowing pink!",
+  "start": 0.0,
+  "end": 3.751,
+  "words": [
+   0,
+   17
+  ],
+  "startFrame": 0,
+  "endFrame": 112
+ },
+ {
+  "text": "You see, in this world, every cat in your cafe can get a trait from the Mystic Pool.",
+  "start": 3.909,
+  "end": 7.404,
+  "words": [
+   18,
+   35
+  ],
+  "startFrame": 117,
+  "endFrame": 222
+ },
+ {
+  "text": "Most cats get Common.",
+  "start": 7.562,
+  "end": 8.468,
+  "words": [
+   36,
+   39
+  ],
+  "startFrame": 226,
+  "endFrame": 254
+ },
+ {
+  "text": "Grey and boring.",
+  "start": 8.626,
+  "end": 9.295,
+  "words": [
+   40,
+   42
+  ],
+  "startFrame": 258,
+  "endFrame": 278
+ },
+ {
+  "text": "Legendary cats strut down the street like they own it.",
+  "start": 9.453,
+  "end": 11.532,
+  "words": [
+   43,
+   52
+  ],
+  "startFrame": 283,
+  "endFrame": 345
+ },
+ {
+  "text": "But my cat was Biscuit.",
+  "start": 11.69,
+  "end": 12.574,
+  "words": [
+   53,
+   57
+  ],
+  "startFrame": 350,
+  "endFrame": 377
+ },
+ {
+  "text": "A plain tabby.",
+  "start": 12.732,
+  "end": 13.35,
+  "words": [
+   58,
+   60
+  ],
+  "startFrame": 381,
+  "endFrame": 400
+ },
+ {
+  "text": "Nobody wanted him.",
+  "start": 13.508,
+  "end": 14.297,
+  "words": [
+   61,
+   63
+  ],
+  "startFrame": 405,
+  "endFrame": 428
+ },
+ {
+  "text": "Not even the customers.",
+  "start": 14.456,
+  "end": 15.318,
+  "words": [
+   64,
+   67
+  ],
+  "startFrame": 433,
+  "endFrame": 459
+ },
+ {
+  "text": "So I carried him to the pool.",
+  "start": 15.477,
+  "end": 16.479,
+  "words": [
+   68,
+   74
+  ],
+  "startFrame": 464,
+  "endFrame": 494
+ },
+ {
+  "text": "Splash!",
+  "start": 16.637,
+  "end": 17.075,
+  "words": [
+   75,
+   75
+  ],
+  "startFrame": 499,
+  "endFrame": 512
+ },
+ {
+  "text": "Grey.",
+  "start": 17.233,
+  "end": 17.554,
+  "words": [
+   76,
+   76
+  ],
+  "startFrame": 516,
+  "endFrame": 526
+ },
+ {
+  "text": "Common.",
+  "start": 17.713,
+  "end": 18.095,
+  "words": [
+   77,
+   77
+  ],
+  "startFrame": 531,
+  "endFrame": 542
+ },
+ {
+  "text": "Splash!",
+  "start": 18.253,
+  "end": 18.692,
+  "words": [
+   78,
+   78
+  ],
+  "startFrame": 547,
+  "endFrame": 560
+ },
+ {
+  "text": "Grey again.",
+  "start": 18.85,
+  "end": 19.346,
+  "words": [
+   79,
+   80
+  ],
+  "startFrame": 565,
+  "endFrame": 580
+ },
+ {
+  "text": "The other cats laughed at him.",
+  "start": 19.504,
+  "end": 20.474,
+  "words": [
+   81,
+   86
+  ],
+  "startFrame": 585,
+  "endFrame": 614
+ },
+ {
+  "text": "I had one roll left.",
+  "start": 20.633,
+  "end": 21.522,
+  "words": [
+   87,
+   91
+  ],
+  "startFrame": 618,
+  "endFrame": 645
+ },
+ {
+  "text": "Biscuit looked at me.",
+  "start": 21.68,
+  "end": 22.425,
+  "words": [
+   92,
+   95
+  ],
+  "startFrame": 650,
+  "endFrame": 672
+ },
+ {
+  "text": "I looked at Biscuit.",
+  "start": 22.583,
+  "end": 23.293,
+  "words": [
+   96,
+   99
+  ],
+  "startFrame": 677,
+  "endFrame": 698
+ },
+ {
+  "text": "Splash!",
+  "start": 23.451,
+  "end": 23.89,
+  "words": [
+   100,
+   100
+  ],
+  "startFrame": 703,
+  "endFrame": 716
+ },
+ {
+  "text": "The water went quiet.",
+  "start": 24.048,
+  "end": 24.841,
+  "words": [
+   101,
+   104
+  ],
+  "startFrame": 721,
+  "endFrame": 745
+ },
+ {
+  "text": "Then it turned pink.",
+  "start": 24.999,
+  "end": 25.682,
+  "words": [
+   105,
+   108
+  ],
+  "startFrame": 749,
+  "endFrame": 770
+ },
+ {
+  "text": "Mythic!",
+  "start": 25.84,
+  "end": 26.247,
+  "words": [
+   109,
+   109
+  ],
+  "startFrame": 775,
+  "endFrame": 787
+ },
+ {
+  "text": "A four point nine percent chance!",
+  "start": 26.405,
+  "end": 27.616,
+  "words": [
+   110,
+   115
+  ],
+  "startFrame": 792,
+  "endFrame": 828
+ },
+ {
+  "text": "Cosmic Fortune!",
+  "start": 27.774,
+  "end": 28.505,
+  "words": [
+   116,
+   117
+  ],
+  "startFrame": 833,
+  "endFrame": 855
+ },
+ {
+  "text": "Now Biscuit earns double coins.",
+  "start": 28.663,
+  "end": 29.94,
+  "words": [
+   118,
+   122
+  ],
+  "startFrame": 859,
+  "endFrame": 898
+ },
+ {
+  "text": "Rare customers line up at the door just to meet him.",
+  "start": 30.098,
+  "end": 32.317,
+  "words": [
+   123,
+   133
+  ],
+  "startFrame": 902,
+  "endFrame": 969
+ },
+ {
+  "text": "And the cats that laughed?",
+  "start": 32.475,
+  "end": 33.324,
+  "words": [
+   134,
+   138
+  ],
+  "startFrame": 974,
+  "endFrame": 999
+ },
+ {
+  "text": "They want his autograph.",
+  "start": 33.482,
+  "end": 34.32,
+  "words": [
+   139,
+   142
+  ],
+  "startFrame": 1004,
+  "endFrame": 1029
+ }
+]

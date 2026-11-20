@@ -1,0 +1,75 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    170,
+    560,
+    910,
+    728
+  ],
+  "headline": [
+    "Every cat ran",
+    "from me..."
+  ],
+  "beats": [
+    {
+      "line": "every cat ran from me",
+      "say": "In this world, every cat used to run away from me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-net1.mp4",
+      "start": 2,
+      "crop": [
+        170,
+        680,
+        910,
+        728
+      ]
+    },
+    {
+      "line": "I searched everywhere",
+      "say": "I searched the park, the town, even the snowy mountain.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/mon23/mon23-snowy-push-DAY.mp4",
+      "start": 2
+    },
+    {
+      "line": "I was about to quit",
+      "say": "Still nothing. I was about to quit.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 3.6
+    },
+    {
+      "line": "one last bowl of food",
+      "say": "So I filled my bowl one last time, and waited.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/a-kibble-in.mp4",
+      "start": 0
+    },
+    {
+      "line": "then it walked in...",
+      "say": "Then it walked right up to me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 2.3
+    },
+    {
+      "line": "GOLD MYTHICAL!",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 6.8,
+      "min": 3.4,
+      "hit": true
+    },
+    {
+      "line": "it chose me",
+      "say": "Out of everyone in the server, it chose me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 10.2
+    },
+    {
+      "line": "now everyone wants to trade",
+      "say": "Now everyone begs to trade for my cat. Not a chance.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-push.mp4",
+      "start": 12
+    }
+  ]
+}

@@ -161,13 +161,13 @@ def sparkle(img, x, y, s, rgb=(255, 255, 255)):
 # ------------------------------------------------------------------------------------------------ the covers --
 def thu_rare():
     """THU_CAT picks the cut-out (a file in THU_DIR, default the home-thumbs cut/ folder) so the cover shows the cat
-    Sync really caught. THU_NUM and THU_WORD set the lines: "0.085%" and "MYTHICAL CAT!" for a Kibble Mythical, or
+    Sync really caught. THU_NUM and THU_WORD set the lines: "0.09%" (the in-game card) and "MYTHICAL CAT!" for a Kibble Mythical, or
     "1.5%" and "RAINBOW CAT!" for the Rainbow coat fallback."""
     folder = os.environ.get("THU_DIR", CUT)
     img = bg((70, 26, 92), (210, 80, 140), rays=(255, 210, 255), centre=(0.5, 0.5), seed=2)
     glow(img, W / 2, 900, 430, (255, 170, 220), 220)
     hero(img, cut(folder, os.environ.get("THU_CAT", "cat_Balloon"), 820), W / 2, 1290, rim=18, glow_rgb=(255, 150, 200))
-    words(img, os.environ.get("THU_NUM", "0.085%"), 250, 330)
+    words(img, os.environ.get("THU_NUM", "0.09%"), 250, 330)
     words(img, os.environ.get("THU_WORD", "MYTHICAL CAT!"), 120, 520, fill=(255, 235, 245), fill2=(255, 160, 200))
     for (x, y, s) in ((170, 760, 46), (900, 700, 60), (860, 1180, 40), (210, 1150, 34)):
         sparkle(img, x, y, s)

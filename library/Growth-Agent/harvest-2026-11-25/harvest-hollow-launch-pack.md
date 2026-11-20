@@ -61,7 +61,7 @@ Give it no end date, because the area closing must not take a code away.
 ## 6. Countdown, restart and Notify Me
 - NO hourglass icons (Derek 21:49 UTC Nov 15, overrides the release process). Old line: Hourglass icons from Tue Nov 24 20:00 UTC (Model-Agent/icons-countdown-2026-11/harvest-hollow-2026-11-25/): 24H, 6H, 3H, 1H, 30 MIN and NOW, with NOW kept until 21:00 UTC Nov 25.
 - The restart at 20:00 UTC is hand-started. The banners before it say admin events are coming, and the admin events run right after. Have the build live well before 20:00.
-- In game, the Notify Me ask has to roll to the next event 10 min after the launch. That needs the next event's Roblox Event and UpdateEvents entry. If none exists by Nov 24, ask Derek which update comes next (Cherry Blossom Grove #4386 is the candidate; Derek said its timing is decided later).
+- In game, the Notify Me ask has to roll to the next event 10 min after the launch. That needs the next event's Roblox Event and UpdateEvents entry. Next after Harvest is the Christmas update (Derek drafts; proposed Sat Dec 12 20:00 UTC). Growth makes its Roblox Event once Derek names it, and GE adds it to UpdateEvents. Cherry Blossom Grove moved to Mar 27 2027 (Derek, Nov 17).
 
 ## 7. Reads
 - Nov 28: ads (cut rule), area visits by tier, harvest cats caught per player, Tier 1 players reaching Tier 2 during the event compared with the week before (the Tier 2 gate is a pull to level up).

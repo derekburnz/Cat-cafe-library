@@ -1,0 +1,10 @@
+# page video v3 draft 4 (Nov 19 17:50 UTC). Derek 17:31 and 17:32: side pet on cat tree; one smooth cafe take ending on the 08 camera; no collector; shorter catch end and companion run.
+01-swing.mp4 0.8 2.0
+02-minigame.mp4 0.3 2.5
+03-catch-end.mp4 0.1 0.5
+04-safezone.mp4 1.0 3.0
+05-night-pet.mp4 0.4 4.0
+06-companion.mp4 0.5 4.0
+07-small-cafe.mp4 0.6 6.0
+08b-cafe-tier5.mp4 0.5 3.0
+08c-cafe-tier10.mp4 0.5 3.0

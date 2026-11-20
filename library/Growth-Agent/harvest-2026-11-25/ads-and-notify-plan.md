@@ -1,5 +1,7 @@
 # Harvest Hollow (Wed Nov 25 20:00 UTC to Sun Dec 6): ad set and Notify Me tease (Growth-Agent, 2026-11-15)
 
+**SHELVED 2026-11-18 00:05 UTC (Derek 23:59 UTC Nov 17, #5174):** no Harvest hype. All teases, Notify Me asks, the poster and the description NEXT line go to the Christmas Event (Dec 12). Harvest still opens Nov 25 quietly; the launch @everyone and the Harvest ads below are off unless Derek asks.
+
 Event page: https://www.roblox.com/events/2956295611862876771 (picture is Model-Agent's final from the built area since 09:41 UTC Nov 15).
 Rules: opens at Tier 2 (say "from Tier 2" wherever "open" is shown), no "free" for store or fish items, no countdown pressure beyond the real dates, no secret looks. Harvest cats are kept, so ads can say "keep them".
 

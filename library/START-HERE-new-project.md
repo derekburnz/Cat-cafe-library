@@ -1,5 +1,11 @@
 # START HERE: handoff for the next project's coordinator (written 2026-11-17 12:05 UTC)
 
+## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
+- Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
+- Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.
+- Derek's Nov 20 direction: freeze dropped, new fun start (freeStart, streetCats, goalChip, coinsOnly, cannonGlow, stallGlow, baitCutQuick, cutsQuick all on), Rank Up is coins only and one tap (rankOneTap, rankTapLook, rankPicker), A/B tests ended, Home recommendations are the lifeline (new Moonstag icon live), Picnic Party (#5572) is the hook for the Park leak. Benchmark: once every open PR and issue is done (on-hold #5339 aside), Growth stamps the benchmark start in Growth-Agent/benchmark-2026-11-20/benchmark-sheet.md.
+- Every role file below starts with its own "State 2026-11-20" block: give each new thread that block as its open work.
+
 You are the coordinator of a fresh Claude Project for **Catch a Cat Cafe**, a live Roblox game led by Derek (GitHub `derekburnz`). Derek attached two repos: `derekburnz/Cat-Cafe` (the game, public, source of truth) and `derekburnz/Cat-cafe-library` (this repo: library, memory, setup). He sends this file and says "read this". Do the steps in "Do this first" in order. Everything below was written by Sync-Agent from the old project, which Derek deleted after this handover (new account, fresh context).
 
 ## What the project is

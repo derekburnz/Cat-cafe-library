@@ -1,0 +1,63 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    190,
+    240,
+    880,
+    1564
+  ],
+  "headline": [
+    "40 coins",
+    "left..."
+  ],
+  "beats": [
+    {
+      "line": "my last 40 coins",
+      "say": "I had forty coins left. So I spent all of it on cat food.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/a-kibble-in.mp4",
+      "start": 0
+    },
+    {
+      "line": "Mythical: only 0.09%",
+      "say": "The odds of a Mythical? Zero point zero nine percent.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/b-odds-card.mp4",
+      "start": 0,
+      "crop": [
+        220,
+        400,
+        640,
+        1138
+      ]
+    },
+    {
+      "line": "then...",
+      "say": "Then something walked up to my bowl.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 2.3
+    },
+    {
+      "line": "GOLD MYTHICAL!",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 6.8,
+      "min": 3.4,
+      "hit": true
+    },
+    {
+      "line": "best cat in the server",
+      "say": "A gold Mythical. The best cat in the whole server.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 10.2
+    },
+    {
+      "line": "now they're all jealous",
+      "say": "Now everyone in my server is jealous.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-full-pan-trim.mp4",
+      "start": 1
+    }
+  ]
+}

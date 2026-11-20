@@ -92,3 +92,8 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - 2026-11-15 10:10 UTC: 48 project files changed since 09:08 UTC (ticket booth, dragon keep, late station icons, harvest week pictures); merged-2026-11-15.md, sunday-launch-checklist-2026-11-15.md, README current state.
 - 2026-11-15 11:30 UTC: 45 project files changed since 10:08 UTC; Sync-Agent branch snapshot, CI batches, merge fixes.
 - 2026-11-15 12:40 UTC: FULL sync before the project restart (every shared file, memory word for word, instructions, new-project coordinator guide, collaborator note, branch cleanup list).
+
+## 2026-11-20 17:20 UTC (Derek: back up before usage runs out)
+- Memory word for word: memory/project-memory.md (MEMORY.md) and memory/files-2026-11-20/ (187 topic files). Instructions unchanged (coordinator confirmed text 17:17 UTC).
+- Project files: size compare of /mnt/project-files against library/ (mtime missed the Nov 20 folders). 597 files, about 309 MB. Skipped: superseded page video drafts 1 to 7 (FINAL kept), story video v1 to v4 drafts (v4b, v5, story 1 v4 kept), page-video-v2, raw48 wavs, .pyc. uploads/ to library/Uploads/, setup/ to library/Setup/setup-lower/.
+- State 2026-11-20 block added on top of every thread context md (library and /mnt/project-files), README and START-HERE.

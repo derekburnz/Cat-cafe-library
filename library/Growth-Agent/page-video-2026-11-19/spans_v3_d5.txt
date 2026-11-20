@@ -1,0 +1,10 @@
+# page video v3 draft 5 (Nov 19 18:40 UTC). Catch ends before circle 9 (03 dropped); new pet halfway up the tree; companion from 2.5 s; draft 3 cafe without the jump cut, new clean 08a.
+01-swing.mp4 0.8 2.0
+02-minigame.mp4 0.3 3.0
+04-safezone.mp4 1.0 3.0
+05-night-pet.mp4 0.4 4.0
+06-companion.mp4 2.5 4.0
+07-small-cafe-v3.mp4 0.3 3.0
+08a-cafe-tier1.mp4 1.5 3.0 zoom=1.6:1.35
+08b-cafe-tier5.mp4 0.5 3.0 zoom=1.35:1.15
+08c-cafe-tier10.mp4 0.5 3.0 zoom=1.15:1.0

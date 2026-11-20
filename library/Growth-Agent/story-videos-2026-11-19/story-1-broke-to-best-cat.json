@@ -1,0 +1,75 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    170,
+    560,
+    910,
+    728
+  ],
+  "headline": [
+    "In this",
+    "world..."
+  ],
+  "beats": [
+    {
+      "line": "I was down to my last coins",
+      "say": "In this world, I was so broke I only had forty coins left.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s1/s1-low-coins.mp4",
+      "start": 0,
+      "crop": [
+        0,
+        1560,
+        450,
+        360
+      ]
+    },
+    {
+      "line": "I spent it all on cat food",
+      "say": "So I spent every last coin on food for my bowl.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/a-kibble-in.mp4",
+      "start": 0
+    },
+    {
+      "line": "Mythical: only 0.09%",
+      "say": "Everyone said a Mythical would never come. Zero point zero nine percent.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/b-odds-card.mp4",
+      "start": 0,
+      "crop": [
+        220,
+        730,
+        640,
+        512
+      ]
+    },
+    {
+      "line": "and then...",
+      "say": "And then, something walked up to my bowl.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 2.3
+    },
+    {
+      "line": "GOLD MYTHICAL!",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 6.8,
+      "min": 3.4,
+      "hit": true
+    },
+    {
+      "line": "the best cat in the server",
+      "say": "A gold Mythical. The best cat in the whole server.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 10.2
+    },
+    {
+      "line": "now they're all jealous",
+      "say": "Now everyone in the server wants to see my cat. And they are so jealous.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/tue24/tue24-s3-full-pan-trim.mp4",
+      "start": 1
+    }
+  ]
+}

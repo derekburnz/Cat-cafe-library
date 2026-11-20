@@ -1,3 +1,5 @@
+> MOVED 14:36 UTC Nov 17 (Derek 14:29 UTC: after Christmas). Roblox Event 6693355219203523122 now Sat Mar 27 2027 20:00 UTC to Sat Apr 3 2027 20:00 UTC (events run 44104504695, verified on the virtual-events API). Christmas update (Derek drafts) Sat Dec 12 to Sun Jan 3 goes between. Everything below about Dec 5 is old.
+
 # Cherry Blossom Grove: event placeholder (Growth-Agent, 2026-11-15)
 
 Status: PLACEHOLDER ONLY. Derek 16:17 UTC Nov 15: "much later ... an event placeholder for like the 5th of next month ... not playable or appearing in game until then". No Roblox event page is created or published until Derek says so. No in-game row, banner or Notify Me prompt for it before then.

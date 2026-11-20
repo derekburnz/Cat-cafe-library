@@ -1,0 +1,63 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    190,
+    240,
+    880,
+    1564
+  ],
+  "headline": [
+    "Every cat ran",
+    "from me..."
+  ],
+  "beats": [
+    {
+      "line": "every cat ran from me",
+      "say": "Every cat in this game used to run from me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 10
+    },
+    {
+      "line": "I searched everywhere",
+      "say": "I searched the park, the town, everywhere.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sat21/sat21-cannon.mp4",
+      "start": 1.2
+    },
+    {
+      "line": "one last bowl",
+      "say": "So I filled my bowl one last time.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/a-kibble-in.mp4",
+      "start": 0
+    },
+    {
+      "line": "then it walked in...",
+      "say": "Then it walked right up to me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 2.3
+    },
+    {
+      "line": "GOLD MYTHICAL!",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 6.8,
+      "min": 3.4,
+      "hit": true
+    },
+    {
+      "line": "it chose me",
+      "say": "Out of everyone in the server, it chose me.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/thu19/cde-comet.mp4",
+      "start": 10.2
+    },
+    {
+      "line": "now everyone wants to trade",
+      "say": "Now everyone begs to trade for it. Not a chance.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/sun22/sun22-push.mp4",
+      "start": 2.5
+    }
+  ]
+}

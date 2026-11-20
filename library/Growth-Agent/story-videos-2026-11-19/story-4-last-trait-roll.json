@@ -1,0 +1,101 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "headline": [
+    "My last",
+    "trait roll..."
+  ],
+  "beats": [
+    {
+      "line": "one roll left",
+      "say": "In this world, I had one trait roll left.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 0,
+      "crop": [
+        290,
+        840,
+        500,
+        400
+      ]
+    },
+    {
+      "line": "everything on this roll",
+      "say": "Everyone told me to save it. I didn't.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 1.6,
+      "crop": [
+        290,
+        840,
+        500,
+        400
+      ]
+    },
+    {
+      "line": "and then...",
+      "say": "And then the screen went dark.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 4.4,
+      "crop": [
+        40,
+        640,
+        1000,
+        800
+      ],
+      "min": 2.6
+    },
+    {
+      "line": "it kept going...",
+      "say": "Uncommon... rare... legendary... it kept going.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 7.2,
+      "crop": [
+        40,
+        640,
+        1000,
+        800
+      ]
+    },
+    {
+      "line": "MYTHIC! only 4.9%",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 11.6,
+      "crop": [
+        40,
+        640,
+        1000,
+        800
+      ],
+      "min": 2.8,
+      "hit": true
+    },
+    {
+      "line": "MYTHIC TRAIT!",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 14.6,
+      "crop": [
+        40,
+        640,
+        1000,
+        800
+      ],
+      "min": 1.6
+    },
+    {
+      "line": "Cosmic Fortune: +100% income",
+      "say": "A Mythic trait, on my very last roll. Now my cat makes double coins, and the whole server wants it.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 16.3,
+      "crop": [
+        220,
+        830,
+        470,
+        376
+      ]
+    }
+  ]
+}

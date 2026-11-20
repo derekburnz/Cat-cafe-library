@@ -1,0 +1,167 @@
+[
+ {
+  "text": "In this world, the rarest cats only come to you for the right food.",
+  "start": 0.0,
+  "end": 2.945,
+  "words": [
+   0,
+   13
+  ],
+  "startFrame": 0,
+  "endFrame": 88
+ },
+ {
+  "text": "Every cat I chased ran away from me.",
+  "start": 3.116,
+  "end": 4.708,
+  "words": [
+   14,
+   21
+  ],
+  "startFrame": 93,
+  "endFrame": 141
+ },
+ {
+  "text": "The alley.",
+  "start": 4.879,
+  "end": 5.281,
+  "words": [
+   22,
+   23
+  ],
+  "startFrame": 146,
+  "endFrame": 158
+ },
+ {
+  "text": "The park.",
+  "start": 5.452,
+  "end": 5.905,
+  "words": [
+   24,
+   25
+  ],
+  "startFrame": 163,
+  "endFrame": 177
+ },
+ {
+  "text": "Even the snowy mountain.",
+  "start": 6.076,
+  "end": 7.031,
+  "words": [
+   26,
+   29
+  ],
+  "startFrame": 182,
+  "endFrame": 210
+ },
+ {
+  "text": "So I went home and filled my bowl one last time.",
+  "start": 7.202,
+  "end": 9.435,
+  "words": [
+   30,
+   40
+  ],
+  "startFrame": 216,
+  "endFrame": 283
+ },
+ {
+  "text": "Then I waited.",
+  "start": 9.605,
+  "end": 10.207,
+  "words": [
+   41,
+   43
+  ],
+  "startFrame": 288,
+  "endFrame": 306
+ },
+ {
+  "text": "Something glowed at the end of the street.",
+  "start": 10.377,
+  "end": 11.78,
+  "words": [
+   44,
+   51
+  ],
+  "startFrame": 311,
+  "endFrame": 353
+ },
+ {
+  "text": "It walked right past everyone else...",
+  "start": 11.951,
+  "end": 13.334,
+  "words": [
+   52,
+   57
+  ],
+  "startFrame": 358,
+  "endFrame": 400
+ },
+ {
+  "text": "and sat down at my bowl.",
+  "start": 13.505,
+  "end": 14.51,
+  "words": [
+   58,
+   63
+  ],
+  "startFrame": 405,
+  "endFrame": 435
+ },
+ {
+  "text": "Gold Mythical!",
+  "start": 14.681,
+  "end": 15.277,
+  "words": [
+   64,
+   65
+  ],
+  "startFrame": 440,
+  "endFrame": 458
+ },
+ {
+  "text": "Zero point zero nine percent!",
+  "start": 15.447,
+  "end": 16.812,
+  "words": [
+   66,
+   70
+  ],
+  "startFrame": 463,
+  "endFrame": 504
+ },
+ {
+  "text": "Out of the whole server, it chose me.",
+  "start": 16.982,
+  "end": 18.455,
+  "words": [
+   71,
+   78
+  ],
+  "startFrame": 509,
+  "endFrame": 553
+ },
+ {
+  "text": "Now everyone wants to trade for it.",
+  "start": 18.626,
+  "end": 20.149,
+  "words": [
+   79,
+   85
+  ],
+  "startFrame": 558,
+  "endFrame": 604
+ },
+ {
+  "text": "Not a chance.",
+  "start": 20.32,
+  "end": 20.941,
+  "words": [
+   86,
+   88
+  ],
+  "startFrame": 609,
+  "endFrame": 628
+ }
+]

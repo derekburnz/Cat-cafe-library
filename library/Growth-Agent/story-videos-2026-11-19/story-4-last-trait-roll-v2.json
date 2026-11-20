@@ -1,0 +1,94 @@
+{
+  "voice": "af_bella",
+  "speed": 0.95,
+  "music": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/CatCafe_Trailer_Music_28s.wav",
+  "hit": "/mnt/project-files/Motion-FX-Agent/Sound-Agent/trailer/sfx/CatCafe_Sfx_CatchSparkle.wav",
+  "end_seconds": 2,
+  "crop": [
+    190,
+    240,
+    880,
+    1564
+  ],
+  "headline": [
+    "My last",
+    "trait roll..."
+  ],
+  "beats": [
+    {
+      "line": "one roll left",
+      "say": "I had one trait roll left.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 0,
+      "crop": [
+        255,
+        620,
+        560,
+        996
+      ]
+    },
+    {
+      "line": "everything on this roll",
+      "say": "Everyone told me to save it. I didn't.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 1.6,
+      "crop": [
+        255,
+        620,
+        560,
+        996
+      ]
+    },
+    {
+      "line": "and then...",
+      "say": "Then the screen went dark.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 4.4,
+      "crop": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "min": 2.2
+    },
+    {
+      "line": "it kept going...",
+      "say": "Uncommon... rare... legendary... it kept going.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 7.2,
+      "crop": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "line": "MYTHIC! only 4.9%",
+      "say": "",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 11.6,
+      "crop": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "min": 2.8,
+      "hit": true
+    },
+    {
+      "line": "double coins forever",
+      "say": "A Mythic, on my very last roll. Double coins forever.",
+      "clip": "/mnt/user-data/uploads/catch a cat cafe/short-video/raw/s2/s2-roll-2.mp4",
+      "start": 16.3,
+      "crop": [
+        200,
+        560,
+        490,
+        871
+      ]
+    }
+  ]
+}

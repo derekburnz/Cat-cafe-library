@@ -1,7 +1,7 @@
 # Harvest Hollow fold: Review-QA test plan (Wed Nov 18 2026)
 
 Stack: #4382 service <- #4397 world <- #4401 pie <- #4420 cats <- #4428 strays <- #4433 reward <- #4439 owned; #4401 <- #4435 board.
-Latest passed heads (Nov 17 12:56 UTC): owned #4439 at 6e9d5c979 (adds the closed Index note), board #4435 at 88d0a21a3 (main merge SAME_CODE). #5079 tomorrowCard is in main now, so the fold count is 46.
+Latest passed heads (Nov 17 12:56 UTC): owned #4439 at e6e2fd555 (closed Index note, economy x3, main merged, count 46, #5089 regrow spots, arch moved to (-21, 55)), board #4435 at 88d0a21a3 (main merge SAME_CODE). #5079 tomorrowCard is in main now, so the fold count is 46. UPDATE 15:12 UTC: #5109 adds cannonCue to OFF_BY_DEFAULT (main 46), so the fold (plus harvestPieLow) must count 47; #4439 needs a main merge that resolves the LiveFlags spec to 47.
 Passed heads: owned #4439 at 2af256e4a, board #4435 at 6deb671d1. Save 50 to 51. Adds switch harvestPieLow; harvestHollow is an on-by-default kill switch, area opens on its dates (Nov 25 to Dec 6).
 
 ## Timeline (UTC)
@@ -35,9 +35,9 @@ Pass when the only differences are: main's own changes, the LiveFlags.spec count
 
 ## 4. Studio run on the fold head (Sync drives; dates moved in the dev copy)
 1. Fresh save and an old v50 save both load; old save migrates to 51, no console errors.
-2. Arch trip lands on the spawn; +10 shows once a day; Home from the area goes home.
-3. Set is solid: no gaps under stall, board or pumpkins; arch clear of lamps and benches.
-4. Pumpkin hides when picked and regrows. "+N pumpkins" toast shows (open item from Nov 17 run).
+2. Arch trip lands on the spawn; +40 shows once a day; Home from the area goes home.
+3. Set is solid: no gaps under stall, board or pumpkins; arch at (-21, 55) clear of lamps and benches and not over the Spin Wheel pill from the cannon pad.
+4. Pumpkin hides when picked and regrows; a soil mound and shoot with a filling ring shows while it regrows (#5089). "+N pumpkins" toast shows (open item from Nov 17 run).
 5. Tier 2 player nets a harvest stray; Tier 1 cannot catch there; a caught cat with no camp goes home within about 1 s; a recaught stray gives no double pumpkins.
 6. HarvestPieCount rises within 30 s of a harvest catch; "baked" toast at 8/8 (open item); reward owed once to each helper; pie gives exactly 1 spin.
 7. Board: pie and count shown, a pin shows with your avatar within 1 s, second pin inside 10 s is grey; pin from outside the area ignored; prompt works from both sides (open item).

@@ -1,12 +1,14 @@
-# Brief: build a public Roblox game starter repo from this library
+# Brief: build Derek's Roblox game starter template from this library
 
-You are reading this inside a Claude project that has one repository attached: Derek's private library repo for his Roblox game. Your job is to turn what is in it into a clean, public, game-neutral starter repo. Derek will share that repo with friends who want to make their own Roblox game with Claude. A friend attaches the starter repo to a new Claude project, types "setup", and gets the same working setup Derek built: the agent threads, the skills, the review and publish pipeline, the rules and the growth and video playbooks. None of the facts from Derek's game come with it.
+You are running in the Claude desktop app. Derek added his private library repo as a local folder: he downloaded it from GitHub as a ZIP and unzipped it, so you have files on disk but no git and no GitHub access. The library holds everything his project for one Roblox game (Catch a Cat Cafe) learned.
+
+Your job is to turn it into a clean, game-neutral starter template. This template is mainly for Derek himself: he will start every future Roblox game from it. Secondarily he may make it public and share it with friends. When a new project starts, the template repo is attached to a new Claude project and the owner types "setup". They get the same working setup Derek built: the agent threads, the skills, the review and publish pipeline, the rules, his working style and the growth and video playbooks. None of the facts from the old game come with it.
 
 Derek wrote this goal himself. This brief was written by the Claude thread that kept his library in order, so it names the real files to draw from. Make reasonable choices without stopping to ask. List every choice you made at the end of your output, so Derek can check them in one place.
 
 ## Who the finished repo is for
 
-The readers are Derek's friends. Some can code and some cannot. Most know little about Luau or Roblox Studio. Some have a game idea and some have none. They will run the same kind of Claude project Derek used:
+The main reader is Derek starting his next game. He knows networking and Linux, but not much Luau or Roblox Studio, so the setup should keep explaining Roblox concepts the first time they come up. Sometimes he will have a game idea and sometimes not. A friend reading it later should also be able to follow it, so nothing may depend on knowing the old project. Both will run the same kind of Claude project Derek used:
 - A project chat with a coordinator Claude.
 - One thread per agent role.
 - A shared files folder.
@@ -44,7 +46,7 @@ This is Derek's list, with notes on what each item means.
 
 5. **A `library/Setup/` folder** with the general working rules and a starter project-instructions text and memory seed. Derek's are `library/Setup/0-project-instructions.txt`, `1-coordinator-guide.md`, `2-threads-and-models.md`, `3-working-rules.md`, `4-library-and-sync.md` and `memory-seed/MEMORY.md`. These are the best starting point, once stripped.
 
-6. **A starter game repo folder.** This item is not on Derek's list, and I recommend adding it. Derek asked for "the same skills/tools", and in his setup those live in the game repo, not the library. Without them a friend gets the threads but none of the know-how.
+6. **A starter game repo folder.** This item is not on Derek's list, and I recommend adding it. Derek asked for "the same skills/tools", and in his setup those live in the game repo, not the library. Without them a new game gets the threads but none of the know-how.
 
    Add a folder such as `starter-game-repo/` that setup copies into the person's new game repo. It holds:
    - A `CLAUDE.md` with studio rules, made from the game repo's `CLAUDE.md`. Its text is in this library's memory and setup files. The original is the public repo `derekburnz/Cat-Cafe`, if you can reach it.
@@ -122,16 +124,32 @@ Ship the scripts as tools with a short README each. Check each script for hard-c
 
 ## What to strip
 
-Strip everything specific to Catch a Cat Cafe or to Derek. A friend's game must not inherit any of it, and some of it is private. That includes:
+Strip everything specific to Catch a Cat Cafe and to Derek's accounts and machines. A new game must not inherit any of it, and some of it is private. That includes:
 - The game's name and every working title (Catch a Cat Cafe, Cat Cafe, purr-pot), the slug `cat-cafe` and code names like `CatCafe*`. Paths such as `games/cat-cafe/` become a placeholder like `games/<game-slug>/`.
 - Every feature, area, cat, item, event and switch name from the game: Moonstag, Picnic Party, Park, Alleyway, Mystic Pool, Snowglobe Village, Cherry Blossom Grove, Harvest Hollow, DragonKeep, Rank Up tiers, rankTapLook and so on. Keep a switch only as an example of the method, with a made-up neutral name.
 - All ids: the place id, the universe id, the group id and group name (Creampuff Games), asset ids, thread ids (`cmsg_...`), session ids, run ids, commit SHAs, PR and issue numbers (every `#1234`) and Remote Control environment ids.
 - All dated facts, numbers and results: funnel percentages, D1 and D7, playtime, ad spend, benchmark stamps, scheduled task times, and the folder names with dates in them. A starter folder holds a template, not a log.
-- Derek's personal details:
-  - His name, GitHub username, email, city and time zone.
-  - His machine names and paths, such as DESKTOP-DFOGFG7 and `C:\Users\Derek\...`.
-  - His accounts: Roblox, Creator Hub, Buffer, social and ads.
-  - His preferences that are his alone, such as no emojis, no dashes and no Oxford commas, a no decision cards rule, and the "friend" naming rule. Turn the useful idea behind them into a general setting, for example "write short plain replies and lead with the answer; ask the owner on setup for their own style rules and save them to memory".
+- Derek's personal and account details:
+  - His GitHub username, email and Roblox group. His time zone can become a setup question ("what time zone are you in?") with ET as the default.
+  - His machine names and paths, such as DESKTOP-DFOGFG7 and `C:\Users\Derek\...`. Setup should ask for the PC name and game folder instead.
+  - His accounts and logins: Roblox, Creator Hub, Buffer, social and ads. Keep the rule that Claude never types passwords or codes and uses the owner's signed-in browser only when the owner says so.
+
+**What to keep from Derek himself.** Because the template is mainly his, keep his general working preferences and studio rules as the defaults, written as "owner preferences" that setup confirms in one question (so a friend can change them):
+- Answer first, in plain short words.
+- No emojis, no dashes and no Oxford commas.
+- Lists only when asked.
+- No decision cards in the project chat: plain text options with a recommended pick.
+- No new threads unless the owner says so in their own words.
+- Never stop: threads keep working through open issues and PRs, park what is stuck and take the next one.
+- Auto-merge every PR once Review-QA passes it.
+- Publish silently, and never restart servers unless the owner says so.
+- A switch goes on the same hour its PR publishes, and off switches stay for rollback.
+- Every tutorial change ships behind an off switch.
+- Studio runs only on the owner's PC through the Sync agent.
+- Original IP and young-audience rules.
+- Buffer and social posts go out only on the owner's say.
+
+Strip only the things tied to the old game, its dates and its accounts.
 - The friend collaborator, the second project and the `friend/` branch rule. You may keep a general "two projects share one repo" section as an option, with no names.
 - Secrets. The library is meant to hold names only, never values, but scan anyway:
   - Keep the secret names as a list the person must create themselves: `ROBLOX_PUBLISH_KEY` (or a neutral name like `ROBLOX_OPEN_CLOUD_KEY`) and `ROBLOX_GROUP_KEY`.
@@ -169,7 +187,7 @@ Derek's current files hold months of dated sections. Draw the lasting rules from
 
 ## How to work, given the budget
 
-Derek is paying for this run from a fixed API credit, so be economical.
+Derek is paying for this run from a fixed API credit, so be economical. The repo is a local unzipped folder, so read files from disk; there is no git history to search.
 - Do not read every dated folder.
 - Read these in full: `README.md`, `library/Setup/*`, `memory/project-instructions.md`, `memory/project-memory.md`, `library/Coordinator/Coordinator.md`, `library/Coordinator/scheduled-tasks-2026-11-21.md`, each role md, `library/Sync-Agent/repo-mirror/` and the growth and video sources named above.
 - Read the topic files in `memory/files-2026-11-21/` by name when a name looks general: lane, trap, process, policy or checklist.
@@ -177,20 +195,18 @@ Derek is paying for this run from a fixed API credit, so be economical.
 
 ## Where to put the output
 
-Do not make anything public yourself. Derek decides that.
-- If you can commit, put the whole starter repo in a new top-level folder, `public-template/`, on a new branch named `public-template` in this library repo, and open a pull request. Do not change anything outside that folder.
-- If you cannot commit, give the full file tree and every file's content in your reply, or as a downloadable archive if your environment allows one.
+Build the template in a new folder next to the library folder (a sibling, not inside it), named `roblox-game-template`. Do not change anything inside the library folder. If you cannot write outside the library folder, use `roblox-game-template/` at the library's top level instead and say so.
 
-Then tell Derek in a few plain lines how to publish it:
-1. Create a new empty public GitHub repo.
-2. Copy the contents of `public-template/` into it.
-3. Commit and push.
-4. Optionally mark it as a template repository in its settings, so friends can press "Use this template".
+You cannot push to GitHub, and you should not try. When you are done, tell Derek in a few plain lines how to upload it as a new repo:
+1. On github.com, create a new empty repository (private for now; he can make it public later).
+2. On its empty page, choose "uploading an existing file", drag in everything inside `roblox-game-template/` (including `.github` and `.gitignore`; turn on showing hidden files if they don't appear) and commit.
+3. Or, with Git installed: `git init`, `git add .`, `git commit -m "Starter template"`, `git remote add origin <new repo URL>`, `git push -u origin main` from inside the folder.
+4. Optionally, mark it as a template repository in Settings, so each new game can start with "Use this template".
 
 ## Final scrub before you finish
 
-Run these checks over `public-template/` and fix every hit, or explain why one is fine.
-1. Search, ignoring case, for: `cat cafe`, `catcafe`, `cat-cafe`, `purr`, `derek`, `burnz`, `creampuff`, `moonstag`, `toronto`, `friend`, `gmail`, `DESKTOP-`, `C:\Users`, `cmsg_`, `cse_`, `env_`, `session_`.
+Run these checks over `roblox-game-template/` and fix every hit, or explain why one is fine.
+1. Search, ignoring case, for: `cat cafe`, `catcafe`, `cat-cafe`, `purr`, `derek`, `burnz`, `creampuff`, `moonstag`, `gmail`, `DESKTOP-`, `C:\Users`, `cmsg_`, `cse_`, `env_`, `session_`. Also search for `friend` and keep only general uses (such as sharing the template with friends), never the old collaborator rules. In the template, call the person "the owner", not Derek.
 2. Search for:
    - Any run of 9 or more digits (place, universe, group and asset ids).
    - Any `#` followed by 3 or more digits (PR and issue numbers).
@@ -198,7 +214,7 @@ Run these checks over `public-template/` and fix every hit, or explain why one i
    - Anything that looks like a key or token: `ghp_`, `sk-`, `Bearer`, long base64 strings.
 3. List any image, video, archive or binary file left in the folder. There should be none unless you made it new and neutral.
 4. Confirm every third-party skill folder still has its `LICENSE`, and that `THIRD_PARTY.md` is present.
-5. Read the README once from top to bottom as a friend with no context would. Then follow the "setup" steps in your head with a person who has no game idea, and check that nothing points to a file that does not exist.
+5. Read the README once from top to bottom as someone with no memory of the old project would. Then follow the "setup" steps in your head with a person who has no game idea, and check that nothing points to a file that does not exist.
 
 ## What to send back
 

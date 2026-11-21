@@ -4,7 +4,7 @@ These scheduled tasks lived in the old project and die when it is deleted. In th
 
 | # | Name | Fires (UTC) | ET | Owner |
 |---|---|---|---|---|
-| 1 | 1 AM ET server restart | 2026-11-21 05:49 | Nov 21 12:49 AM | Gameplay-Engineer |
+| 1 | 1 AM ET server restart | 2026-11-21 05:49 | Nov 21 12:49 AM | DONE early at 01:28:03 UTC Nov 21. Do NOT recreate. |
 | 2 | Day after reads: rank cue, missed catch, hood trail | 2026-11-21 04:15 | Nov 20 11:15 PM | Growth-Agent |
 | 3 | noIntro before and after read | 2026-11-21 04:20 | Nov 20 11:20 PM | Growth-Agent |
 | 4 | tomorrowBoard D1 read | 2026-11-21 14:45 | Nov 21 9:45 AM | Growth-Agent |

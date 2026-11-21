@@ -2,7 +2,7 @@
 
 This repo, `derekburnz/Cat-cafe-library`, is the memory and handoff for the Roblox game **Catch a Cat Cafe**. The game code is `derekburnz/Cat-Cafe` (public, the source of truth; its `CLAUDE.md` holds the studio rules). The library has one branch, `main`.
 
-**Last full sync: 2026-11-21 00:50 UTC, when Derek wrapped up the old project.**
+**Last full sync: 2026-11-21 01:35 UTC, when Derek wrapped up the old project.**
 
 ## If you are the coordinator of a new project, do this
 Derek attaches both repos and says "go through the README of the library repo". Then:
@@ -43,7 +43,8 @@ For Derek: answer first in plain short words, with no emojis, no dashes and no O
 - **Benchmark start:** Nov 20 22:39:07 UTC (5:39 PM ET), the parkCatchNormal publish, stamped after Derek passed the tutorial on his phone and iPad. The sheet is `library/Growth-Agent/benchmark-2026-11-20/benchmark-sheet.md`. Leave 13:33 to 14:33 UTC Nov 20 out of both sides.
 - **Read schedule:** +24 h (Nov 22 00:45 UTC), +2 d D1 (Nov 23 14:30), +3 d (Nov 24 00:00), +8 d D7 (Nov 30 15:00).
 - **Go/no-go: Mon Nov 30** (16:00 UTC read). Keep going if D1 is 6% or more and playtime is 12 min or more. Stop if D1 is under 4% and playtime under 9 min. In between, run one more two week round only if both moved at least halfway.
-- **Restart queued:** 1:00 AM ET Nov 21 (06:00 UTC) with a 10 min warning, run by Gameplay-Engineer through restart-servers.yml with warnings "600 120 30 0". If the old project is gone before 05:49 UTC, run it by hand from the Actions tab and add the minute to the benchmark sheet.
+- **Last restart:** Nov 21 01:28:03 UTC (restart-servers run 44849268408, 10 min warning). Every server is on main 8eb118371. No restart is pending.
+- **Final Studio checks done** (Derek checked them himself, Nov 21 01:17 UTC): tip card X #5630, cat names above the gem #5636, Mystic Pool pad skip #5629, Christmas-only poster #5632.
 - **Home recommendations are the lifeline**, because they are the only way the game runs without losing money on ads. The earliest retry is Dec 1 to 7. The levers are tap rate, the first minute, the icon and pictures. Live icon: Moonstag on orange, asset 86982971395403.
 - **New start is live** (Alleyway start, one tap coins-only Rank Up, Picnic Party, Tier 3 at 25,000). Details are in memory `MEMORY.md` under NEW START.
 - **Switches off on purpose:** adventCalendar (until Nov 29), bowlOptionsList, nightLine, autoRankUp, harvestHollow (vaulted), catchFirst, firstFlightDirect, nightCatch, rally, parkFirstCalm, cherryGrove (Grove PR #5339 merged behind an off switch; spring event, never switch on without Derek).

@@ -15,7 +15,7 @@ Rules:
 **Why:** Derek judged the v3 kit video clearly better than the v2 recut gameplay stories.
 **How to apply:** remake stories 1 to 3 the same way before their Buffer slots, and use it for every new story. Related: [[social-media-plan-2026-11-19-stories]]
 
-Captions (Derek Nov 19 20:13 UTC): no long descriptions. Only "Catch A Cat Cafe on Roblox", the link, and as many related tags as each app allows (YouTube 15, more voids all; TikTok 20; Instagram 5). Buffer now: trait reroll v3 Thu Nov 19 4 PM ET, story 2 v2 Fri 4 PM, story 3 v2 Sat 11 AM, story 1 v2 Sun Nov 22 11 AM (Fri/Sat still long captions until their v3 remakes replace them).
+Captions (Derek Nov 19 20:13 UTC): no long descriptions. Only "Catch A Cat Cafe on Roblox", the link, 3 to 5 plain search words such as cat game, Roblox, cozy game (also in the reel alt text; Derek OK Nov 21 17:03 UTC after the reels study), and as many related tags as each app allows (YouTube 15, more voids all; TikTok 20; Instagram 5). Buffer now: trait reroll v3 Thu Nov 19 4 PM ET, story 2 v2 Fri 4 PM, story 3 v2 Sat 11 AM, story 1 v2 Sun Nov 22 11 AM (Fri/Sat still long captions until their v3 remakes replace them).
 
 Nov 20 01:05 UTC: story 2 v3 (they laughed, Derek OK 00:53 UTC) is in Fri Nov 20 4 PM ET on all three with short captions. Story 3 v3 (it chose me) draft sent, awaiting OK for Sat 11 AM. Story 1 v3 (broke to best) rendering. Finals: Growth-Agent/story-videos-v3/. Trait reroll v3 published Nov 19 4:01 PM ET on all three. YouTube: keep title plus description hashtags at 15 or fewer in total. Renders: background runs are killed at 2 h, so render in 585 s foreground chunks (tools/render.py resumes); assemble with story-kit-v3/tools/assemble.sh.
 

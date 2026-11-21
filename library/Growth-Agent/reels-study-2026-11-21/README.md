@@ -33,6 +33,7 @@ Derek asked us to watch 5 Instagram reels and keep whatever helps Catch a Cat Ca
 - Voiceover beats plain B-roll.
 
 ## What Catch a Cat Cafe should copy (format only, not their art, music or text)
+Derek said "go with recommended" on Nov 21 17:03 UTC: this list is the plan for the next story videos. Buffer still pushes only on his say.
 - **First second: show the best moment, not the opener.** Our story videos open with "In this town". Keep that line, but put it over the most striking shot (a Rare cat catch, the cannon launch, a Picnic Party swarm) instead of a slow establishing shot. Test a version that opens on a big number on screen, such as "1 of 50 cats" or "Tier 3 in 5 minutes".
 - **A progress counter on screen.** For example "Cat 1/5" on a "5 cats you can catch in your first 10 minutes" video, or a 0/3 tracker for Picnic Party cats.
 - **A recurring narrator character:** one of our own cats (for example the Moonstag) in a corner of every video, the same way each time.
@@ -40,7 +41,7 @@ Derek asked us to watch 5 Instagram reels and keep whatever helps Catch a Cat Ca
 - **Aim for 25 to 40 s.** Cut anything without a visual change in the next 3 s.
 - **End card:** keep our rule (icon plus join line), and add a comment question that fits a young audience, such as "Which cat would you catch first?" Do not copy "comment X and I'll DM you": that is DM bait, and our players are kids.
 - **Use Instagram trial reels** to test 2 or 3 hooks for the same story video and post the winner. This fits Derek's rule that Buffer pushes only on his say: Derek picks the winner.
-- **Captions:** our rule is game name, link and tags (Instagram 5). Per these reels, add 3 to 5 plain search words in the caption and in the alt text. Proposed to Derek, not yet approved; keep the current caption rule until he says yes.
+- **Captions:** our rule is game name, link and tags (Instagram 5). Per these reels, add 3 to 5 plain search words in the caption and in the alt text. Derek approved this Nov 21 17:03 UTC ("go with recommended"): captions are now game name, link, 3 to 5 plain search words and tags.
 
 ## Leads worth a look later
 - In the same feed, a Roblox creator (mayo_rbx) posted "how they make those 'In This World' videos". That is the trend our story videos follow. Watch it before the next story video batch.

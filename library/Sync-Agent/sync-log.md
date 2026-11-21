@@ -102,3 +102,7 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - Memory word for word: memory/project-memory.md and memory/files-2026-11-21/ (188 topic files; replaces files-2026-11-20). Instructions word for word from Coordinator/final-2026-11-21/project-instructions.md (unchanged text).
 - Project files: 19 new or changed files (every thread handoff, GE handoff-2026-11-21 with scripts, Growth handoff-2026-11-21, benchmark sheet).
 - README rewritten as the one rebuild guide. Scheduled tasks listed in library/Coordinator/scheduled-tasks-2026-11-21.md.
+
+## 2026-11-21 09:45 UTC (tidy, Derek's ask)
+- Moved: root Sync-Agent/ into library/Sync-Agent/; library/Motion-FX/ into library/Motion-FX-Agent/video-tools/; library/Uploads/hearth/ into library/Derek-uploads/hearth/; library/Research-Agent/ into library/Growth-Agent/Research-Agent/key-stats-private/; library/Setup/setup-lower/ to library/Coordinator/instructions-history/; older memory files into memory/archive/; START-HERE-new-project.md and Setup/new-project-coordinator.md into library/Archive/old-entry-files/.
+- Deleted (in git history before the tidy commit): library/Archive/Derek-machines (6,780 files, 2.2 GB, old PC and laptop copies), superseded old-* picture folders in Model-Agent and Growth upload-pack, 7 .pyc files. Added .gitignore.

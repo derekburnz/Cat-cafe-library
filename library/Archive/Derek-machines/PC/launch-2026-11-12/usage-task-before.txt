@@ -1,5 +1,0 @@
-﻿Task: CatCafe Usage Check
-Saved (UTC): 2026-11-12 02:56:46Z
-Execute: wscript.exe
-Arguments: "C:\Users\Derek\Documents\cat-cafe-usage\run-hidden.vbs"
-WorkingDirectory: C:\Users\Derek\Documents\cat-cafe-usage

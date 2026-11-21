@@ -1,9 +1,0 @@
-{
-    "ok":  true,
-    "weekly_utilization":  0.32,
-    "weekly_percent":  32,
-    "weekly_resets_at":  "Nov 15, 5pm (America/Toronto)",
-    "status":  "not_reported",
-    "source":  "usage_command",
-    "checked_utc":  "2026-11-12T02:19:15Z"
-}

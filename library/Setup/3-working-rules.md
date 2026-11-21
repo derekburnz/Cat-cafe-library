@@ -13,7 +13,7 @@ The authoritative text is `memory/project-instructions.md` (word for word from t
 - **Publishing now:** main publishes itself after every passing merge (new servers only, about 20 minutes). This replaces the 2026-11-09 "publish all at once" rule below.
 - **#1 RULE:** the coordinator starts no new thread unless Derek says so in his own words. No decision cards in the project chat (a press opens a reply thread).
 - **Attachments:** a post that says "here is" a picture carries the file in `attached_outputs` from `/mnt/project-files`.
-- **Derek's machines:** since 2026-11-14 he works on his laptop (`C:\Users\Derek\Documents\cat-cafe`); the old PC folder is mirrored in `library/PC/`, laptop QA pictures in `library/Laptop/`.
+- **Derek's machines:** since 2026-11-14 he works on his laptop (`C:\Users\Derek\Documents\cat-cafe`); the old PC folder is mirrored in `library/PC/ (deleted Nov 21 2026, in git history)`, laptop QA pictures in `library/Laptop/`.
 
 ## Working with the person
 

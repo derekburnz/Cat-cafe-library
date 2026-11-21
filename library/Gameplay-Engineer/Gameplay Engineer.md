@@ -1,5 +1,9 @@
 # Gameplay Engineer (current as of 2026-11-17 11:40 UTC, handover to the new project)
 
+## State 2026-11-21 00:45 UTC (project wrap-up; read this first, it wins over everything below)
+- Read the wrap-up handoff first: library/Gameplay-Engineer/handoff-2026-11-21/README.md (state, switch minutes, pending reads, how this thread works, helper scripts in scripts/, the 05:49 UTC restart task). Then the library README for the rebuild steps and library/Coordinator/scheduled-tasks-2026-11-21.md for the tasks to recreate.
+- Board clear at wrap-up: no open PRs or issues in derekburnz/Cat-Cafe. Benchmark start Nov 20 22:39:07 UTC, go/no-go Mon Nov 30.
+
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
 - Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
 - Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.

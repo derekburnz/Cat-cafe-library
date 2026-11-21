@@ -82,7 +82,7 @@ The sources are `library/Setup/3-working-rules.md`, `memory/project-instructions
 - Creator Store assets scanned for scripts before use.
 - Secrets only in environment variables or GitHub secrets, never in files, chat or memory.
 - Uploads owned by the group, not a person: see memory `user-owned-images-trap-2026-11-18.md`.
-- Tutorial rules: the player taps every step (dim plus arrow), no menu opens by itself, and every tutorial change ships behind an off switch. See `tutorial-skips-2026-11-20.md` and the Design-Agent md.
+- Tutorial rules: the player taps every step (dim plus arrow), no menu opens by itself and every tutorial change ships behind an off switch. See `tutorial-skips-2026-11-20.md` and the Design-Agent md.
 
 **The skills.** Keep all of `library/Sync-Agent/repo-mirror/skills/`, with these conditions:
 - The third-party ones are MIT and listed in `skills/THIRD_PARTY.md`. Keep each one's `LICENSE` and keep `THIRD_PARTY.md`, because a public repo must keep those notices.
@@ -104,7 +104,7 @@ The sources are `library/Setup/3-working-rules.md`, `memory/project-instructions
 Leave out lessons that only make sense for the old game's features.
 
 **The growth playbook:**
-- How Roblox Home recommendations work and what moves them: tap rate on the icon, quitting in the first minute, quitting between 1 and 3 minutes, and the icon and thumbnails. Sources: `library/Growth-Agent/video-research-2026-11-16/` (it has an index file), `library/Growth-Agent/research/`, `home-recs-*` folders and memory `home-recs-2026-11-20.md`.
+- How Roblox Home recommendations work and what moves them: tap rate on the icon, quitting in the first minute, quitting between 1 and 3 minutes and the icon and thumbnails. Sources: `library/Growth-Agent/video-research-2026-11-16/` (it has an index file), `library/Growth-Agent/research/`, `home-recs-*` folders and memory `home-recs-2026-11-20.md`.
 - How to set up funnels with analytics events. Sources: `funnels-2026-11-20/` and `funnel-tracking-changes.md`.
 - How to run a benchmark and a go or no-go read. Use `library/Growth-Agent/benchmark-2026-11-20/benchmark-sheet.md` and `go-no-go-2026-11-19/` as the format only. Replace the numbers with blanks, but keep the "typical game" reference column if its source is a public Roblox benchmark. Say where the number came from.
 - How to read A/B tests.

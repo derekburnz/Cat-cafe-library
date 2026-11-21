@@ -128,7 +128,7 @@ Strip everything specific to Catch a Cat Cafe and to Derek's accounts and machin
 - The game's name and every working title (Catch a Cat Cafe, Cat Cafe, purr-pot), the slug `cat-cafe` and code names like `CatCafe*`. Paths such as `games/cat-cafe/` become a placeholder like `games/<game-slug>/`.
 - Every feature, area, cat, item, event and switch name from the game: Moonstag, Picnic Party, Park, Alleyway, Mystic Pool, Snowglobe Village, Cherry Blossom Grove, Harvest Hollow, DragonKeep, Rank Up tiers, rankTapLook and so on. Keep a switch only as an example of the method, with a made-up neutral name.
 - All ids: the place id, the universe id, the group id and group name (Creampuff Games), asset ids, thread ids (`cmsg_...`), session ids, run ids, commit SHAs, PR and issue numbers (every `#1234`) and Remote Control environment ids.
-- All dated facts, numbers and results: funnel percentages, D1 and D7, playtime, ad spend, benchmark stamps, scheduled task times, and the folder names with dates in them. A starter folder holds a template, not a log.
+- All dated facts, numbers and results: funnel percentages, D1 and D7, playtime, ad spend, benchmark stamps, scheduled task times and the folder names with dates in them. A starter folder holds a template, not a log.
 - Derek's personal and account details:
   - His GitHub username, email and Roblox group. His time zone can become a setup question ("what time zone are you in?") with ET as the default.
   - His machine names and paths, such as DESKTOP-DFOGFG7 and `C:\Users\Derek\...`. Setup should ask for the PC name and game folder instead.

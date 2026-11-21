@@ -1,5 +1,8 @@
 # Growth Agent (setup file, rewritten 2026-11-15 02:00 UTC, open work updated 12:20 UTC)
 
+## Reels study 2026-11-21 (read before any short video or Buffer post)
+- library/Growth-Agent/reels-study-2026-11-21/README.md: what 5 viral reels Derek picked do (payoff in the first second, one idea per beat with an on-screen counter, word-by-word subtitles, a recurring narrator character, a comment-question ending, trial reels) and what Catch a Cat Cafe should copy. It also gives the working route to watch reels: Claude in Chrome on Derek's signed-in browser, with his OK. Agent-Reach can't open single reels.
+
 ## State 2026-11-21 00:45 UTC (project wrap-up; read this first, it wins over everything below)
 - Read the wrap-up handoff first: library/Growth-Agent/handoff-2026-11-21/README.md (state, recipes, Buffer queue, all scheduled reads with UTC times and prompts, before numbers). Then the library README for the rebuild steps and library/Coordinator/scheduled-tasks-2026-11-21.md for the tasks to recreate.
 - Board clear at wrap-up: no open PRs or issues in derekburnz/Cat-Cafe. Benchmark start Nov 20 22:39:07 UTC, go/no-go Mon Nov 30.

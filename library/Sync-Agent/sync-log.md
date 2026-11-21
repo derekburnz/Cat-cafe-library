@@ -97,3 +97,8 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - Memory word for word: memory/project-memory.md (MEMORY.md) and memory/files-2026-11-20/ (187 topic files). Instructions unchanged (coordinator confirmed text 17:17 UTC).
 - Project files: size compare of /mnt/project-files against library/ (mtime missed the Nov 20 folders). 597 files, about 309 MB. Skipped: superseded page video drafts 1 to 7 (FINAL kept), story video v1 to v4 drafts (v4b, v5, story 1 v4 kept), page-video-v2, raw48 wavs, .pyc. uploads/ to library/Uploads/, setup/ to library/Setup/setup-lower/.
 - State 2026-11-20 block added on top of every thread context md (library and /mnt/project-files), README and START-HERE.
+
+## 2026-11-21 00:50 UTC (FINAL, Derek wrapped up the project)
+- Memory word for word: memory/project-memory.md and memory/files-2026-11-21/ (188 topic files; replaces files-2026-11-20). Instructions word for word from Coordinator/final-2026-11-21/project-instructions.md (unchanged text).
+- Project files: 19 new or changed files (every thread handoff, GE handoff-2026-11-21 with scripts, Growth handoff-2026-11-21, benchmark sheet).
+- README rewritten as the one rebuild guide. Scheduled tasks listed in library/Coordinator/scheduled-tasks-2026-11-21.md.

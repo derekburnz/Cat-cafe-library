@@ -1,5 +1,11 @@
 # Sync Agent (merged role, 2026-11-11)
 
+## State 2026-11-21 00:50 UTC (FINAL, project wrap-up; wins over everything below)
+- Derek closed the old project. The library README is the one rebuild guide. Memory and instructions are copied word for word to memory/ (index plus 188 topic files in memory/files-2026-11-21/). All scheduled tasks are listed in library/Coordinator/scheduled-tasks-2026-11-21.md.
+- PC Remote Control: DESKTOP-DFOGFG7, folder C:\Users\Derek\Downloads\catch a cat cafe, start with start_remote_control. The session parks often; only a message from Derek in the Sync thread wakes it. Never drive Studio while Derek is active, never save the QA place, never join live, never press Robux buttons. Studio screen_capture leaves out AlwaysOnTop billboards, so use real screen grabs for those. VirtualInputManager is blocked from MCP, so pad tests are simulated KeyCodes.
+- Not yet looked at in Studio: the TipCard X fix #5630, catNamesTop #5636 (#5633: name above the gem at 8, 20 and 45 studs, small and tall cat, 640x360 and 1920x1080), the Mystic intro pad hold #5629 and the Christmas-only poster #5632. Design says the X re-look can be dropped.
+- Library sync: compare by size, not mtime (the mount's mtimes miss files). Skip superseded video drafts and raw48 wavs. Push to a branch, open a PR and merge it with the full 40 character head SHA.
+
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
 - Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
 - Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.

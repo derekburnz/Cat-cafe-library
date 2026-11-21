@@ -1,4 +1,17 @@
-# Design Agent (updated 2026-11-17 11:35 UTC, handover)
+# Design Agent (updated 2026-11-21 00:45 UTC, wrap-up handoff)
+
+## State 2026-11-21 00:45 UTC (project wrap-up handoff; read this first, it wins over every older section)
+- Nothing of Design's is in flight. No open PR, no open claim, no scheduled tasks, no uncommitted work. Branch claude/project-thread-8xc8nf has no open PR (last was #5630, merged); a new thread starts its branch from origin/main.
+- Shipped and live Nov 20 (all UTC), each behind a switch that is on; turning the switch off is the rollback:
+  - rankTapLook (#5593, on 16:33:44): green one tap RANK UP button on the goal card. Breath and outline fix rode #5610.
+  - askClean (#5610, on 17:25:35): clean look for AskCard (slide-in asks). Also covers TipCard (one-line context tips) since #5626 (published 19:15:33) and the X letter fix #5630 (published 20:20:43). Toasts (pills) are unchanged on purpose.
+  - Theme.potionColors.picnic_time (#5615).
+  - catNamesTop (issue #5633, Motion-FX PR #5636, published 21:45, on 21:46): wild cat names sit above the rarity diamond and NEW pill. Design wrote the spec; Motion-FX built it because Effects/ is theirs.
+- Not verified in the live game by Design: the TipCard X fix (#5630) and catNamesTop. Sync's re-look of the X was queued and never came back. First job for the next Design thread if Derek reports a covered name or a blank X: check those two in Studio or on a phone.
+- Rules learned this round (also in memory): no menu opens by itself and the player is never moved without their own tap (only exception: rankPicker at the cannon after Rank Up, Derek Nov 20 16:03); scenes are short with no skip, or gone; every first-session change ships behind an off switch that goes on the hour it publishes; no restarts unless Derek says so.
+- Code traps: UI/init.luau is at Luau's 200 local limit (hang state on a UI.<name> table). Tween.popIn reuses a frame's first UIScale and cancels tweens on it, so looping scale tweens must restart themselves. A UIGradient on a TextLabel or TextButton tints the text too, so put the letter on a child label. CI's luau-lsp is stricter than the local analyze on string unions: cast literals (`"secondary" :: Button.Style`). The place is landscape only, so check narrow layouts at 640x360, not portrait.
+- Design does not edit `src/client/Effects/` (Motion-FX) or Controllers and server code (GE). Write the spec in a GitHub issue and hand it to the owner thread.
+- Files from this round: ask-card-2026-11-20/ (mock), rank-button-2026-11-20/, new-start-2026-11-20/ (new start specs and step list).
 
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
 - Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.

@@ -95,3 +95,7 @@ Files: Model-Agent/icon-k2-fullbacon-2026-11-20/CatCafe_GameIcon_K7b_Moonstag_or
 State Nov 20 13:43 UTC: all three assets still Pending at Roblox. Live icon is still K2 (Excalipurr, cut legs).
 
 State Nov 20 14:13 UTC: all three Moonstag assets are Completed. Live icon is Moonstag Plain (saved 14:13 UTC, checked by eye). The editor page shows the old picture for a short while after saving; trust the games/icons check.
+
+## CANCELLED Nov 20 19:47 UTC (Derek): "remove the event for device improvements tmmr no need for it". Do NOT run any step in this sheet. Saturday icon swaps, admin events and the group post are cancelled (both Saturday scheduled tasks deleted 19:50 UTC). Event card 8108785197822116451 must be deleted in Creator Hub (browser was not connected at 19:50 UTC; retry scheduled 20:11 UTC). Gameplay removes the sign and Notify Me entry in PR #5632 so they show Christmas only. The live icon stays Moonstag Plain.
+
+DONE Nov 20 20:10 UTC: event card deleted in Creator Hub; public page returns 404.

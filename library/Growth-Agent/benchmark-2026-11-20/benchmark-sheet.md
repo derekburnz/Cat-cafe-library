@@ -4,11 +4,19 @@ Growth, Nov 20 2026. Derek, 10:33 AM ET: "once all across the board is clear we 
 
 ## Benchmark start
 
-**NOT STAMPED YET.** The coordinator says when every PR and issue is done. Then this line gets the minute (UTC and ET), the place version, and the list of switches on at that minute. Everything after that minute is "after". Nothing below changes.
+**STAMPED Nov 21 00:23 UTC (Nov 20 7:23 PM ET), after Derek's word: "did both tests and they were good" (phone and iPad tutorial test passed).** The start is the last publish before that word, per the rule that a later change moves the start: **Nov 20 22:39:07 UTC (5:39 PM ET), parkCatchNormal ON (#5638)**. Everything on new servers after that minute is "after". Nothing below changes.
+
+Place version: main after the Nov 20 20:57:53 UTC full restart (f4f59bc5a), plus the later look and fix publishes (latest seen: main 5a1e52ba0 at 21:45 UTC; parkCatchNormal publish 22:39 UTC; no later change found as of 00:23 UTC Nov 21, board 0 PRs and 0 issues).
+
+Switches on at the stamp (all on, new servers): the new start (spawnAlley, noIntro, freeStart, coinsOnly, rankOneTap with rankTapLook, rankDimTwo, spotHeld, firstCatArrow, picnicParty, tier3Up 25,000, tiersEasy, askClean, catNamesLow, catNamesTop from 21:46, bowlPassOptions, padSkip, padHud, rankLeftLog from 19:41:24, cutsQuick and baitCutQuick, secondCatQuiet, codesRingTown, steadySoft), plus bowlAutoFree 21:46:21 (Auto refill and Auto claim free from Tier 2, Auto Bowl pass not sold), picnicCardFix 22:17:39 (basket card fixed, opens full), parkCatchNormal 22:39:07 (no slow one-shot circle on Park cats; Park catch rates expected to drop a little). Still off on purpose: adventCalendar, bowlOptionsList, nightLine, autoRankUp, harvestHollow, catchFirst, firstFlightDirect, nightCatch, rally, parkFirstCalm.
+
+Caveat: servers started before 22:39 UTC kept their older builds until they closed (the 20:57:53 restart replaced everything, so the only older-build servers are those that kept running through the later publishes: bowlAutoFree, picnicCardFix, parkCatchNormal and catNamesTop reached new servers only). Treat the first hours after 22:39 UTC as a mix and read Park catch and basket numbers from the first full day (Nov 21 UTC) on. Leave 13:33 to 14:33 UTC Nov 20 out of both sides.
+
+**Board state:** every PR and issue done at 20:15 UTC Nov 20. Derek OK'd a full server restart, done 20:57:53 UTC Nov 20 (run 44815794343), every server now on main f4f59bc5a with every switch on. This is the candidate start minute, because it is the first minute with one build on every server. The start is stamped after Derek's phone and iPad test; if he changes anything first, the stamp moves to that change's minute.
 
 ## What we measure, and the lines to beat
 
-These are the same lines as the go or no-go review (Growth-Agent/go-no-go-2026-11-19/go-no-go-review.md). Decision day stays Thu Dec 3.
+These are the same lines as the go or no-go review (Growth-Agent/go-no-go-2026-11-19/go-no-go-review.md). Decision day moved by Derek (Nov 21 00:23 UTC) from Thu Dec 3 to Mon Nov 30; same thresholds. Only the Nov 21 and 22 cohorts have a D7 by then.
 
 | Measure | Before | Keep going | Stop | Typical game |
 |---|---|---|---|---|
@@ -80,7 +88,7 @@ In Growth-Agent/reads-2026-11-20/picnic-basket-read.md: 60% of Park arrivals cat
 2. Start + 2 days: first D1 for the first day's players.
 3. Start + 3 days: the same funnels on three full days, to match the before window above.
 4. Start + 8 days: first D7.
-5. Thu Dec 3: the keep going or stop read.
+5. Mon Nov 30 (moved from Dec 3, Derek Nov 21 00:23 UTC): the keep going or stop read, 16:00 UTC (11 AM ET).
 
 ## To keep it a clean benchmark
 
@@ -104,3 +112,15 @@ Retired without a read: the one-by-one switch reads from Nov 17 and 18 (rankUpRi
 ## Changes after the Nov 20 15:33 UTC call (look only or small, new servers only)
 
 rankTapLook 16:33:44 UTC Nov 20 (green house RANK UP button, same one tap; sits on rank_ready to tier_2). Others: bowlNoPops, decorNoBang, giftBangMine, feedInstant, richInside, townFast, catNames (full minutes in go-no-go-2026-11-19/plan-a-clean-test.md). If the benchmark minute is stamped after these, they are part of the start; if before, name them in the reads they touch.
+
+## Standing goals (issues #5285 and #5295 merged into #5285, the single Growth goals issue, Nov 20, Derek's call; closed Nov 20 19:05 UTC, goals saved in memory growth-goals)
+
+- **Bounce goal (was #5285, Derek Nov 18).** Both first-play bounce numbers under 10%, and fewer clickers who never join. Where it stands: leaving in under 60 s 20.31% and 61 to 180 s 23.44% (56 day read, Nov 18; Home test Nov 14 to 18: 19% and 23%). The "keep going" column above (13% or less) is the first step. Read both numbers from Creator Hub, Acquisition, Home recommendations, at the benchmark reads and on Nov 30. The game page to play loss (about 72% of clickers never join) stays a line in every ads and Home read.
+- **Social plan (was #5295).** The weekly plan lives at Growth-Agent/social-2026-11-18/social-media-plan.md and the process at the story kit memory (every video opens "In this world", ends on the game icon and a join line, captions are the game name, the link and tags only). Posting stays on Derek's say. Results read Sun Nov 22 15:00 UTC, then weekly.
+
+## Lines moved here from Review-QA (issues #5496 and #5516 closed Nov 20)
+
+- **Touch catch gap (was #5496).** Park catch started to caught, by device. Before (onboarding_v9, Nov 17 to 19): phone 65% (409 of 629), tablet 70% (248 of 354), computer 88% (183 of 207), console 75% (73 of 97), all 71% (920 of 1,294). Goal: phones and tablets within 10 points of computers. The new start fixes (easy Park catches at any rarity, #5566) are in the "after".
+- **Rank Up press rate (was #5516).** Tier 1 Rank Up ready to Tier 2. Before (onboarding_v9, Nov 17 to 19): all 88% (1,762 of 2,004), phone 90% (904 of 1,006), tablet 83% (483 of 579), computer 89% (240 of 270), console 92% (119 of 130). The old card lost 12% after the cue (it was 3% before rankUpSteps). After: the new start's first read (Nov 20) shows only 51% of Rank Up ready reaching Tier 2 (18 of 35), so this is the line to watch first. Read from 18:43 UTC Nov 20 (rankDimTwo on 16:58, made to hold by spotHeld at 18:42:54). Events for the exact press rate: rank_up_ready_first and rank_up_pressed_first.
+
+**Pending note (Nov 21 00:24 UTC):** Gameplay restart planned 06:00 UTC Nov 21 (1 AM ET). Add the exact minute and place version here when they send it; servers before it ran older builds.

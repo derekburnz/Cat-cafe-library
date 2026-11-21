@@ -1,0 +1,40 @@
+ M assets/cat-cafe/blender/build_all.py
+ M assets/cat-cafe/blender/doorsets.py
+ M assets/cat-cafe/blender/icons.py
+ M assets/cat-cafe/exports/gates.md
+ M assets/cat-cafe/exports/manifest.json
+ M games/cat-cafe/default.project.json
+ M games/cat-cafe/src/client/Controllers/WalkUpController.luau
+ M games/cat-cafe/src/client/Effects/StationCircles.luau
+ M games/cat-cafe/src/client/UI/Components/Button.luau
+ M games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+ M games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+ M games/cat-cafe/src/client/UI/Screens/RankUp.luau
+ M games/cat-cafe/src/client/UI/init.luau
+ M games/cat-cafe/src/server/Services/BaitService.luau
+ M games/cat-cafe/src/server/Services/CafeService.luau
+ M games/cat-cafe/src/server/Services/CannonService.luau
+ M games/cat-cafe/src/server/Services/CatService.luau
+ M games/cat-cafe/src/server/World/WalkUpCircles.luau
+ M games/cat-cafe/src/shared/Cannon.luau
+ M games/cat-cafe/src/shared/Config.luau
+ M games/cat-cafe/src/shared/LiveFlags.luau
+ M games/cat-cafe/src/shared/WalkUp.luau
+ M games/cat-cafe/tests/specs/Cannon.spec.luau
+ M games/cat-cafe/tests/specs/LiveFlags.spec.luau
+ M games/cat-cafe/tests/specs/UpdatePosterLogic.spec.luau
+?? assets/cat-cafe/blender/decor_tabs.py
+?? assets/cat-cafe/exports/CatCafe_Plot_FrontDoor.fbx
+?? assets/cat-cafe/exports/CatCafe_Plot_FrontDoor.glb
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_All.png
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_Floor.png
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_Lawn.png
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_Plants.png
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_Style.png
+?? assets/cat-cafe/exports/icons/CatCafe_Icon_DecorTab_Walls.png
+?? assets/cat-cafe/rbx/CatCafe_Plot_FrontDoor.model.json
+?? assets/cat-cafe/ui/update-posters/EventThumb_CatCompanion_1920x1080.png
+?? assets/cat-cafe/ui/update-posters/UpdatePoster_CatCompanion_1024x576.png
+?? games/cat-cafe/src/shared/StrayMeets.luau
+?? games/cat-cafe/tests/specs/StrayMeets.spec.luau
+2be3dac91b199aff9c398329ef7a52d98e1e1570 2026-11-19T00:28:27+00:00

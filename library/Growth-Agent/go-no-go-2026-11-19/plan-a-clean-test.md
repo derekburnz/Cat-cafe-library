@@ -112,3 +112,34 @@ Derek: "Finish up with all A/B tests (I don't care how new they make it hard to 
 - 16:33:44 UTC Nov 20 (Design): rankTapLook ON (flags run 44774472545, #5593, published 16:26:45, servers after that only): the one tap RANK UP button is the green house button with a slow breath, look only, same one tap. Sits on rank_ready to tier_2. Next: askClean (#5610).
 
 - Read note (Review-QA via coordinator, 17:12 UTC Nov 20): once spawnAlley (#5618) is on, saves that left before step 1 join the new start on a later session, so onboarding_v10 gets a few second-session joins. Count them separately or say so in reads; first-session joins are the clean group.
+
+- 17:25:35 UTC Nov 20 (Design): askClean ON (flags run 44783102308, #5610, published 17:19:16): clean look for the slide-in ask cards, look only, same timing and events. Same publish fixed rankTapLook (button breathes, no white outline flash); both show on servers started after 17:19 UTC.
+
+- 17:50 UTC Nov 20 first new start read: 51 free saves; Rank Up ready 69% but only 51% of them reach Tier 2 (old 88%); Park arrival to Tier 3 79%. File reads-2026-11-20/new-start-first-read.md.
+
+- 17:38 UTC Nov 20 (GE): firstCatchCoins 16:38, rankDimTwo 16:58 (read rank_ready to tier_2 from here), spawnAlley #5618 published 17:07. See new-start-first-read.md.
+
+- 18:43 UTC Nov 20 (GE), new servers only: steadySoft 17:08:56, firstCatArrow 17:41:59, spawnAlley 18:28:13, tier3Up 18:28:57 (Tier 3 now 25,000 coins), secondCatQuiet 18:29:42, catNamesLow 18:31:08, spotHeld 18:42:54. Earlier: rankDimTwo 16:58:28, picnicParty 16:59:19, codesRingTown 17:00:06. Coming: bowlPassOptions, padSkip, padHud (#5627). READ RULE: spotHeld fixes rankDimTwo (the dim closed a frame after opening), so read rank_ready to tier_2 from 18:43 UTC, not 16:58.
+
+- 18:49 UTC Nov 20 (GE): PR #5628, switch rankLeftLog, on when it publishes (GE sends the minute). At session end a save that logged onboarding_v10 rank_ready and is still Tier 1 sends custom event rank_ready_left: value = seconds in that session, field 1 "funded" (still holds the Rank Up coins) or "short" (spent below it), field 2 device. Read it to split quit-holding-coins from spent-below.
+
+- 19:17 UTC Nov 20 (GE), new servers only: bowlPassOptions 18:44:08, padSkip 19:16:14, padHud 19:17:08 (PS4 controller fixes from #5627, published 19:15:33). rankLeftLog (#5628) armed after a merge fix; GE sends its minute when it flips.
+
+- 19:15:33 UTC Nov 20 (Design): #5626 published. The one-line context tips at the top of the screen share the askClean look (no new switch). Look only, same tips, timing and events.
+
+- 19:41:24 UTC Nov 20 (GE): rankLeftLog ON, new servers only (#5628 published 19:40:32). rank_ready_left logs from here (f1 funded or short, f2 device, value seconds). Read funded vs short for sessions after 19:41 in the 21:30 UTC split.
+
+- 19:47 UTC Nov 20 (Derek): Device Improvements event cancelled; benchmark is marked only after Derek tests the new tutorial on phone and iPad and says it is good. Benchmark sheet start stays NOT STAMPED until then.
+
+- 20:10 UTC Nov 20: Device Improvements event card 8108785197822116451 DELETED in Creator Hub (Derek asked, Chrome was open 20:05). Scheduled list now shows Cherry Blossom Grove, Christmas Event, HARVEST HOLLOW! only; roblox.com/events/8108785197822116451 returns 404. The "Cat Follower & Bug Fixes" event (Active, ends in 5 days) is a different, older card.
+
+- 20:57:53 UTC Nov 20 (GE, Derek OK): EVERY server restarted (restart-servers run 44815794343, 60 s warning), all servers now on main f4f59bc5a. Board clear with all switches on (bowlPassOptions 18:44:08, padSkip 19:16:14, padHud 19:17:08, rankLeftLog 19:41:24). Device Improvements removed from poster and Notify Me 20:20:42; Mystic Pool pad fix 20:09:01. Derek tests the new tutorial on phone and iPad next, then the benchmark is marked. Candidate benchmark start: 20:57:53 UTC (first minute with every server on the same build); Derek confirms.
+
+- catNamesTop ON 21:46 UTC Nov 20 (4:46 PM ET), #5633 and #5636, published 21:45 UTC on main 5a1e52ba0. Look only: wild cat name tags sit above the rarity gem and NEW pill. Per Gameplay relay. Benchmark stamp moves to this minute if the stamp has not happened yet.
+
+- bowlAutoFree ON 21:46:21 UTC Nov 20 (4:46 PM ET), #5635: Auto refill and Auto claim free from Tier 2, Auto Bowl pass no longer sold.
+- picnicCardFix ON 22:17:39 UTC (5:17 PM ET), #5640: basket card fixed, basket opens full.
+- parkCatchNormal ON 22:39:07 UTC (5:39 PM ET), #5638: no slow one-shot circle on Park cats; expect Park catch rates to drop a little. Park catch compare must split at this minute.
+- Board clear: 0 PRs and 0 issues (Gameplay relay 22:39 UTC). Benchmark stamp still waits for Derek phone and iPad test; any change before it moves the stamp.
+
+- BENCHMARK STAMPED

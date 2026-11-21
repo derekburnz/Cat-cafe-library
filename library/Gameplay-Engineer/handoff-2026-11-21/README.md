@@ -28,7 +28,7 @@ Three more changes published without a switch of their own:
 - #5614: Picnic Party part 2.
 
 ## Scheduled task (recreate in the new project if this one is deleted first)
-- **One-shot, Sat Nov 21 05:49 UTC (12:49 AM ET), Derek asked for it ("queue a restart for like 1 am with 10 min warning").**
+- **Restart done:** Nov 21 01:28:03 UTC (run 44849268408), every server on main 8eb118371. No scheduled tasks left from this thread.
   - **Action:** dispatch `.github/workflows/restart-servers.yml` on main with inputs `warn_players=true` and `warnings="600 120 30 0"`. Players get the warning from about 05:50, and the servers restart at about 06:00 UTC (1:00 AM ET).
   - **After it runs:** take the Restart step's completed_at, tell Derek in ET, and tell Growth for the benchmark sheet.
   - **Where it lives:** this project's session trigger `trig_01DqPobWUpTSmPnoAUocBivS`. Deleting the project before 05:49 UTC likely kills it, so either run it by hand from the Actions tab or recreate it.

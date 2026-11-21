@@ -3,7 +3,7 @@
 ## State 2026-11-21 00:50 UTC (FINAL, project wrap-up; wins over everything below)
 - Derek closed the old project. The library README is the one rebuild guide. Memory and instructions are copied word for word to memory/ (index plus 188 topic files in memory/files-2026-11-21/). All scheduled tasks are listed in library/Coordinator/scheduled-tasks-2026-11-21.md.
 - PC Remote Control: DESKTOP-DFOGFG7, folder C:\Users\Derek\Downloads\catch a cat cafe, start with start_remote_control. The session parks often; only a message from Derek in the Sync thread wakes it. Never drive Studio while Derek is active, never save the QA place, never join live, never press Robux buttons. Studio screen_capture leaves out AlwaysOnTop billboards, so use real screen grabs for those. VirtualInputManager is blocked from MCP, so pad tests are simulated KeyCodes.
-- Not yet looked at in Studio: the TipCard X fix #5630, catNamesTop #5636 (#5633: name above the gem at 8, 20 and 45 studs, small and tall cat, 640x360 and 1920x1080), the Mystic intro pad hold #5629 and the Christmas-only poster #5632. Design says the X re-look can be dropped.
+- Final checks done: Derek checked the TipCard X fix #5630, catNamesTop #5636, the Mystic intro pad hold #5629 and the Christmas-only poster #5632 himself in Studio (Nov 21 01:17 UTC). Last restart Nov 21 01:28:03 UTC, main 8eb118371. Nothing is queued on the PC.
 - Library sync: compare by size, not mtime (the mount's mtimes miss files). Skip superseded video drafts and raw48 wavs. Push to a branch, open a PR and merge it with the full 40 character head SHA.
 
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)

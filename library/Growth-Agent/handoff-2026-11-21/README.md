@@ -18,7 +18,7 @@ Read this first in a new project. Derek is in Toronto (ET = UTC minus 5 in Nov).
 - Chrome tool: screenshots hang when the window is not in view; use find, get_page_text, javascript_tool. If "not connected": list_connected_browsers then select_browser.
 - Buffer swap (publish.buffer.com/schedule): find "Edit post buttons"; click edit; click aria-label "Remove video"; fetch the mp4 from raw.githubusercontent.com/derekburnz/Cat-Cafe/claude/project-thread-ifk2r6/docs/growth/social/story-videos-v3/<file>, set on the last input[type=file], dispatch change; wait 20 s; Save at (1172,784); verify by seeking the preview to the end.
 
-## Buffer queue (all end on the Moonstag card; videos open "In this town"; captions are game name, link and tags only)
+## Buffer queue (all end on the Moonstag card; videos open "In this town"; captions are game name, link, 3 to 5 plain search words and tags; see reels-study-2026-11-21)
 - Story 2 "they laughed" (story-2-they-laughed-v4b.mp4): Fri Nov 20 4 PM ET (21:00 UTC), IG, TikTok, YouTube. Already due or posted.
 - Story 3 "it chose me" (story-3-it-chose-me-v4b.mp4): Sat Nov 21 11 AM ET (16:00 UTC), IG, TikTok, YouTube.
 - Story 1 "broke to best" (story-1-broke-to-best-v4.mp4): Sun Nov 22 11 AM ET (16:00 UTC), IG, TikTok, YouTube.

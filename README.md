@@ -9,7 +9,7 @@ Derek attaches both repos and says "go through the README of the library repo". 
 
 1. **Project instructions.** Paste `memory/project-instructions.md` into the Project instructions, word for word. Ask Derek to save it if you can't.
 2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-11-21/` into memory as its own topic file, word for word.
-3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`; skip `library/Archive/`). Scheduled read prompts and handoffs use those paths.
+3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`; skip `library/Archive/`). Scheduled read prompts and handoffs use those paths. Also copy `library/Motion-FX-Agent/video-tools/` to `/mnt/project-files/Motion-FX/`, because memory points there for the video cut scripts.
 4. **Threads.** Create the 7 role threads below with Derek's OK. That is his top rule 1: no new threads unless he says so, and a rebuild is his ask. Use exactly these names. Tell each thread to read its context file first (its top "State 2026-11-21" section wins), then `library/Setup/3-working-rules.md`. Run every thread on Opus 5.5 unless Derek says otherwise.
 5. **Scheduled tasks.** Recreate the ones in `library/Coordinator/scheduled-tasks-2026-11-21.md` that have not fired yet, plus your own idle check every 20 minutes.
 6. **Studio.** Restart the PC Remote Control for Sync-Agent: device DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\catch a cat cafe`.
@@ -21,7 +21,7 @@ Derek attaches both repos and says "go through the README of the library repo". 
 | Gameplay-Engineer | `library/Gameplay-Engineer/handoff-2026-11-21/README.md`, then `Gameplay Engineer.md` | All Luau code and UI wiring, CI, LiveFlags switch flips (flags.yml), publish and restart workflows, the 1 AM restart. Helper scripts are in `handoff-2026-11-21/scripts/` |
 | Design-Agent | `library/Design-Agent/Design Agent.md` | Specs, economy, tutorial, UI looks (`src/client/UI/`), `docs/design`, `docs/decisions.md` |
 | Review-QA-Agent | `library/Review-QA-Agent/Review QA Agent.md` | Reviews every PR at its head and arms auto-merge when it passes |
-| Motion-FX-Agent | `library/Motion-FX-Agent/Motion FX Agent.md` | Effects, animation and sound (`src/client/Effects`, `src/client/Audio`), video tools (`library/Motion-FX/`) |
+| Motion-FX-Agent | `library/Motion-FX-Agent/Motion FX Agent.md` | Effects, animation and sound (`src/client/Effects`, `src/client/Audio`), video tools (`library/Motion-FX-Agent/video-tools/`) |
 | Model-Agent | `library/Model-Agent/Model Agent.md` | Blender models, areas, cats, icons, store pictures, event art |
 | Growth-Agent | `library/Growth-Agent/handoff-2026-11-21/README.md`, then `Growth Agent.md` | Stats, funnels, benchmark and go/no-go reads, store copy, icon, event cards, Buffer social posts |
 | Sync-Agent | `library/Sync-Agent/Sync Agent.md` | All PC Studio tests and recordings through Remote Control, this library and memory sync |
@@ -72,13 +72,14 @@ For Derek: answer first in plain short words, with no emojis, no dashes and no O
 | `memory/project-instructions.md` | Project instructions word for word (Nov 21) |
 | `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Nov 21) |
 | `memory/files-2026-11-21/` | Every memory topic file word for word (Nov 21) |
-| `memory/files-2026-11-15/`, `memory/*-archive-*` | Older generations, for history only |
+| `memory/archive/` | Older memory generations and loose old notes, for history only |
 | `library/Coordinator/scheduled-tasks-2026-11-21.md` | Every scheduled task with its time and prompt word for word |
 | `library/Coordinator/final-2026-11-21/` | Instructions copy from the old project's settings |
 | `library/<Thread>/` | Each thread's context md, handoff, notes, specs, pictures, reads |
 | `library/Setup/` | Working rules, roster and routing, library rules, instruction templates |
-| `library/START-HERE-new-project.md` | Older long handoff (Nov 17, with Nov 20 notes). This README wins where they differ |
-| `library/Uploads/`, `library/Derek-uploads/` | Files Derek uploaded |
-| `library/Archive/` | Retired files |
+| `library/Derek-uploads/` | Files Derek uploaded (`hearth/` holds chat uploads by id) |
+| `library/Archive/` | Retired entry files (old START-HERE and coordinator guides; this README replaces them). The old copies of Derek's PC and laptop folders were deleted Nov 21; recover them from git history if ever needed |
+
+Each thread folder holds its context md on top, then its wrap-up handoff (where it has one), dated task folders (`<topic>-YYYY-MM-DD/`), older merged roles as subfolders and an `archive/` with superseded versions.
 
 Library rules: write only your own folder, run a secret scan before each push, never force-push, and keep files under 95 MB. Superseded video drafts are not in the library; the finals are. See `library/Setup/4-library-and-sync.md`.

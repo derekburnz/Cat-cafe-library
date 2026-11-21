@@ -1,0 +1,821 @@
+diff --git a/assets/cat-cafe/blender/build_all.py b/assets/cat-cafe/blender/build_all.py
+index 0117af2cd..b70d1394e 100644
+--- a/assets/cat-cafe/blender/build_all.py
++++ b/assets/cat-cafe/blender/build_all.py
+@@ -753,6 +753,10 @@ for _st in doorsets.SETS:                       # F80 door sets: CafeService.ref
+                         "open, out into the yard); its CatFlap Attachment takes an F80 flap (CatCafe_CatFlap_Plain "
+                         "when none is picked). "
+                         "Nothing collides.")
++PIVOT_NOTES[doorsets.FRONT_DOOR] = "the foot of the front doorway at its inside face, plot (0, 0, -17); the street is -Z"
++STUDIO_NOTES[doorsets.FRONT_DOOR] = ("#5385: the cafe's own front doors, as DoorFront where no F80 door set is in use "
++                                     "(CafeService.refreshDoors). The leaves (_OpenL, _OpenR) stand open into the "
++                                     "cafe and never move; the threshold fills the wall's depth. Nothing collides.")
+ for _fl in doorsets.FLAPS:                      # F80 cat flaps: on a back leaf's CatFlap attachment
+     _n = f"CatCafe_CatFlap_{_fl}"
+     PIVOT_NOTES[_n] = "a back leaf's CatFlap Attachment (the foot of the leaf's yard face, mid-door); the yard is -Z"
+diff --git a/assets/cat-cafe/blender/doorsets.py b/assets/cat-cafe/blender/doorsets.py
+index 65922bf06..a3b6fdfc4 100644
+--- a/assets/cat-cafe/blender/doorsets.py
++++ b/assets/cat-cafe/blender/doorsets.py
+@@ -8,6 +8,7 @@ also"). A door set restyles the cafe's front and back doors together; a cat flap
+   #2651 adds the Desert's ArchGate set and SunDisc flap and the Ruins' TempleGate set and Keyhole flap.
+   The Snowy Crate (tier8-snowy-mountain.md section 6) adds the Chalet set and the Igloo flap.
+   The Water Park Crate adds the TicketGate set and the Slide flap.
++  CatCafe_Plot_FrontDoor        #5385: the cafe's own front doors where no door set is in use, standing open for good
+ 
+ Pivots are where CafeService.refreshDoors puts each model, facing out (-Z):
+   _Front   the foot of the front doorway on the wall's inside face, plot (0, 0, -14); the street is -Z
+@@ -727,6 +728,34 @@ class Drawbridge:
+         L.span(b, ring[0] - 0.2, ring[0] + 0.2, ring[1] - 0.06, ring[1] + 0.06, L.inn - 0.12, L.inn, self.IRON)
+         L.knuckles(b, (0.95, (y0 + y1) / 2, y1 - 0.6), 0.07 if L.back else 0.06, self.IRON)
+ 
++class CafeOwn:
++    """The cafe's own front doors (#5385, Derek 2026-11-19: "doors missing at front of cafe"): wood leaves in the
++    cafe's back door colours, four panes up top, a moulded panel below, iron straps and a brass knob. Not a door
++    set: CatCafe_Plot_FrontDoor stands them open into the cafe for good (build_front_open)."""
++    NAME, SILL = "CafeOwn", "dark_wood"
++
++    def leaf(self, L, b, g):
++        w, y1 = L.w, L.y1
++        win = (0.45, w - 0.45, 3.9, y1 - 0.5)
++        u0, u1, ga, gb = win
++        L.body(b, [win], doors.WOOD)
++        L.glass(g, win)
++        cu, cy = (u0 + u1) / 2, (ga + gb) / 2                       # glazing bars, recessed from both faces
++        L.span(b, cu - 0.06, cu + 0.06, ga, gb, L.mid - 0.07, L.mid + 0.07, doors.TRIM)
++        L.span(b, u0, u1, cy - 0.06, cy + 0.06, L.mid - 0.06, L.mid + 0.06, doors.TRIM)
++        for n0, n1 in L.faces(0.05):
++            L.outline(b, u0 - 0.1, u1 + 0.1, ga - 0.1, gb + 0.1, 0.1, n0, n1, doors.TRIM)    # bead round the panes
++            L.outline(b, 0.45, w - 0.45, 0.6, 3.3, 0.14, n0, n1, doors.MOULD)             # the raised panel
++        for y in (0.95, y1 - 0.6):                                  # iron straps outside, knuckles on the hinge edge
++            L.span(b, 0.02, 1.3, y - 0.12, y + 0.12, L.out, L.out + 0.04, doors.IRON)
++        L.knuckles(b, (0.95, y1 - 0.6), 0.06, doors.IRON)
++        hu, hy = w - 0.35, 3.6
++        for zf, s in ((L.out, 1), (L.inn, -1)):                     # a brass knob on a rose, each face
++            L.cyl(b, hu, hy, zf + s * 0.015, 0.11, 0.03, doors.BRASS, segments=10)
++            L.cyl(b, hu, hy, zf + s * 0.08, 0.04, 0.1, doors.BRASS, segments=8)
++            L.cyl(b, hu, hy, zf + s * 0.15, 0.1, 0.06, doors.BRASS, segments=10)
++
++
+ SETS = (FireEscape(), GardenGate(), FrontPorch(), LogCabin(), PortholeHatch(), PanedGlass(), Medal(), ArchGate(),
+         TempleGate(), Chalet(), TicketGate(), Drawbridge())
+ 
+@@ -1069,7 +1098,31 @@ FLAPS = {"Plain": build_flap_plain, "NeonPaw": build_flap_neon_paw, "Birdhouse":
+          "Keyhole": build_flap_keyhole, "Igloo": build_flap_igloo, "Slide": build_flap_slide,
+          "Portcullis": build_flap_portcullis}
+ 
+-ASSETS = {}
++
++FRONT_DOOR = "CatCafe_Plot_FrontDoor"
++
++
++def build_front_open(mat):
++    """#5385: the cafe's own front doors, where no door set is in use (CafeService.refreshDoors puts it as DoorFront,
++    pivot as a door set's _Front). The leaves stand open into the cafe, turned as a door set's by day (-90 and +90
++    about Y), and never move, so the doorway stays as open as the bare arch was. The threshold fills the front wall's
++    depth (z -1..0), where grass showed between the path and the floor. Nothing collides (CafeService)."""
++    style = CafeOwn()
++    root = RB()
++    root.span((-3.48, 0.0, -1.0), (3.48, 0.05, 0.0), style.SILL)              # the threshold, over the gap
++    objs = [root.finalize(FRONT_DOOR, mat)]
++    for side, sx, hx, turn in (("L", -1, -F_HINGE, -1), ("R", 1, F_HINGE, 1)):
++        b, g = RB(), RB()
++        style.leaf(Leaf(sx, F_W, F_Y0, F_Y1, F_T, F_T, False), b, g)
++        for ob in (_place(b.finalize(f"{FRONT_DOOR}_Open{side}", mat), (hx, 0.0, F_ZIN)),
++                   _place(g.finalize(f"{FRONT_DOOR}_Open{side}_Glass", mat), (hx, 0.0, F_ZIN))):
++            ob.matrix_world = (Matrix.Translation(Vector(RB.p(hx, 0.0, F_ZIN)))      # Roblox Y is Blender Z,
++                               @ Matrix.Rotation(math.radians(90 * turn), 4, "Z"))  # the same turn
++            bake_transform(ob)
++            objs.append(ob)
++    return objs
++
++ASSETS = {FRONT_DOOR: (build_front_open, 4000)}
+ for _s in SETS:
+     ASSETS[f"CatCafe_Door_{_s.NAME}_Front"] = (lambda m, s=_s: build_front(s, m), 4000)
+     ASSETS[f"CatCafe_Door_{_s.NAME}_Back"] = (lambda m, s=_s: build_back(s, m), 4000)
+diff --git a/assets/cat-cafe/blender/icons.py b/assets/cat-cafe/blender/icons.py
+index 1569afc20..8f0fa4e3f 100644
+--- a/assets/cat-cafe/blender/icons.py
++++ b/assets/cat-cafe/blender/icons.py
+@@ -27,6 +27,7 @@ workflow (Actions) to turn into an rbxassetid for an ImageLabel.
+                             Rewards, Tutorial, Feedback, Menu, MyCafe, Cannon, Areas, Potions, Bait,
+                             NightMarket (the Night Market map bubble, #1607) and Bag (a backpack, #2453)
+   CatCafe_Icon_Cat_<Name>   the shop-only cats' Store card and cat book picture (#1191): the sitting cat in its props
++  CatCafe_Icon_DecorTab_<Chip>  the Decor menu's chips (#5366, decor_tabs.py): All, Style, Lawn, Plants, Floor, Walls
+   CatCafe_Icon_StoreTab_<Tab>  the Store's sidebar tabs (#1674, store_tabs.py): Featured, Passes, Cats, Potions and
+                             Codes, in place of the tabs' emoji
+   CatCafe_Icon_Badge_<Name>  the Roblox badges (#1934, badge_icons.py): a round gold-rimmed medal with one picture
+@@ -71,6 +72,7 @@ import badge_icons  # noqa: E402
+ import pass_reward_icons  # noqa: E402
+ import store_icons  # noqa: E402
+ import store_tabs  # noqa: E402
++import decor_tabs  # noqa: E402
+ import waterparkshelf  # noqa: E402
+ from common import RB  # noqa: E402
+ 
+@@ -173,6 +175,8 @@ ICONS = {
+     **{f"CatCafe_Icon_Market_{n}": (fn, INK, 10, MARKET_VIEWS[n]) for n, fn in market_icons.BUILDERS.items()},
+     # #1674: the Store's sidebar tabs (store_tabs.py)
+     **{f"CatCafe_Icon_StoreTab_{n}": (fn, INK, 10, store_tabs.VIEWS[n]) for n, fn in store_tabs.BUILDERS.items()},
++    # #5366: the Decor menu's chips (decor_tabs.py)
++    **{f"CatCafe_Icon_DecorTab_{n}": (fn, INK, 10, decor_tabs.VIEWS[n]) for n, fn in decor_tabs.BUILDERS.items()},
+     # #1623: the Store's passes and products, fitted to Roblox's circle crop (STORE_FIT, store_icons.py)
+     **{f"CatCafe_Icon_Pass_{n}": (fn, INK, 10, store_icons.VIEWS[n], None, STORE_FIT)
+        for n, fn in store_icons.PASSES.items()},
+diff --git a/assets/cat-cafe/exports/gates.md b/assets/cat-cafe/exports/gates.md
+index 1bf2ce762..69efde581 100644
+--- a/assets/cat-cafe/exports/gates.md
++++ b/assets/cat-cafe/exports/gates.md
+@@ -1,6 +1,6 @@
+ # Asset gates
+ 
+-Generated by `build_all.py` (no build time, so parallel model PRs don't conflict on this line). 1168 assets: 1167 PASS (797 with warnings), 1 FAIL. FAIL checks: budget, transforms, material, uv, naming, cat_spots (the area sets in spot_clear.SETTLE). WARN checks: pivot, centered. Fix a FAIL in the generator module and rebuild; a WARN needs a look at the five-view sheet in `docs/concepts/cat-cafe/views/`.
++Generated by `build_all.py` (no build time, so parallel model PRs don't conflict on this line). 1169 assets: 1168 PASS (798 with warnings), 1 FAIL. FAIL checks: budget, transforms, material, uv, naming, cat_spots (the area sets in spot_clear.SETTLE). WARN checks: pivot, centered. Fix a FAIL in the generator module and rebuild; a WARN needs a look at the five-view sheet in `docs/concepts/cat-cafe/views/`.
+ 
+ | asset | result | tris / budget | size (studs) | failed | warnings |
+ |---|---|---|---|---|---|
+@@ -680,6 +680,7 @@ Generated by `build_all.py` (no build time, so parallel model PRs don't conflict
+ | CatCafe_Door_TicketGate_Back | PASS | 630 / 4000 | 6.9 x 1.3 x 7.95 |  | centered |
+ | CatCafe_Door_Drawbridge_Front | PASS | 1684 / 4000 | 6.96 x 1.09 x 7.33 |  | centered |
+ | CatCafe_Door_Drawbridge_Back | PASS | 1140 / 4000 | 6.9 x 1.3 x 7.95 |  | centered |
++| CatCafe_Plot_FrontDoor | PASS | 1124 / 4000 | 7.16 x 4.35 x 7.33 |  | centered |
+ | CatCafe_CatFlap_Plain | PASS | 256 / 1600 | 2.4 x 0.62 x 2.41 |  | pivot, centered |
+ | CatCafe_CatFlap_NeonPaw | PASS | 580 / 1600 | 2.48 x 0.57 x 2.41 |  | pivot, centered |
+ | CatCafe_CatFlap_Birdhouse | PASS | 304 / 1600 | 2.79 x 0.68 x 2.61 |  | pivot |
+@@ -1910,6 +1911,7 @@ Generated by `build_all.py` (no build time, so parallel model PRs don't conflict
+ - **CatCafe_Door_TicketGate_Back**: centered WARN: footprint center x=0.00 y=0.17
+ - **CatCafe_Door_Drawbridge_Front**: centered WARN: footprint center x=0.00 y=-0.45
+ - **CatCafe_Door_Drawbridge_Back**: centered WARN: footprint center x=0.00 y=0.17
++- **CatCafe_Plot_FrontDoor**: centered WARN: footprint center x=0.00 y=1.18
+ - **CatCafe_CatFlap_Plain**: pivot WARN: floor at z=0.08 (want 0); centered WARN: footprint center x=0.00 y=0.07
+ - **CatCafe_CatFlap_NeonPaw**: pivot WARN: floor at z=0.08 (want 0); centered WARN: footprint center x=0.00 y=0.09
+ - **CatCafe_CatFlap_Birdhouse**: pivot WARN: floor at z=0.08 (want 0)
+diff --git a/assets/cat-cafe/exports/manifest.json b/assets/cat-cafe/exports/manifest.json
+index b89fc6ebd..e884a2296 100644
+--- a/assets/cat-cafe/exports/manifest.json
++++ b/assets/cat-cafe/exports/manifest.json
+@@ -259232,6 +259232,65 @@
+         }
+       }
+     },
++    {
++      "name": "CatCafe_Plot_FrontDoor",
++      "category": "Plot",
++      "module": "doorsets",
++      "objects": [
++        "CatCafe_Plot_FrontDoor",
++        "CatCafe_Plot_FrontDoor_OpenL",
++        "CatCafe_Plot_FrontDoor_OpenL_Glass",
++        "CatCafe_Plot_FrontDoor_OpenR",
++        "CatCafe_Plot_FrontDoor_OpenR_Glass"
++      ],
++      "triangles": 1124,
++      "budget": 4000,
++      "size_studs": {
++        "x": 7.16,
++        "y": 4.35,
++        "z": 7.33
++      },
++      "size_roblox": [
++        7.16,
++        7.33,
++        4.35
++      ],
++      "bounds_min": [
++        -3.58,
++        -1.0,
++        0.0
++      ],
++      "bounds_max": [
++        3.58,
++        3.35,
++        7.33
++      ],
++      "pivot": "the foot of the front doorway at its inside face, plot (0, 0, -17); the street is -Z",
++      "front": "-Z in Roblox, the LookVector (Blender -Y)",
++      "studio": "#5385: the cafe's own front doors, as DoorFront where no F80 door set is in use (CafeService.refreshDoors). The leaves (_OpenL, _OpenR) stand open into the cafe and never move; the threshold fills the wall's depth. Nothing collides.",
++      "rbx_model": "assets/cat-cafe/rbx/CatCafe_Plot_FrontDoor.model.json",
++      "rbx_parts": 67,
++      "files": [
++        "assets/cat-cafe/exports/CatCafe_Plot_FrontDoor.fbx",
++        "assets/cat-cafe/exports/CatCafe_Plot_FrontDoor.glb"
++      ],
++      "gates": {
++        "pass": true,
++        "failed": [],
++        "warnings": [
++          "centered"
++        ],
++        "checks": {
++          "budget": "1124/4000 tris",
++          "transforms": "scale 1, rotation 0",
++          "material": "one material (CatCafe_Palette)",
++          "uv": "482 faces on swatch centers",
++          "naming": "CatCafe_<Category>_<Name>",
++          "pivot": "floor at z=0.00 (want 0)",
++          "centered": "footprint center x=0.00 y=1.18"
++        }
++      }
++    },
+     {
+       "name": "CatCafe_Style_KeepStone",
+       "category": "Style",
+diff --git a/games/cat-cafe/default.project.json b/games/cat-cafe/default.project.json
+index 54018a40a..4ac0c6a80 100644
+--- a/games/cat-cafe/default.project.json
++++ b/games/cat-cafe/default.project.json
+@@ -36,7 +36,7 @@
+         "StreamingEnabled": true,
+         "StreamingTargetRadius": 384,
+         "StreamingMinRadius": 128,
+-        "StreamingIntegrityMode": "MinimumRadiusPause",
++        "StreamingIntegrityMode": "Disabled",
+         "StreamOutBehavior": "Opportunistic"
+       }
+     },
+diff --git a/games/cat-cafe/src/client/Controllers/WalkUpController.luau b/games/cat-cafe/src/client/Controllers/WalkUpController.luau
+index 6dee0aa66..5fc4f0c38 100644
+--- a/games/cat-cafe/src/client/Controllers/WalkUpController.luau
++++ b/games/cat-cafe/src/client/Controllers/WalkUpController.luau
+@@ -397,7 +397,8 @@ local function ringOf(model: Instance): (boolean, Vector3?, number)
+ 	local _, scale = WalkUp.ringLook(
+ 		game:GetService("ReplicatedStorage"):GetAttribute("LiveFlag_" .. WalkUp.TOWN_FLAG) == true,
+ 		ring:GetAttribute(WalkUp.TOWN_ATTRIBUTE),
+-		true
++		true,
++		ring:GetAttribute(WalkUp.FULL_ATTRIBUTE)
+ 	)
+ 	return true, (ring :: BasePart).Position, size * scale
+ end
+diff --git a/games/cat-cafe/src/client/Effects/StationCircles.luau b/games/cat-cafe/src/client/Effects/StationCircles.luau
+index 0df4245a3..a832313ad 100644
+--- a/games/cat-cafe/src/client/Effects/StationCircles.luau
++++ b/games/cat-cafe/src/client/Effects/StationCircles.luau
+@@ -34,7 +34,12 @@ local function paint(ring: Instance)
+ 	-- Derek 2026-11-18 (#5224, the townRings switch, shared/WalkUp.ringLook): a Town Square ring always shows, smaller,
+ 	-- and an area's never does; the rest follow the setting
+ 	local on = ReplicatedStorage:GetAttribute("LiveFlag_" .. WalkUp.TOWN_FLAG) == true
+-	local shown, scale = WalkUp.ringLook(on, ring:GetAttribute(WalkUp.TOWN_ATTRIBUTE), shownSetting)
++	local shown, scale = WalkUp.ringLook(
++		on,
++		ring:GetAttribute(WalkUp.TOWN_ATTRIBUTE),
++		shownSetting,
++		ring:GetAttribute(WalkUp.FULL_ATTRIBUTE)
++	)
+ 	for _, child in ring:GetChildren() do
+ 		if child:IsA("SurfaceGui") then
+ 			for _, piece in child:GetChildren() do
+diff --git a/games/cat-cafe/src/client/UI/Components/Button.luau b/games/cat-cafe/src/client/UI/Components/Button.luau
+index 4184a837d..aa49a517e 100644
+--- a/games/cat-cafe/src/client/UI/Components/Button.luau
++++ b/games/cat-cafe/src/client/UI/Components/Button.luau
+@@ -55,6 +55,7 @@ export type Props = {
+ 	image: string?, -- clean and wide layouts, and an inline icon: the symbol's uploaded picture (the glyph shows until
+ 	-- it loads)
+ 	iconSize: number?, -- row layout: the icon's own size in px, bigger than the text (default: inline with the text)
++	pictureScale: number?, -- #5366: an inline picture's side as a share of the text size (default 1.3)
+ 	layout: Layout?,
+ 	style: Style?,
+ 	size: UDim2?,
+@@ -340,7 +341,7 @@ function Button.new(props: Props): Button
+ 			Parent = face,
+ 		})
+ 	elseif pictureRow then
+-		local side = math.floor(textSize * 1.3)
++		local side = math.floor(textSize * (props.pictureScale or 1.3))
+ 		icon = Create("TextLabel", {
+ 			Name = "Icon",
+ 			BackgroundTransparency = 1,
+diff --git a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+index 4aa5c74f0..1d4e67e02 100644
+--- a/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
++++ b/games/cat-cafe/src/client/UI/Screens/CatRoom.luau
+@@ -109,6 +109,7 @@ local FACE_TAP = Scale.tapHeight(36) -- a face's tap pad: 36 px with a mouse, a
+ -- #5296 (Derek 2026-11-18, switch companionMenu): the team strip is four role symbols with counts (a tap opens a strip
+ -- of that role's cats) beside the gold Companion button, one button tall
+ local MENU_FLAG = "LiveFlag_companionMenu"
++local NUDGE_FLAG = "LiveFlag_companionNudge" -- #5364: the "!" on the Companion button with no companion
+ local TOOL_H = Scale.tapHeight(Theme.sizes.touchMin) -- #3056: 44 px on a tablet too (its PC layout at 0.8 scale)
+ local SEARCH_MIN = 110 -- #4028: the search box takes what the bar leaves, never less
+ local SEG_W = 288 -- the All / Working / Resting switch
+@@ -676,6 +677,34 @@ function CatRoom._buildCompanion(self: any, parent: Frame, crew: Frame, crewH: n
+ 	FitText.shrink(self._compLine)
+ 	self._compButton = button
+ 	self._compCat = nil :: string?
++	-- #5364 (Derek 2026-11-18: "show an exclamation mark on the companion box in cats menu if they don't current have one
++	-- equipped"): the HUD's red "!" (#1074) on the button's top right corner, while companionNudge is on and nothing
++	-- follows (_renderCompanion)
++	local nudge: Frame = Create("Frame", {
++		Name = "Nudge",
++		BackgroundColor3 = Theme.colors.red,
++		BorderSizePixel = 0,
++		AnchorPoint = Vector2.new(0.5, 0.5),
++		Position = UDim2.new(1, -6, 0, 6), -- inside the strip's 6 px pad, so a clipping parent keeps it whole
++		Size = UDim2.fromOffset(24, 24),
++		Visible = false,
++		ZIndex = 4,
++		Parent = button,
++	}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
++	Outline.border(nudge, 2)
++	text({
++		Name = "Mark",
++		Size = UDim2.fromScale(1, 1),
++		FontFace = Theme.fonts.bodyBold,
++		TextSize = Theme.sizes.textSmall,
++		TextColor3 = Theme.colors.white,
++		TextXAlignment = Enum.TextXAlignment.Center,
++		TextTruncate = Enum.TextTruncate.None,
++		Text = "!",
++		ZIndex = 5,
++		Parent = nudge,
++	})
++	self._compNudge = nudge
+ 	table.insert(
+ 		self._connections,
+ 		button.Activated:Connect(function()
+@@ -1841,6 +1870,8 @@ function CatRoom._renderCompanion(self: any, state: Types.PlayerState, view: any
+ 		self._compArt:set(def, cat ~= nil and cat.variant == "gold")
+ 	end
+ 	self._compArt.frame.Visible = def ~= nil
++	-- #5364: the "!" while the companion is open (Tier 2, so `view` is set) and no cat follows
++	self._compNudge.Visible = cat == nil and ReplicatedStorage:GetAttribute(NUDGE_FLAG) == true
+ 	self._compLine.Text = if def ~= nil and cat ~= nil
+ 		then Follower.catBothText(cat, (def :: Types.CatDef).rarity) -- #5303: its trait included
+ 		else "Tap to pick one"
+diff --git a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+index 1b53444ae..981ca5174 100644
+--- a/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
++++ b/games/cat-cafe/src/client/UI/Screens/DecorShop.luau
+@@ -52,6 +52,7 @@ local PAL = MenuFamily.pal
+ local CARD = MenuFamily.card -- #3558: what sits on a picture card (cream in the family look)
+ 
+ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
++local LiveFlags = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LiveFlags"))
+ 
+ export type Callbacks = {
+ 	buyDecor: (decorId: string) -> (),
+@@ -109,6 +110,19 @@ local CHIP_ICONS: { [string]: string } = {
+ 	Floor = "⬜",
+ 	Walls = "🧱",
+ }
++-- #5366 (Derek 2026-11-18: "redo the decor images to be more obvious/less plain looking"): with the decorChipIcons
++-- switch on, each chip draws Model-Agent's picture (decor_tabs.py, group owned) in front of its word at CHIP_PICTURE
++-- times the text size, the emoji showing until it loads. Read when the chips are built.
++local CHIP_FLAG = "decorChipIcons"
++local CHIP_PICTURE = 1.7
++local CHIP_IMAGES: { [string]: string } = {
++	All = "rbxassetid://101387394392524",
++	Style = "rbxassetid://100879474778439",
++	FrontLawn = "rbxassetid://85620990317201",
++	Plants = "rbxassetid://103065405928649",
++	Floor = "rbxassetid://132312977200233",
++	Walls = "rbxassetid://99441851311557",
++}
+ -- Placeholder art colour per category until the asset thread delivers images.
+ local CATEGORY_COLORS: { [string]: Color3 } = {
+ 	Plants = Color3.fromHex("5FB85A"),
+@@ -511,12 +525,19 @@ function DecorShop._build(self: any)
+ 			table.insert(categories, chip)
+ 		end
+ 	end
++	local pictures = LiveFlags.shown(
++		CHIP_FLAG,
++		ReplicatedStorage:GetAttribute(LiveFlags.ATTRIBUTE_PREFIX .. CHIP_FLAG)
++	)
+ 	for index, category in categories do
+ 		local lawn = category == LAWN_CHIP
++		local key = if lawn then "FrontLawn" else category
+ 		local button = Button.new({
+-			name = if lawn then "FrontLawn" else category,
++			name = key,
+ 			text = if lawn then LAWN_TEXT else category,
+-			icon = CHIP_ICONS[if lawn then "FrontLawn" else category],
++			icon = CHIP_ICONS[key],
++			image = if pictures then CHIP_IMAGES[key] else nil,
++			pictureScale = if pictures then CHIP_PICTURE else nil,
+ 			style = "ghost",
+ 			-- a share of the row (widths from _layoutChips), so Button measures its corners from the height
+ 			size = UDim2.new(1, 0, 0, self._chipHeight),
+diff --git a/games/cat-cafe/src/client/UI/Screens/RankUp.luau b/games/cat-cafe/src/client/UI/Screens/RankUp.luau
+index 1df98274e..8116bad65 100644
+--- a/games/cat-cafe/src/client/UI/Screens/RankUp.luau
++++ b/games/cat-cafe/src/client/UI/Screens/RankUp.luau
+@@ -114,7 +114,9 @@ local BARE_HEIGHT = TALL.Y - 128
+ -- Sync's phone look (rankUpSteps): the steps window was BARE_HEIGHT for any count, so two steps left 88 px empty (one
+ -- row and STEPS_SLACK under the last). It now loses a row's height for each step under three and the slack, so the
+ -- Rank Up button sits right under the last step (RankUp.stepsHeight).
+-local STEPS_SLACK = 24
++-- #5368 (Derek 2026-11-18: "rankup button shows on top of goals"): taking STEPS_SLACK off every count put the button
++-- over step 3, since the steps view's "N steps left" line uses that room. The window now loses only the missing rows.
++local STEPS_SLACK = 0
+ -- #5218 (Derek 2026-11-18: "goal should be to show steps clearly"): with the switch `rankUpSteps` on, the window is
+ -- the same one column (it implies noRankOpens), titled "Rank up to <tier>" over "N steps left" (gold "Ready!" once
+ -- all are met). The needs are numbered steps in rankUpBlocker's order (cats, rarity, coins) in plain words; a met step
+diff --git a/games/cat-cafe/src/client/UI/init.luau b/games/cat-cafe/src/client/UI/init.luau
+index 987c7c800..733eddd85 100644
+--- a/games/cat-cafe/src/client/UI/init.luau
++++ b/games/cat-cafe/src/client/UI/init.luau
+@@ -3472,6 +3472,25 @@ end
+ 
+ function UI.bait.arrived(cat: Types.BaitCat, bowl: number?)
+ 	local index = if bowl == 2 then 2 else 1
++	-- #5374 (Derek 2026-11-19: "all bowl options on yet I am still getting pop-ups"): with bowlTicks on and the Bowl
++	-- window's pop-ups tick set (settings.bowlNewCatCard false), a bowl cat after the first is a toast, not the card.
++	-- The bowl chip still shows it, and auto claim (when owned) tames it within a second.
++	local settings: { [string]: boolean | number | string } = state.settings or {}
++	local stats: any = (state :: any).stats or {}
++	if
++		settings.bowlNewCatCard == false
++		and ReplicatedStorage:GetAttribute("LiveFlag_bowlTicks") == true
++		and state.tutorialStep ~= 4
++		and (stats.baitsTamed or 0) > 0
++	then
++		bowls.cats[index] = cat
++		renderBait()
++		local def = lookupCat(cat.catId)
++		if def ~= nil then
++			UI.toast(string.format("%s came to bowl %d!", def.name, index), "info")
++		end
++		return
++	end
+ 	if not UI.bait.busy() then
+ 		UI.bait.showReady(cat, index)
+ 		return
+diff --git a/games/cat-cafe/src/server/Services/BaitService.luau b/games/cat-cafe/src/server/Services/BaitService.luau
+index 4a4a195e2..b7e85c773 100644
+--- a/games/cat-cafe/src/server/Services/BaitService.luau
++++ b/games/cat-cafe/src/server/Services/BaitService.luau
+@@ -383,12 +383,16 @@ end
+ -- each empty bowl that takes food, never buying any. The tutorial's bait step (4) is left to the player.
+ local function autoBowl(player: Player, profile: Types.PlayerProfile, now: number)
+ 	local known = table.find(LiveFlags.KEYS, AutoBowl.FLAG) ~= nil
++	local owns = PassService.ownsAutoBowl(player) -- #5263: or the 2nd Bowl pass, with bowlTicks
++	-- #5374 (Derek 2026-11-19: "all bowl options on ... still not auto claiming ... not auto refilling"): with bowlTicks
++	-- on, the ticks work for an owner even while the separate `autoBowl` offer switch is off
++	local ticksKnown = table.find(LiveFlags.KEYS, AutoBowl.TICKS_FLAG) ~= nil
++	local ticks = ticksKnown and LiveFlagService.on(AutoBowl.TICKS_FLAG)
+ 	if
+ 		profile.tutorialStep == 4
+-		or not AutoBowl.active(
+-			known,
+-			known and LiveFlagService.on(AutoBowl.FLAG),
+-			PassService.ownsAutoBowl(player) -- #5263: or the 2nd Bowl pass, with bowlTicks
++		or not (
++			AutoBowl.active(known, known and LiveFlagService.on(AutoBowl.FLAG), owns)
++			or (ticks and owns)
+ 		)
+ 	then
+ 		return
+diff --git a/games/cat-cafe/src/server/Services/CafeService.luau b/games/cat-cafe/src/server/Services/CafeService.luau
+index 072756ee2..5097d9782 100644
+--- a/games/cat-cafe/src/server/Services/CafeService.luau
++++ b/games/cat-cafe/src/server/Services/CafeService.luau
+@@ -118,6 +118,11 @@ local function ownsPassOf(player: Player): (number) -> boolean
+ end
+ 
+ local PLAIN_FLAP = "CatCafe_CatFlap_Plain" -- the cafe's own cat flap alone, for a door set with none picked (F80)
++-- #5385 (Derek 2026-11-19: "doors missing at front of cafe and a little patch of grass is showing"): the cafe's own
++-- front doors, standing open into the cafe for good, and a threshold over the front wall's depth, where the bare arch
++-- showed the grass between the path and the floor. DoorFront where no door set is in use, behind FRONT_DOOR_FLAG.
++local OWN_FRONT_DOOR = "CatCafe_Plot_FrontDoor"
++local FRONT_DOOR_FLAG = "frontDoors"
+ 
+ local carrying: { [Player]: string? } = {} -- catId while walking a caught stray home
+ -- #2123: the welcome back card's line, picked once at the join from the save as it was left (ReturnHook "join")
+@@ -950,11 +955,22 @@ local function refreshDoors(plot: WorldBuilder.Plot, profile: Profile): (string?
+ 		local named = doorDef.asset .. "_" .. side
+ 		return if AssetRegistry.has(named) then named else doorDef.asset
+ 	end
+-	local frontModel = showStyleModel(plot, "DoorFront", doorAsset("Front"), doorId, front)
++	local ownFront: string? = nil
++	if LiveFlagService.on(FRONT_DOOR_FLAG) and AssetRegistry.has(OWN_FRONT_DOOR) then
++		ownFront = OWN_FRONT_DOOR
++	end
++	local frontAsset = doorAsset("Front")
++	local frontModel = showStyleModel(
++		plot,
++		"DoorFront",
++		frontAsset or ownFront,
++		if frontAsset ~= nil then doorId else nil,
++		front
++	)
+ 	local backModel = showStyleModel(plot, "DoorBack", doorAsset("Back"), doorId, back)
+-	if doorId ~= nil and (frontModel == nil or backModel == nil) then
++	if doorId ~= nil and (frontAsset == nil or frontModel == nil or backModel == nil) then
+ 		-- half a door set is no door set: the cafe keeps both its own doors
+-		showStyleModel(plot, "DoorFront", nil, nil, front)
++		showStyleModel(plot, "DoorFront", ownFront, nil, front)
+ 		showStyleModel(plot, "DoorBack", nil, nil, back)
+ 		frontModel, backModel, doorId = nil, nil, nil
+ 	end
+diff --git a/games/cat-cafe/src/server/Services/CannonService.luau b/games/cat-cafe/src/server/Services/CannonService.luau
+index d180c8598..9a846596b 100644
+--- a/games/cat-cafe/src/server/Services/CannonService.luau
++++ b/games/cat-cafe/src/server/Services/CannonService.luau
+@@ -193,6 +193,7 @@ local function onLaunchCannon(player: Player, rawCannonId: unknown, rawDestinati
+ 		distance = if root ~= nil and model ~= nil
+ 			then Cannon.reach(root.Position, model:GetPivot().Position) -- #4343: flat, as the ring
+ 			else nil,
++		anywhere = LiveFlagService.on(Cannon.ANYWHERE_FLAG), -- #5382
+ 		carrying = CatService.isLoaded(player),
+ 		busy = CatService.inMinigame(player),
+ 		flying = CatService.inFlight(player),
+diff --git a/games/cat-cafe/src/server/Services/CatService.luau b/games/cat-cafe/src/server/Services/CatService.luau
+index 506d47085..1e91c0746 100644
+--- a/games/cat-cafe/src/server/Services/CatService.luau
++++ b/games/cat-cafe/src/server/Services/CatService.luau
+@@ -76,6 +76,7 @@ local M = {
+ 	PlotService = require(script.Parent.PlotService),
+ 	RankUpRightAway = require(ReplicatedStorage.Shared.RankUpRightAway), -- #5031
+ 	Tier3Path = require(ReplicatedStorage.Shared.Tier3Path), -- #5038
++	StrayMeets = require(ReplicatedStorage.Shared.StrayMeets), -- onboarding_v9 near_stray
+ 	OpenSpot = require(script.Parent.Parent.World.OpenSpot), -- #5038: where a waiting Park stray may sit
+ 	Potions = require(ReplicatedStorage.Shared.Potions),
+ 	RallyService = require(script.Parent.RallyService),
+@@ -1331,12 +1332,23 @@ do
+ 		end
+ 		Second.step(player, profile, SecondCat.SHOWN)
+ 		local root = rootPosition(player)
++		local inAlley = root ~= nil and WorldBuilder.areaAt(world, root) == SecondCat.AREA
++		-- onboarding_v9 (switch strayMeets): for a first catch by hand the stray walks over to stand by the landing
++		if
++			inAlley
++			and M.LiveFlagService.on(M.StrayMeets.FLAG)
++			and M.StrayMeets.due(SecondCat.caught(profile.stats))
++		then
++			local meet = M.StrayMeets.point(pad, waiting.home)
++			if (meet - waiting.home).Magnitude > 0.5 then
++				waiting.home = meet
++			end
++		end
+ 		-- onboarding_v9's stray_marked counts only once the player stands in the Alleyway. The step_time above starts
+ 		-- at the first customer served, still in town, so it logged stray_marked (and the cannon steps before it)
+ 		-- before the flight and the drop showed at near_stray (Growth's read 2026-11-18)
+ 		if
+-			root ~= nil
+-			and WorldBuilder.areaAt(world, root) == SecondCat.AREA
++			inAlley
+ 			and M.Onboarding.cleanWants(
+ 				profile.telemetry.cleanV9Step or 0,
+ 				M.Onboarding.CLEAN_EVENTS.strayMarked
+diff --git a/games/cat-cafe/src/server/World/WalkUpCircles.luau b/games/cat-cafe/src/server/World/WalkUpCircles.luau
+index 7295e5beb..76095bf26 100644
+--- a/games/cat-cafe/src/server/World/WalkUpCircles.luau
++++ b/games/cat-cafe/src/server/World/WalkUpCircles.luau
+@@ -470,6 +470,14 @@ function WalkUpCircles.around(
+ 	local blocks = blocksAround(model, Vector3.new(at.X, bottom + PROBE_UP, at.Z), reach)
+ 	local shift, fitted = WalkUp.fitRing(radius, blocks, most, 1, baseOf(model, at, bottom))
+ 	ring(model, Vector3.new(at.X + shift.X, bottom + LIFT, at.Z + shift.Y), fitted, color, into)
++	-- #5367: a cannon's ring keeps its full size on the Town Square (WalkUp.ringLook)
++	local link = model:FindFirstChild(WalkUp.CIRCLE)
++	local laid = if link ~= nil and link:IsA("ObjectValue")
++		then (link :: ObjectValue).Value
++		else nil
++	if laid ~= nil then
++		laid:SetAttribute(WalkUp.FULL_ATTRIBUTE, true)
++	end
+ 	keepApart(model, nil, 0, range, shift, fitted, fitted) -- a ring round its station holds its base: it never shrinks
+ end
+ 
+diff --git a/games/cat-cafe/src/shared/Cannon.luau b/games/cat-cafe/src/shared/Cannon.luau
+index 11746ed65..fe209dcec 100644
+--- a/games/cat-cafe/src/shared/Cannon.luau
++++ b/games/cat-cafe/src/shared/Cannon.luau
+@@ -11,6 +11,10 @@ local Cooldown = require(script.Parent.Cooldown)
+ local Cannon = {}
+ 
+ Cannon.TOWN = "town" -- the Town Square cannon's id, and the destination that lands at its foot
++-- #5382 (Derek 2026-11-19: "remove the 'get closer to cannon' if they managed to get into cannon menu let them use it
++-- from anywhere"): with this LiveFlags key on, a launch is never refused for distance; the flight still starts in the
++-- cannon's seat. Off by default.
++Cannon.ANYWHERE_FLAG = "cannonAnywhere"
+ -- Studs on top of CannonRangeStuds for a client-owned position. #4343 (Derek 2026-11-14: "sometimes when in circle it
+ -- says get closer to cannon"): 2 to 4, as the camp stations' checks (CampExtraService), since a player at the ring's
+ -- rim with the window still open (WalkUp.LEAVE_EXTRA) is already at the range, and the server sees them late.
+@@ -106,6 +110,7 @@ export type LaunchCheck = {
+ 	areasOpen: boolean, -- day (F66)
+ 	duskWarning: boolean, -- the last DuskWarningSeconds of the day (section 3a)
+ 	distance: number?, -- Cannon.reach from the caller's root to the cannon's pivot; nil without a character or off it
++	anywhere: boolean?, -- #5382: the cannonAnywhere switch is on, so any distance is close enough (nil still is not)
+ 	carrying: boolean,
+ 	busy: boolean, -- holds a catch or rescue lock
+ 	flying: boolean, -- already in a flight or a cloud hop
+@@ -143,7 +148,10 @@ function Cannon.launchRefusal(check: LaunchCheck): string?
+ 	end
+ 	if
+ 		check.distance == nil
+-		or check.distance > Cannon.range(check.cannonId) + Cannon.RANGE_SLACK
++		or (
++			check.anywhere ~= true
++			and check.distance > Cannon.range(check.cannonId) + Cannon.RANGE_SLACK
++		)
+ 	then
+ 		return "Get closer to the cannon"
+ 	end
+diff --git a/games/cat-cafe/src/shared/Config.luau b/games/cat-cafe/src/shared/Config.luau
+index 321ea6bd4..a07ad0648 100644
+--- a/games/cat-cafe/src/shared/Config.luau
++++ b/games/cat-cafe/src/shared/Config.luau
+@@ -851,8 +851,9 @@ local Config = {
+ 			id = "0",
+ 			startsAt = 1795006800, -- 2026-11-18 13:00 UTC
+ 			liveUntil = 1795291200, -- 2026-11-21 20:00 UTC
+-			name = "CAT COMPANION", -- #5356: the follower's new name (#5284)
+-			poster = "rbxassetid://140613402107560", -- Model-Agent's v2 poster (#5213, 1024x576)
++			name = "CAT COMPANION",
++			-- Derek 2026-11-18 (#5284: the follower is the Cat Companion now): the CAT COMPANION! picture, group owned
++			poster = "rbxassetid://74687423272088", -- was 140613402107560, the CAT FOLLOWER! one (#5213)
+ 		},
+ 		{
+ 			id = "3056428113926947439",
+diff --git a/games/cat-cafe/src/shared/LiveFlags.luau b/games/cat-cafe/src/shared/LiveFlags.luau
+index e7c8b9bd6..76224759f 100644
+--- a/games/cat-cafe/src/shared/LiveFlags.luau
++++ b/games/cat-cafe/src/shared/LiveFlags.luau
+@@ -151,6 +151,7 @@ LiveFlags.KEYS = {
+ 	"goalNeedLine", -- #5331: the folded goal chip and a takeover goal show the biggest Rank Up need (Components/GoalNeed); off by default
+ 	"noRankOpens", -- #5258: the Rank Up window has no "It opens" section and is one shorter column (Screens/RankUp); off by default
+ 	"oneLadderRow", -- #5254: the Rewards list shows only the next gift ladder step, below Gifts and Daily treat (Screens/HUD); off by default
++	"companionNudge", -- #5364: a red "!" on the Cats menu Companion button while none follows (Screens/CatRoom); off by default
+ 	"tier4Easy", -- #5285 E: Tier 4 asks 250,000 and an Epic or better, on top of either Tier 4 row (shared/CheapTiers); off by default
+ 	"cheapTiers", -- #5249: Tiers 3 to 8 ask far less (coins; kinds and Mythicals at 6 to 8) (shared/CheapTiers); off by default
+ 	"nightLine", -- #5330: at night up to Tier 4 the strip says when the areas open, with an arrow to Upgrades (Components/NightLine); off by default
+@@ -159,6 +160,7 @@ LiveFlags.KEYS = {
+ 	"netTiers", -- #5170: stronger nets cut hits, Net 4 at Tier 7 and Net 5 at Tier 9 (shared/NetTiers); off by default
+ 	"companionMenu", -- #5296: Cats window role symbols, the Companion button and picker, both boosts (shared/Follower); off by default
+ 	"companionTraits", -- #5303: Mystic Pool traits that raise the Cat Companion boosts (shared/Traits, CompanionTraits); off by default
++	"strayMeets", -- onboarding_v9: the Alleyway's waiting stray stands by the landing for a first catch by hand (shared/StrayMeets); off by default
+ 	"afkStay", -- #5322: AFK mode is saved until turned off and hops through a restart (shared/AfkCafe.STAY_FLAG); off by default
+ 	"afkQuick", -- #5310: AFK mode rests at once (2x within a second) and the cafe banner says Turn on AFK; off by default
+ 	"cardFollow", -- #5296: Follow and the boost square on the cat card (Screens/CatRoom); off by default, Derek wants the old row
+@@ -170,6 +172,7 @@ LiveFlags.KEYS = {
+ 	"parkRankPoint", -- #5163: after a Park cat checks in at Tier 2 the screen dims round the goal card, once a session (UI.parkRankPoint); off by default
+ 	"parkFirstEasy", -- #5182: Park catches keep the Alleyway's 1.2 wider bands until the first Park catch (shared/ParkFirstEasy); off by default
+ 	"areaWhole", -- Derek 2026-11-18: the area a player is in (or flying to) loads whole on their device (shared/AreaWhole); off by default
++	"cannonAnywhere", -- #5382: a cannon launch is never refused for distance (shared/Cannon); off by default
+ 	"nextGoalBeat", -- #5202: a "What next?" card once after the first Park catch (shared/NextGoal); off by default
+ 	"milestoneFunnel", -- #5291: the milestones_v1 progression funnel for new accounts (shared/MilestoneFunnel); off by default
+ 	"tameCannonPoint", -- #5245: after the first bowl cat's card the Cannon button is dimmed and pointed at until pressed, and the picker's ringed Launch too (UI applyTutorial, Screens/Cannon); off by default
+@@ -177,6 +180,7 @@ LiveFlags.KEYS = {
+ 	"promptsAfter5", -- #5251: no notify, favourite or event prompt before 6 minutes of account play and session (shared/Tips.promptOk, EventRsvp.window); off by default
+ 	"upgradesInstant", -- #5253: an Upgrades buy shows in the window at once and the server syncs before the plot rebuild (Screens/UpgradeShop, CafeService); off by default
+ 	"nightBright", -- #5240: a slightly lighter night sky and shade (shared/DayLight.BRIGHT_NIGHT); off by default
++	"frontDoors", -- #5385: the cafe's own front doors stand open in the front doorway where no door set is in use (CafeService.refreshDoors); off by default
+ 	"ringSolid", -- #5256: a double's second half and a paw catch ring drop the dark rim that read as a gap (UI CatchCircles); off by default
+ 	"quickFirstRings", -- #5232: a player's held first-catch rings shrink in 0.7 s, not 1.6 (shared/Circles.tutorialSchedule); off by default
+ 	"firstCatchWow", -- #5285 E2: the account's first net catch gets slow motion, a push in, a big pop, coins and a FIRST CATCH! banner (Effects/FirstCatchWow); off by default
+@@ -186,7 +190,11 @@ LiveFlags.KEYS = {
+ 	"phoneSmooth", -- #5285 A1: a new account on a touch screen starts in Smooth mode, no ask (shared/PerfSuggest.autoStart); off by default
+ 	"leaveCleanup", -- server memory: old characters and Players who left are destroyed (shared/LeaveCleanup); on by default
+ 	"townGround", -- #5357: the Town Square paving and paw paths are Persistent, never streamed out (shared/TownGround); off by default
++<<<<<<< HEAD
+ 	"cannonCloudsEarly", -- #5370: a cannon flight's clouds cover the screen just after the boom, so the far, half streamed areas never show (Effects/Cannon); off by default
++=======
++	"decorChipIcons", -- #5366: the Decor menu chips draw art pictures in place of the tiny emoji (Screens/DecorShop); off by default
++>>>>>>> d871fb077853781d15ae8ec2aa599051da39aed7
+ }
+ -- Switches that stay off until the store holds an explicit true.
+ LiveFlags.OFF_BY_DEFAULT = {
+@@ -258,6 +266,7 @@ LiveFlags.OFF_BY_DEFAULT = {
+ 	goalNeedLine = true, -- #5331: first-session flow (stall fix), on at its own minute after Sync's phone look
+ 	noRankOpens = true, -- #5258: first-session flow, on after Review-QA's phone check with the first Rank Up pointer
+ 	oneLadderRow = true, -- #5254: on after Review-QA's phone check of the Rewards list
++	companionNudge = true, -- #5364: on as soon as it publishes (Derek 2026-11-18)
+ 	tier4Easy = true, -- #5285 E: on at a clear minute, 2 h from other switches, for Growth's tier_3 to tier_4 read
+ 	cheapTiers = true, -- #5249: on after Review-QA, at a clear minute for Growth's park_catch to tier_3 read
+ 	nightLine = true, -- #5330: on after Review-QA and Sync's phone look, 2 h from other switches
+@@ -267,6 +276,7 @@ LiveFlags.OFF_BY_DEFAULT = {
+ 	companionMenu = true, -- #5296: on after Review-QA, Sync's pictures and Derek's look
+ 	companionTraits = true, -- #5303: a paid random item change, on after a restart publish and Review-QA's odds check
+ 	afkStay = true, -- #5322: on after Review-QA and a real restart with an AFK player watched
++	strayMeets = true, -- onboarding_v9 near_stray: on as soon as Review-QA passes (Derek's rule)
+ 	afkQuick = true, -- #5310: on once Review-QA passes
+ 	cardFollow = true, -- #5296: stays off; the Companion button replaces it
+ 	bigTreats = true, -- Derek 2026-11-18: on once Review-QA passes, 2 h from any other switch
+@@ -277,7 +287,9 @@ LiveFlags.OFF_BY_DEFAULT = {
+ 	parkRankPoint = true, -- #5163: on after Review-QA and Sync's Studio pass
+ 	parkFirstEasy = true, -- #5182: on after Review-QA; Growth reads park_catch by device
+ 	areaWhole = true, -- Derek 2026-11-18: on after Review-QA and Sync's tablet and phone memory read in a long area
++	cannonAnywhere = true, -- #5382
+ 	nightBright = true, -- #5240: on after Review-QA and a phone look at night
++	frontDoors = true, -- #5385: on in the hour its PR publishes
+ 	ringSolid = true, -- #5256: on after Review-QA and a Studio look at a double and a paw ring
+ 	quickFirstRings = true, -- #5232: first-session change; on at a clear minute after Review-QA
+ 	phoneSmooth = true, -- #5285 A1: on after Review-QA and a phone look at the first minute
+@@ -287,7 +299,11 @@ LiveFlags.OFF_BY_DEFAULT = {
+ 	nextGoalBeat = true, -- #5202: on after Review-QA and Sync's pass, at a minute with no other switch within 2 hours
+ 	milestoneFunnel = true, -- #5291: analytics only; on after Review-QA, then Growth reads it from new accounts
+ 	townGround = true, -- #5357: on after Review-QA, then Sync checks the Town instance count
++<<<<<<< HEAD
+ 	cannonCloudsEarly = true, -- #5370: on as soon as it merges (Derek 2026-11-18: switches on right away)
++=======
++	decorChipIcons = true, -- #5366: on after Review-QA, once the six pictures pass moderation
++>>>>>>> d871fb077853781d15ae8ec2aa599051da39aed7
+ } :: { [string]: boolean }
+ LiveFlags.CHECK_SECONDS = 60
+ LiveFlags.ATTRIBUTE_PREFIX = "LiveFlag_" -- #3063: the ReplicatedStorage attribute each switch is copied to
+diff --git a/games/cat-cafe/src/shared/WalkUp.luau b/games/cat-cafe/src/shared/WalkUp.luau
+index 4d642ea61..c62008f19 100644
+--- a/games/cat-cafe/src/shared/WalkUp.luau
++++ b/games/cat-cafe/src/shared/WalkUp.luau
+@@ -45,9 +45,17 @@ WalkUp.TOWN_SCALE = 0.7
+ WalkUp.TOWN_FLAG = "townRings"
+ -- How a ring looks with the townRings switch `on`: shown or not, and at what scale. `town` is its TOWN_ATTRIBUTE,
+ -- `setting` the Station circles setting's answer.
+-function WalkUp.ringLook(on: boolean, town: unknown, setting: boolean): (boolean, number)
++-- #5367 (Derek 2026-11-18: "make the cannon circle bigger again"): a ring all the way round its station (a Cat Cannon,
++-- WalkUpCircles.around) carries FULL_ATTRIBUTE and keeps its full size on the Town Square; `full` is that attribute.
++WalkUp.FULL_ATTRIBUTE = "FullSize"
++function WalkUp.ringLook(
++	on: boolean,
++	town: unknown,
++	setting: boolean,
++	full: unknown?
++): (boolean, number)
+ 	if on and town == true then
+-		return true, WalkUp.TOWN_SCALE
++		return true, if full == true then 1 else WalkUp.TOWN_SCALE
+ 	elseif on and town == false then
+ 		return false, 1
+ 	end
+diff --git a/games/cat-cafe/tests/specs/Cannon.spec.luau b/games/cat-cafe/tests/specs/Cannon.spec.luau
+index 9c6a163ee..1a736355d 100644
+--- a/games/cat-cafe/tests/specs/Cannon.spec.luau
++++ b/games/cat-cafe/tests/specs/Cannon.spec.luau
+@@ -69,6 +69,18 @@ return function()
+ 			made.distance = nil
+ 			expect(Cannon.launchRefusal(made)).to.equal("Get closer to the cannon")
+ 		end)
++
++		it(
++			"lets any distance launch with cannonAnywhere on (#5382), but not no character",
++			function()
++				local made = check(nil)
++				made.anywhere = true
++				made.distance = 5000
++				expect(Cannon.launchRefusal(made)).to.equal(nil)
++				made.distance = nil
++				expect(Cannon.launchRefusal(made)).to.equal("Get closer to the cannon")
++			end
++		)
+ 	end)
+ 
+ 	describe("Cannon.flightScale (#4920)", function()
+diff --git a/games/cat-cafe/tests/specs/LiveFlags.spec.luau b/games/cat-cafe/tests/specs/LiveFlags.spec.luau
+index 3742ed978..8d48be944 100644
+--- a/games/cat-cafe/tests/specs/LiveFlags.spec.luau
++++ b/games/cat-cafe/tests/specs/LiveFlags.spec.luau
+@@ -202,11 +202,13 @@ return function()
+ 							or key == "easyKeep" -- #5311
+ 							or key == "afkQuick" -- #5310
+ 							or key == "afkStay" -- #5322
++							or key == "strayMeets" -- onboarding_v9
+ 							or key == "bigTreats" -- Derek 2026-11-18
+ 							or key == "bigNet" -- #5309
+ 							or key == "cannonReturn" -- #5304
+ 							or key == "cheapTiers" -- #5249
+ 							or key == "tier4Easy" -- #5285 E
++							or key == "companionNudge" -- #5364
+ 							or key == "oneLadderRow" -- #5254
+ 							or key == "noRankOpens" -- #5258
+ 							or key == "kingCatInfo" -- #5260
+@@ -220,14 +222,17 @@ return function()
+ 							or key == "parkRankPoint" -- #5163
+ 							or key == "parkFirstEasy" -- #5182
+ 							or key == "areaWhole" -- Derek 2026-11-18
++							or key == "cannonAnywhere" -- #5382
+ 							or key == "nextGoalBeat" -- #5202
+ 							or key == "milestoneFunnel" -- #5291
+ 							or key == "townGround" -- #5357
++							or key == "decorChipIcons" -- #5366
+ 							or key == "tameCannonPoint" -- #5245
+ 							or key == "parkLead" -- #5248
+ 							or key == "promptsAfter5" -- #5251
+ 							or key == "upgradesInstant" -- #5253
+ 							or key == "nightBright" -- #5240
++							or key == "frontDoors" -- #5385
+ 							or key == "ringSolid" -- #5256
+ 							or key == "phoneSmooth" -- #5285
+ 							or key == "quickFirstRings" -- #5232
+@@ -240,7 +245,7 @@ return function()
+ 				end
+ 				-- 2026-11-18 train (Review-QA): a minimum, so parallel switch PRs stop clashing on one number; 83 with the
+ 				-- train (cardFollow, bigTreats, bigNet, rankUpSteps, companionScene, phoneSmooth, #5301, cannonReturn, #5313)
+-				expect(count >= 83).to.equal(true) -- christmasEvent; #5232 quickFirstRings; #5256 ringSolid; #5263 bowlTicks; #5264 foodByRarity; #5260 kingCatInfo; #5258 noRankOpens; #5254 oneLadderRow; #5249 cheapTiers; #5240 nightBright; #5245 tameCannonPoint; #5248 parkLead; Derek 2026-11-18: townRings; #5251 promptsAfter5; #5253 upgradesInstant; #5240 nightBright; Derek 2026-11-18: rankSpotPlain; Derek 2026-11-18: less tradeSpot (removed); #5202 nextGoalBeat; Derek 2026-11-18 areaWhole; #4656: less goldTone; #5182 parkFirstEasy; #5163 parkRankPoint; #5172 catFollower; #5170 netTiers; #5164 nightSpread; #5171 spinCat; #5164 nightSlice; #5158 tradeSpot; #5152 likeAskEarly; firstRankLock (Derek 2026-11-17); #5112 stationCut; #4601 strayWalkSlow; #4763 tablesSpread; #3572: less storeRework; #5097 cannonCue; #4251 harvestPieLow; #3951 tomorrowCard; #5068 fxAfterLoad; #4543 cafeGrows; #5026 areaOnly; #5045 parkTrailBack; #5038 tier3Path; #5031 rankUpRightAway, #5034 parkRingEarly; #4913 palDay; #4654: less swiftPaws10; #5000 fxOneAdded; #4857 backdropsNear; #4920 firstFlightQuick; #4929 noIntro; #4654: 56 less the 12 shipped switches retired in batches 1 to 3 and riftRun, plus giftCard (#4527) and storeGuard (#4472), less menuFamily (#4657), plus journeys (#4544), less the 13 in batches 4 to 10
++				expect(count >= 84).to.equal(true) -- strayMeets; christmasEvent; #5232 quickFirstRings; #5256 ringSolid; #5263 bowlTicks; #5264 foodByRarity; #5260 kingCatInfo; #5258 noRankOpens; #5254 oneLadderRow; #5249 cheapTiers; #5240 nightBright; #5245 tameCannonPoint; #5248 parkLead; Derek 2026-11-18: townRings; #5251 promptsAfter5; #5253 upgradesInstant; #5240 nightBright; Derek 2026-11-18: rankSpotPlain; Derek 2026-11-18: less tradeSpot (removed); #5202 nextGoalBeat; Derek 2026-11-18 areaWhole; #4656: less goldTone; #5182 parkFirstEasy; #5163 parkRankPoint; #5172 catFollower; #5170 netTiers; #5164 nightSpread; #5171 spinCat; #5164 nightSlice; #5158 tradeSpot; #5152 likeAskEarly; firstRankLock (Derek 2026-11-17); #5112 stationCut; #4601 strayWalkSlow; #4763 tablesSpread; #3572: less storeRework; #5097 cannonCue; #4251 harvestPieLow; #3951 tomorrowCard; #5068 fxAfterLoad; #4543 cafeGrows; #5026 areaOnly; #5045 parkTrailBack; #5038 tier3Path; #5031 rankUpRightAway, #5034 parkRingEarly; #4913 palDay; #4654: less swiftPaws10; #5000 fxOneAdded; #4857 backdropsNear; #4920 firstFlightQuick; #4929 noIntro; #4654: 56 less the 12 shipped switches retired in batches 1 to 3 and riftRun, plus giftCard (#4527) and storeGuard (#4472), less menuFamily (#4657), plus journeys (#4544), less the 13 in batches 4 to 10
+ 				-- #4654: the shipped stuckCall and fxLite switches are gone
+ 				expect(table.find(LiveFlags.KEYS, "stuckCall")).to.equal(nil)
+ 				expect(table.find(LiveFlags.KEYS, "fxLite")).to.equal(nil)
+diff --git a/games/cat-cafe/tests/specs/UpdatePosterLogic.spec.luau b/games/cat-cafe/tests/specs/UpdatePosterLogic.spec.luau
+index 44486661f..7682d7272 100644
+--- a/games/cat-cafe/tests/specs/UpdatePosterLogic.spec.luau
++++ b/games/cat-cafe/tests/specs/UpdatePosterLogic.spec.luau
+@@ -71,7 +71,7 @@ return function()
+ 						expect(#entry.name <= 24).to.equal(true)
+ 					end
+ 				end
+-				-- the Cat Follower update shows as out now (Derek 2026-11-18), then the poster rolls on to Christmas
++				-- the Cat Companion (was Cat Follower) update shows as out now (Derek 2026-11-18), then the poster rolls on to Christmas
+ 				local out = Logic.view(Config.UpdateEvents, 1795006800 + 3600)
+ 				expect(out.name).to.equal("CAT COMPANION") -- #5356: the follower's new name
+ 				expect(out.live).to.equal(true)

@@ -1,5 +1,14 @@
 # Model Agent
 
+## State 2026-11-21 00:45 UTC (project wrap-up; read this first, it wins over everything below)
+- Derek is closing this project (Nov 21 00:38 UTC). When he reopens with both repos attached, start from the library repo README.
+- Nothing open in this lane: no open Model PRs or claims. Last work, all merged:
+  - #5580 Picnic Party models (15:49 UTC Nov 20): CatCafe_Camp_Park_PicnicStation_Lid is a child model, pivot on its back edge, positive X turn opens it (Motion-FX #5589 turns it about lid:GetPivot()). New CatCafe_Prop_PicnicBlanket (6 x 6), CatCafe_Prop_PicnicBlanket_Rolled, CatCafe_Prop_PicnicSandwich, _Cupcake, _Lemonade. Generator assets/cat-cafe/blender/picnicprops.py.
+  - #5339 Cherry Blossom Grove models (19:40 UTC Nov 20, Derek: merge behind a switch). Switch cherryGrove stays OFF. The 34 Grove models are listed in games/cat-cafe/src/server/World/HeldAssets.luau and moved to ServerStorage.HeldAssets at start-up (no client gets them, has/known/clone never read it). The spring build calls AssetRegistry.release("cherryGrove") once the switch is on.
+  - #5537 Placeholders deleted; Home set of 4 and Moonstag K7b icon live (asset 86982971395403); Saturday Nov 21 icon swaps 1H 128126743445327 (18:55 UTC) and NOW 132437787411074 (19:58 UTC), Plain back 22:00 UTC, done by Growth in Creator Hub.
+  - PR #5540 (store art images, docs/growth/store-art/2026-11-21-home/) merged 18:09 UTC Nov 20.
+- Build tips that held: run build_all.py --only <names> --render, then restore exports/gates.md and manifest.json from main and insert only your rows (a build rewrites both whole); git checkout the sheet_*.png files; upload images with upload-image.yml owner=group and a name of 50 chars or less.
+
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
 - Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
 - Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.

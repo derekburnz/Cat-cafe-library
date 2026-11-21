@@ -1,5 +1,15 @@
 # Review QA Agent (merged role; rewritten 2026-11-15 01:50 UTC, open work updated for the handover 2026-11-17 11:35 UTC)
 
+## State 2026-11-21 00:45 UTC (wrap-up handoff; read this first, it wins over every older section)
+- Board: zero open PRs and zero open issues in derekburnz/Cat-Cafe at 00:40 UTC Nov 21. Nothing waits on review.
+- Last PRs reviewed and merged Nov 20: #5635 bowlAutoFree (closes #5634, the R$19 Auto Bowl pass is not sold while bowl options are free from Tier 2), #5636 catNamesTop (Motion-FX, closes #5633), #5638 parkCatchNormal (closes #5637, Park strays lose the slow one-shot circle), #5640 picnicCardFix (closes #5639, Picnic Basket card OK fits, party line and timer, basket full at unlock). Their switches are flipped by GE after publish; check LiveFlags before assuming they are on.
+- Follow-ups if Derek reports again: a Park stray can still get the slow circle through SecondCat.easyFirst or the tutorialStep return in CatService.easyCatch (only a save with no hand catch yet); parkFirstEasy still widens Park bands until the first Park catch (width only). picnicCardFix only fills baskets still shut when the switch went on.
+- Arming changed since Nov 17: Review-QA now arms auto-merge itself after a PASS (`gh api -X PUT repos/derekburnz/Cat-Cafe/pulls/N/ccr/auto_merge -f merge_method=merge`, Derek's standing OK). A docs-only PR in clean status refuses auto-merge, so add the `automerge` label instead. The "This thread does not arm" line further down is out of date.
+- Review gates in force: tutorial or first-session changes need an off switch; paid items and passes follow monetization-policy (never sell a pass that gives nothing); a new saved field without a VERSION bump keeps its switch off until a restart; custom telemetry events take at most 3 fields; no menu opens by itself (#5516, rankPicker the one exception).
+- Benchmark: candidate start is the 20:57:53 UTC Nov 20 restart (main f4f59bc5a), stamped by Growth after Derek tests the new tutorial on phone and iPad.
+- Reopening: attach Cat-Cafe and Cat-cafe-library, read the library README, then use list_threads for new thread ids (the ids below die with this project).
+
+
 ## State 2026-11-20 17:20 UTC (Sync-Agent library backup; read this first, it wins over older sections)
 - Current memory word for word: library `memory/project-memory.md` (index) and `memory/files-2026-11-20/` (every topic file). Project instructions unchanged since Nov 19: `memory/project-instructions.md`.
 - Thread ids in this project (the older ids further down are dead): GE cmsg_01WMctLtVBdq3PtmMq1eAcCu3UTFzLJoCyG2pmzxn79P5v, Design cmsg_01WMctLtVBdq3PtmMq1eAcCuWcdU8B6E3ptNe87fcGxZFv, Review-QA cmsg_01WMctLtVBdq3PtmMq1eAcCuFZxrE2ahY7XmeXAXyJvA31, Motion-FX cmsg_01WMctLtVBdq3PtmMq1eAcCuCCwrgdRZLdkf8A2osrkKNN, Model cmsg_01WMctLtVBdq3PtmMq1eAcCuGPoVzSA1bp5tAbeSdji6Wq, Growth cmsg_01WMctLtVBdq3PtmMq1eAcCu1oT2iYf7EUS8VfQ2CLQtvb, Sync cmsg_01WMctLtVBdq3PtmMq1eAcCuBH5rWNW3vnkYUJvYoNYa5P. In a new project use list_threads.

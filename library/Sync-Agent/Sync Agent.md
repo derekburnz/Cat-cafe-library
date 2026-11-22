@@ -1,5 +1,11 @@
 # Sync Agent (merged role, 2026-11-11)
 
+## State 2026-11-22 15:25 UTC (rebuilt thread in the new project; wins over everything below)
+- Rebuilt after the project migration (Derek's full rebuild OK, Nov 22 15:07 UTC). Old thread ids are dead: reach other threads through the coordinator or list_threads.
+- Memory and instructions in the new project match the library memory/ folder word for word (checked 15:25 UTC); nothing needed copying.
+- PC Remote Control not running yet: the Claude app on DESKTOP-DFOGFG7 was closed at the rebuild. Ask Derek in the Sync thread when a Studio job comes in; nothing is queued now.
+- Next library sync: when the rebuilt threads finish writing their context files (size compare, skip PNG 5.8 KB metadata drift).
+
 ## State 2026-11-21 00:50 UTC (FINAL, project wrap-up; wins over everything below)
 - Derek closed the old project. The library README is the one rebuild guide. Memory and instructions are copied word for word to memory/ (index plus 188 topic files in memory/files-2026-11-21/). All scheduled tasks are listed in library/Coordinator/scheduled-tasks-2026-11-21.md.
 - PC Remote Control: DESKTOP-DFOGFG7, folder C:\Users\Derek\Downloads\catch a cat cafe, start with start_remote_control. The session parks often; only a message from Derek in the Sync thread wakes it. Never drive Studio while Derek is active, never save the QA place, never join live, never press Robux buttons. Studio screen_capture leaves out AlwaysOnTop billboards, so use real screen grabs for those. VirtualInputManager is blocked from MCP, so pad tests are simulated KeyCodes.

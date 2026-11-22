@@ -1,4 +1,10 @@
-# Design Agent (updated 2026-11-21 00:45 UTC, wrap-up handoff)
+# Design Agent (updated 2026-11-22 15:20 UTC, rebuilt thread)
+
+## State 2026-11-22 15:20 UTC (rebuilt thread in the new project; read this first)
+- Rebuilt after the project migration (Derek's full rebuild OK, Nov 22 15:07 UTC). Old thread ids are dead; reach other threads through the coordinator.
+- Board check 15:15 UTC: derekburnz/Cat-Cafe has 0 open issues and 0 open PRs (Grove #5339 closed). main is 8eb118371 (#5638). Design has nothing in flight.
+- Christmas check: advent cats already count as event cats (DragonKeep.eventCat covers source "advent"), so that memory item is done.
+- Still unverified by Design: TipCard X (#5630) and catNamesTop (#5636). Check only if Derek reports a problem.
 
 ## State 2026-11-21 00:45 UTC (project wrap-up handoff; read this first, it wins over every older section)
 - Nothing of Design's is in flight. No open PR, no open claim, no scheduled tasks, no uncommitted work. Branch claude/project-thread-8xc8nf has no open PR (last was #5630, merged); a new thread starts its branch from origin/main.

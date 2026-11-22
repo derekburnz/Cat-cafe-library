@@ -106,3 +106,9 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 ## 2026-11-21 09:45 UTC (tidy, Derek's ask)
 - Moved: root Sync-Agent/ into library/Sync-Agent/; library/Motion-FX/ into library/Motion-FX-Agent/video-tools/; library/Uploads/hearth/ into library/Derek-uploads/hearth/; library/Research-Agent/ into library/Growth-Agent/Research-Agent/key-stats-private/; library/Setup/setup-lower/ to library/Coordinator/instructions-history/; older memory files into memory/archive/; START-HERE-new-project.md and Setup/new-project-coordinator.md into library/Archive/old-entry-files/.
 - Deleted (in git history before the tidy commit): library/Archive/Derek-machines (6,780 files, 2.2 GB, old PC and laptop copies), superseded old-* picture folders in Model-Agent and Growth upload-pack, 7 .pyc files. Added .gitignore.
+
+## 2026-11-22 15:25 UTC (new project rebuild, Derek: "update the memory and instructions then do the full rebuild")
+- Instructions: the new project's instructions box matches memory/project-instructions.md word for word (diff clean). No change.
+- Memory: the new project memory (MEMORY.md plus 188 topic files, loaded by the coordinator 15:08 UTC) matches memory/project-memory.md and memory/files-2026-11-21/ byte for byte. No change.
+- Project files: size compare of /mnt/project-files against library/: only PNG metadata drift (about 5.8 KB, ignored) and Design Agent.md, which the rebuilt Design thread is editing now (its own push).
+- Board: derekburnz/Cat-Cafe has 0 open PRs and 1 open issue (#5641 Gift Stall sparkle, Motion-FX). main 8eb118371. Nothing queued on the PC.

@@ -8,7 +8,7 @@ This repo, `derekburnz/Cat-cafe-library`, is the memory and handoff for the Robl
 Derek attaches both repos and says "go through the README of the library repo". Then:
 
 1. **Project instructions.** Paste `memory/project-instructions.md` into the Project instructions, word for word. Ask Derek to save it if you can't.
-2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-11-21/` into memory as its own topic file, word for word.
+2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-11-23/` into memory as its own topic file, word for word.
 3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`; skip `library/Archive/`). Scheduled read prompts and handoffs use those paths. Also copy `library/Motion-FX-Agent/video-tools/` to `/mnt/project-files/Motion-FX/`, because memory points there for the video cut scripts.
 4. **Threads.** Create the 7 role threads below with Derek's OK. That is his top rule 1: no new threads unless he says so, and a rebuild is his ask. Use exactly these names. Tell each thread to read its context file first (its top "State 2026-11-21" section wins), then `library/Setup/3-working-rules.md`. Run every thread on Opus 5.5 unless Derek says otherwise.
 5. **Scheduled tasks.** Recreate the ones in `library/Coordinator/scheduled-tasks-2026-11-21.md` that have not fired yet, plus your own idle check every 20 minutes.
@@ -70,8 +70,8 @@ For Derek: answer first in plain short words, with no emojis, no dashes and no O
 | Path | Holds |
 |---|---|
 | `memory/project-instructions.md` | Project instructions word for word (Nov 21) |
-| `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Nov 21) |
-| `memory/files-2026-11-21/` | Every memory topic file word for word (Nov 21) |
+| `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Nov 23) |
+| `memory/files-2026-11-23/` | Every memory topic file word for word (Nov 23) |
 | `memory/archive/` | Older memory generations and loose old notes, for history only |
 | `library/Coordinator/scheduled-tasks-2026-11-21.md` | Every scheduled task with its time and prompt word for word |
 | `library/Coordinator/final-2026-11-21/` | Instructions copy from the old project's settings |

@@ -1,0 +1,13 @@
+---
+name: sync-agent-rebuild-2026-11-22
+description: Sync-Agent rebuilt in the new project Nov 22; memory and instructions match the library; Studio Remote Control now on Derek's laptop
+metadata:
+  type: project
+  modified: 2026-11-22T15:14:59.284Z
+---
+- 2026-11-22 15:25 UTC: Sync-Agent rebuilt after the project migration (Derek's full rebuild OK 15:07 UTC). New project instructions and memory (MEMORY.md plus 188 topic files) match library memory/ word for word, so nothing was copied. Log in library PR #66.
+- Derek Nov 22 15:15 UTC: Sync may use his laptop. Remote Control started 15:15 UTC on LAPTOP-CPTIHNGV, folder C:\Users\Derek\Documents\cat-cafe (session cse_01DW2uoyYrboZNvjJVWMK1xf). Desktop DESKTOP-DFOGFG7 app was closed. Claude in Chrome on the laptop is Growth's.
+**Why:** later threads should not redo the memory import or wait on a PC session that is not running.
+**How to apply:** send PC Studio jobs to Sync-Agent; Sync asks Derek to open the PC app first. See [[pc-studio-driver-sync-only]].
+- Derek Nov 22 20:11 UTC: "from now on continue with your recommended without asking." Sync runs laptop Studio batches without waiting for his go.
+- Laptop Studio tips (Nov 22): Remote Control can't reach Device Simulator, so use computer use (connect_device apps; stop RC first, one link at a time). computer_open_application on Studio opens extra start windows, so bring Studio forward from the taskbar instead (needs the File Explorer click grant). Derek's account runs in owner test mode (passes owned, big coins). For a real first session use a local Server and Clients test plus Test > Add Clients (Player1). Live switches come from GE's flags show file pasted into workspace DebugFlagsOn, plus D:Invoke("flag",k,false) for rally, harvestHollow, firstFlightDirect, autoRankUp and catchFirst.

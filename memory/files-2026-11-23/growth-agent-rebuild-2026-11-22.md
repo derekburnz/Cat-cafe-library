@@ -23,3 +23,12 @@ Dec 1 Home plan (Nov 22 15:47 UTC): Model's Christmas set (#5646, Model-Agent/ch
 Baseline 2 stamped Nov 22 16:51:34 UTC (picnicFromCannon, last of Derek's six fixes); first read Nov 23 17:00 UTC (scheduled task).
 Derek Nov 22 20:11 UTC: from now on continue with our recommendations without asking (Growth too).
 Custom events (Nov 22): 49 of 254 names never record; GE folds key ones into busy hosts (#5672 eventFold, #5668 leaveLogFold). Read hosts with field filters; map in Growth-Agent/reads-2026-11-22/custom-event-names-with-data.md. Robux sales from Creator Hub monetization, not robux_purchase.
+
+Gateway query recipes (verified Nov 23):
+- Funnels: metric FunnelUserTotalCount, granularity METRIC_GRANULARITY_NONE, breakdown FunnelStep. Filters are [{dimension:'FunnelName',values:['onboarding_v10']},{dimension:'CustomField3',values:['free']},{dimension:'Platform',values:['Phone']}], and any start and end hour works.
+- onboarding_v10 steps: 1 joined, 3 first_catch, 6 rank_ready, 7 tier_2, 8 park_arrived, 9 park_catch, 10 tier_3.
+- playtime_v1 steps: 4 is 1 min, 8 is 5 min, 9 is 10 min, 11 is 30 min, 12 is 1 h.
+- Custom events: metric CustomEventCount, filter CustomEventName plus CustomField1, breakdown CustomField2.
+- By source: D1Retention and DailyActiveUsers take breakdown AcquisitionSource (HomeRecommendation). Funnels and AverageSessionLengthMinutes do not.
+- Home rec only: RFYD1Playtime, RFYPlayThroughRate.
+- A 202 reply means the query is pending: re-POST until done.

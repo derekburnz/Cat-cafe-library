@@ -13,3 +13,5 @@ Christmas cats can first be caught at Dec 1 20:00 UTC (Snowglobe opens at Advent
 **Why:** a lost cat is data loss for a young audience. Review-QA flagged older servers on #5666.
 
 **How to apply:** one restart, on Derek's word as always (restarts only when he says), after the last Christmas code merge and before Dec 1 20:00 UTC. The advent plan already needs a restart then ([[advent-calendar-build]]), so that one restart covers both. Related: [[gameplay-engineer-2026-11-22]].
+
+DEREK OK Nov 24 13:05 UTC: restart overnight Nov 30. GE scheduled it for Dec 1 07:00 UTC (2 AM ET), task trig_01CMgPVKnPQGBwzCXvLsu8fm, restart-servers.yml with warnings.

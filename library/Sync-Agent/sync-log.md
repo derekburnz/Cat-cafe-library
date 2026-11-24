@@ -116,3 +116,4 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 ## 2026-11-23 12:55 UTC (idle-check sync)
 - Memory word for word: memory/project-memory.md (MEMORY.md) and memory/files-2026-11-23/ (198 topic files; files-2026-11-21 moved to memory/archive/). Instructions unchanged.
 - Project files: 87 new or changed files by size compare (Design minute-five shots, GE live switch list, Growth Nov 22 reads and benchmark PNGs, story videos v4b, Model Christmas home set and Gift Stall check, Review-QA template review, Sync Studio QA shots and queue). Skipped .pyc, story-videos-v4 mp4 drafts (v4b kept) and media that differ only by app metadata (5.6 to 6.0 KB).
+- 2026-11-24 13:10 UTC: memory resync (MEMORY.md plus 10 topic files: Christmas restart approved, bug reports cleared).

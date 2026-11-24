@@ -46,5 +46,7 @@ Standing rules live in the project instructions. This file holds only current fa
 - Motion-FX Nov 22 baseline 2 switches (rankFxLite #5653, cloudsHold #5658, arrowLine/netHint/cannonGlowBig/parkCatArrow/rankWhite #5663): [motion-fx-2026-11-22](motion-fx-2026-11-22.md).
 - CI type check: cloudcheck misses luau-lsp 1.70.1 errors; run the real one before handing over: [local-ci-gate](local-ci-gate.md).
 - GE Nov 22 PRs, switch minutes (rankChain ON 16:14:39 UTC) and Christmas row (#5666, #5667): [gameplay-engineer-2026-11-22](gameplay-engineer-2026-11-22.md).
+- GE Nov 24 switch minutes (richAxes, tabletView, secretWild ON ~02:00 to 02:31 UTC; spawn_left fix publish 03:39:26; picnicFlow ON 03:40:48): [gameplay-engineer-2026-11-24](gameplay-engineer-2026-11-24.md).
 - Dark analytics events (Nov 22): 49 of 254 custom event names log nothing on live; NOT the 100 name cap (205 record). Log new detail under names that record: [analytics-event-name-cap](analytics-event-name-cap.md).
-- Christmas restart: every server must run #5666+ code before Dec 1 20:00 UTC, or old servers delete caught Christmas cats; one restart on Derek's word covers this and advent: [christmas-restart-before-cats](christmas-restart-before-cats.md).
+- CHRISTMAS RESTART APPROVED (Derek Nov 24 13:05 UTC: "we can restart it overnight"): one restart overnight Nov 30 so every server runs #5666+ code before Dec 1 20:00 UTC; covers advent too: [christmas-restart-before-cats](christmas-restart-before-cats.md).
+- BUG REPORTS: Derek clears and reads BugReports_v1 himself (Nov 24). Not a bug; no hunt (#5711).

@@ -11,3 +11,6 @@ Set: Model-Agent/christmas-home-2026-12-01/ (4 thumbnails, draft sheet DRAFT_SHE
 4. After Jan 3 (event end) go back to the non Christmas set.
 - Derek OK Nov 22 15:45 UTC. Swap task Dec 1 19:40 UTC, reads Dec 2, 4, 7 20:30 UTC.
 - Model-Agent Nov 22 15:46 UTC: set is FINAL (tile 3 cat row raised). Files CatCafe_Xmas_{1_WalkInside,2_StarCat,3_ChristmasCats,4_CatchCuteCats}_1920x1080.png; upload in Derek's order 2, 3, 1, 4 (Star Cat first), not file number order.
+
+## Swap done Sun Nov 29 16:46 UTC (11:46 AM ET)
+Home Page set now: BACK PACK, CATCH CUTE CATS (Xmas), WALK INSIDE, CHRISTMAS CATS, STAR CAT (5 active). Turned off: old CATCH CUTE CATS, I GOT IT, GOLD CAT, BEFORE/AFTER. Moonstag icon unchanged. Put the old 4 back on Jan 3.

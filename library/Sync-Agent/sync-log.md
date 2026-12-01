@@ -117,3 +117,10 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - Memory word for word: memory/project-memory.md (MEMORY.md) and memory/files-2026-11-23/ (198 topic files; files-2026-11-21 moved to memory/archive/). Instructions unchanged.
 - Project files: 87 new or changed files by size compare (Design minute-five shots, GE live switch list, Growth Nov 22 reads and benchmark PNGs, story videos v4b, Model Christmas home set and Gift Stall check, Review-QA template review, Sync Studio QA shots and queue). Skipped .pyc, story-videos-v4 mp4 drafts (v4b kept) and media that differ only by app metadata (5.6 to 6.0 KB).
 - 2026-11-24 13:10 UTC: memory resync (MEMORY.md plus 10 topic files: Christmas restart approved, bug reports cleared).
+
+## 2026-12-01 16:00 UTC (final sync before the account move, Derek: "finish syncing up everything to both repo's and put a handoff")
+- Game repo: 0 open PRs and 0 open issues; main c86b0d3cc. Nothing to push.
+- Instructions: unchanged (diff clean against the project's instructions).
+- Memory word for word: memory/project-memory.md and memory/files-2026-12-01/ (207 topic files; renamed from files-2026-11-23, 1 removed, 7 added, the rest updated).
+- Project files: 216 new or changed files by size compare (Growth voice tests, story kits and videos v4c and Christmas, reads Nov 22 to 24; Model cool cats kit, video cast, held cats, home backup, park lite, Christmas posters Nov 28 and 29, Creampuff brand; Motion-FX carry hold and cat animations; GE floating tip shot; Derek's chat uploads; Sync queue). Skipped .pyc and story-videos-v4 mp4 drafts. Nothing over 95 MB.
+- Added HANDOFF-2026-12-01.md and a pointer at the top of README.md.

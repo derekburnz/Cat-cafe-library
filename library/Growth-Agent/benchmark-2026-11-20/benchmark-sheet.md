@@ -141,3 +141,60 @@ Derek's six fixes (rich tips land on tables, Park station in the cannon menu, Ra
 - Nov 23 00:28:13 UTC: picnicNet ON (#5679), the net works by your own Picnic blanket; picnic catches may rise from here. Money pass prices halved on Roblox ~23:47 UTC Nov 22 (2x R$5, 3x R$10, 4x R$15; #5674).
 - Baseline 2 window, switch minutes (coordinator Nov 23): picnicNet ON 00:28:13 UTC Nov 23 (#5676 per coordinator, #5679 per GE; all 3 Picnic blanket cats catchable). syncSeed ON 00:37:29 UTC Nov 23 (#5677; first cat Click hint, Net ring and cheer now show).
 - priceRetry ON 01:50:26 UTC Nov 23 (#5681, Store prices stuck on "..." asked again; publish 01:47:27 UTC, new servers only). Store only, not expected to move the funnel.
+
+**+2 d read Nov 23 14:30 UTC (9:30 AM ET), file reads-2026-11-23/benchmark-plus-2d.md:**
+- Home rec players: Nov 21 cohort D1 5.0% (1 of 20), against about 5.0% in the Nov 14 to 18 Home test. Day one minutes 13.0 against 16.2. Too few players to judge.
+- All players: D1 2.8% (2.7% before). Session minutes 9.1 (7.0 to 8.3 before). 5 min 31% (28% before).
+
+**Baseline 2 first read, Nov 23 17:00 UTC (12 PM ET), 17:00 to 17:00 UTC window, file reads-2026-11-23/baseline-2-first-read.md:**
+- Funnel: 360 joined. First catch 81% (78%), Rank Up ready 79% (77%), Tier 2 63% (60%), Park 50% (47%), Park catch 39% (38%), Tier 3 27% (26%).
+- Still playing: 1, 5 and 10 min 68/37/23% (69/31/18%).
+- Tablets: 5 min 27%, Rank Up press 72%, unchanged.
+- Spawn: 9% not in the Alleyway (17 spawn_gone of 181, partial).
+- **spawnFollow ON at 17:43:47 UTC Nov 23** (#5687, flags run 45230702015). From that minute, free_start spawn misses split into three kinds:
+  - spawn_left: the player left before landing.
+  - spawn_new_char: the character was replaced. The new one still logs spawn_alley.
+  - spawn_gone: removed, with no new character yet.
+  Split the Nov 24 spawn read at 17:43:47.
+- fpsBucket (#5689) is next. client_fps field 3 will read like "std:q0:30-45"; count 45-60 and 60+ together as smooth.
+- **fpsBucket ON at 18:01:03 UTC Nov 23** (#5689, flags run 45233484806). client_fps field 3 now reads like "std:q0:30-45", with buckets lt20, 20-30, 30-45, 45-60 and 60+.
+  - Smooth = 45-60 plus 60+.
+  - Read tablet against phone at the m3 and m10 marks for #5686, from 18:01 UTC. First read with the Nov 24 03:00 UTC spawn read.
+- **tabletScale ON at 19:59:08 UTC Nov 23** (#5686, publish 19:57:12): the whole UI is about 12% bigger on 4:3 tablets. It applies to joins after that minute, or to players who rotate.
+  - Read tablet park_catch to tier_3 and still playing at 5 and 10 min, from joins after 19:59.
+  - Before (17:00 to 17:00 UTC, Nov 22 to 23): park_catch to tier_3 61% (30 of 49); 5 min 27%; 10 min 14%.
+- **+3 d read (Nov 24 00:05 UTC, Nov 21 to 23 UTC):** reads-2026-11-23/benchmark-plus-3d.md
+  - Home rec D1: 5.0% on Nov 21, 5.6% on Nov 22 (about 20 players a day). Day one minutes: 13.0 and 19.7.
+  - All players, new saves, against before:
+    - First catch 79% (56%)
+    - Tier 2 62% (46%)
+    - Park catch 39% (24%)
+    - Tier 3 28% (11%)
+    - 5 min 34% (28%)
+    - 10 min 21% (16%)
+  - All-player D1 2.8% and 3.0% (2.7%).
+  - Tablet is the weak spot: 10 min 16%, Park catch to Tier 3 63%.
+  - Only 20 tablet joins after tabletScale, too few to read.
+- **tabletLite ON at 02:03:25 UTC Nov 24 (#5702), and richAxes ON at 02:03:34 (#5692).** tabletView (#5701) is publishing; its minute will come from GE.
+  - Read tabletLite and tabletView together, because both move tablet fps.
+  - Use the fpsBucket share of 45+ on tablet at m3 and m10, plus tablet 5 and 10 min.
+  - Read from joins after the later of the two minutes. Joins between 19:59 Nov 23 and 02:03 Nov 24 have tabletScale alone.
+- **tabletView ON at 02:04:39 UTC Nov 24 (#5696).** The camera view is 80 on 4:3 iPads and about 75 on 16:10 tablets. client_fps field 3 gets a ":v80" or ":v75" suffix on those tablets.
+  - Read tabletLite and tabletView from joins after 02:04:39.
+  - Review-QA asks: compare client_fps buckets for v80 and v75 tablets against tablets with no v suffix before calling it a win, because a wider view draws more of the world.
+  - secretWild (#5694) is next. GE will send its minute; read secret_spawn by day from then on.
+- **secretWild ON at 02:30:41 UTC Nov 24 (#5694, flags run 45312746469).** A wild or rescue Mythical roll now turns Secret 1 in 6, up from 1 in 100 (or 1 in 50 with secretDouble). That means roughly 8 to 16 times more wild Secrets.
+  - Read secret_spawn by day.
+  - Also read Secret income and Dragon Keep set progress over the first day.
+- **Spawn log fix pending (PR #5706, GE, Nov 24 03:04 UTC).** Until now, players who left during spawn were logged as spawn_gone instead of spawn_left, because PlayerRemoving fires while the player is still in the game. So the spawn_gone rates up to now (11% on Nov 23) overstate real misses. After the go-live minute, which GE will send, spawn_gone means only real misses.
+- **Publish 03:39:26 UTC Nov 24 (run 45320863978): #5706 spawn_left fix and #5708.** A player who is already leaving now logs spawn_left, not spawn_gone. Do not compare spawn_gone across this minute. New servers only.
+- **picnicFlow ON 03:40:48 UTC Nov 24 (#5707).** Missed picnic cats stay on the blanket, and carrying a cat near your blanket counts as at camp. Each picnic catch now shows a toast for the next cat that sits down. catch_finish calm_miss now includes picnic misses, so expect it to rise. New servers only.
+  - Read picnic_started cat_2 and cat_3 against 38 / 7 / 1 (Nov 23), from joins after this minute.
+- **picnicCount ON 03:51:04 UTC Nov 24 (#5709, Motion-FX picnic count sign).** Read it together with picnicFlow from joins after 03:51; Nov 25 UTC is the clean day.
+- **Publish at 15:01:43 UTC Nov 24 (run 45420401103; the 14:10 publish failed on a smoke-test timeout).** New servers only, no restart. It carries:
+  - **offlineAuto ON at 15:03:48 (#5714).** Welcome-back pay is now banked when the card is sent, and Collect only closes the card. offline_claim and first_offline_claim fire at the card, so do not compare claim rates across this minute. Read field 2 (tap or auto) instead.
+  - **daily_treat** now carries the day in field 1, from this publish on.
+  - **tier3Pointer ON at 15:03:00 (#5715; PRs #5716, #5717, #5718).** At Tier 2 in the Park, with the kinds and Rares met but coins short, an arrow points at a ready Picnic Basket, or else at the nearest Park cat. It logs tier3_path {coins_picnic|coins_cat, device}.
+    - Read park_catch to tier_3 and the Tier 3 press (first_five_v1 steps 21 to 22) by device, for joins after 15:03.
+    - Before (Nov 21 to 23): park_catch to tier_3 was 71% overall (phone 80%, tablet 63%). The Tier 3 press on Nov 23 was tablet 79% and phone 95%.
+- Nov 24 whole day: 229 joined, first catch 77%, Tier 2 61%, Park catch 40%, Tier 3 28%, 5 min 35%, 10 min 21%. Tablet after tabletLite/tabletView 10 min 23% (vs 14%), Park catch to Tier 3 73% (vs 61%), small n. tier3_path not logging. Home rec Nov 24 not in yet. Growth-Agent/reads-2026-11-24/day-read.md

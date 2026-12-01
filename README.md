@@ -1,18 +1,20 @@
 # Catch a Cat Cafe: library and rebuild guide
 
+> **START HERE: [HANDOFF-2026-12-01.md](HANDOFF-2026-12-01.md).** Derek is moving the project to a new account (Dec 1 2026). The handoff explains the whole setup, the live state and the steps to recreate the project. Where it and this README differ, the handoff wins.
+
 This repo, `derekburnz/Cat-cafe-library`, is the memory and handoff for the Roblox game **Catch a Cat Cafe**. The game code is `derekburnz/Cat-Cafe` (public, the source of truth; its `CLAUDE.md` holds the studio rules). The library has one branch, `main`.
 
-**Last full sync: 2026-11-21 01:35 UTC, when Derek wrapped up the old project.**
+**Last full sync: 2026-12-01 16:00 UTC, before Derek moved the project to a new account.**
 
 ## If you are the coordinator of a new project, do this
 Derek attaches both repos and says "go through the README of the library repo". Then:
 
 1. **Project instructions.** Paste `memory/project-instructions.md` into the Project instructions, word for word. Ask Derek to save it if you can't.
-2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-11-23/` into memory as its own topic file, word for word.
+2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-12-01/` into memory as its own topic file, word for word.
 3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`; skip `library/Archive/`). Scheduled read prompts and handoffs use those paths. Also copy `library/Motion-FX-Agent/video-tools/` to `/mnt/project-files/Motion-FX/`, because memory points there for the video cut scripts.
 4. **Threads.** Create the 7 role threads below with Derek's OK. That is his top rule 1: no new threads unless he says so, and a rebuild is his ask. Use exactly these names. Tell each thread to read its context file first (its top "State 2026-11-21" section wins), then `library/Setup/3-working-rules.md`. Run every thread on Opus 5.5 unless Derek says otherwise.
 5. **Scheduled tasks.** Recreate the ones in `library/Coordinator/scheduled-tasks-2026-11-21.md` that have not fired yet, plus your own idle check every 20 minutes.
-6. **Studio.** Restart the PC Remote Control for Sync-Agent: device DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\catch a cat cafe`.
+6. **Studio.** Restart the PC Remote Control for Sync-Agent: device DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\games\catch a cat cafe`.
 7. **Tell Derek** in one short message what is rebuilt and what waits on him.
 
 ## The 7 threads
@@ -38,7 +40,7 @@ Thread ids from the old project are dead. Use `list_threads`.
 
 For Derek: answer first in plain short words, with no emojis, no dashes and no Oxford commas. Don't use decision cards in project chat. Never type passwords. Call the second collaborator only "friend". Derek is in Toronto (ET).
 
-## Current state (2026-11-21 00:50 UTC)
+## Old state (2026-11-21 00:50 UTC, history only; the live state is in HANDOFF-2026-12-01.md section 7)
 - **Board clear.** There are no open PRs or issues in `derekburnz/Cat-Cafe`.
 - **Benchmark start:** Nov 20 22:39:07 UTC (5:39 PM ET), the parkCatchNormal publish, stamped after Derek passed the tutorial on his phone and iPad. The sheet is `library/Growth-Agent/benchmark-2026-11-20/benchmark-sheet.md`. Leave 13:33 to 14:33 UTC Nov 20 out of both sides.
 - **Read schedule:** +24 h (Nov 22 00:45 UTC), +2 d D1 (Nov 23 14:30), +3 d (Nov 24 00:00), +8 d D7 (Nov 30 15:00).
@@ -70,8 +72,8 @@ For Derek: answer first in plain short words, with no emojis, no dashes and no O
 | Path | Holds |
 |---|---|
 | `memory/project-instructions.md` | Project instructions word for word (Nov 21) |
-| `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Nov 23) |
-| `memory/files-2026-11-23/` | Every memory topic file word for word (Nov 23) |
+| `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Dec 1) |
+| `memory/files-2026-12-01/` | Every memory topic file word for word (Dec 1) |
 | `memory/archive/` | Older memory generations and loose old notes, for history only |
 | `library/Coordinator/scheduled-tasks-2026-11-21.md` | Every scheduled task with its time and prompt word for word |
 | `library/Coordinator/final-2026-11-21/` | Instructions copy from the old project's settings |

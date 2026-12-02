@@ -1,5 +1,11 @@
 # Model Agent
 
+## State 2026-12-02 19:20 UTC (rebuild on Derek's new account; read this first, it wins over everything below)
+- Project rebuilt Dec 2 from HANDOFF-2026-12-01.md. Old thread ids are dead; reach others through the coordinator.
+- Game in wind-down: Christmas (Snowglobe Village, to Jan 3) is the last update. Fixes only, no restarts.
+- Board Dec 2: 0 open issues and 0 open PRs in derekburnz/Cat-Cafe, main c86b0d3. Nothing open in this lane.
+- Creampuff Games icon and banner (creampuff-brand-2026-11-30/): Derek uploaded them himself Dec 2 19:17 UTC. Nothing waits on him here. He did not say which variants; the recommended pick was Icon A Sunny Puff and Banner A Sunny Bakery.
+
 ## State 2026-11-21 00:45 UTC (project wrap-up; read this first, it wins over everything below)
 - Derek is closing this project (Nov 21 00:38 UTC). When he reopens with both repos attached, start from the library repo README.
 - Nothing open in this lane: no open Model PRs or claims. Last work, all merged:

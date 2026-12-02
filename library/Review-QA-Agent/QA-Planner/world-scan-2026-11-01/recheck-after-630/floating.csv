@@ -1,9 +1,0 @@
-place,scope,what,names,parts,at,drop,over,nearest,nearTo,lights
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,8.9 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.35,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,11.6 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,14.3 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,-8.9 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.35,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,-11.6 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),CatCafe_Park_Gate,2,-14.3 13.9 -125,0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),0.65,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,ParkGate (CatCafe_Park_Gate),"CatCafe_Park_Gate, SignBoard",7,0 10.3 -124.3,8.3,Ground in World,0.4,CatCafe_Park_Gate in ParkGate (CatCafe_Park_Gate),false
-Gates,inside one model,NeighbourhoodGate (CatCafe_Neighbourhood_Gate),CatCafe_Neighbourhood_Gate,207,0 14.8 125,0,CatCafe_Neighbourhood_Gate in NeighbourhoodGate (CatCafe_Neighbourhood_Gate),0.45,CatCafe_Neighbourhood_Gate in NeighbourhoodGate (CatCafe_Neighbourhood_Gate),false

@@ -1,5 +1,10 @@
 # Sync Agent (merged role, 2026-11-11)
 
+## State 2026-12-02 19:05 UTC (rebuilt on Derek's new account; wins over everything below)
+- Project rebuilt on a new Claude account Dec 2 from HANDOFF-2026-12-01.md. Old thread ids are dead: use list_threads. The 7 role threads exist again (Opus 5.5; high effort for Gameplay-Engineer and Model-Agent, medium for the rest).
+- Instructions in the new project match memory/project-instructions.md word for word. Memory matches memory/project-memory.md and memory/files-2026-12-01/ except the coordinator's new rebuild line and rebuild-2026-12-02.md, both now copied to the library.
+- PC Remote Control waits on Derek: Claude desktop app on the new account on DESKTOP-DFOGFG7 (C:\Users\Derek\Downloads\games\catch a cat cafe) and LAPTOP-CPTIHNGV (C:\Users\Derek\Documents\cat-cafe). Nothing is queued on the PC.
+
 ## State 2026-11-22 15:25 UTC (rebuilt thread in the new project; wins over everything below)
 - Rebuilt after the project migration (Derek's full rebuild OK, Nov 22 15:07 UTC). Old thread ids are dead: reach other threads through the coordinator or list_threads.
 - Memory and instructions in the new project match the library memory/ folder word for word (checked 15:25 UTC); nothing needed copying.

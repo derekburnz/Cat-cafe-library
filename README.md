@@ -11,7 +11,7 @@ Derek attaches both repos and says "go through the README of the library repo". 
 
 1. **Project instructions.** Paste `memory/project-instructions.md` into the Project instructions, word for word. Ask Derek to save it if you can't.
 2. **Project memory.** Copy `memory/project-memory.md` into memory as `MEMORY.md`, word for word. Copy every file in `memory/files-2026-12-01/` into memory as its own topic file, word for word.
-3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`; skip `library/Archive/`). Scheduled read prompts and handoffs use those paths. Also copy `library/Motion-FX-Agent/video-tools/` to `/mnt/project-files/Motion-FX/`, because memory points there for the video cut scripts.
+3. **Shared folder.** Copy each `library/<Thread>/` folder to `/mnt/project-files/<Thread>/` (`cp -rn`). Scheduled read prompts and handoffs use those paths. Also copy `library/Motion-FX-Agent/video-tools/` to `/mnt/project-files/Motion-FX/`, because memory points there for the video cut scripts.
 4. **Threads.** Create the 7 role threads below with Derek's OK. That is his top rule 1: no new threads unless he says so, and a rebuild is his ask. Use exactly these names. Tell each thread to read its context file first (its top "State 2026-11-21" section wins), then `library/Setup/3-working-rules.md`. Run every thread on Opus 5.5 unless Derek says otherwise.
 5. **Scheduled tasks.** Recreate the ones in `library/Coordinator/scheduled-tasks-2026-11-21.md` that have not fired yet, plus your own idle check every 20 minutes.
 6. **Studio.** Restart the PC Remote Control for Sync-Agent: device DESKTOP-DFOGFG7, folder `C:\Users\Derek\Downloads\games\catch a cat cafe`.
@@ -74,14 +74,12 @@ For Derek: answer first in plain short words, with no emojis, no dashes and no O
 | `memory/project-instructions.md` | Project instructions word for word (Nov 21) |
 | `memory/project-memory.md` | Project memory index (`MEMORY.md`) word for word (Dec 1) |
 | `memory/files-2026-12-01/` | Every memory topic file word for word (Dec 1) |
-| `memory/archive/` | Older memory generations and loose old notes, for history only |
 | `library/Coordinator/scheduled-tasks-2026-11-21.md` | Every scheduled task with its time and prompt word for word |
-| `library/Coordinator/final-2026-11-21/` | Instructions copy from the old project's settings |
 | `library/<Thread>/` | Each thread's context md, handoff, notes, specs, pictures, reads |
 | `library/Setup/` | Working rules, roster and routing, library rules, instruction templates |
 | `library/Derek-uploads/` | Files Derek uploaded (`hearth/` holds chat uploads by id) |
-| `library/Archive/` | Retired entry files (old START-HERE and coordinator guides; this README replaces them). The old copies of Derek's PC and laptop folders were deleted Nov 21; recover them from git history if ever needed |
+| Git history | Everything removed in the Dec 2 cleanup (library PR, see `library/Sync-Agent/sync-log.md`): old archives, handovers, merged-role folders and memory generations |
 
-Each thread folder holds its context md on top, then its wrap-up handoff (where it has one), dated task folders (`<topic>-YYYY-MM-DD/`), older merged roles as subfolders and an `archive/` with superseded versions.
+Each thread folder holds its context md on top, then its wrap-up handoff (where it has one), and dated task folders (`<topic>-YYYY-MM-DD/`). Old archives, handovers and merged-role folders were removed Dec 2 2026 and live in git history.
 
 Library rules: write only your own folder, run a secret scan before each push, never force-push, and keep files under 95 MB. Superseded video drafts are not in the library; the finals are. See `library/Setup/4-library-and-sync.md`.

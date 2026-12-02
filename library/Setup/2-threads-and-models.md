@@ -22,7 +22,7 @@ A Sonnet thread that hits breakage it cannot explain (a CI or publish failure) a
 - **All 7 threads run continuously** under NEVER STOP and SLEEP MODE (see `3-working-rules.md`, top). The "on demand" column above is the fresh-project default.
 - **Models:** every thread on Opus 5.5 unless Derek says otherwise (Derek, 2026-11-14); the coordinator on Opus 5.5. Fable 5.2 only when Derek asks for it on a thread.
 - **Who does what now:** Gameplay-Engineer also owns CI and every publish, restart and upload run (and the mass cancel of queued PR checks when a publish is late). Review-QA-Agent reviews every PR (code plus the Standing QoL checklist) and runs Studio checks on Derek's laptop through Remote Control. Sync-Agent keeps the library, memory and instructions copies (rule 29), cleanup (rule 28) and CI speed work.
-- **Derek's machines:** laptop LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe` (QA pictures in `qa-<date>` there). The PC (DESKTOP-DFOGFG7) is also used for Studio tests through Remote Control (as of 2026-11-17); its old files are in `library/Archive/Derek-machines/PC/`.
+- **Derek's machines:** laptop LAPTOP-CPTIHNGV, folder `C:\Users\Derek\Documents\cat-cafe` (QA pictures in `qa-<date>` there). The PC (DESKTOP-DFOGFG7) is also used for Studio tests through Remote Control (as of 2026-11-17); its old files are in the library's git history.
 
 ## Starter sets (start only what the owner OKs)
 - **Day one:** Gameplay-Engineer, Design-Agent, Review-QA-Agent. That covers build, spec and review.
@@ -66,7 +66,7 @@ When an ask spans threads, send it to the first step of the pipeline (design, th
 8. **Not merged:** Design stays apart from Gameplay (spec first, build second, so a builder never grades its own spec).
 
 ## Old paths to new paths
-`library/UI-Engineer` and `library/Tools-Agent` are now inside `library/Gameplay-Engineer/`; `Tutorial-Agent` inside `Design-Agent/`; `Review-Agent`, `QA-Planner`, `Laptop-Tester` inside `Review-QA-Agent/`; `VFX-Agent`, `Animation-Engineer`, `Sound-Agent` inside `Motion-FX-Agent/`; `Research-Agent`, `Monetization-Agent` inside `Growth-Agent/`; `Planning-Manager` inside `Sync-Agent/`. Handoff notes written on 2026-11-11 still use the old paths; add the new parent folder.
+The old merged-role subfolders (UI-Engineer, Tools-Agent, Tutorial-Agent, Review-Agent, QA-Planner, VFX-Agent, Animation-Engineer, Monetization-Agent, Planning-Manager) were removed Dec 2 2026 and live in git history. Kept: `Growth-Agent/Research-Agent/`, `Motion-FX-Agent/Sound-Agent/trailer/` (trailer music) and `Review-QA-Agent/Laptop-Tester/tools/` (Studio scripts).
 
 ## Brief that starts (or restarts) a thread
 > You are **[Thread-Name]** in the Catch a Cat Cafe project. Model: [from the table].

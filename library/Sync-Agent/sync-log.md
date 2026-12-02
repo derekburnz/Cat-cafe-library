@@ -124,3 +124,48 @@ Cut-off 2026-11-14 15:45 UTC. Copied 484 project files (Model-Agent 244, Review-
 - Memory word for word: memory/project-memory.md and memory/files-2026-12-01/ (207 topic files; renamed from files-2026-11-23, 1 removed, 7 added, the rest updated).
 - Project files: 216 new or changed files by size compare (Growth voice tests, story kits and videos v4c and Christmas, reads Nov 22 to 24; Model cool cats kit, video cast, held cats, home backup, park lite, Christmas posters Nov 28 and 29, Creampuff brand; Motion-FX carry hold and cat animations; GE floating tip shot; Derek's chat uploads; Sync queue). Skipped .pyc and story-videos-v4 mp4 drafts. Nothing over 95 MB.
 - Added HANDOFF-2026-12-01.md and a pointer at the top of README.md.
+
+## 2026-12-02 19:30 UTC (library cleanup, Derek: "clear library of old files")
+- Removed 1,350 files in 40 paths (all still in git history):
+  - `library/Archive`
+  - `memory/archive`
+  - `library/Coordinator/archive`
+  - `library/Coordinator/handovers`
+  - `library/Coordinator/setup-2026-11-17`
+  - `library/Coordinator/trim-2026-11-19`
+  - `library/Coordinator/final-2026-11-21`
+  - `library/Coordinator/scheduled-tasks-2026-11-17.md`
+  - `library/Coordinator/handover-results-2026-11-17.md`
+  - `library/Design-Agent/archive`
+  - `library/Design-Agent/handovers`
+  - `library/Design-Agent/Tutorial-Agent`
+  - `library/Gameplay-Engineer/archive`
+  - `library/Gameplay-Engineer/handovers`
+  - `library/Gameplay-Engineer/Tools-Agent`
+  - `library/Gameplay-Engineer/UI-Engineer`
+  - `library/Growth-Agent/archive`
+  - `library/Growth-Agent/Monetization-Agent`
+  - `library/Model-Agent/archive`
+  - `library/Model-Agent/handovers`
+  - `library/Motion-FX-Agent/Animation-Engineer`
+  - `library/Motion-FX-Agent/VFX-Agent`
+  - `library/Review-QA-Agent/QA-Planner`
+  - `library/Review-QA-Agent/Review-Agent`
+  - `library/Sync-Agent/archive`
+  - `library/Sync-Agent/handovers`
+  - `library/Sync-Agent/Planning-Manager`
+  - `library/Sync-Agent/repo-mirror`
+  - `library/Motion-FX-Agent/Sound-Agent/audio`
+  - `library/Motion-FX-Agent/Sound-Agent/handovers`
+  - `library/Motion-FX-Agent/Sound-Agent/mouse-dash-3296`
+  - `library/Motion-FX-Agent/Sound-Agent/music-drafts-2026-11-03`
+  - `library/Motion-FX-Agent/Sound-Agent/mystic-pool-3389`
+  - `library/Motion-FX-Agent/Sound-Agent/notes`
+  - `library/Motion-FX-Agent/Sound-Agent/tools`
+  - `library/Review-QA-Agent/Laptop-Tester/HANDOFF.md`
+  - `library/Review-QA-Agent/Laptop-Tester/images`
+  - `library/Review-QA-Agent/Laptop-Tester/notes`
+  - `library/Review-QA-Agent/Laptop-Tester/test-runs`
+  - `library/Review-QA-Agent/Laptop-Tester/video`
+- Kept: current handoff and README, every thread context md, Setup/, memory/project-*.md and files-2026-12-01/, Coordinator/scheduled-tasks-2026-11-21.md (still referenced), Growth-Agent/Research-Agent, Sound-Agent/trailer (trailer music in memory), Laptop-Tester/tools (Studio scripts in Setup), census files (in memory), all dated task folders.
+- References to removed paths updated in README.md, HANDOFF-2026-12-01.md and Setup/2-threads-and-models.md.
